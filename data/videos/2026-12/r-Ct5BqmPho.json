@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "system_version": "phase1-stabilize",
+  "video_id": "r-Ct5BqmPho",
+  "title": "One Laser Beam Proved The Sailors Were Not Exaggerating",
+  "url": "https://youtube.com/watch?v=r-Ct5BqmPho",
+  "uploaded_at": "2026-12-13T06:11:46Z",
+  "topic_subject": "Draupner wave",
+  "editorial": {
+    "experiment": "video-length",
+    "arm": "35",
+    "story_type": "natural-wonder",
+    "length_seconds": "35"
+  },
+  "prediction": {
+    "predicted_views": 618,
+    "model_version": "baseline-v2-benchmark",
+    "confidence": "medium",
+    "basis": {
+      "n_samples": 306,
+      "n_excluded_no_signal": 18,
+      "median_recent": 613.5,
+      "blended_baseline": 618,
+      "prior_views": 960,
+      "own_data_weight": 0.984,
+      "blend_k": 5,
+      "days_of_history": 136,
+      "self_improve_active": false,
+      "self_improve_held_until": null,
+      "note": "median of recent videos blended with the niche benchmark; learning gated until day 5"
+    },
+    "predicted_range": {
+      "point": 618,
+      "low": 192,
+      "high": 1991,
+      "band_factor": 3.2,
+      "text": "192-1,991",
+      "basis": "about 3x either way, from backtested error (306 of our own videos so far)"
+    }
+  },
+  "measurement": {
+    "measured_at": null,
+    "hours_after_upload": null,
+    "actual_views": null,
+    "likes": null,
+    "comment_count": null
+  },
+  "latest_measurement": {
+    "measured_at": null,
+    "hours_after_upload": null,
+    "actual_views": null,
+    "likes": null,
+    "comment_count": null
+  },
+  "measurement_history": [],
+  "comments": [],
+  "script": {
+    "segments": [
+      {
+        "narration": "A laser measured a wave twice as tall as its neighbours. North Sea, New Year's Day, 1995. The Draupner gas platform.",
+        "visual_query": "north sea offshore gas platform",
+        "visual_fallback": "offshore oil rig"
+      },
+      {
+        "narration": "A laser under the deck, pointing straight down, logged the sea. At 15:24 it caught a crest eighteen and a half metres above still water.",
+        "visual_query": "stormy north sea waves",
+        "visual_fallback": "rough ocean swell"
+      },
+      {
+        "narration": "Total height, twenty-five point six metres, in a sea running twelve. Sailors had described walls of water like that for a century and been disbelieved.",
+        "visual_query": "giant wave open ocean",
+        "visual_fallback": "huge breaking wave"
+      },
+      {
+        "narration": "The platform was built for a twenty-metre wave once in ten thousand years. It took minor damage, and other sensors confirmed the reading.",
+        "visual_query": "steel platform legs waves",
+        "visual_fallback": "rig legs seawater"
+      },
+      {
+        "narration": "One trace changed the science. It was the first rogue wave ever caught by an instrument, it fit no existing model, and it turned a tall tale into a research field.",
+        "visual_query": "north sea horizon winter storm",
+        "visual_fallback": "grey sea horizon"
+      }
+    ],
+    "segment_count": 5,
+    "word_count": 125,
+    "duration_seconds": 35.0,
+    "voice": "en-US-GuyNeural",
+    "tts_rate": "+8%",
+    "target_length_seconds": 35.0
+  },
+  "grounding": {
+    "source": "wikipedia",
+    "status": "checked",
+    "verifier": "wikipedia-lexical+claude-research",
+    "researched_claims": 5,
+    "sources_cited": 1,
+    "subject": "Draupner wave",
+    "article": "Draupner wave",
+    "article_url": "https://en.wikipedia.org/wiki/Draupner_wave",
+    "source_relevant": true,
+    "coverage": 1.0,
+    "unverified_source": false,
+    "claims_checked": 5,
+    "supported": 5,
+    "silent": 0,
+    "contradicted": 0,
+    "misleading": 0,
+    "accuracy_flags": [],
+    "final_segment_grounded": true,
+    "final_segment_contradicted": false,
+    "final_segment_index": 4,
+    "verdicts": [
+      {
+        "claim": "On 1 January 1995 a laser rangefinder on the Draupner platform in the North Sea recorded a wave more than twice the height of the surrounding waves.",
+        "segment_index": 0,
+        "verdict": "SUPPORTED",
+        "note": "100% of the claim's wording appears in the reference article, including 2 number(s)",
+        "correction": null,
+        "method": "wikipedia-lexical"
+      },
+      {
+        "claim": "The Draupner wave was logged at 15:24 UTC by a downward-pointing laser beneath the platform deck, with a crest 18.5 metres above still water level.",
+        "segment_index": 1,
+        "verdict": "SUPPORTED",
+        "note": "73% of the claim's wording appears in the reference article, including 4 number(s)",
+        "correction": null,
+        "method": "wikipedia-lexical"
+      },
+      {
+        "claim": "The Draupner wave's total height was 25.6 metres while the surrounding significant wave height was about 12 metres.",
+        "segment_index": 2,
+        "verdict": "SUPPORTED",
+        "note": "80% of the claim's wording appears in the reference article, including 3 number(s)",
+        "correction": null,
+        "method": "wikipedia-lexical"
+      },
+      {
+        "claim": "The Draupner platform was designed for a calculated 1-in-10,000-year wave of 20 metres; it took only minor damage and nobody was hurt.",
+        "segment_index": 3,
+        "verdict": "SUPPORTED",
+        "note": "Article: designed for a calculated 1-in-10,000-year wave of 20 m; sustained minor damage; no casualties. Article also notes other sensors confirmed the reading.",
+        "correction": null,
+        "method": "claude-research",
+        "source": "https://en.wikipedia.org/wiki/Draupner_wave"
+      },
+      {
+        "claim": "The Draupner wave was the first rogue wave recorded by a measuring instrument and its characteristics fell outside existing wave models, confirming that rogue waves occur naturally.",
+        "segment_index": 4,
+        "verdict": "SUPPORTED",
+        "note": "89% of the claim's wording appears in the reference article",
+        "correction": null,
+        "method": "wikipedia-lexical"
+      }
+    ]
+  },
+  "final": false,
+  "finalized_at": null,
+  "privacy_status": "public",
+  "niche": "unsolved mysteries and bizarre history",
+  "hook": {
+    "candidates": [
+      {
+        "text": "A laser measured a wave twice as tall as its neighbours.",
+        "stopping_power": 9,
+        "specificity": 9,
+        "open_loop": 9,
+        "no_context_required": 8,
+        "total": 35,
+        "why": "Leads on the anomaly plus the instrument that caught it."
+      },
+      {
+        "text": "Sailors reported walls of water and science said no.",
+        "stopping_power": 9,
+        "specificity": 7,
+        "open_loop": 9,
+        "no_context_required": 8,
+        "total": 33,
+        "why": "Leads on the conflict, but has no concrete detail in it."
+      },
+      {
+        "text": "The platform was built for a ten-thousand-year wave.",
+        "stopping_power": 7,
+        "specificity": 8,
+        "open_loop": 7,
+        "no_context_required": 6,
+        "total": 28,
+        "why": "Leads on the design margin, which needs the wave first."
+      }
+    ],
+    "choice": {
+      "chosen_index": 0,
+      "reason": "It carries a measurement and an anomaly in eleven words, and the loop, what the wave actually was and why it mattered, stays open to the final line."
+    },
+    "opening_line": "A laser measured a wave twice as tall as its neighbours."
+  },
+  "degradations": [
+    {
+      "stage": "pexels",
+      "detail": "segment 2 anchored query 'giant wave open ocean' failed: NoRelevantResults: No Pexels results for 'giant wave open ocean' met the relevance floor of 2",
+      "fallback": "used segment fallback query 'huge breaking wave'"
+    },
+    {
+      "stage": "pexels",
+      "detail": "segment 3 anchored query 'steel platform legs waves' failed: NoRelevantResults: No Pexels results for 'steel platform legs waves' met the relevance floor of 2",
+      "fallback": "used segment fallback query 'rig legs seawater'"
+    },
+    {
+      "stage": "pexels",
+      "detail": "segment 4 anchored query 'north sea horizon winter storm' failed: NoRelevantResults: No Pexels results for 'north sea horizon winter storm' met the relevance floor of 2",
+      "fallback": "used segment fallback query 'grey sea horizon'"
+    }
+  ],
+  "story_id": "st-2026-12-13T0607Z-draupner-wave",
+  "packet_id": "2026-12-09",
+  "sources": [
+    {
+      "title": "Draupner wave - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Draupner_wave",
+      "type": "encyclopedia"
+    }
+  ]
+}
