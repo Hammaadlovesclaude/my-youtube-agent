@@ -1,257 +1,12 @@
-# Weekly story packet `2026-12-09`
+# Weekly story packet `2026-12-13`
 
-- Generated 2026-12-09T15:35:59Z by `claude-opus-5`
-- Editorial brief: `content/weekly_editorial_brief.json` (74 usable records; SHA `7ce2a574bf19`)
+- Generated 2026-12-13T15:19:30Z by `claude-opus-5`
+- Editorial brief: `content/weekly_editorial_brief.json` (75 usable records; SHA `268b98874755`)
 - Niche: unsolved mysteries and bizarre history
-- 14 slots, Thu 2026-12-10 11:37 IST through Wed 2026-12-16 16:37 IST
+- 14 slots, Mon 2026-12-14 11:37 IST through Sun 2026-12-20 16:37 IST
 - Cadence: 2 uploads/day at 11:37 IST, 16:37 IST
 
 The JSON alongside this file is what the pipeline actually reads; this is the readable copy.
-
-## Thu 2026-12-10 11:37 IST — Kailasa temple
-
-**They Carved This Whole Temple Down Out Of One Rock**  
-`st-2026-12-10T0607Z-kailasa-temple` · status `proposed`
-
-The Kailasa temple (Cave 16) at Ellora, Maharashtra, India, is a Hindu temple dedicated to Shiva, cut from a single basalt outcrop by subtractive excavation: carvers began at the top of the rock and worked downward, so the structure has no masonry joins. The courtyard measures about 82 m by 46 m at the base and the top of the sanctuary is 32.6 m above the court floor. It is dated to the 8th century CE and attributed to the Rashtrakuta king Krishna I (r. c. 756-773) on the strength of two epigraphs naming 'Krishnaraja'; the temple carries no dedicatory inscription and the attribution is not certain. M. K. Dhavalikar (1982) estimated about 250 labourers removing roughly 4 cubic feet per person per day could have completed it in about 5.5 years, and proposed Chalukya and Pallava craftsmen did the work; Goetz (1952) instead placed the start under Dantidurga. No published total tonnage of rock removed was found, so the script uses the labour estimate rather than the widely repeated '200,000 tonnes' figure.
-
-Editorial rationale:
-
-The brief's strongest mature and early performers are physical ancient places (Hal Saflieni 1,179, Catalhoyuk 1,130, Teotihuacan 1,250) and its strong hook examples all lead on one impossible-sounding physical fact, so this opens on the subtractive-carving detail rather than on the date or the dynasty.
-
-Narration:
-
-1. This temple was carved downward out of a single rock. Ellora, in Maharashtra, India. Most buildings go up, stone by stone. Kailasa went down. Carvers climbed a basalt cliff, started cutting, and everything below them became a temple.  
-   *footage:* `ellora cave temple maharashtra` (fallback `carved stone temple`)
-2. There is no join anywhere in it. No mortar, no blocks, no seams. The courtyard alone runs eighty-two metres. The shrine rises thirty-two metres from the floor of a pit the builders dug themselves. Every pillar and elephant was once solid cliff.  
-   *footage:* `rock cut hindu temple india` (fallback `stone courtyard ruins`)
-3. So how do you plan that? Carving down means you cannot undo anything. A chisel that goes too deep never comes back. No scaffolding stage, no trial wall, no second attempt. The whole design had to exist, finished, in somebody's head before the first cut.  
-   *footage:* `basalt cliff carving chisel india` (fallback `cliff rock face`)
-4. Nobody signed it. There is no dedication inscription anywhere. Archaeologists credit the Rashtrakuta king Krishna the First, who ruled around 756 to 773, from two epigraphs naming Krishnaraja. The attribution is strong but not certain. The eighth century is as close as the record gets.  
-   *footage:* `ancient indian stone shrine carving` (fallback `indian temple carving`)
-5. And the labour? The archaeologist Dhavalikar worked it out: about two hundred fifty workers, cutting four cubic feet of rock each per day, for roughly five and a half years. Not centuries. Five years to delete a hillside, and leave a finished temple standing in the middle of the hole they made.  
-   *footage:* `ellora rock temple courtyard` (fallback `temple shrine tower`)
-
-Sources:
-
-- [Kailasa temple, Ellora - Wikipedia](https://en.wikipedia.org/wiki/Kailasa_temple,_Ellora)
-
-Thumbnail: Aerial view looking down into the open rock-cut courtyard of the Kailasa temple at Ellora, the shrine tower rising from a pit cut into dark basalt, sheer quarried cliff walls on three sides, warm low sunlight.
-
-## Thu 2026-12-10 16:37 IST — Brinicle
-
-**An Ice Finger Grows Downward And Freezes What It Touches**  
-`st-2026-12-10T1107Z-brinicle` · status `proposed`
-
-A brinicle (brine icicle or ice stalactite) is a downward-growing hollow tube of ice enclosing a descending plume of brine, formed beneath developing sea ice. As seawater freezes it expels most of its salt, leaving brine-filled cavities; the concentrated brine that leaks out is denser and has a lower freezing point than the surrounding water, so it sinks through brine channels as a supercooled plume. Water cooled by that jet freezes onto its outer edge, forming a hollow tube; once the wall is thick enough to insulate the flow the brinicle is self-sustaining and grows downward. A January 2014 White Sea survey measured brine salinity of 30-35 psu at -1 C and 120-156 psu at -12 C against a sea salinity of 28 psu. Brinicles reaching the seafloor can spread brine downslope and pool it, encasing and killing starfish and sea urchins. Brinicles have been known since the 1960s; Seelye Martin proposed the generally accepted formation model in a 1974 Journal of Fluid Mechanics paper, and the first footage was shot in 2011 by Kathryn Jeffs, Hugh Miller and Doug Anderson for the BBC's Frozen Planet. No growth-rate figure is given in the source, so the script makes no speed claim.
-
-Editorial rationale:
-
-Natural wonders reached 800 views in 73% of cases in the brief's measured category table, the best of the three allowed types, and the brief's strong hooks lead on a concrete physical image, so this opens on the ice finger itself rather than on the brine-rejection physics.
-
-Narration:
-
-1. A finger of ice grows downward and freezes starfish. Under the polar sea ice, a hollow tube of ice reaches for the seafloor.  
-   *footage:* `antarctic sea ice underwater` (fallback `underwater ice`)
-2. It starts when seawater freezes. The ice pushes its salt out, and the leftover brine is colder and heavier than the water around it.  
-   *footage:* `polar pack ice surface` (fallback `frozen sea surface`)
-3. So the brine sinks. And here is the strange part: water touching that falling jet freezes around it, building a pipe that carries it down.  
-   *footage:* `arctic underwater ice formation` (fallback `ice crystals water`)
-4. Once the wall thickens, it insulates the flow. The brinicle stops melting itself and keeps growing, sometimes all the way to the seabed.  
-   *footage:* `underwater ice stalactite antarctic` (fallback `ice tube underwater`)
-5. Then the brine spreads downhill and pools. Starfish and urchins caught in it freeze where they sit. Seelye Martin explained it in 1974; a BBC crew filmed one in 2011.  
-   *footage:* `antarctic seafloor starfish urchins` (fallback `cold seabed life`)
-
-Sources:
-
-- [Brinicle - Wikipedia](https://en.wikipedia.org/wiki/Brinicle)
-
-Thumbnail: An underwater view beneath thick polar sea ice, a pale hollow tube of ice descending from the ice ceiling toward a dark silty seabed, faint blue-green light filtering down from above, scattered starfish on the bottom.
-
-## Fri 2026-12-11 11:37 IST — Cape Hatteras Lighthouse
-
-**Engineers Pushed A 5,000-Ton Lighthouse Half A Mile Inland**  
-`st-2026-12-11T0607Z-cape-hatteras-lighthouse` · status `proposed`
-
-The Cape Hatteras Lighthouse, Buxton, North Carolina, is a 200-foot brick tower of about 5,000 tons, completed in 1870 and first lit in December 1871 (an earlier light on the site dated from 1802). Shoreline erosion left it roughly 15 feet (4.6 m) from the water's edge, and Congress funded relocation in 1998. International Chimney Corporation of Buffalo, New York was general contractor, assisted by Expert House Movers. The move ran from 17 June to 9 July 1999, covering 2,900 feet (880 m) south-west and leaving the tower about 1,500 feet from the shoreline; final work finished 14 September 1999. NPS describes the method as horizontally mounted hydraulic jacks pushing the tower along a track system in five-foot increments, with the jacks retracted and reset along grid beams after each push, and steel track beams acting as rails with roller dollies carrying the support frame. NPS gives a cost of $11.8 million and 23 days of travel after more than a year of preparation. The project took ASCE's 1999 Outstanding Civil Engineering Achievement Award. One NPS page gives the set-back as about 1,500 feet and another 1,600 feet; the script avoids that figure.
-
-Editorial rationale:
-
-Hartford Civic Center is the brief's single strongest mature and early example at 1,294 views and is an engineering-structure story, and its title leads on what the structure did, so this one leads on the action and the tonnage rather than on the erosion backstory.
-
-Narration:
-
-1. They moved a five-thousand-ton lighthouse half a mile inland. Cape Hatteras, North Carolina. Two hundred feet of solid brick.  
-   *footage:* `cape hatteras lighthouse outer banks` (fallback `tall brick lighthouse`)
-2. It was finished in 1870, set well back from the water. By the late nineties the Atlantic had eaten the beach down to fifteen feet from the base.  
-   *footage:* `outer banks beach erosion atlantic` (fallback `eroding sand beach`)
-3. Abandon it, or move it? Nothing this tall had ever been moved. Congress paid, and International Chimney Corporation took the job.  
-   *footage:* `north carolina barrier island shoreline` (fallback `coastal dunes shoreline`)
-4. They cut the tower off its foundation, lifted it, and slid steel beams underneath like railway track, riding on roller dollies.  
-   *footage:* `steel beams hydraulic jacks construction` (fallback `heavy steel rig`)
-5. Then hydraulic jacks pushed it five feet at a time, resetting after every shove. Twenty-three days, two thousand nine hundred feet, eleven point eight million dollars. It arrived standing, and it still works.  
-   *footage:* `cape hatteras lighthouse beam night` (fallback `lighthouse light beam`)
-
-Sources:
-
-- [Cape Hatteras Light - Wikipedia](https://en.wikipedia.org/wiki/Cape_Hatteras_Light)
-- [Moving the Cape Hatteras Lighthouse - National Park Service](https://www.nps.gov/caha/learn/historyculture/movingthelighthouse.htm)
-
-Thumbnail: The black-and-white spiral-striped Cape Hatteras Lighthouse standing on a bare sandy track inland from the Atlantic, heavy steel beams and jacking equipment at its base, flat Outer Banks scrub and open ocean on the horizon.
-
-## Fri 2026-12-11 16:37 IST — Mary Rose
-
-**Henry VIII Watched His Own Flagship Roll Over And Sink**  
-`st-2026-12-11T1107Z-mary-rose` · status `proposed`
-
-The Mary Rose, a carrack of Henry VIII's navy, sank off Spithead in the Solent on 19 July 1545 during the Battle of the Solent while leading an attack on French galleys. Accounts agree she heeled sharply to starboard and took water through open gunports; Henry VIII watched from Southsea Castle. Of a crew of at least 400, fewer than 35 survived. Most modern historians hold that she was unstable, that a strong gust hit the sails at a critical moment during a turn, and that the open gunports let water in; contributing theories include accumulated weight from years of service and Marsden's point that added guns left the waterline less than a metre below the gunports. A 2000 Channel 4 scale-model experiment reproduced a sudden sinking under a simulated gust during a turn. About one third of the hull survives, preserved where silt buried the starboard side. Alexander McKee's Project Solent Ships began in 1965 and located the site; diver Percy Ackland found ship's frames on 1 May 1971, the date usually given for the rediscovery. The hull was raised on 11 October 1982 by the Mary Rose Trust using a tubular steel lifting frame on four legs set into the seabed, with the hull wired to crossbeams and transferred to a cradle. Sources differ on the discovery year (1966/1967/1971); the script uses 1971.
-
-Editorial rationale:
-
-The brief's strongest early examples are structures and wrecks with one vivid physical failure (Hartford Civic Center 1,232 frozen views), and its best hooks name a person or place in the opening clause, so this leads on the king watching rather than on the salvage.
-
-Narration:
-
-1. Henry the Eighth watched his flagship capsize in minutes. The Solent, off Portsmouth, the nineteenth of July, 1545. He was standing at Southsea Castle.  
-   *footage:* `solent portsmouth coast england` (fallback `grey english coast`)
-2. The Mary Rose was Henry's favourite, and she was leading an attack on French galleys. Then she leaned hard over to starboard. Her lower gunports were open, guns run out ready to fire, and the sea went straight in through them.  
-   *footage:* `tudor warship sailing replica` (fallback `old sailing ship`)
-3. Of at least four hundred men aboard, fewer than thirty-five got out. She went down in minutes, in home waters, in sight of her own king. So why does a warship with thirty-four years of fighting behind her roll over on a calm summer afternoon?  
-   *footage:* `rough solent water waves` (fallback `choppy sea surface`)
-4. Historians point at a pile of small things, none of them fatal alone. Years of refits had piled on weight and extra guns. Her waterline sat less than a metre below those open gunports. And a gust caught the sails while she was mid-turn. A scale model tested in 2000 sank exactly the same way.  
-   *footage:* `tudor ship cannon gunport` (fallback `ship cannon deck`)
-5. Then silt saved her. It buried the starboard side and preserved about a third of the hull. Divers relocated the wreck in 1971. On the eleventh of October 1982, a tubular steel frame standing on four legs in the seabed lifted her out of the water. She sits in Portsmouth now, timbers still drying.  
-   *footage:* `shipwreck timbers underwater archaeology` (fallback `sunken wooden timbers`)
-
-Sources:
-
-- [Mary Rose - Wikipedia](https://en.wikipedia.org/wiki/Mary_Rose)
-- [Raising the Mary Rose - The Mary Rose Trust](https://maryrose.org/raising/)
-
-Thumbnail: A dark Tudor warship heeled far over to one side in grey choppy water off a low English coast, open gun ports dipping toward the waterline, a stone coastal castle small in the background under heavy cloud.
-
-## Sat 2026-12-12 11:37 IST — Moai
-
-**Eighteen People Walked A Four-Ton Statue Down A Road**  
-`st-2026-12-12T0607Z-moai` · status `proposed`
-
-More than 900 moai are known on Rapa Nui (Easter Island), carved roughly 1250-1500 CE. All but 53 were cut from tuff at the Rano Raraku quarry, which still holds 394 statues in varying completion. The average moai is about 4 m tall and 12.5 tonnes; the tallest erected, 'Paro', is nearly 10 m and 82 tonnes, the heaviest erected is 86 tonnes at Ahu Tongariki, and the largest unfinished piece in the quarry is about 21 m and would have weighed roughly 145-165 tonnes. Heads are about three-eighths of total height and the statues have heavy torsos; many at Rano Raraku are buried to the shoulders, which created the 'Easter Island heads' misconception. Later moai wore pukao topknots of red scoria from Puna Pau. Transport remains debated. Hunt and Lipo's walking hypothesis (with Rapa Nui archaeologist Sergio Rapu; book The Statues That Walked, 2012) holds the statues were rocked side to side and drawn forward upright with ropes; National Geographic reported in June 2012 that as few as 18 people moved a ten-foot replica with three ropes and no logs, and Nature reported the replica travelling 100 m in under an hour. The journal paper describes a 4.35-tonne replica, against the 'five-ton' figure in popular coverage, so the script says four tons. Rival accounts include Van Tilburg's 1999 sledge-and-roller test (9-tonne replica, 60 people) and Pavel Pavel's 1986 rocking trial. Van Tilburg called the 2012 work 'a stunt and not an experiment'.
-
-Editorial rationale:
-
-Ancient sites and found objects are the brief's largest strong cohort and its highest-retention hooks (Coral Castle 192.8%, Thonis-Heracleion 147.4%) all open on a physical feat with a number in it, so this opens on the eighteen-people figure instead of on the island's history.
-
-Narration:
-
-1. Eighteen people walked a four-ton statue down a road. Rapa Nui, Easter Island, 2012. They were testing an answer to a nine-hundred-statue question.  
-   *footage:* `easter island moai statues coast` (fallback `stone statues grassland`)
-2. More than nine hundred moai stand on the island. Almost every one was cut from compressed volcanic ash at a single quarry, Rano Raraku, which still holds three hundred and ninety-four of them part-finished. The average statue is four metres tall and about twelve and a half tonnes.  
-   *footage:* `rano raraku quarry easter island` (fallback `volcanic hillside quarry`)
-3. So how do you shift twelve tonnes with no wheels, no draft animals and no metal tools? And the biggest one never left the quarry at all. Unfinished, lying on its back in the rock, it is twenty-one metres long and would have weighed over a hundred and forty tonnes.  
-   *footage:* `unfinished moai carved bedrock` (fallback `half carved stone`)
-4. Terry Hunt and Carl Lipo took the islanders' own account seriously. The stories said the statues walked. And look at the shape: the moai lean forward, and the base is wide and curved, not flat. Rock one of those from side to side and it takes a step.  
-   *footage:* `moai statue profile forward lean` (fallback `stone figure silhouette`)
-5. Their replica did exactly that. Three ropes, two teams rocking it, one steadying from behind, and roughly a hundred metres of road in under an hour. Critics call it a stunt and the argument is still running. But that curved, forward-tilted base is not an accident.  
-   *footage:* `easter island volcanic grass road` (fallback `grassy island track`)
-
-Sources:
-
-- [Moai - Wikipedia](https://en.wikipedia.org/wiki/Moai)
-- [Easter Island Statues: Moved With a Rope-and-Rock Technique? - National Geographic](https://www.nationalgeographic.com/culture/article/120622-easter-island-statues-moved-hunt-lipo-science-rocked)
-
-Thumbnail: A line of large stone moai standing on a grassy volcanic slope on Easter Island under a windy overcast sky, one statue shown mid-tilt as if stepping forward, thick ropes running from its head toward the foreground.
-
-## Sat 2026-12-12 16:37 IST — Don Juan Pond
-
-**This Antarctic Pond Will Not Freeze At Minus Fifty**  
-`st-2026-12-12T1107Z-don-juan-pond` · status `proposed`
-
-Don Juan Pond is a shallow hypersaline lake at the western end of Wright Valley (South Fork), Victoria Land, Antarctica, about 9 km west of Lake Vanda. Salinity is about 45.8% (measured range 200-474 g/L), the highest of the Antarctic lakes and roughly 30% saltier than the Dead Sea; NASA puts it above 40% against the Dead Sea's 34%. Calcium chloride dominates the composition, about 95% of dissolved salts per NASA, and depresses the freezing point enough that the pond stays liquid to about -50 C, making it the only Antarctic hypersaline lake that almost never freezes. Maximum depth is about 2.1 m with an average near 760 mm, but levels swing widely: about 30 cm in 1993-94, about 10 cm in January 1997, nearly dry in December 1998; NASA describes it as roughly 10 cm deep over 100 by 300 m. It was discovered in 1961 and named for helicopter pilots Lt. Don Roe and Lt. John Hickey. The brine source is contested: Dickson et al. (Scientific Reports, 2013) argue hygroscopic soil salts absorb atmospheric moisture and flow downslope through shallow water tracks, while Toner et al. (2017, Earth and Planetary Science Letters) argue deep regional groundwater upwelling dominates. NASA studies it as a Mars analogue.
-
-Editorial rationale:
-
-Natural wonders are the brief's best-converting allowed type at 73% reaching 800 views, and its strong hooks state a flat impossibility before any place name, so this leads on the refusal to freeze rather than on the salinity statistic.
-
-Narration:
-
-1. This pond stays liquid at minus fifty degrees Celsius. Wright Valley, Antarctica. Nothing else on the continent refuses to freeze like it.  
-   *footage:* `antarctic dry valleys landscape` (fallback `barren frozen valley`)
-2. Don Juan Pond is about ten centimetres deep, and measured salinity runs past forty percent.  
-   *footage:* `shallow salt pond antarctica` (fallback `shallow salt flat`)
-3. That is roughly thirty percent saltier than the Dead Sea, the saltiest water on the planet. So what keeps the ice out?  
-   *footage:* `white salt crust ground antarctica` (fallback `salt crusted ground`)
-4. Calcium chloride, not table salt. It is about ninety-five percent of the load, and it drags the freezing point far lower than sodium chloride can.  
-   *footage:* `antarctic valley rock soil` (fallback `dry rocky soil`)
-5. Where the brine comes from is still argued. A 2013 paper says soil salts pull moisture out of the air; a 2017 study says deep groundwater. NASA watches it either way, because Mars may do the same trick.  
-   *footage:* `mars like antarctic terrain` (fallback `red rocky desert`)
-
-Sources:
-
-- [Don Juan Pond - Wikipedia](https://en.wikipedia.org/wiki/Don_Juan_Pond)
-- [The Saltiest Pond on Earth - NASA Earth Observatory](https://science.nasa.gov/earth/earth-observatory/saltiest-pond-on-earth-84955/)
-
-Thumbnail: A thin sheet of still dark water lying in a bare rocky Antarctic valley, white salt crust rimming its edges, brown ice-free mountains behind it under a hard pale sky, no snow on the valley floor.
-
-## Sun 2026-12-13 11:37 IST — Draupner wave
-
-**One Laser Beam Proved The Sailors Were Not Exaggerating**  
-`st-2026-12-13T0607Z-draupner-wave` · status `proposed`
-
-The Draupner wave, or New Year's wave, was recorded on 1 January 1995 at 15:24 UTC at Unit E of the Draupner platform, a gas pipeline support complex in the North Sea about 160 km south-west of the southern tip of Norway. A downward-pointing laser rangefinder wave recorder mounted under the platform measured a maximum wave height of 25.6 m with a peak elevation 18.5 m above still water level, against a surrounding significant wave height of about 12 m, making it more than twice as tall as its neighbours and much steeper. Other sensors confirmed the reading. It was the first rogue wave recorded by a measuring instrument; its characteristics fell outside known wave models, and it confirmed that rogue waves occur naturally rather than being speculation, prompting extensive study. The platform had been designed for a calculated 1-in-10,000-year wave of 20 m, sustained only minor damage, and there were no casualties. Conditions are attributed to a polar low over the Norwegian North Sea that day producing heavy winds; the source does not settle a specific wave-formation mechanism, so the script does not assert one.
-
-Editorial rationale:
-
-The brief's hook-retention leaders open on a single measured number (Pitch drop 87.5%, Coral Castle 192.8%), and natural-wonder and scientific-phenomenon stories are the best-converting allowed type, so this leads on the instrument and the measurement rather than on rogue-wave folklore.
-
-Narration:
-
-1. A laser measured a wave twice as tall as its neighbours. North Sea, New Year's Day, 1995. The Draupner gas platform.  
-   *footage:* `north sea offshore gas platform` (fallback `offshore oil rig`)
-2. A laser under the deck, pointing straight down, logged the sea. At 15:24 it caught a crest eighteen and a half metres above still water.  
-   *footage:* `stormy north sea waves` (fallback `rough ocean swell`)
-3. Total height, twenty-five point six metres, in a sea running twelve. Sailors had described walls of water like that for a century and been disbelieved.  
-   *footage:* `giant wave open ocean` (fallback `huge breaking wave`)
-4. The platform was built for a twenty-metre wave once in ten thousand years. It took minor damage, and other sensors confirmed the reading.  
-   *footage:* `steel platform legs waves` (fallback `rig legs seawater`)
-5. One trace changed the science. It was the first rogue wave ever caught by an instrument, it fit no existing model, and it turned a tall tale into a research field.  
-   *footage:* `north sea horizon winter storm` (fallback `grey sea horizon`)
-
-Sources:
-
-- [Draupner wave - Wikipedia](https://en.wikipedia.org/wiki/Draupner_wave)
-
-Thumbnail: A steel North Sea gas platform at dusk with a single enormous dark wave crest rising beside its legs, far higher than the surrounding swell, cold grey winter light and spray blowing off the water.
-
-## Sun 2026-12-13 16:37 IST — Hyatt Regency walkway collapse
-
-**A Phone Call Doubled The Load On This Hotel Walkway**  
-`st-2026-12-13T1107Z-hyatt-regency-walkway` · status `proposed`
-
-Two suspended walkways in the atrium of the Hyatt Regency Kansas City collapsed at about 7:05 p.m. on 17 July 1981 during a Friday tea dance, with roughly 1,600 people in the atrium. Wikipedia gives 114 dead and 216 injured; NIST's summary of its own investigation gives 113 dead and 186 injured, so the script says 'more than a hundred' rather than a disputed figure. In the original Jack D. Gillum and Associates design, three pairs of rods ran from the ceiling to the second-floor walkway, passing through the fourth-floor beams, which carried only the fourth-floor walkway's weight; that design already supported only about 60% of the minimum load required by Kansas City code. Havens Steel proposed two offset rod sets, hanging the fourth floor from the ceiling and the second floor from the fourth. The fourth-floor beams then carried both walkways, which NIST states 'essentially doubled the load' on the box beam-hanger rod connections; the beams were adequate for only about 30% of that load. Both designs ran bolts through a welded box beam joint, the weakest point. Engineer Daniel M. Duncan approved the change by phone without calculations, and investigators cited poor communication between designer and fabricator, with preliminary sketches treated as final. NBS (now NIST) published the investigation as Building Science Series 143 and NBSIR 82-2465 (February 1982), concluding the most probable cause was insufficient load capacity of the box beam-hanger rod connections, with failure initiating at the east end of the fourth-floor middle box beam. Investigator Edward Pfrang concluded the walkways would have failed under one third of the occupants' weight. The Missouri board found gross negligence and the firm lost licences in Missouri, Kansas and Texas plus its ASCE membership; the engineers were acquitted of criminal charges.
-
-Editorial rationale:
-
-Engineering and disaster stories reached 800 views in 64% of cases in the brief's measured table, second only to natural wonders, and the Hartford Civic Center title shows this channel's best engineering hook is the one small thing that failed, so this leads on the phone call rather than the casualties.
-
-Narration:
-
-1. One phone call doubled the load on a hotel walkway. Kansas City, the seventeenth of July, 1981. The Hyatt Regency atrium was packed for a Friday tea dance.  
-   *footage:* `hotel atrium interior walkway` (fallback `large indoor atrium`)
-2. Three walkways hung in the air above that atrium on steel rods. In the original drawings each rod ran in one continuous length from the ceiling all the way down to the second-floor walkway, passing through the fourth-floor beams on its way past. Those beams carried the fourth floor only.  
-   *footage:* `steel hanger rod ceiling structure` (fallback `steel rods ceiling`)
-3. Then the steel fabricator asked for a change. Cut the rods in two. Hang the fourth floor from the ceiling, and hang the second floor off the fourth. Easier to build, because nobody has to thread a nut up a forty-foot rod. It was approved over the phone, with no calculations done.  
-   *footage:* `structural steel beam welding` (fallback `welded steel beam`)
-4. Here is what that did. The fourth-floor beams had been holding one walkway. Now they held two, and the force on the connection doubled. And the rods still ran through a welded box beam, the weakest point in the whole design. The beams were strong enough for about a third of what they now carried.  
-   *footage:* `box beam bolt connection steel` (fallback `bolted steel joint`)
-5. That evening they failed, and more than a hundred people died. Investigators found the walkways could barely hold their own weight; one concluded a third of the crowd would have been enough. The firm lost its licences in three states. The flaw was arithmetic nobody went back and redid.  
-   *footage:* `kansas city downtown skyline` (fallback `city buildings dusk`)
-
-Sources:
-
-- [Hyatt Regency walkway collapse - Wikipedia](https://en.wikipedia.org/wiki/Hyatt_Regency_walkway_collapse)
-- [Walkway Collapse, Kansas City, Missouri (1981) - NIST](https://www.nist.gov/el/walkway-collapse-kansas-city-missouri-1981)
-
-Thumbnail: A tall hotel atrium interior with suspended walkways crossing the open space on thin steel rods, viewed from the ground floor looking up, warm 1980s lighting, one rod connection shown in sharp close detail in the foreground.
 
 ## Mon 2026-12-14 11:37 IST — Staffordshire Hoard
 
@@ -438,4 +193,244 @@ Sources:
 - [The Hottest Spot on Earth - NASA Earth Observatory](https://earthobservatory.nasa.gov/features/HottestSpot)
 
 Thumbnail: Long parallel wind-carved ridges of dark sand and gravel stretching to the horizon in the Iranian Lut Desert under a white midday sun, heat shimmer distorting the far ridgeline, no vegetation anywhere.
+
+## Thu 2026-12-17 11:37 IST — Spotted Lake
+
+**Every Summer This Canadian Lake Grows Colourful Spots**  
+`st-2026-12-17T0607Z-spotted-lake` · status `proposed`
+
+Spotted Lake in the Similkameen Valley, British Columbia, evaporates in summer to reveal mineral spots whose colour depends on mineral composition and seasonal rain. Its magnesium, calcium and sodium sulphates harden into walkways; the minerals were used for WWI ammunition. The Syilx Okanagan Nation holds it sacred; 22 hectares were bought in October 2001 for $720,000. Single-source (Wikipedia).
+
+Editorial rationale:
+
+The brief's measured table favours natural wonders, and its strongest hook examples open on one concrete, checkable detail, so this leads with the visual oddity rather than the backstory.
+
+Narration:
+
+1. A Canadian lake turns into polka dots every summer. It is Spotted Lake, near Osoyoos in British Columbia.  
+   *footage:* `spotted lake osoyoos british columbia` (fallback `salt lake aerial`)
+2. Most of its water evaporates in the summer heat. What stays behind is a field of mineral pools, and every spot has its own colour.  
+   *footage:* `mineral pools lake british columbia` (fallback `colourful pools aerial`)
+3. The lake is packed with sulphates of magnesium, calcium and sodium. The colours depend on the mineral mix and on how much rain fell that year.  
+   *footage:* `okanagan summer dry lake minerals` (fallback `dry lakebed`)
+4. Hard mineral crust forms natural walkways between the spots. During World War One, its minerals were used to help make ammunition.  
+   *footage:* `mineral crust walkways okanagan` (fallback `crusted salt flat`)
+5. The Syilx Okanagan Nation has revered it for centuries as a sacred medicine lake. In 2001, twenty-two hectares were bought for the First Nations, and today visitors look from a fence.  
+   *footage:* `okanagan valley british columbia landscape` (fallback `mountain valley sunset`)
+
+Sources:
+
+- [Spotted Lake - Wikipedia](https://en.wikipedia.org/wiki/Spotted_Lake)
+
+Thumbnail: Aerial view of a lake with dozens of round mineral pools in blue, green and yellow, mountain valley behind, bold photo style
+
+## Thu 2026-12-17 16:37 IST — Newgrange
+
+**Sunlight Reaches Inside This 5,000-Year-Old Tomb For Minutes**  
+`st-2026-12-17T1107Z-newgrange` · status `proposed`
+
+Newgrange is a passage tomb in Ireland built around 3100 BC (some sources 3000-2500 BC), carbon-14 dated about 500 years before current Stonehenge and the Great Pyramid. Its roof-box admits the winter solstice sunrise for about 17 minutes, first observed in modern times by Michael O'Kelly on 21 December 1967. Single-source (Wikipedia); the claim that builders intended the alignment is the standard reading, phrased as 'aimed at'.
+
+Editorial rationale:
+
+The brief's measured table favours ancient sites, and its strongest hook examples open on one concrete, checkable detail, so this leads with a single measured number rather than the backstory.
+
+Narration:
+
+1. This ancient tomb catches the sun for seventeen minutes. It is Newgrange, in Ireland, built around 3100 BC, roughly five hundred years before the current form of Stonehenge or the Great Pyramid.  
+   *footage:* `newgrange passage tomb ireland` (fallback `stone mound ireland`)
+2. The mound is about eighty-five metres wide and twelve metres high, built from roughly two hundred thousand tonnes of material. Its front was once faced with white quartz cobbles carried from the Wicklow Mountains. That facade stood up to three metres tall.  
+   *footage:* `newgrange white quartz facade` (fallback `white stone wall`)
+3. A narrow passage runs nineteen metres into the heart of that mound. Why build a corridor so long, so straight and so dark?  
+   *footage:* `stone passage tomb interior` (fallback `dark stone corridor`)
+4. Above the entrance sits a small opening called a roof-box. At sunrise on the winter solstice, a beam of light slips through it, runs down the passage and reaches the inner chamber, for about seventeen minutes. The sun is only about one point three degrees above the horizon.  
+   *footage:* `winter solstice sunrise tomb` (fallback `sunrise over fields`)
+5. Then Newgrange was forgotten. In 1699, labourers digging for stone found the entrance. Michael O'Kelly first saw the solstice beam in modern times on the twenty-first of December, 1967. His excavation ran from 1962 to 1975, and the facade was then reconstructed, a choice still debated. UNESCO listed the site in 1993. Some sources date the build to between three thousand and twenty-five hundred BC. The builders had aimed at the winter sun more than five thousand years earlier.  
+   *footage:* `boyne valley ireland countryside` (fallback `irish countryside winter`)
+
+Sources:
+
+- [Newgrange - Wikipedia](https://en.wikipedia.org/wiki/Newgrange)
+
+Thumbnail: Stone passage tomb mound with white quartz facade at winter sunrise, golden light on entrance, Irish countryside, photo style
+
+## Fri 2026-12-18 11:37 IST — Eddystone Lighthouse
+
+**The First Lighthouse On This Reef Vanished With Its Builder**  
+`st-2026-12-18T0607Z-eddystone-lighthouse` · status `proposed`
+
+Four towers have stood on the Eddystone Rocks: Winstanley's (lit 14 Nov 1698, destroyed in the 1703 storm with Winstanley and five others), Rudyard's (lit 1708, destroyed by fire 2 Dec 1755), Smeaton's (lit 16 Oct 1759, dovetailed granite, upper part moved to Plymouth Hoe) and Douglass's (lit 18 May 1882, 49 m). Single-source (Wikipedia).
+
+Editorial rationale:
+
+The brief's measured table favours engineering stories, and its strongest hook examples open on one concrete, checkable detail, so this leads with the loss rather than the backstory.
+
+Narration:
+
+1. The first lighthouse on this reef vanished with its builder inside. The Eddystone Rocks, fourteen kilometres south of Cornwall's Rame Head, and about nineteen kilometres out from Plymouth Sound. Henry Winstanley lit his tower there on the fourteenth of November, 1698.  
+   *footage:* `eddystone rocks cornwall sea` (fallback `stormy sea rocks`)
+2. The tower had stood for barely five years when the Great Storm of 1703 destroyed it. Winstanley and five others on board were lost. Nothing of the tower was left to save.  
+   *footage:* `great storm 1703 sea waves` (fallback `storm waves crashing`)
+3. A second tower, designed by John Rudyard, was first lit in 1708. It stood for nearly half a century. Then, on the night of the second of December, 1755, fire destroyed it, and keeper Henry Hall died days later.  
+   *footage:* `wooden lighthouse sea cornwall` (fallback `lighthouse burning night`)
+4. So what did the next builder change? John Smeaton built a third tower from granite, with hydraulic lime, and dovetailed the blocks so each one locked into the next. It was first lit on the sixteenth of October, 1759.  
+   *footage:* `granite lighthouse plymouth hoe` (fallback `granite tower sea`)
+5. Its upper part was later rebuilt on Plymouth Hoe as a monument, and its base still stands on the rocks. James Douglass's fourth tower, forty-nine metres tall, had its last stone laid on the first of June, 1881, and was first lit on the eighteenth of May, 1882. Automated in 1982, it has run on solar power since 1999, and Trinity House still runs it.  
+   *footage:* `plymouth hoe lighthouse monument` (fallback `lighthouse on cliff`)
+
+Sources:
+
+- [Eddystone Lighthouse - Wikipedia](https://en.wikipedia.org/wiki/Eddystone_Lighthouse)
+
+Thumbnail: Granite lighthouse in heavy storm waves off Cornwall, dramatic dark sky, photo style
+
+## Fri 2026-12-18 16:37 IST — Millau Viaduct
+
+**A French Bridge Pier Stands Taller Than The Eiffel Tower**  
+`st-2026-12-18T1107Z-millau-viaduct` · status `proposed`
+
+Millau Viaduct: tallest pier 343 m (13 m above the Eiffel Tower), roadway 2,460 m averaging 270 m above the Tarn valley, deck of about 36,000 t launched from both plateaus at 600 mm per cycle over eight temporary towers; halves several centimetres apart on 28 May 2004; opened 16 Dec 2004; cost about 394 million euros. Single-source (Wikipedia).
+
+Editorial rationale:
+
+The brief's measured table favours engineering stories, and its strongest hook examples open on one concrete, checkable detail, so this leads with a hard measurement rather than the backstory.
+
+Narration:
+
+1. One French bridge pier stands thirteen metres taller than the Eiffel Tower. The Millau Viaduct crosses the Tarn valley.  
+   *footage:* `millau viaduct tarn valley france` (fallback `tall bridge france`)
+2. Its roadway runs 2,460 metres, averaging two hundred and seventy above the valley floor. So how do you build a deck this high?  
+   *footage:* `millau viaduct pylons mist` (fallback `bridge above clouds`)
+3. Nobody lifted it. Crews built the deck on plateaus at each end and pushed it out over the piers, six hundred millimetres every four minutes.  
+   *footage:* `bridge deck launching pylons` (fallback `construction crane bridge`)
+4. The deck weighs about thirty-six thousand tonnes. When the two halves met on the twenty-eighth of May, 2004, they were several centimetres apart.  
+   *footage:* `steel bridge deck construction` (fallback `steel girders`)
+5. Michel Virlogeux engineered it and Norman Foster designed it. It opened to traffic on the sixteenth of December, 2004, at a cost of about three hundred ninety-four million euros.  
+   *footage:* `millau viaduct opening december 2004` (fallback `highway bridge dawn`)
+
+Sources:
+
+- [Millau Viaduct - Wikipedia](https://en.wikipedia.org/wiki/Millau_Viaduct)
+
+Thumbnail: Cable-stayed bridge with tall white pylons rising out of morning mist over a valley, photo style
+
+## Sat 2026-12-19 11:37 IST — Lascaux
+
+**Four Teenagers And A Dog Found A Cave Of Paintings**  
+`st-2026-12-19T0607Z-lascaux` · status `proposed`
+
+Lascaux was found on 12 September 1940 by four teenagers (Ravidat, Marsal, Agnel, Coencas) after dog Robot found a hole. It has over 600 painted figures (the page also says nearly 6,000 figures), estimated 17,000-22,000 years old. Opened 14 July 1948, closed 1963 after damage from ~1,200 daily visitors; Lascaux II 1983, Lascaux IV 2016; UNESCO 1979. Single-source (Wikipedia).
+
+Editorial rationale:
+
+The brief's measured table favours ancient sites, and its strongest hook examples open on one concrete, checkable detail, so this leads with the discovery scene rather than the backstory.
+
+Narration:
+
+1. Four teenagers and a dog found a cave of paintings. Lascaux, France, the twelfth of September, 1940. Marcel Ravidat's dog, Robot, had found a hole left by an uprooted tree.  
+   *footage:* `lascaux dordogne france forest` (fallback `forest hillside france`)
+2. Inside were more than six hundred painted figures on the walls, animals everywhere. Experts date them to roughly seventeen to twenty-two thousand years ago.  
+   *footage:* `lascaux cave paintings animals` (fallback `cave wall paintings`)
+3. The cave opened to visitors on the fourteenth of July, 1948. And then, slowly, it started to fail.  
+   *footage:* `dordogne cave entrance visitors` (fallback `cave entrance`)
+4. By 1963, carbon dioxide, heat and humidity from about twelve hundred visitors a day had let fungi and lichen spread across the paintings. The cave was closed.  
+   *footage:* `cave wall mold lichen` (fallback `dark cave wall`)
+5. So now visitors see copies. Lascaux II opened in 1983, two hundred metres from the original. Lascaux IV followed in 2016.  
+   *footage:* `lascaux replica cave visitor centre` (fallback `museum cave replica`)
+
+Sources:
+
+- [Lascaux - Wikipedia](https://en.wikipedia.org/wiki/Lascaux)
+
+Thumbnail: Dark cave wall with red and black painted bulls and horses lit by torchlight, photo style
+
+## Sat 2026-12-19 16:37 IST — Pantheon, Rome
+
+**Rome's Pantheon Still Holds A Concrete Dome Record**  
+`st-2026-12-19T1107Z-pantheon-rome` · status `proposed`
+
+The Pantheon's dome is still the world's largest unreinforced concrete dome; interior diameter equals height at 43.3 m; aggregate shifts from travertine to terracotta to tufa and pumice upward; coffers in five rings of 28; probably dedicated c. AD 126 under Hadrian (disputed; one argument places construction start in 114); consecrated as a church 13 May 609. Single-source (Wikipedia).
+
+Editorial rationale:
+
+The brief's measured table favours engineering stories, and its strongest hook examples open on one concrete, checkable detail, so this leads with the record rather than the backstory.
+
+Narration:
+
+1. Rome's Pantheon still holds a world record for concrete. Its dome is the largest unreinforced concrete dome in the world, with no steel reinforcement inside it, and that is still true today, nearly two thousand years after it was built.  
+   *footage:* `pantheon rome dome exterior` (fallback `ancient rome temple`)
+2. Step inside, and a perfect sphere forty-three point three metres across would fit exactly. The height to the opening at the top matches the width of the floor. Everything is built to one measurement, which makes the dome look balanced.  
+   *footage:* `pantheon rome interior dome` (fallback `stone dome interior`)
+3. So why doesn't a dome that heavy collapse under itself? That is a fair question. The answer is in the mix. At the thick base of the dome, the builders used heavy travertine in the concrete, which suits the thickest part of the dome.  
+   *footage:* `roman concrete dome construction` (fallback `ancient stone masonry`)
+4. Higher up, they switched to terracotta tiles, and then to tufa and pumice near the opening. The higher the concrete climbs, the lighter it gets. Less weight high up means less pressure on the walls below. Sunken panels called coffers cut more weight, five rings of twenty-eight panels each.  
+   *footage:* `pantheon coffered ceiling rome` (fallback `ceiling coffers rome`)
+5. Hadrian completed the building, and it was probably dedicated around 126 AD, though that date is uncertain. Researcher Lise Hetland argues that construction began in 114 under Trajan. Pope Boniface IV consecrated it as a church on the thirteenth of May, 609.  
+   *footage:* `rome piazza pantheon facade` (fallback `rome old town street`)
+
+Sources:
+
+- [Pantheon, Rome - Wikipedia](https://en.wikipedia.org/wiki/Pantheon,_Rome)
+
+Thumbnail: Interior of the Pantheon dome with a beam of sunlight from the oculus falling on marble floor, photo style
+
+## Sun 2026-12-20 11:37 IST — Dracaena cinnabari
+
+**Yemen's Umbrella Trees Bleed Dark Red Resin**  
+`st-2026-12-20T0607Z-dracaena-cinnabari` · status `proposed`
+
+Dracaena cinnabari (Socotra dragon tree) is native to Socotra, Yemen, and is the national tree. Up to 9 m tall with a crown up to 12 m across; red resin 'dragon's blood' used as medicine, dye and violin varnish. IUCN Vulnerable; goat grazing and drying climate (45% habitat loss expected by 2080) threaten it. Single-source (Wikipedia).
+
+Editorial rationale:
+
+The brief's measured table favours natural wonders, and its strongest hook examples open on one concrete, checkable detail, so this leads with the strange tree itself rather than the backstory.
+
+Narration:
+
+1. A tree on one Yemeni island bleeds dark red resin. It is the Socotra dragon tree, native to the Socotra archipelago, part of Yemen in the Arabian Sea. It is Yemen's national tree.  
+   *footage:* `socotra island dragon tree` (fallback `umbrella tree desert`)
+2. It grows up to nine metres tall, with an umbrella-shaped crown up to twelve metres across and a trunk up to one and a half metres wide. Its leaves are tough and leathery, which cuts water loss in a dry climate, and the crown is shaped by atmospheric moisture. The rings in its wood do not reliably show its age.  
+   *footage:* `dragon blood tree socotra crown` (fallback `tree crown canopy`)
+3. The resin is called dragon's blood. Greeks, Romans and Arabs used it to treat wounds and fevers. It was also a dye, a varnish for eighteenth-century Italian violins, and an ingredient in a sixteenth-century steel-tempering bath.  
+   *footage:* `dragon blood resin red` (fallback `red tree sap`)
+4. But the trees are not replacing themselves. Goat grazing stops young trees from growing, and a drying climate is expected to cut the tree's habitat by forty-five percent by 2080. Resin harvesting, leaf fodder use and poor natural regeneration add to the pressure.  
+   *footage:* `goats grazing socotra island` (fallback `goats rocky hillside`)
+5. The tree is rated Vulnerable on the IUCN Red List. All dragon tree species are listed on CITES Appendix II. The best preserved stand, Rokeb di Firmihin, covers about five hundred forty hectares. As of 2022, around six hundred planted saplings no longer needed regular watering.  
+   *footage:* `socotra firmihin forest dragon trees` (fallback `dragon tree forest`)
+
+Sources:
+
+- [Dracaena cinnabari - Wikipedia](https://en.wikipedia.org/wiki/Dracaena_cinnabari)
+
+Thumbnail: Dragon blood trees with umbrella crowns on a rocky Socotra plateau at sunset, photo style
+
+## Sun 2026-12-20 16:37 IST — Skellig Michael
+
+**Monks Climbed 600 Steps To Reach This Irish Rock**  
+`st-2026-12-20T1107Z-skellig-michael` · status `proposed`
+
+Skellig Michael, 11.6 km west of the Iveragh Peninsula, County Kerry. Monastery founded 6th-8th century, occupied to the late 12th or early 13th century; 600 stone steps; highest point The Spit at 218 m; six beehive cells; Viking raid recorded 823; UNESCO 1996; visitors capped at 180 a day; Ahch-To in Star Wars from 2015. Single-source (Wikipedia).
+
+Editorial rationale:
+
+The brief's measured table favours ancient sites, and its strongest hook examples open on one concrete, checkable detail, so this leads with the climb rather than the backstory.
+
+Narration:
+
+1. Monks climbed six hundred stone steps to reach their cells. Skellig Michael, a rock eleven point six kilometres off the coast of County Kerry, Ireland.  
+   *footage:* `skellig michael kerry ireland` (fallback `atlantic sea rock`)
+2. Founded between the sixth and eighth centuries, the monastery sits on a crag. Its highest point, the Spit, is two hundred and eighteen metres above the sea.  
+   *footage:* `skellig michael stone steps` (fallback `stone steps cliff`)
+3. The cells are stone beehive huts, six in all, with one now fallen. The Annals of the Four Masters record a Viking raid in 823.  
+   *footage:* `beehive huts skellig michael` (fallback `stone hut cliff`)
+4. Monks kept living there until the late twelfth or early thirteenth century. UNESCO made the island a World Heritage Site in 1996.  
+   *footage:* `skellig michael monastery ruins` (fallback `ruined monastery cliff`)
+5. Visitors are limited to one hundred eighty a day. Film fans know the island as the planet Ahch-To, from Star Wars in 2015.  
+   *footage:* `skellig michael boat atlantic` (fallback `small boat ocean`)
+
+Sources:
+
+- [Skellig Michael - Wikipedia](https://en.wikipedia.org/wiki/Skellig_Michael)
+
+Thumbnail: Stone beehive huts and steps on a steep sea crag in the Atlantic, dramatic sky, photo style
 
