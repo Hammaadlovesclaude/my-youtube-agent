@@ -5579,6 +5579,30 @@
       "title": "One Laser Beam Proved The Sailors Were Not Exaggerating",
       "topic_subject": "Draupner wave",
       "video_id": "r-Ct5BqmPho"
+    },
+    "st-2026-12-13T1107Z-hyatt-regency-walkway": {
+      "attempts": 1,
+      "history": [
+        {
+          "at": "2026-12-13T11:07:42Z",
+          "attempt": 1,
+          "note": "claimed by a run at 2026-12-13T11:07:42Z, 0.0h after its slot",
+          "status": "queued"
+        },
+        {
+          "at": "2026-12-13T11:12:47Z",
+          "attempt": 1,
+          "note": "published as GWAt9CG_KSI",
+          "status": "published"
+        }
+      ],
+      "published_at": "2026-12-13T11:12:47Z",
+      "slot": "2026-12-13T1107Z",
+      "status": "published",
+      "story_id": "st-2026-12-13T1107Z-hyatt-regency-walkway",
+      "title": "A Phone Call Doubled The Load On This Hotel Walkway",
+      "topic_subject": "Hyatt Regency walkway collapse",
+      "video_id": "GWAt9CG_KSI"
     }
   }
 }

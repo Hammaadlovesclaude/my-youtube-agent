@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "system_version": "phase1-stabilize",
+  "video_id": "GWAt9CG_KSI",
+  "title": "A Phone Call Doubled The Load On This Hotel Walkway",
+  "url": "https://youtube.com/watch?v=GWAt9CG_KSI",
+  "uploaded_at": "2026-12-13T11:12:47Z",
+  "topic_subject": "Hyatt Regency walkway collapse",
+  "editorial": {
+    "experiment": "video-length",
+    "arm": "60",
+    "story_type": "engineering-disaster",
+    "length_seconds": "60"
+  },
+  "prediction": {
+    "predicted_views": 618,
+    "model_version": "baseline-v2-benchmark",
+    "confidence": "medium",
+    "basis": {
+      "n_samples": 306,
+      "n_excluded_no_signal": 18,
+      "median_recent": 613.5,
+      "blended_baseline": 618,
+      "prior_views": 960,
+      "own_data_weight": 0.984,
+      "blend_k": 5,
+      "days_of_history": 136,
+      "self_improve_active": false,
+      "self_improve_held_until": null,
+      "note": "median of recent videos blended with the niche benchmark; learning gated until day 5"
+    },
+    "predicted_range": {
+      "point": 618,
+      "low": 192,
+      "high": 1991,
+      "band_factor": 3.2,
+      "text": "192-1,991",
+      "basis": "about 3x either way, from backtested error (306 of our own videos so far)"
+    }
+  },
+  "measurement": {
+    "measured_at": null,
+    "hours_after_upload": null,
+    "actual_views": null,
+    "likes": null,
+    "comment_count": null
+  },
+  "latest_measurement": {
+    "measured_at": null,
+    "hours_after_upload": null,
+    "actual_views": null,
+    "likes": null,
+    "comment_count": null
+  },
+  "measurement_history": [],
+  "comments": [],
+  "script": {
+    "segments": [
+      {
+        "narration": "One phone call doubled the load on a hotel walkway. Kansas City, the seventeenth of July, 1981. The Hyatt Regency atrium was packed for a Friday tea dance.",
+        "visual_query": "hotel atrium interior walkway",
+        "visual_fallback": "large indoor atrium"
+      },
+      {
+        "narration": "Three walkways hung in the air above that atrium on steel rods. In the original drawings each rod ran in one continuous length from the ceiling all the way down to the second-floor walkway, passing through the fourth-floor beams on its way past. Those beams carried the fourth floor only.",
+        "visual_query": "steel hanger rod ceiling structure",
+        "visual_fallback": "steel rods ceiling"
+      },
+      {
+        "narration": "Then the steel fabricator asked for a change. Cut the rods in two. Hang the fourth floor from the ceiling, and hang the second floor off the fourth. Easier to build, because nobody has to thread a nut up a forty-foot rod. It was approved over the phone, with no calculations done.",
+        "visual_query": "structural steel beam welding",
+        "visual_fallback": "welded steel beam"
+      },
+      {
+        "narration": "Here is what that did. The fourth-floor beams had been holding one walkway. Now they held two, and the force on the connection doubled. And the rods still ran through a welded box beam, the weakest point in the whole design. The beams were strong enough for about a third of what they now carried.",
+        "visual_query": "box beam bolt connection steel",
+        "visual_fallback": "bolted steel joint"
+      },
+      {
+        "narration": "That evening they failed, and more than a hundred people died. Investigators found the walkways could barely hold their own weight; one concluded a third of the crowd would have been enough. The firm lost its licences in three states. The flaw was arithmetic nobody went back and redid.",
+        "visual_query": "kansas city downtown skyline",
+        "visual_fallback": "city buildings dusk"
+      }
+    ],
+    "segment_count": 5,
+    "word_count": 234,
+    "duration_seconds": 60.0,
+    "voice": "en-US-GuyNeural",
+    "tts_rate": "+8%",
+    "target_length_seconds": 60.0
+  },
+  "grounding": {
+    "source": "wikipedia",
+    "status": "checked",
+    "verifier": "wikipedia-lexical+claude-research",
+    "researched_claims": 5,
+    "sources_cited": 2,
+    "subject": "Hyatt Regency walkway collapse",
+    "article": "Hyatt Regency walkway collapse",
+    "article_url": "https://en.wikipedia.org/wiki/Hyatt_Regency_walkway_collapse",
+    "source_relevant": true,
+    "coverage": 1.0,
+    "unverified_source": false,
+    "claims_checked": 5,
+    "supported": 5,
+    "silent": 0,
+    "contradicted": 0,
+    "misleading": 0,
+    "accuracy_flags": [],
+    "final_segment_grounded": true,
+    "final_segment_contradicted": false,
+    "final_segment_index": 4,
+    "verdicts": [
+      {
+        "claim": "A construction change to the hanger rod arrangement essentially doubled the load on the box beam-hanger rod connections at the fourth floor of the Hyatt Regency Kansas City.",
+        "segment_index": 0,
+        "verdict": "SUPPORTED",
+        "note": "76% of the claim's wording appears in the reference article",
+        "correction": null,
+        "method": "wikipedia-lexical"
+      },
+      {
+        "claim": "In the original design each pair of rods ran from the ceiling down to the second-floor walkway, passing through the fourth-floor beams, which carried only the fourth-floor walkway.",
+        "segment_index": 1,
+        "verdict": "SUPPORTED",
+        "note": "82% of the claim's wording appears in the reference article",
+        "correction": null,
+        "method": "wikipedia-lexical"
+      },
+      {
+        "claim": "The steel fabricator Havens Steel proposed replacing the continuous rods with two offset sets, and engineer Daniel M. Duncan approved the change by telephone without calculations.",
+        "segment_index": 2,
+        "verdict": "SUPPORTED",
+        "note": "83% of the claim's wording appears in the reference article",
+        "correction": null,
+        "method": "wikipedia-lexical"
+      },
+      {
+        "claim": "After the change the fourth-floor beams carried both walkways, were strong enough for only about 30 percent of that load, and both designs ran the bolts through a welded box beam joint that was the weakest point.",
+        "segment_index": 3,
+        "verdict": "SUPPORTED",
+        "note": "88% of the claim's wording appears in the reference article, including 1 number(s)",
+        "correction": null,
+        "method": "wikipedia-lexical"
+      },
+      {
+        "claim": "The walkways collapsed on 17 July 1981 killing more than a hundred people, investigators found they could barely carry their own weight, and the engineering firm lost its licences in Missouri, Kansas and Texas.",
+        "segment_index": 4,
+        "verdict": "SUPPORTED",
+        "note": "88% of the claim's wording appears in the reference article, including 2 number(s)",
+        "correction": null,
+        "method": "wikipedia-lexical"
+      }
+    ]
+  },
+  "final": false,
+  "finalized_at": null,
+  "privacy_status": "public",
+  "niche": "unsolved mysteries and bizarre history",
+  "hook": {
+    "candidates": [
+      {
+        "text": "One phone call doubled the load on a hotel walkway.",
+        "stopping_power": 9,
+        "specificity": 9,
+        "open_loop": 9,
+        "no_context_required": 8,
+        "total": 35,
+        "why": "Leads on the smallest possible cause of the biggest possible effect."
+      },
+      {
+        "text": "The fix was easier to build and twice as heavy.",
+        "stopping_power": 8,
+        "specificity": 7,
+        "open_loop": 9,
+        "no_context_required": 6,
+        "total": 30,
+        "why": "Leads on the paradox, but the subject is unclear without setup."
+      },
+      {
+        "text": "Three walkways hung above a crowded hotel atrium.",
+        "stopping_power": 7,
+        "specificity": 7,
+        "open_loop": 7,
+        "no_context_required": 8,
+        "total": 29,
+        "why": "Leads on the scene, which is throat-clearing by this channel's rules."
+      }
+    ],
+    "choice": {
+      "chosen_index": 0,
+      "reason": "A phone call against a doubled structural load is the whole story compressed into ten words, and it makes the viewer need the mechanism, which is exactly what segment four delivers."
+    },
+    "opening_line": "One phone call doubled the load on a hotel walkway."
+  },
+  "degradations": [],
+  "story_id": "st-2026-12-13T1107Z-hyatt-regency-walkway",
+  "packet_id": "2026-12-09",
+  "sources": [
+    {
+      "title": "Hyatt Regency walkway collapse - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hyatt_Regency_walkway_collapse",
+      "type": "encyclopedia"
+    },
+    {
+      "title": "Walkway Collapse, Kansas City, Missouri (1981) - NIST",
+      "url": "https://www.nist.gov/el/walkway-collapse-kansas-city-missouri-1981",
+      "type": "government"
+    }
+  ]
+}
