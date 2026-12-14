@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "system_version": "phase1-stabilize",
+  "video_id": "g3x7s7DCWOE",
+  "title": "Her Eye Lens Said She Was Nearly Four Centuries Old",
+  "url": "https://youtube.com/watch?v=g3x7s7DCWOE",
+  "uploaded_at": "2026-12-14T11:11:53Z",
+  "topic_subject": "Greenland shark",
+  "editorial": {
+    "experiment": "video-length",
+    "arm": "35",
+    "story_type": "natural-wonder",
+    "length_seconds": "35"
+  },
+  "prediction": {
+    "predicted_views": 595,
+    "model_version": "baseline-v2-benchmark",
+    "confidence": "medium",
+    "basis": {
+      "n_samples": 308,
+      "n_excluded_no_signal": 18,
+      "median_recent": 590.0,
+      "blended_baseline": 595,
+      "prior_views": 960,
+      "own_data_weight": 0.984,
+      "blend_k": 5,
+      "days_of_history": 137,
+      "self_improve_active": false,
+      "self_improve_held_until": null,
+      "note": "median of recent videos blended with the niche benchmark; learning gated until day 5"
+    },
+    "predicted_range": {
+      "point": 595,
+      "low": 185,
+      "high": 1916,
+      "band_factor": 3.2,
+      "text": "185-1,916",
+      "basis": "about 3x either way, from backtested error (308 of our own videos so far)"
+    }
+  },
+  "measurement": {
+    "measured_at": null,
+    "hours_after_upload": null,
+    "actual_views": null,
+    "likes": null,
+    "comment_count": null
+  },
+  "latest_measurement": {
+    "measured_at": null,
+    "hours_after_upload": null,
+    "actual_views": null,
+    "likes": null,
+    "comment_count": null
+  },
+  "measurement_history": [],
+  "comments": [],
+  "script": {
+    "segments": [
+      {
+        "narration": "Her eye lens said she was 392 years old. A Greenland shark, hauled up as bycatch in the cold North Atlantic.",
+        "visual_query": "greenland shark cold arctic water",
+        "visual_fallback": "deep dark ocean"
+      },
+      {
+        "narration": "The trick is the lens. Its core forms before the shark is born and is never replaced, so the carbon in it is a sealed record of that year.",
+        "visual_query": "arctic sea ice greenland water",
+        "visual_fallback": "icy northern sea"
+      },
+      {
+        "narration": "Julius Nielsen's team dated twenty-eight of them and published in Science in 2016. The biggest, just over five metres, came back at 392 years, give or take 120.",
+        "visual_query": "marine biology laboratory research vessel",
+        "visual_fallback": "research ship deck"
+      },
+      {
+        "narration": "Even at the low end that beats the old record, a bowhead whale at 211.",
+        "visual_query": "arctic whale cold ocean surface",
+        "visual_fallback": "whale ocean surface"
+      },
+      {
+        "narration": "And here is the bill. These sharks do not breed until about a hundred and fifty, grow under a centimetre a year, and cruise at a third of a metre per second.",
+        "visual_query": "slow shark swimming deep arctic",
+        "visual_fallback": "shark swimming dark"
+      }
+    ],
+    "segment_count": 5,
+    "word_count": 125,
+    "duration_seconds": 35.0,
+    "voice": "en-US-GuyNeural",
+    "tts_rate": "+8%",
+    "target_length_seconds": 35.0
+  },
+  "grounding": {
+    "source": "wikipedia",
+    "status": "checked",
+    "verifier": "wikipedia-lexical+claude-research",
+    "researched_claims": 5,
+    "sources_cited": 2,
+    "subject": "Greenland shark",
+    "article": "Greenland shark",
+    "article_url": "https://en.wikipedia.org/wiki/Greenland_shark",
+    "source_relevant": true,
+    "coverage": 1.0,
+    "unverified_source": false,
+    "claims_checked": 5,
+    "supported": 5,
+    "silent": 0,
+    "contradicted": 0,
+    "misleading": 0,
+    "accuracy_flags": [],
+    "final_segment_grounded": true,
+    "final_segment_contradicted": false,
+    "final_segment_index": 4,
+    "verdicts": [
+      {
+        "claim": "Radiocarbon dating of a Greenland shark's eye lens gave an age estimate of 392 years, plus or minus 120.",
+        "segment_index": 0,
+        "verdict": "SUPPORTED",
+        "note": "Wikipedia and the Science abstract: the oldest individual was estimated at 392 +/- 120 years from eye lens radiocarbon. The narration states the uncertainty rather than the point estimate alone.",
+        "correction": null,
+        "method": "claude-research",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/27516602/"
+      },
+      {
+        "claim": "The core of a Greenland shark's eye lens forms before birth and is not replaced, so its carbon records the period when it formed.",
+        "segment_index": 1,
+        "verdict": "SUPPORTED",
+        "note": "Study coverage: carbon-14 was measured in fibres at the centre of the eye lens, and those readings track the ocean's radiocarbon levels at the time the lens first formed, which is why the lens nucleus can be dated at all.",
+        "correction": null,
+        "method": "claude-research",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/27516602/"
+      },
+      {
+        "claim": "Julius Nielsen's team radiocarbon-dated the eye lenses of 28 Greenland sharks and published the results in Science on 12 August 2016.",
+        "segment_index": 2,
+        "verdict": "SUPPORTED",
+        "note": "Wikipedia: Science, 12 August 2016, vol. 353 no. 6300 pp. 702-704, first author Julius Nielsen. Coverage: the eye lens nuclei of 28 female sharks taken as bycatch. The largest was 502 cm.",
+        "correction": null,
+        "method": "claude-research",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/27516602/"
+      },
+      {
+        "claim": "The Greenland shark's minimum lifespan of 272 years exceeds the previous vertebrate record holder, a bowhead whale estimated at 211 years.",
+        "segment_index": 3,
+        "verdict": "SUPPORTED",
+        "note": "Wikipedia: lifespan of at least 272 years. Study coverage: it outdoes the previous record holder, a bowhead whale estimated to have lived 211 years.",
+        "correction": null,
+        "method": "claude-research",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/27516602/"
+      },
+      {
+        "claim": "Greenland sharks reach sexual maturity at around 150 years, grow only about 0.5 to 1 centimetre a year, and swim at an average of about 0.34 metres per second.",
+        "segment_index": 4,
+        "verdict": "SUPPORTED",
+        "note": "88% of the claim's wording appears in the reference article, including 5 number(s)",
+        "correction": null,
+        "method": "wikipedia-lexical"
+      }
+    ]
+  },
+  "final": false,
+  "finalized_at": null,
+  "privacy_status": "public",
+  "niche": "unsolved mysteries and bizarre history",
+  "hook": {
+    "candidates": [
+      {
+        "text": "Her eye lens said she was 392 years old.",
+        "stopping_power": 9,
+        "specificity": 9,
+        "open_loop": 9,
+        "no_context_required": 9,
+        "total": 36,
+        "why": "Leads on an impossible number arriving from an unexpected body part."
+      },
+      {
+        "text": "This shark does not breed until about one hundred fifty.",
+        "stopping_power": 9,
+        "specificity": 9,
+        "open_loop": 7,
+        "no_context_required": 8,
+        "total": 33,
+        "why": "Leads on the maturity figure, strong but it closes quickly."
+      },
+      {
+        "text": "It swims slower than you walk, for centuries.",
+        "stopping_power": 8,
+        "specificity": 7,
+        "open_loop": 8,
+        "no_context_required": 7,
+        "total": 30,
+        "why": "Leads on the pace, which works better as the closing line."
+      }
+    ],
+    "choice": {
+      "chosen_index": 0,
+      "reason": "An eye lens giving an age is strange enough on its own that the viewer needs the method explained, which keeps the loop open while the number does the stopping."
+    },
+    "opening_line": "Her eye lens said she was 392 years old."
+  },
+  "degradations": [
+    {
+      "stage": "pexels",
+      "detail": "segment 0 anchored query 'greenland shark cold arctic water' failed: NoRelevantResults: No Pexels results for 'greenland shark cold arctic water' met the relevance floor of 2",
+      "fallback": "used segment fallback query 'deep dark ocean'"
+    },
+    {
+      "stage": "pexels",
+      "detail": "segment 2 anchored query 'marine biology laboratory research vessel' failed: NoRelevantResults: No Pexels results for 'marine biology laboratory research vessel' met the relevance floor of 2",
+      "fallback": "used segment fallback query 'research ship deck'"
+    },
+    {
+      "stage": "pexels",
+      "detail": "segment 3 anchored query 'arctic whale cold ocean surface' failed: NoRelevantResults: No Pexels results for 'arctic whale cold ocean surface' met the relevance floor of 2",
+      "fallback": "used segment fallback query 'whale ocean surface'"
+    }
+  ],
+  "story_id": "st-2026-12-14T1107Z-greenland-shark",
+  "packet_id": "2026-12-09",
+  "sources": [
+    {
+      "title": "Greenland shark - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Greenland_shark",
+      "type": "encyclopedia"
+    },
+    {
+      "title": "Eye lens radiocarbon reveals centuries of longevity in the Greenland shark - Science (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27516602/",
+      "type": "science"
+    }
+  ]
+}

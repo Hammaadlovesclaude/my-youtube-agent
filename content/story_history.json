@@ -5627,6 +5627,30 @@
       "title": "Five Kilos Of Gold Sat Under A Ploughed Staffordshire Field",
       "topic_subject": "Staffordshire Hoard",
       "video_id": "joZlSKFmvtY"
+    },
+    "st-2026-12-14T1107Z-greenland-shark": {
+      "attempts": 1,
+      "history": [
+        {
+          "at": "2026-12-14T11:07:46Z",
+          "attempt": 1,
+          "note": "claimed by a run at 2026-12-14T11:07:46Z, 0.0h after its slot",
+          "status": "queued"
+        },
+        {
+          "at": "2026-12-14T11:11:53Z",
+          "attempt": 1,
+          "note": "published as g3x7s7DCWOE",
+          "status": "published"
+        }
+      ],
+      "published_at": "2026-12-14T11:11:53Z",
+      "slot": "2026-12-14T1107Z",
+      "status": "published",
+      "story_id": "st-2026-12-14T1107Z-greenland-shark",
+      "title": "Her Eye Lens Said She Was Nearly Four Centuries Old",
+      "topic_subject": "Greenland shark",
+      "video_id": "g3x7s7DCWOE"
     }
   }
 }

@@ -1025,14 +1025,14 @@
       "watch_time_minutes": null
     },
     {
-      "measured_at": "2026-12-14T06:16:27Z",
+      "measured_at": "2026-12-14T11:11:56Z",
       "day": "2026-12-14",
       "available": true,
       "reason": null,
       "source": "youtube_data_api",
-      "subscriber_count": 146,
-      "total_views": 177207,
-      "total_videos": 325,
+      "subscriber_count": 147,
+      "total_views": 177385,
+      "total_videos": 326,
       "watch_time_minutes": null
     }
   ]
