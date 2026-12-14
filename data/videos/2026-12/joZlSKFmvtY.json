@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "system_version": "phase1-stabilize",
+  "video_id": "joZlSKFmvtY",
+  "title": "Five Kilos Of Gold Sat Under A Ploughed Staffordshire Field",
+  "url": "https://youtube.com/watch?v=joZlSKFmvtY",
+  "uploaded_at": "2026-12-14T06:16:22Z",
+  "topic_subject": "Staffordshire Hoard",
+  "editorial": {
+    "experiment": "video-length",
+    "arm": "60",
+    "story_type": "ancient-site",
+    "length_seconds": "60"
+  },
+  "prediction": {
+    "predicted_views": 595,
+    "model_version": "baseline-v2-benchmark",
+    "confidence": "medium",
+    "basis": {
+      "n_samples": 308,
+      "n_excluded_no_signal": 18,
+      "median_recent": 590.0,
+      "blended_baseline": 595,
+      "prior_views": 960,
+      "own_data_weight": 0.984,
+      "blend_k": 5,
+      "days_of_history": 137,
+      "self_improve_active": false,
+      "self_improve_held_until": null,
+      "note": "median of recent videos blended with the niche benchmark; learning gated until day 5"
+    },
+    "predicted_range": {
+      "point": 595,
+      "low": 185,
+      "high": 1916,
+      "band_factor": 3.2,
+      "text": "185-1,916",
+      "basis": "about 3x either way, from backtested error (308 of our own videos so far)"
+    }
+  },
+  "measurement": {
+    "measured_at": null,
+    "hours_after_upload": null,
+    "actual_views": null,
+    "likes": null,
+    "comment_count": null
+  },
+  "latest_measurement": {
+    "measured_at": null,
+    "hours_after_upload": null,
+    "actual_views": null,
+    "likes": null,
+    "comment_count": null
+  },
+  "measurement_history": [],
+  "comments": [],
+  "script": {
+    "segments": [
+      {
+        "narration": "Five kilos of gold sat under a ploughed field. Hammerwich, near Lichfield in Staffordshire, England. The fifth of July, 2009, in ordinary farmland nobody had ever looked twice at.",
+        "visual_query": "ploughed english farm field",
+        "visual_fallback": "bare brown farmland"
+      },
+      {
+        "narration": "Terry Herbert was sweeping freshly ploughed soil with a metal detector. What came out of that field was almost four thousand six hundred items and fragments. Five kilos of gold. Another kilo and a half of silver. Three and a half thousand garnets, cut and set in cloisonne.",
+        "visual_query": "metal detector farmland england",
+        "visual_fallback": "detector soil search"
+      },
+      {
+        "narration": "And hardly any of it was jewellery. Sixty-six gold sword hilt collars. Eighty-six sword pommels. Around eighty percent of the identified objects are fittings off weapons, and there is no domestic jewellery in it at all. Somebody had stripped the gold from a great many swords.",
+        "visual_query": "anglo saxon gold garnet artefacts",
+        "visual_fallback": "gold metalwork detail"
+      },
+      {
+        "narration": "The pieces were made in the sixth and seventh centuries and went into the ground most likely between 650 and 675, right in the heartland of Mercia. The Treasure Valuation Committee priced the lot at three point two eight five million pounds, and two museums bought it jointly.",
+        "visual_query": "anglo saxon england countryside midlands",
+        "visual_fallback": "green english countryside"
+      },
+      {
+        "narration": "So why bury it? There is no agreed answer. The strongest reading is heriot, war-gear owed to a king when a warrior died. Others tie it to a Mercian king who ruled for months, or to a Viking raid on Lichfield two centuries later. The gold is certain. The reason is not.",
+        "visual_query": "lichfield cathedral staffordshire england",
+        "visual_fallback": "old stone cathedral"
+      }
+    ],
+    "segment_count": 5,
+    "word_count": 223,
+    "duration_seconds": 60.0,
+    "voice": "en-US-GuyNeural",
+    "tts_rate": "+8%",
+    "target_length_seconds": 60.0
+  },
+  "grounding": {
+    "source": "wikipedia",
+    "status": "checked",
+    "verifier": "wikipedia-lexical+claude-research",
+    "researched_claims": 5,
+    "sources_cited": 2,
+    "subject": "Staffordshire Hoard",
+    "article": "Staffordshire Hoard",
+    "article_url": "https://en.wikipedia.org/wiki/Staffordshire_Hoard",
+    "source_relevant": true,
+    "coverage": 1.0,
+    "unverified_source": false,
+    "claims_checked": 5,
+    "supported": 5,
+    "silent": 0,
+    "contradicted": 0,
+    "misleading": 0,
+    "accuracy_flags": [],
+    "final_segment_grounded": true,
+    "final_segment_contradicted": false,
+    "final_segment_index": 4,
+    "verdicts": [
+      {
+        "claim": "The Staffordshire Hoard contained 5.094 kg of gold and was found in a ploughed field near Hammerwich in Staffordshire, England on 5 July 2009.",
+        "segment_index": 0,
+        "verdict": "SUPPORTED",
+        "note": "100% of the claim's wording appears in the reference article, including 3 number(s)",
+        "correction": null,
+        "method": "wikipedia-lexical"
+      },
+      {
+        "claim": "Terry Herbert found the hoard with a metal detector, and it comprises almost 4,600 items and fragments including 5.094 kg of gold, 1.442 kg of silver and about 3,500 garnets.",
+        "segment_index": 1,
+        "verdict": "SUPPORTED",
+        "note": "93% of the claim's wording appears in the reference article, including 6 number(s)",
+        "correction": null,
+        "method": "wikipedia-lexical"
+      },
+      {
+        "claim": "The Staffordshire Hoard is overwhelmingly military, including 66 gold sword hilt collars and 86 sword pommels, with about 80 percent of identified objects being weapon fittings and no domestic jewellery.",
+        "segment_index": 2,
+        "verdict": "SUPPORTED",
+        "note": "Wikipedia: 66 gold sword hilt collars, 86 sword pommels; apart from three religious objects the hoard is military with no domestic or feminine jewellery. Archaeology magazine: almost 80 percent of identified objects are weapon fittings.",
+        "correction": null,
+        "method": "claude-research",
+        "source": "https://en.wikipedia.org/wiki/Staffordshire_Hoard"
+      },
+      {
+        "claim": "The hoard's objects were made in the 6th and 7th centuries and were most likely deposited between 650 and 675 CE in the heartland of Mercia; the Treasure Valuation Committee valued it at 3.285 million pounds in November 2009.",
+        "segment_index": 3,
+        "verdict": "SUPPORTED",
+        "note": "88% of the claim's wording appears in the reference article, including 7 number(s)",
+        "correction": null,
+        "method": "wikipedia-lexical"
+      },
+      {
+        "claim": "There is no agreed explanation for the burial; proposals include heriot war-gear owed to a king on a warrior's death, a link to the short-reigned Mercian king Peada, and the Viking attack on Lichfield in 875.",
+        "segment_index": 4,
+        "verdict": "SUPPORTED",
+        "note": "74% of the claim's wording appears in the reference article, including 1 number(s)",
+        "correction": null,
+        "method": "wikipedia-lexical"
+      }
+    ]
+  },
+  "final": false,
+  "finalized_at": null,
+  "privacy_status": "public",
+  "niche": "unsolved mysteries and bizarre history",
+  "hook": {
+    "candidates": [
+      {
+        "text": "Five kilos of gold sat under a ploughed field.",
+        "stopping_power": 9,
+        "specificity": 9,
+        "open_loop": 8,
+        "no_context_required": 9,
+        "total": 35,
+        "why": "Leads on a weight of gold against the dullest possible setting."
+      },
+      {
+        "text": "Almost every object in the hoard came off a weapon.",
+        "stopping_power": 9,
+        "specificity": 8,
+        "open_loop": 9,
+        "no_context_required": 7,
+        "total": 33,
+        "why": "Leads on the strangest pattern, but needs the hoard established."
+      },
+      {
+        "text": "One detectorist found four thousand six hundred gold pieces.",
+        "stopping_power": 8,
+        "specificity": 9,
+        "open_loop": 7,
+        "no_context_required": 8,
+        "total": 32,
+        "why": "Leads on the count, impressive but closer to a statistic."
+      }
+    ],
+    "choice": {
+      "chosen_index": 0,
+      "reason": "The gap between five kilos of gold and a ploughed field does the work in nine words, and it leaves the why for the final segment instead of spending it early."
+    },
+    "opening_line": "Five kilos of gold sat under a ploughed field."
+  },
+  "degradations": [
+    {
+      "stage": "pexels",
+      "detail": "segment 0 anchored query 'ploughed english farm field' failed: NoRelevantResults: No Pexels results for 'ploughed english farm field' met the relevance floor of 2",
+      "fallback": "used segment fallback query 'bare brown farmland'"
+    },
+    {
+      "stage": "pexels",
+      "detail": "segment 1 anchored query 'metal detector farmland england' failed: NoRelevantResults: No Pexels results for 'metal detector farmland england' met the relevance floor of 2",
+      "fallback": "used segment fallback query 'detector soil search'"
+    },
+    {
+      "stage": "pexels",
+      "detail": "segment 2 anchored query 'anglo saxon gold garnet artefacts' failed: NoRelevantResults: No Pexels results for 'anglo saxon gold garnet artefacts' met the relevance floor of 2",
+      "fallback": "used segment fallback query 'gold metalwork detail'"
+    },
+    {
+      "stage": "pexels",
+      "detail": "segment 3 anchored query 'anglo saxon england countryside midlands' failed: NoRelevantResults: No Pexels results for 'anglo saxon england countryside midlands' met the relevance floor of 2",
+      "fallback": "used segment fallback query 'green english countryside'"
+    },
+    {
+      "stage": "pexels",
+      "detail": "segment 4 anchored query 'lichfield cathedral staffordshire england' failed: NoRelevantResults: No Pexels results for 'lichfield cathedral staffordshire england' met the relevance floor of 2",
+      "fallback": "used segment fallback query 'old stone cathedral'"
+    }
+  ],
+  "story_id": "st-2026-12-14T0607Z-staffordshire-hoard",
+  "packet_id": "2026-12-09",
+  "sources": [
+    {
+      "title": "Staffordshire Hoard - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Staffordshire_Hoard",
+      "type": "encyclopedia"
+    },
+    {
+      "title": "Discovering the Staffordshire Hoard - Birmingham Museums",
+      "url": "https://www.birminghammuseums.org.uk/resources/discovering-the-staffordshire-hoard",
+      "type": "museum"
+    }
+  ]
+}
