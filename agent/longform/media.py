@@ -1,0 +1,274 @@
+"""
+Turns a script's visual plan into files on disk.
+
+  product  real photos: manufacturer press pages linked from the source
+           articles, then Wikimedia Commons (freely licensed, credited)
+  concept  AI renders of rumored products, labelled CONCEPT on screen:
+           Cloudflare Workers AI FLUX (free daily allowance, needs an account)
+           or Pollinations (free, no key, 1 image per ~45 s)
+  stock    landscape b-roll from Pexels (free, already used by the Shorts)
+  table / stat  drawn by graphics.py, nothing to fetch
+
+Every asset records where it came from so the video description can credit it.
+A visual that cannot be fetched degrades to another kind instead of failing
+the run.
+"""
+import base64
+import hashlib
+import io
+import os
+import time
+from urllib.parse import quote
+
+import requests
+from PIL import Image
+
+from .. import config
+from . import news
+
+UA = {"User-Agent": "yt-longform-agent/1.0 (automated; contact via GitHub repo)"}
+COMMONS_API = "https://commons.wikimedia.org/w/api.php"
+POLLINATIONS = "https://image.pollinations.ai/prompt/{prompt}"
+CF_FLUX = "https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/@cf/black-forest-labs/flux-1-schnell"
+PEXELS_VIDEOS = "https://api.pexels.com/videos/search"
+MIN_IMAGE_WIDTH = 700
+POLLINATIONS_SPACING = 47.0
+
+_last_pollinations = 0.0
+_commons_cache: dict[str, list[dict]] = {}
+
+
+def _slug(text: str) -> str:
+    return hashlib.md5(text.encode()).hexdigest()[:10]
+
+
+def _save_image(data: bytes, path: str, crop_bottom: float = 0.0) -> str | None:
+    try:
+        img = Image.open(io.BytesIO(data))
+        img.load()
+    except Exception:  # noqa: BLE001 - not an image (HTML error page etc.)
+        return None
+    if img.width < MIN_IMAGE_WIDTH:
+        return None
+    img = img.convert("RGB")
+    if crop_bottom:
+        img = img.crop((0, 0, img.width, int(img.height * (1 - crop_bottom))))
+    img.save(path, "JPEG", quality=92)
+    return path
+
+
+def _download(url: str, path: str, **kw) -> str | None:
+    try:
+        r = requests.get(url, headers={"User-Agent": news.USER_AGENT}, timeout=60)
+        r.raise_for_status()
+    except requests.RequestException as e:
+        print(f"[media] download failed {url[:90]}: {e}")
+        return None
+    return _save_image(r.content, path, **kw)
+
+
+# ---------------------------------------------------------------- product ---
+
+def commons_search(query: str, limit: int = 6) -> list[dict]:
+    """Freely licensed photos on Wikimedia Commons for `query`."""
+    if query in _commons_cache:
+        return _commons_cache[query]
+    params = {
+        "action": "query", "format": "json", "generator": "search",
+        "gsrsearch": f"{query} filetype:bitmap", "gsrnamespace": 6, "gsrlimit": limit * 2,
+        "prop": "imageinfo", "iiprop": "url|mime|size|extmetadata", "iiurlwidth": 1920,
+    }
+    data = {}
+    for attempt in range(4):
+        try:
+            r = requests.get(COMMONS_API, params=params, headers=UA, timeout=30)
+            data = r.json()
+            if "error" not in data and r.status_code == 200:
+                break
+        except (requests.RequestException, ValueError):
+            pass
+        time.sleep(3 * (attempt + 1))
+    results = []
+    for page in sorted((data.get("query") or {}).get("pages", {}).values(),
+                       key=lambda p: p.get("index", 0)):
+        info = (page.get("imageinfo") or [{}])[0]
+        if info.get("mime") not in ("image/jpeg", "image/png", "image/webp"):
+            continue
+        if (info.get("width") or 0) < MIN_IMAGE_WIDTH:
+            continue
+        meta = info.get("extmetadata") or {}
+        artist = news.strip_html((meta.get("Artist") or {}).get("value", "")) or "Unknown"
+        license_name = (meta.get("LicenseShortName") or {}).get("value", "")
+        results.append({
+            "url": info.get("thumburl") or info.get("url"),
+            "page": info.get("descriptionurl", ""),
+            "credit": f"{artist[:60]} / Wikimedia Commons ({license_name})".strip(),
+        })
+        if len(results) >= limit:
+            break
+    _commons_cache[query] = results
+    return results
+
+
+class PressPool:
+    """Images from manufacturer press pages the source articles linked to."""
+
+    def __init__(self, official_links: list[str]):
+        self._links = list(official_links)
+        self._images: list[dict] | None = None
+        self._next = 0
+
+    def _load(self):
+        self._images = []
+        for link in self._links[:6]:
+            host = link.split("/")[2] if "//" in link else link
+            for url in news.press_images(link):
+                self._images.append({"url": url, "credit": f"Press image: {host}", "page": link})
+
+    def take(self) -> dict | None:
+        if self._images is None:
+            self._load()
+        if self._next >= len(self._images):
+            return None
+        self._next += 1
+        return self._images[self._next - 1]
+
+
+# ---------------------------------------------------------------- concept ---
+
+def _cloudflare(prompt: str, path: str) -> str | None:
+    account, token = os.getenv("CLOUDFLARE_ACCOUNT_ID"), os.getenv("CLOUDFLARE_API_TOKEN")
+    if not (account and token):
+        return None
+    try:
+        r = requests.post(CF_FLUX.format(account=account),
+                          headers={"Authorization": f"Bearer {token}"},
+                          json={"prompt": prompt, "steps": 6}, timeout=120)
+        r.raise_for_status()
+        image = (r.json().get("result") or {}).get("image")
+    except (requests.RequestException, ValueError) as e:
+        print(f"[media] Cloudflare FLUX failed: {e}")
+        return None
+    return _save_image(base64.b64decode(image), path) if image else None
+
+
+def _pollinations(prompt: str, path: str) -> str | None:
+    global _last_pollinations
+    url = POLLINATIONS.format(prompt=quote(prompt[:400])) + \
+        f"?width=1920&height=1080&nologo=true&seed={int(_slug(prompt), 16) % 100000}"
+    for attempt in range(3):
+        wait = POLLINATIONS_SPACING - (time.time() - _last_pollinations)
+        if wait > 0:
+            time.sleep(wait)
+        _last_pollinations = time.time()
+        try:
+            r = requests.get(url, headers=UA, timeout=150)
+        except requests.RequestException as e:
+            print(f"[media] Pollinations error: {e}")
+            continue
+        if r.status_code == 200:
+            # The free tier stamps a small logo bottom-right: crop it off.
+            return _save_image(r.content, path, crop_bottom=0.07)
+        print(f"[media] Pollinations HTTP {r.status_code}: {r.text[:120]}")
+    return None
+
+
+def concept_render(prompt: str, path: str) -> dict | None:
+    full = (f"{prompt}. Photorealistic product photography, studio lighting, "
+            "dark gradient background, sharp focus, 8k, no text, no watermark")
+    for name, fn in (("Cloudflare FLUX", _cloudflare), ("Pollinations", _pollinations)):
+        got = fn(full, path)
+        if got:
+            return {"type": "image", "path": got, "credit": f"AI concept render ({name})",
+                    "label": "CONCEPT RENDER"}
+    return None
+
+
+# ------------------------------------------------------------------ stock ---
+
+def stock_clip(query: str, path: str) -> dict | None:
+    key = config.PEXELS_API_KEY
+    if not key:
+        return None
+    try:
+        r = requests.get(PEXELS_VIDEOS, headers={"Authorization": key}, timeout=30,
+                         params={"query": query, "orientation": "landscape", "per_page": 8})
+        r.raise_for_status()
+        videos = r.json().get("videos", [])
+    except (requests.RequestException, ValueError) as e:
+        print(f"[media] Pexels failed for {query!r}: {e}")
+        return None
+    for v in videos:
+        files = [f for f in v.get("video_files", []) if (f.get("width") or 0) >= 1280
+                 and (f.get("height") or 0) < (f.get("width") or 0)]
+        if not files:
+            continue
+        best = min(files, key=lambda f: abs((f.get("width") or 0) - 1920))
+        try:
+            with requests.get(best["link"], stream=True, timeout=90) as resp:
+                resp.raise_for_status()
+                with open(path, "wb") as fh:
+                    for chunk in resp.iter_content(1 << 16):
+                        fh.write(chunk)
+        except requests.RequestException:
+            continue
+        return {"type": "video", "path": path,
+                "credit": f"Pexels: {v.get('user', {}).get('name', 'Pexels')}"}
+    return None
+
+
+# ---------------------------------------------------------------- resolve ---
+
+def _product(query: str, base: str, press: PressPool, used: set[str]) -> dict | None:
+    for n, hit in enumerate(commons_search(query)):
+        if hit["url"] in used:
+            continue
+        path = _download(hit["url"], f"{base}_c{n}.jpg")
+        if path:
+            used.add(hit["url"])
+            return {"type": "image", "path": path, "credit": hit["credit"], "source_page": hit["page"]}
+    while True:
+        hit = press.take()
+        if not hit:
+            return None
+        if hit["url"] in used:
+            continue
+        path = _download(hit["url"], f"{base}_p.jpg")
+        if path:
+            used.add(hit["url"])
+            return {"type": "image", "path": path, "credit": hit["credit"], "source_page": hit["page"]}
+
+
+def resolve(script: dict, workdir: str) -> list[dict]:
+    """Sets v['asset'] on every image/video visual. Returns the credits list."""
+    press = PressPool(script.get("official_links", []))
+    used: set[str] = set()
+    credits = []
+    hero_q = script.get("hero_query") or script.get("product", "")
+    for c, ch in enumerate(script["chapters"]):
+        for i, v in enumerate(ch["visuals"]):
+            kind = v.get("kind")
+            if kind in ("table", "stat"):
+                continue
+            base = os.path.join(workdir, f"v{c}_{i}")
+            asset = None
+            if kind == "product":
+                asset = _product(v.get("query", hero_q), base, press, used) \
+                    or _product(hero_q, base, press, used)
+            if kind == "concept" or (kind == "product" and asset is None):
+                asset = concept_render(v.get("prompt") or script.get("concept_prompt")
+                                       or f"{script.get('product', '')} concept", base + "_ai.jpg")
+            if kind == "stock" or asset is None:
+                asset = stock_clip(v.get("query") or "technology closeup", base + ".mp4")
+            if asset is None:
+                asset = _product(hero_q, base, press, used)
+            if asset is None:
+                print(f"[media] chapter {c} visual {i} ({kind}) has no asset; dropped")
+                v["asset"] = None
+                continue
+            v["asset"] = asset
+            if asset["credit"] not in credits:
+                credits.append(asset["credit"])
+    for ch in script["chapters"]:
+        ch["visuals"] = [v for v in ch["visuals"] if v.get("kind") in ("table", "stat") or v.get("asset")]
+    return credits

@@ -168,6 +168,10 @@ def _recover_parked_video() -> bool:
         "packet_id": meta.get("packet_id", "") or stored_script.get("packet_id", ""),
         "sources": meta.get("sources", []) or stored_script.get("sources", []),
         "slot": stored_script.get("slot", {}),
+        # Carries editorial.length_seconds: without it a recovered 60s render
+        # was recorded against the 35s default target.
+        "editorial": stored_script.get("editorial", {}),
+        "metadata": stored_script.get("metadata", {}),
     }
     grounding_report = meta.get("grounding") or stored_script.get("grounding") or {}
     prediction = meta.get("prediction") or predict.predict(
