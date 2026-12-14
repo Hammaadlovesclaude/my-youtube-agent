@@ -93,7 +93,12 @@ def _plate(path: str, size, zoom_room: float = 1.12) -> Image.Image:
     bg = ImageOps.fit(src, (w // 8, h // 8), Image.BILINEAR).filter(ImageFilter.GaussianBlur(6))
     bg = bg.resize((w, h), Image.BILINEAR)
     bg = Image.blend(bg, Image.new("RGB", (w, h), (8, 10, 18)), 0.55)
-    fg = ImageOps.contain(src, (int(w * 0.84), int(h * 0.84)), Image.LANCZOS)
+    if h > w and ratio_src > 1:
+        # Landscape photo in a Short: contained, it is a thin strip in the
+        # middle of the phone. Crop the sides to a near-square, large panel.
+        fg = ImageOps.fit(src, (int(w * 0.94), int(h * 0.52)), Image.LANCZOS)
+    else:
+        fg = ImageOps.contain(src, (int(w * 0.84), int(h * 0.84)), Image.LANCZOS)
     shadow = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     x, y = (w - fg.width) // 2, (h - fg.height) // 2
     ImageDraw.Draw(shadow).rounded_rectangle([x + 10, y + 18, x + fg.width + 10, y + fg.height + 18],
