@@ -1,0 +1,46 @@
+name: Make old videos private
+# One-off: retires the history channel by setting every video published
+# before the cutoff to PRIVATE (nothing is deleted). A push runs a DRY RUN that
+# only lists them; a manual run with apply=true changes them.
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "Really make them private (false = list only)"
+        type: boolean
+        default: false
+      before:
+        description: "Only videos published before this UTC date"
+        default: "2026-12-15"
+  push:
+    branches: [claude/stoic-dirac-pgaejo]
+    paths: [scripts/privatize_channel.py, .github/workflows/privatize.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  privatize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: List (and maybe change) old videos
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          python scripts/privatize_channel.py --before "${{ inputs.before || '2026-12-15' }}" \
+            ${{ inputs.apply && '--apply' || '' }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: privatized-videos
+          path: workdir/privatized_videos.json
+          if-no-files-found: ignore
+          retention-days: 90
