@@ -118,3 +118,31 @@ def test_description_has_chapters_sources_and_disclaimer(script):
     assert "0:00 " in text and "0:40 " in text
     assert script["sources"][0]["url"] in text
     assert "CONCEPT RENDER" in text
+
+
+def test_download_stops_asking_a_host_after_refusal(monkeypatch, tmp_path):
+    import requests
+    from agent.longform import media
+
+    calls = []
+
+    class Resp:
+        status_code = 429
+
+        def raise_for_status(self):
+            raise requests.HTTPError("429", response=self)
+
+    def fake_get(url, headers=None, timeout=None):
+        calls.append((url, headers["User-Agent"]))
+        return Resp()
+
+    monkeypatch.setattr(media.requests, "get", fake_get)
+    monkeypatch.setattr(media, "HOST_SPACING", 0)
+    monkeypatch.setattr(media, "_host_refused", set())
+    monkeypatch.setattr(media, "_url_failed", set())
+    a = "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/X.jpg/1280px-X.jpg"
+    b = "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Y.jpg/1280px-Y.jpg"
+    assert media._download(a, str(tmp_path / "a.jpg")) is None
+    assert media._download(b, str(tmp_path / "b.jpg")) is None
+    assert len(calls) == 1                      # host left alone after the 429
+    assert calls[0][1].startswith("TechVideoAgent/")  # honest agent, not a browser

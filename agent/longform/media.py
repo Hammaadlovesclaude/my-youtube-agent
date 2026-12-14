@@ -19,7 +19,7 @@ import io
 import os
 import re
 import time
-from urllib.parse import quote
+from urllib.parse import quote, urlparse
 
 import requests
 from PIL import Image
@@ -27,7 +27,18 @@ from PIL import Image
 from .. import config
 from . import news, usage
 
-UA = {"User-Agent": "yt-longform-agent/1.0 (automated; contact via GitHub repo)"}
+# Wikimedia and Flickr ask automated clients for an honest, descriptive user
+# agent with a way to reach the operator, and refuse (429 "robot policy")
+# clients that pretend to be a browser. MEDIA_CONTACT (a URL or e-mail, set
+# as a GitHub variable) is appended when present.
+_CONTACT = os.getenv("MEDIA_CONTACT", "").strip()
+MEDIA_UA = "TechVideoAgent/1.0 (open-source video generator" + (f"; {_CONTACT}" if _CONTACT else "") + \
+    f") python-requests/{requests.__version__}"
+UA = {"User-Agent": MEDIA_UA}
+# Hosts that get the honest agent, at most one request per HOST_SPACING s,
+# and are left alone for the rest of the run after a 429/403.
+POLITE_HOSTS = ("wikimedia.org", "staticflickr.com", "flickr.com", "openverse.org")
+HOST_SPACING = 1.5
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
 OPENVERSE_API = "https://api.openverse.org/v1/images/"
 POLLINATIONS = "https://image.pollinations.ai/prompt/{prompt}"
@@ -37,6 +48,9 @@ MIN_IMAGE_WIDTH = 700
 POLLINATIONS_SPACING = 47.0
 
 _last_pollinations = 0.0
+_host_last: dict[str, float] = {}
+_host_refused: set[str] = set()
+_url_failed: set[str] = set()
 _commons_cache: dict[str, list[dict]] = {}
 
 
@@ -60,11 +74,26 @@ def _save_image(data: bytes, path: str, crop_bottom: float = 0.0) -> str | None:
 
 
 def _download(url: str, path: str, **kw) -> str | None:
+    host = urlparse(url).hostname or ""
+    polite = host.endswith(POLITE_HOSTS)
+    if url in _url_failed or host in _host_refused:
+        return None
+    if polite:
+        wait = _host_last.get(host, 0.0) + HOST_SPACING - time.monotonic()
+        if wait > 0:
+            time.sleep(wait)
+        _host_last[host] = time.monotonic()
     try:
-        r = requests.get(url, headers={"User-Agent": news.USER_AGENT}, timeout=60)
+        r = requests.get(url, headers={"User-Agent": MEDIA_UA if polite else news.USER_AGENT}, timeout=60)
         r.raise_for_status()
     except requests.RequestException as e:
-        print(f"[media] download failed {url[:90]}: {e}")
+        _url_failed.add(url)
+        status = getattr(getattr(e, "response", None), "status_code", None)
+        if polite and status in (403, 429):
+            _host_refused.add(host)
+            print(f"[media] {host} refused ({status}); not asking it again this run")
+        else:
+            print(f"[media] download failed {url[:90]}: {e}")
         return None
     return _save_image(r.content, path, **kw)
 
@@ -83,6 +112,29 @@ def _commons_thumb(url: str, width: int = 1280) -> str:
     return f"{base}/thumb/{a}/{ab}/{name}/{width}px-{name}"
 
 
+_openverse_token: str | None = None
+
+
+def _openverse_headers() -> dict:
+    """Anonymous Openverse use is throttled per IP, and GitHub runners share
+    IPs. A free registered app (OPENVERSE_CLIENT_ID / OPENVERSE_CLIENT_SECRET,
+    see https://api.openverse.org/v1/#tag/auth) gets its own allowance."""
+    global _openverse_token
+    cid, secret = os.getenv("OPENVERSE_CLIENT_ID"), os.getenv("OPENVERSE_CLIENT_SECRET")
+    if _openverse_token is None and cid and secret:
+        try:
+            r = requests.post(OPENVERSE_API.replace("images/", "auth_tokens/token/"), headers=UA, timeout=30,
+                              data={"grant_type": "client_credentials", "client_id": cid, "client_secret": secret})
+            r.raise_for_status()
+            _openverse_token = r.json()["access_token"]
+        except (requests.RequestException, ValueError, KeyError) as e:
+            print(f"[media] Openverse sign-in failed, searching anonymously: {type(e).__name__}")
+            _openverse_token = ""
+    if _openverse_token:
+        return {**UA, "Authorization": f"Bearer {_openverse_token}"}
+    return UA
+
+
 def openverse_search(query: str, limit: int = 6) -> list[dict]:
     """Openverse indexes Wikimedia Commons, Flickr and other openly licensed
     sources; only licences that allow commercial use and modification."""
@@ -91,7 +143,7 @@ def openverse_search(query: str, limit: int = 6) -> list[dict]:
         return _commons_cache[key]
     try:
         usage.take("openverse")
-        r = requests.get(OPENVERSE_API, headers=UA, timeout=30, params={
+        r = requests.get(OPENVERSE_API, headers=_openverse_headers(), timeout=30, params={
             "q": query, "license_type": "commercial,modification",
             "page_size": limit * 2, "mature": "false"})
         r.raise_for_status()
