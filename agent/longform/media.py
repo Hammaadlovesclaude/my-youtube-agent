@@ -71,8 +71,8 @@ def _download(url: str, path: str, **kw) -> str | None:
 
 # ---------------------------------------------------------------- product ---
 
-def _commons_thumb(url: str, width: int = 1920) -> str:
-    """upload.wikimedia.org original -> its 1920px thumbnail (originals of
+def _commons_thumb(url: str, width: int = 1280) -> str:
+    """upload.wikimedia.org original -> its 1280px thumbnail (originals of
     phone photos run to 13,000 px and 20 MB)."""
     if "upload.wikimedia.org" in url:
         url = url.split("?")[0]
@@ -105,7 +105,9 @@ def openverse_search(query: str, limit: int = 6) -> list[dict]:
             continue
         creator = (row.get("creator") or "Unknown")[:50]
         results.append({
-            "url": _commons_thumb(row["url"]),
+            # Wikimedia refuses thumbnails wider than the original.
+            "url": (_commons_thumb(row["url"]) if (row.get("width") or 0) > 1280
+                    else row["url"].split("?")[0]),
             "page": row.get("foreign_landing_url", ""),
             "credit": f"{creator} / {row.get('source', 'Openverse')} "
                       f"(CC {str(row.get('license', '')).upper()} {row.get('license_version', '')})".strip(),
@@ -122,7 +124,7 @@ def commons_search(query: str, limit: int = 6) -> list[dict]:
     params = {
         "action": "query", "format": "json", "generator": "search",
         "gsrsearch": f"{query} filetype:bitmap", "gsrnamespace": 6, "gsrlimit": limit * 2,
-        "prop": "imageinfo", "iiprop": "url|mime|size|extmetadata", "iiurlwidth": 1920,
+        "prop": "imageinfo", "iiprop": "url|mime|size|extmetadata", "iiurlwidth": 1280,
     }
     data = {}
     for attempt in range(4):
