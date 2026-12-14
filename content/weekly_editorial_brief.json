@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-10T05:16:26Z",
+  "generated_at": "2026-12-14T05:20:00Z",
   "purpose": "Required evidence input for the next weekly Claude Cowork story draft. It informs research and hook choices; it does not select or publish a story by itself.",
   "methodology": {
     "latest_views": "Directional mature-topic signal from each record's newest measurement; video ages differ, so do not compare it as a fixed-time forecast.",
@@ -9,20 +9,20 @@
     "no_signal": "Records at or below the channel's distribution-throttle threshold are excluded from rankings rather than called bad topics."
   },
   "channel_snapshot": {
-    "measured_records": 318,
+    "measured_records": 326,
     "fresh_measured_records": 75,
-    "stale_measurement_records": 243,
+    "stale_measurement_records": 251,
     "evidence_status": "fresh",
     "usable_records": 75,
     "excluded_no_signal_records": 0,
-    "comparable_early_records": 60,
-    "hook_retention_records": 68,
+    "comparable_early_records": 57,
+    "hook_retention_records": 70,
     "hook_evidence_records": 13,
     "hook_evidence_minimum": 4,
     "hook_evidence_sufficient": true,
-    "median_latest_views": 756,
-    "median_frozen_views": 516.5,
-    "median_hook_retention": 0.8169
+    "median_latest_views": 763,
+    "median_frozen_views": 571,
+    "median_hook_retention": 0.8301
   },
   "editorial_rules": [
     "Read this brief before researching or drafting any story.",
@@ -30,53 +30,53 @@
     "Use strong and weak hook examples for structure only when the brief says hook evidence is sufficient. They come from the top early-performance cohort above the throttle floor, not high-retention low-distribution clips.",
     "Use frozen_views for early-performance comparisons and latest_views only as directional mature evidence.",
     "Write ONLY these story types and set editorial.story_type on every new story: ancient-site = a physical ancient place, ruin, burial or found object (e.g. Sutton Hoo, Teotihuacan, bog butter); natural-wonder = a strange natural place, animal or scientific phenomenon (e.g. Lake Vostok, Lake Kaindy, pitch drop); engineering-disaster = a building feat, structure, wreck or industrial disaster (e.g. Tacoma Narrows, Thames Tunnel). Do not write a person's life, a crime, a disappearance or a hoax, or a military weapon, war or secret government project, or an undeciphered script, code, puzzle or forgery: since mid-October those got about half the views. The packet validator enforces this.",
-    "LENGTH TEST: every new story sets editorial.length_seconds to the string \"35\" or \"60\" as its slot dictates, and writes 105-125 narration words in total for 35s or 215-240 for 60s (same 5 segments; a 60s story has room for one more twist, not slower prose). Slots: 2026-12-10T0607Z=60, 2026-12-10T1107Z=35, 2026-12-11T0607Z=35, 2026-12-11T1107Z=60, 2026-12-12T0607Z=60, 2026-12-12T1107Z=35, 2026-12-13T0607Z=35, 2026-12-13T1107Z=60, 2026-12-14T0607Z=60, 2026-12-14T1107Z=35, 2026-12-15T0607Z=35, 2026-12-15T1107Z=60, 2026-12-16T0607Z=60, 2026-12-16T1107Z=35, 2026-12-17T0607Z=35, 2026-12-17T1107Z=60, 2026-12-18T0607Z=60, 2026-12-18T1107Z=35, 2026-12-19T0607Z=35, 2026-12-19T1107Z=60, 2026-12-20T0607Z=60, 2026-12-20T1107Z=35, 2026-12-21T0607Z=35, 2026-12-21T1107Z=60, 2026-12-22T0607Z=60, 2026-12-22T1107Z=35, 2026-12-23T0607Z=35, 2026-12-23T1107Z=60, 2026-12-24T0607Z=60, 2026-12-24T1107Z=35. The packet validator enforces this.",
+    "LENGTH TEST: every new story sets editorial.length_seconds to the string \"35\" or \"60\" as its slot dictates, and writes 105-125 narration words in total for 35s or 215-240 for 60s (same 5 segments; a 60s story has room for one more twist, not slower prose). Slots: 2026-12-14T0607Z=60, 2026-12-14T1107Z=35, 2026-12-15T0607Z=35, 2026-12-15T1107Z=60, 2026-12-16T0607Z=60, 2026-12-16T1107Z=35, 2026-12-17T0607Z=35, 2026-12-17T1107Z=60, 2026-12-18T0607Z=60, 2026-12-18T1107Z=35, 2026-12-19T0607Z=35, 2026-12-19T1107Z=60, 2026-12-20T0607Z=60, 2026-12-20T1107Z=35, 2026-12-21T0607Z=35, 2026-12-21T1107Z=60, 2026-12-22T0607Z=60, 2026-12-22T1107Z=35, 2026-12-23T0607Z=35, 2026-12-23T1107Z=60, 2026-12-24T0607Z=60, 2026-12-24T1107Z=35, 2026-12-25T0607Z=35, 2026-12-25T1107Z=60, 2026-12-26T0607Z=60, 2026-12-26T1107Z=35, 2026-12-27T0607Z=35, 2026-12-27T1107Z=60, 2026-12-28T0607Z=60, 2026-12-28T1107Z=35. The packet validator enforces this.",
     "If evidence_status is stale or none, do not call a pattern current; research broadly and wait for fresh measurements before making a performance claim."
   ],
   "strong_mature_examples": [
     {
       "subject": "Taam Ja' Blue Hole",
       "title": "Nobody Has Found The Bottom Of This Mexican Hole",
-      "latest_views": 1307,
+      "latest_views": 1336,
       "frozen_views": 1234,
       "frozen_hours_after_upload": 12.1,
-      "hook_retention": 0.9014,
+      "hook_retention": 0.8983,
       "opening_line": "Scientists lowered a line into this hole and never hit bottom. Chetumal Bay, on Mexico's Caribbean coast."
     },
     {
       "subject": "Hartford Civic Center",
       "title": "This Arena Roof Waited Until 4 A.M. To Fall In",
-      "latest_views": 1301,
+      "latest_views": 1305,
       "frozen_views": 1232,
       "frozen_hours_after_upload": 6,
-      "hook_retention": 0.8235,
+      "hook_retention": 0.8249,
       "opening_line": "This roof waited until four in the morning to fall. Hartford, Connecticut, January eighteenth, 1978. A basketball crowd had filed out of that building the night before. Two staff were on the premises when it went, neither anywhere near the coliseum."
     },
     {
       "subject": "Kaali crater",
       "title": "They Walled Off The Crater A Meteorite Left",
-      "latest_views": 1292,
+      "latest_views": 1304,
       "frozen_views": 1096,
       "frozen_hours_after_upload": 6.1,
-      "hook_retention": 0.9606,
+      "hook_retention": 0.9593,
       "opening_line": "Iron Age islanders built a wall around a meteorite crater. Kaali, on Saaremaa, off the coast of Estonia."
     },
     {
       "subject": "Pando",
       "title": "47,000 Trees In Utah Are All One Tree",
-      "latest_views": 1280,
+      "latest_views": 1290,
       "frozen_views": 618,
       "frozen_hours_after_upload": 5.1,
-      "hook_retention": 0.9007,
+      "hook_retention": 0.9002,
       "opening_line": "A forest in Utah is one single tree. Forty-seven thousand pale trunks, standing across a hundred and eight acres of the Fishlake National Forest."
     },
     {
       "subject": "Hal Saflieni Hypogeum",
       "title": "Workers Digging A Cistern Broke Into A Neolithic Tomb",
-      "latest_views": 1225,
+      "latest_views": 1258,
       "frozen_views": 1149,
       "frozen_hours_after_upload": 11,
-      "hook_retention": 1.1444,
+      "hook_retention": 1.1339,
       "opening_line": "Workers digging a cistern broke through a five-thousand-year-old roof. Paola, Malta, 1902. Under the street: three stacked floors cut down into soft limestone."
     }
   ],
@@ -84,25 +84,25 @@
     {
       "subject": "Hartford Civic Center",
       "title": "This Arena Roof Waited Until 4 A.M. To Fall In",
-      "latest_views": 1301,
+      "latest_views": 1305,
       "frozen_views": 1232,
       "frozen_hours_after_upload": 6,
-      "hook_retention": 0.8235,
+      "hook_retention": 0.8249,
       "opening_line": "This roof waited until four in the morning to fall. Hartford, Connecticut, January eighteenth, 1978. A basketball crowd had filed out of that building the night before. Two staff were on the premises when it went, neither anywhere near the coliseum."
     },
     {
       "subject": "Hal Saflieni Hypogeum",
       "title": "Workers Digging A Cistern Broke Into A Neolithic Tomb",
-      "latest_views": 1225,
+      "latest_views": 1258,
       "frozen_views": 1149,
       "frozen_hours_after_upload": 11,
-      "hook_retention": 1.1444,
+      "hook_retention": 1.1339,
       "opening_line": "Workers digging a cistern broke through a five-thousand-year-old roof. Paola, Malta, 1902. Under the street: three stacked floors cut down into soft limestone."
     },
     {
       "subject": "Bog butter",
       "title": "Turf Cutters Keep Finding Ancient Butter In Irish Bogs",
-      "latest_views": 1215,
+      "latest_views": 1216,
       "frozen_views": 1117,
       "frozen_hours_after_upload": 5,
       "hook_retention": 0.9286,
@@ -120,39 +120,48 @@
     {
       "subject": "Kaali crater",
       "title": "They Walled Off The Crater A Meteorite Left",
-      "latest_views": 1292,
+      "latest_views": 1304,
       "frozen_views": 1096,
       "frozen_hours_after_upload": 6.1,
-      "hook_retention": 0.9606,
+      "hook_retention": 0.9593,
       "opening_line": "Iron Age islanders built a wall around a meteorite crater. Kaali, on Saaremaa, off the coast of Estonia."
     }
   ],
   "strong_hook_examples": [
     {
+      "subject": "Hang Son Doong",
+      "title": "A Man Found The World's Biggest Cave, Then Lost It",
+      "latest_views": 1186,
+      "frozen_views": 1082,
+      "frozen_hours_after_upload": 7.7,
+      "hook_retention": 2.5,
+      "opening_line": "A man found the world's biggest cave, then lost it. Ho Khanh was hunting agarwood in Vietnam in 1990 when wind and water came roaring out of a hole."
+    },
+    {
       "subject": "Coral Castle",
       "title": "Nine Tons Of Stone Swung On One Finger",
-      "latest_views": 1017,
+      "latest_views": 1018,
       "frozen_views": 1006,
       "frozen_hours_after_upload": 5,
       "hook_retention": 1.9275,
       "opening_line": "A nine-ton gate turned at the push of one finger. Homestead, Florida. Edward Leedskalnin cut and raised every stone alone."
     },
     {
-      "subject": "Hang Son Doong",
-      "title": "A Man Found The World's Biggest Cave, Then Lost It",
-      "latest_views": 1180,
-      "frozen_views": 1082,
-      "frozen_hours_after_upload": 7.7,
-      "hook_retention": 1.2195,
-      "opening_line": "A man found the world's biggest cave, then lost it. Ho Khanh was hunting agarwood in Vietnam in 1990 when wind and water came roaring out of a hole."
+      "subject": "Yonaguni Monument",
+      "title": "Japan's Underwater Staircase Was Never Built",
+      "latest_views": 1090,
+      "frozen_views": 1047,
+      "frozen_hours_after_upload": 6.5,
+      "hook_retention": 1.2727,
+      "opening_line": "Twenty-six metres down off Japan sits a stone staircase. Yonaguni, the far western tip of the Ryukyu Islands. A diver found it in 1986."
     },
     {
       "subject": "Hal Saflieni Hypogeum",
       "title": "Workers Digging A Cistern Broke Into A Neolithic Tomb",
-      "latest_views": 1225,
+      "latest_views": 1258,
       "frozen_views": 1149,
       "frozen_hours_after_upload": 11,
-      "hook_retention": 1.1444,
+      "hook_retention": 1.1339,
       "opening_line": "Workers digging a cistern broke through a five-thousand-year-old roof. Paola, Malta, 1902. Under the street: three stacked floors cut down into soft limestone."
     },
     {
@@ -163,15 +172,6 @@
       "frozen_hours_after_upload": 10.5,
       "hook_retention": 0.9772,
       "opening_line": "Five different civilisations have been credited with carving one boulder. Dighton Rock. Forty tons of sandstone, hauled out of a river in Massachusetts."
-    },
-    {
-      "subject": "Kaali crater",
-      "title": "They Walled Off The Crater A Meteorite Left",
-      "latest_views": 1292,
-      "frozen_views": 1096,
-      "frozen_hours_after_upload": 6.1,
-      "hook_retention": 0.9606,
-      "opening_line": "Iron Age islanders built a wall around a meteorite crater. Kaali, on Saaremaa, off the coast of Estonia."
     }
   ],
   "hook_watch_examples": [
@@ -185,31 +185,22 @@
       "opening_line": "Giant stone heads lie face-up on a Turkish mountain. Over two thousand metres up Nemrut, broken off statues that once stood nine metres tall."
     },
     {
-      "subject": "Great Stork Derby",
-      "title": "One Toronto Will Started A Ten-Year Contest",
-      "latest_views": 1028,
-      "frozen_views": 960,
-      "frozen_hours_after_upload": 5.7,
-      "hook_retention": 0.6731,
-      "opening_line": "His will promised a fortune to Toronto's biggest family. Charles Vance Millar, a lawyer, financier and career prankster, died in 1926 and left the city a puzzle."
+      "subject": "Kansai International Airport",
+      "title": "Japan Built An Airport That Won't Stop Sinking",
+      "latest_views": 1046,
+      "frozen_views": 997,
+      "frozen_hours_after_upload": 5.1,
+      "hook_retention": 0.8204,
+      "opening_line": "This airport sits on an island that keeps sinking. Kansai International, opened in Osaka Bay, September 1994."
     },
     {
       "subject": "Hartford Civic Center",
       "title": "This Arena Roof Waited Until 4 A.M. To Fall In",
-      "latest_views": 1301,
+      "latest_views": 1305,
       "frozen_views": 1232,
       "frozen_hours_after_upload": 6,
-      "hook_retention": 0.8235,
+      "hook_retention": 0.8249,
       "opening_line": "This roof waited until four in the morning to fall. Hartford, Connecticut, January eighteenth, 1978. A basketball crowd had filed out of that building the night before. Two staff were on the premises when it went, neither anywhere near the coliseum."
-    },
-    {
-      "subject": "George Mallory",
-      "title": "Everest Gave Back A Climber After Seventy-Five Years",
-      "latest_views": 1071,
-      "frozen_views": 992,
-      "frozen_hours_after_upload": 5.7,
-      "hook_retention": 0.8315,
-      "opening_line": "Mallory's snow goggles were in his pocket, not his eyes. Everest, and he had been missing for seventy-five years."
     },
     {
       "subject": "Çatalhöyük",
@@ -219,16 +210,25 @@
       "frozen_hours_after_upload": 10.6,
       "hook_retention": 0.8475,
       "opening_line": "This 9,000-year-old town had no streets at all. Southern Turkey, on the Konya Plain. No lanes, no doors at ground level. People came and went across the rooftops."
+    },
+    {
+      "subject": "Pitch drop experiment",
+      "title": "One Funnel, 99 Years, Nine Drops Of Pitch",
+      "latest_views": 1058,
+      "frozen_views": 1040,
+      "frozen_hours_after_upload": 5,
+      "hook_retention": 0.875,
+      "opening_line": "A physicist watched one funnel for fifty-two years and saw nothing. John Mainstone took charge of the pitch drop experiment in 1961."
     }
   ],
   "early_performance_watchlist": [
     {
       "subject": "Lake Hillier",
       "title": "Put This Lake In A Jar And It Stays Pink",
-      "latest_views": 125,
+      "latest_views": 127,
       "frozen_views": 3,
       "frozen_hours_after_upload": 11.5,
-      "hook_retention": 0.6452,
+      "hook_retention": 0.6406,
       "opening_line": "Scoop this lake into a jar and it stays pink. Lake Hillier, on Middle Island off Western Australia's south coast."
     },
     {
@@ -239,15 +239,6 @@
       "frozen_hours_after_upload": 8.2,
       "hook_retention": 0.5641,
       "opening_line": "Every wild tree of this species is genetically identical. The Wollemi pine, in sandstone gorges a hundred and fifty kilometres from Sydney."
-    },
-    {
-      "subject": "Rohonc Codex",
-      "title": "448 Pages In A Script No One Can Read",
-      "latest_views": 63,
-      "frozen_views": 47,
-      "frozen_hours_after_upload": 8.3,
-      "hook_retention": 0.52,
-      "opening_line": "This book has 448 pages and no readable word. Hungary has owned it since 1838 and still cannot open it."
     },
     {
       "subject": "Piltdown Man",
@@ -261,19 +252,28 @@
     {
       "subject": "Dead Sea sinkholes",
       "title": "Thousands Of Sinkholes Are Eating The Dead Sea's Shore",
-      "latest_views": 68,
+      "latest_views": 98,
       "frozen_views": 68,
       "frozen_hours_after_upload": 6.7,
-      "hook_retention": null,
+      "hook_retention": 0.717,
       "opening_line": "Thousands of sinkholes are eating the Dead Sea's shore. In 1990 geologists counted a little over a hundred of them. By 2009 the Geological Survey of Israel put the number near two and a half thousand, and later studies count more than six thousand across the basin."
+    },
+    {
+      "subject": "Caral",
+      "title": "Bags Of Woven Grass Hold Up This 5,000-Year-Old Pyramid",
+      "latest_views": 149,
+      "frozen_views": 97,
+      "frozen_hours_after_upload": 9.3,
+      "hook_retention": 0.8,
+      "opening_line": "Bags of woven grass are holding up this pyramid. Caral, in Peru's Supe Valley, about a hundred and eighty kilometres north of Lima. Thousands of mesh bags, each packed with stones, stacked inside the terraces as fill."
     }
   ],
   "topic_category_tiebreaker": {
     "what_this_is": "Content-type ranking from the niche scan, shown beside how this channel's own videos performed in the same categories.",
     "how_to_use_it": "A TIE-BREAKER between two stories that are otherwise equally good, not a reason to pick a weak story in a strong category, and never a multiplier on a predicted view count. Where the niche ranking and our own median disagree, our own median is the more relevant number and neither is decisive.",
-    "classifier_coverage": 0.493,
+    "classifier_coverage": 0.48,
     "classifier_coverage_sufficient": false,
-    "classified_videos": 37,
+    "classified_videos": 36,
     "total_videos": 75,
     "benchmark_captured_at": "2026-08-01",
     "ranking": []
@@ -584,6 +584,14 @@
     "Turritopsis dohrnii",
     "Kansai International Airport",
     "Dead Sea sinkholes",
+    "Kailasa temple",
+    "Brinicle",
+    "Cape Hatteras Lighthouse",
+    "Mary Rose",
+    "Moai",
+    "Don Juan Pond",
+    "Draupner wave",
+    "Hyatt Regency walkway collapse",
     "Flannan Isles lighthouse",
     "Devil's Footprints"
   ]
