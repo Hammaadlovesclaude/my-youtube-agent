@@ -17,6 +17,7 @@ import base64
 import hashlib
 import io
 import os
+import re
 import time
 from urllib.parse import quote
 
@@ -24,10 +25,11 @@ import requests
 from PIL import Image
 
 from .. import config
-from . import news
+from . import news, usage
 
 UA = {"User-Agent": "yt-longform-agent/1.0 (automated; contact via GitHub repo)"}
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
+OPENVERSE_API = "https://api.openverse.org/v1/images/"
 POLLINATIONS = "https://image.pollinations.ai/prompt/{prompt}"
 CF_FLUX = "https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/@cf/black-forest-labs/flux-1-schnell"
 PEXELS_VIDEOS = "https://api.pexels.com/videos/search"
@@ -68,6 +70,50 @@ def _download(url: str, path: str, **kw) -> str | None:
 
 
 # ---------------------------------------------------------------- product ---
+
+def _commons_thumb(url: str, width: int = 1920) -> str:
+    """upload.wikimedia.org original -> its 1920px thumbnail (originals of
+    phone photos run to 13,000 px and 20 MB)."""
+    if "upload.wikimedia.org" in url:
+        url = url.split("?")[0]
+    m = re.match(r"(https://upload\.wikimedia\.org/wikipedia/commons)/(\w)/(\w\w)/([^/?#]+)$", url)
+    if not m or url.lower().endswith((".svg", ".tif", ".tiff")):
+        return url
+    base, a, ab, name = m.groups()
+    return f"{base}/thumb/{a}/{ab}/{name}/{width}px-{name}"
+
+
+def openverse_search(query: str, limit: int = 6) -> list[dict]:
+    """Openverse indexes Wikimedia Commons, Flickr and other openly licensed
+    sources; only licences that allow commercial use and modification."""
+    key = f"ov:{query}"
+    if key in _commons_cache:
+        return _commons_cache[key]
+    try:
+        usage.take("openverse")
+        r = requests.get(OPENVERSE_API, headers=UA, timeout=30, params={
+            "q": query, "license_type": "commercial,modification",
+            "page_size": limit * 2, "mature": "false"})
+        r.raise_for_status()
+        rows = r.json().get("results", [])
+    except (requests.RequestException, ValueError, usage.CapReached) as e:
+        print(f"[media] Openverse failed for {query!r}: {e}")
+        rows = []
+    results = []
+    for row in rows:
+        if (row.get("width") or 0) < MIN_IMAGE_WIDTH or not row.get("url"):
+            continue
+        creator = (row.get("creator") or "Unknown")[:50]
+        results.append({
+            "url": _commons_thumb(row["url"]),
+            "page": row.get("foreign_landing_url", ""),
+            "credit": f"{creator} / {row.get('source', 'Openverse')} "
+                      f"(CC {str(row.get('license', '')).upper()} {row.get('license_version', '')})".strip(),
+        })
+        if len(results) >= limit:
+            break
+    _commons_cache[key] = results
+    return results
 
 def commons_search(query: str, limit: int = 6) -> list[dict]:
     """Freely licensed photos on Wikimedia Commons for `query`."""
@@ -141,6 +187,11 @@ def _cloudflare(prompt: str, path: str) -> str | None:
     if not (account and token):
         return None
     try:
+        usage.take("cloudflare_image")
+    except usage.CapReached as e:
+        print(f"[media] {e}")
+        return None
+    try:
         r = requests.post(CF_FLUX.format(account=account),
                           headers={"Authorization": f"Bearer {token}"},
                           json={"prompt": prompt, "steps": 6}, timeout=120)
@@ -161,6 +212,11 @@ def _pollinations(prompt: str, path: str) -> str | None:
         if wait > 0:
             time.sleep(wait)
         _last_pollinations = time.time()
+        try:
+            usage.take("pollinations")
+        except usage.CapReached as e:
+            print(f"[media] {e}")
+            return None
         try:
             r = requests.get(url, headers=UA, timeout=150)
         except requests.RequestException as e:
@@ -189,6 +245,11 @@ def concept_render(prompt: str, path: str) -> dict | None:
 def stock_clip(query: str, path: str) -> dict | None:
     key = config.PEXELS_API_KEY
     if not key:
+        return None
+    try:
+        usage.take("pexels")
+    except usage.CapReached as e:
+        print(f"[media] {e}")
         return None
     try:
         r = requests.get(PEXELS_VIDEOS, headers={"Authorization": key}, timeout=30,
@@ -220,7 +281,8 @@ def stock_clip(query: str, path: str) -> dict | None:
 # ---------------------------------------------------------------- resolve ---
 
 def _product(query: str, base: str, press: PressPool, used: set[str]) -> dict | None:
-    for n, hit in enumerate(commons_search(query)):
+    hits = openverse_search(query) or commons_search(query)
+    for n, hit in enumerate(hits):
         if hit["url"] in used:
             continue
         path = _download(hit["url"], f"{base}_c{n}.jpg")
@@ -239,9 +301,17 @@ def _product(query: str, base: str, press: PressPool, used: set[str]) -> dict | 
             return {"type": "image", "path": path, "credit": hit["credit"], "source_page": hit["page"]}
 
 
+MAX_CONCEPTS = int(os.getenv("LONGFORM_MAX_CONCEPTS", "5"))
+
+
 def resolve(script: dict, workdir: str) -> list[dict]:
-    """Sets v['asset'] on every image/video visual. Returns the credits list."""
+    """Sets v['asset'] on every image/video visual. Returns the credits list.
+
+    At most MAX_CONCEPTS images are generated per video; later concept
+    visuals reuse those renders (with a different camera move), so one video
+    never spends more than a handful of the day's free image allowance."""
     press = PressPool(script.get("official_links", []))
+    concepts: list[dict] = []
     used: set[str] = set()
     credits = []
     hero_q = script.get("hero_query") or script.get("product", "")
@@ -256,8 +326,13 @@ def resolve(script: dict, workdir: str) -> list[dict]:
                 asset = _product(v.get("query", hero_q), base, press, used) \
                     or _product(hero_q, base, press, used)
             if kind == "concept" or (kind == "product" and asset is None):
-                asset = concept_render(v.get("prompt") or script.get("concept_prompt")
-                                       or f"{script.get('product', '')} concept", base + "_ai.jpg")
+                if len(concepts) < MAX_CONCEPTS:
+                    asset = concept_render(v.get("prompt") or script.get("concept_prompt")
+                                           or f"{script.get('product', '')} concept", base + "_ai.jpg")
+                    if asset:
+                        concepts.append(asset)
+                if asset is None and concepts:
+                    asset = concepts[(c + i) % len(concepts)]
             if kind == "stock" or asset is None:
                 asset = stock_clip(v.get("query") or "technology closeup", base + ".mp4")
             if asset is None:

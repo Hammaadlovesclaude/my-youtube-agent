@@ -1,16 +1,15 @@
 """
-Narration for long-form videos.
+Narration for long-form videos. No API quota is used by default.
 
-Primary: Gemini TTS (free tier), steered with a style prompt so it sounds like
-an excited tech YouTuber rather than a screen reader.
-Fallback: edge-tts with Microsoft's newer conversational voices.
+  1. Kokoro (open-source, Apache-2.0, runs on the runner's CPU, unlimited).
+     About 5x faster than real time on a 4-core runner: a 10-minute video
+     takes ~2 minutes to voice.
+  2. edge-tts with Microsoft's newer conversational voice, if Kokoro fails.
+  3. Gemini TTS only when LONGFORM_TTS=gemini and CAP_GEMINI_TTS > 0: its
+     free tier allows about 10 requests a day, too few to rely on.
 
-A video never mixes two voices: if Gemini fails on any chapter, every chapter
-is re-spoken with the fallback.
-
-Gemini's free TTS quota is small (about 10 requests a day, 3 a minute, per
-forum reports from 2026-11), so one request is made per chapter and the calls
-are spaced out. One long-form video a day fits; Shorts reuse its audio.
+A video never mixes voices: when an engine fails partway, every chapter is
+re-spoken by the next one.
 """
 import asyncio
 import base64
@@ -22,31 +21,27 @@ import wave
 
 import requests
 
-GEMINI_TTS_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-DEFAULT_TTS_MODELS = ("gemini-3.8-flash-tts", "gemini-2.5-flash-preview-tts")
-# Gemini prebuilt voices with energy suited to tech commentary.
-GEMINI_VOICE = os.getenv("GEMINI_TTS_VOICE", "Puck")
-STYLE = os.getenv("GEMINI_TTS_STYLE",
-                  "Read this like an enthusiastic, confident tech YouTuber talking to "
-                  "a friend: upbeat, natural pacing, slight excitement on big reveals, "
-                  "never robotic")
+from . import usage
+
+SAMPLE_RATE = 24000
+KOKORO_VOICE = os.getenv("KOKORO_VOICE", "am_michael")
+KOKORO_SPEED = float(os.getenv("KOKORO_SPEED", "1.05"))
+KOKORO_DIR = os.path.expanduser(os.getenv("KOKORO_DIR", "~/.cache/kokoro"))
+KOKORO_FILES = {
+    "kokoro-v1.0.onnx": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx",
+    "voices-v1.0.bin": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin",
+}
 EDGE_VOICE = os.getenv("EDGE_TTS_VOICE", "en-US-AndrewMultilingualNeural")
 EDGE_RATE = os.getenv("EDGE_TTS_RATE", "+6%")
-SAMPLE_RATE = 24000
-# 3 requests/minute on the free tier.
-MIN_SECONDS_BETWEEN_CALLS = float(os.getenv("GEMINI_TTS_SPACING", "21"))
+GEMINI_TTS_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+GEMINI_TTS_MODEL = os.getenv("GEMINI_TTS_MODEL", "gemini-3.8-flash-tts")
+GEMINI_VOICE = os.getenv("GEMINI_TTS_VOICE", "Puck")
+GEMINI_STYLE = ("Read this like an enthusiastic, confident tech YouTuber talking to a friend: "
+                "upbeat, natural pacing, slight excitement on big reveals")
 
 
 class VoiceError(RuntimeError):
     pass
-
-
-def _write_wav(pcm: bytes, path: str, rate: int = SAMPLE_RATE) -> None:
-    with wave.open(path, "wb") as w:
-        w.setnchannels(1)
-        w.setsampwidth(2)
-        w.setframerate(rate)
-        w.writeframes(pcm)
 
 
 def duration(path: str) -> float:
@@ -56,28 +51,60 @@ def duration(path: str) -> float:
     return float(out.strip())
 
 
-def _gemini_tts(text: str, out_path: str, model: str) -> None:
-    body = {
-        "contents": [{"parts": [{"text": f"{STYLE}:\n\n{text}"}]}],
-        "generationConfig": {
-            "responseModalities": ["AUDIO"],
-            "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": GEMINI_VOICE}}},
-        },
-    }
-    r = requests.post(GEMINI_TTS_URL.format(model=model),
-                      params={"key": os.environ["GEMINI_API_KEY"]}, json=body, timeout=300)
-    if r.status_code != 200:
-        raise VoiceError(f"{model} HTTP {r.status_code}: {r.text[:200]}")
-    try:
-        part = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
-    except (KeyError, IndexError) as e:
-        raise VoiceError(f"{model} returned no audio: {r.text[:200]}") from e
-    rate = SAMPLE_RATE
-    m = re.search(r"rate=(\d+)", part.get("mimeType", ""))
-    if m:
-        rate = int(m.group(1))
-    _write_wav(base64.b64decode(part["data"]), out_path, rate)
+def _write_wav(pcm: bytes, path: str, rate: int) -> None:
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(rate)
+        w.writeframes(pcm)
 
+
+# ----------------------------------------------------------------- kokoro ---
+
+_kokoro = None
+
+
+def _kokoro_model():
+    global _kokoro
+    if _kokoro is None:
+        from kokoro_onnx import Kokoro
+        os.makedirs(KOKORO_DIR, exist_ok=True)
+        for name, url in KOKORO_FILES.items():
+            path = os.path.join(KOKORO_DIR, name)
+            if not os.path.exists(path):
+                print(f"[voice] downloading {name}")
+                with requests.get(url, stream=True, timeout=300) as r:
+                    r.raise_for_status()
+                    with open(path + ".part", "wb") as f:
+                        for chunk in r.iter_content(1 << 20):
+                            f.write(chunk)
+                os.replace(path + ".part", path)
+        _kokoro = Kokoro(os.path.join(KOKORO_DIR, "kokoro-v1.0.onnx"),
+                         os.path.join(KOKORO_DIR, "voices-v1.0.bin"))
+    return _kokoro
+
+
+def _speakable(text: str) -> str:
+    """Kokoro reads symbols literally; expand the ones tech scripts use."""
+    text = re.sub(r"\$(\d[\d,]*(?:\.\d+)?)", r"\1 dollars", text)
+    text = re.sub(r"(\d)\s?%", r"\1 percent", text)
+    text = re.sub(r"(\d)\s?mm\b", r"\1 millimeters", text)
+    text = re.sub(r"(\d)\s?GB\b", r"\1 gigabytes", text)
+    text = re.sub(r"(\d)\s?TB\b", r"\1 terabytes", text)
+    text = re.sub(r"(\d)\s?W\b", r"\1 watts", text)
+    text = re.sub(r"(\d)\s?Hz\b", r"\1 hertz", text)
+    return text.replace("&", " and ")
+
+
+def _kokoro_tts(text: str, out_path: str) -> None:
+    import numpy as np
+    model = _kokoro_model()
+    samples, rate = model.create(_speakable(text), voice=KOKORO_VOICE, speed=KOKORO_SPEED, lang="en-us")
+    pcm = (np.clip(samples, -1, 1) * 32767).astype("<i2").tobytes()
+    _write_wav(pcm, out_path, rate)
+
+
+# -------------------------------------------------------------- edge-tts ---
 
 async def _edge(text: str, mp3_path: str) -> None:
     import edge_tts
@@ -99,8 +126,32 @@ def _edge_tts(text: str, out_path: str) -> None:
     os.remove(mp3)
 
 
+# ---------------------------------------------------------------- gemini ---
+
+def _gemini_tts(text: str, out_path: str) -> None:
+    usage.take("gemini_tts")
+    body = {
+        "contents": [{"parts": [{"text": f"{GEMINI_STYLE}:\n\n{text}"}]}],
+        "generationConfig": {
+            "responseModalities": ["AUDIO"],
+            "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": GEMINI_VOICE}}},
+        },
+    }
+    r = requests.post(GEMINI_TTS_URL.format(model=GEMINI_TTS_MODEL),
+                      params={"key": os.environ["GEMINI_API_KEY"]}, json=body, timeout=300)
+    if r.status_code != 200:
+        raise VoiceError(f"Gemini TTS HTTP {r.status_code}: {r.text[:200]}")
+    part = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
+    m = re.search(r"rate=(\d+)", part.get("mimeType", ""))
+    _write_wav(base64.b64decode(part["data"]), out_path, int(m.group(1)) if m else SAMPLE_RATE)
+    time.sleep(21)  # free tier: 3 requests a minute
+
+
+# ------------------------------------------------------------------ main ---
+
 def _normalize(path: str) -> None:
-    """Loudness-normalise to YouTube's -14 LUFS and trim edge silence."""
+    """Trim edge silence, loudness-normalise to YouTube's -14 LUFS, and leave
+    a short breath at the end so chapters don't run into each other."""
     tmp = path + ".norm.wav"
     subprocess.run([
         "ffmpeg", "-y", "-v", "error", "-i", path, "-af",
@@ -111,37 +162,32 @@ def _normalize(path: str) -> None:
     os.replace(tmp, path)
 
 
+def _engines() -> list[tuple[str, callable, str]]:
+    engines = []
+    if (os.getenv("LONGFORM_TTS") == "gemini" and os.getenv("GEMINI_API_KEY")
+            and usage.CAPS.get("gemini_tts", 0) > 0):
+        engines.append(("gemini", _gemini_tts, GEMINI_VOICE))
+    engines.append(("kokoro", _kokoro_tts, KOKORO_VOICE))
+    engines.append(("edge-tts", _edge_tts, EDGE_VOICE))
+    return engines
+
+
 def narrate(chapters: list[dict], workdir: str) -> dict:
     """Writes chapter_{n}.wav for every chapter and sets ch['audio_path'] and
     ch['duration']. Returns {"engine": ..., "voice": ...}."""
-    texts = [ch["narration"] for ch in chapters]
     paths = [os.path.join(workdir, f"chapter_{n}.wav") for n in range(len(chapters))]
-
-    engine = None
-    if os.getenv("GEMINI_API_KEY") and os.getenv("LONGFORM_TTS", "gemini") == "gemini":
-        models = [m.strip() for m in os.getenv("GEMINI_TTS_MODELS", "").split(",") if m.strip()] \
-            or list(DEFAULT_TTS_MODELS)
-        for model in models:
-            try:
-                last = 0.0
-                for text, path in zip(texts, paths):
-                    wait = MIN_SECONDS_BETWEEN_CALLS - (time.time() - last)
-                    if last and wait > 0:
-                        time.sleep(wait)
-                    last = time.time()
-                    _gemini_tts(text, path, model)
-                engine = {"engine": "gemini", "model": model, "voice": GEMINI_VOICE}
-                break
-            except (VoiceError, requests.RequestException) as e:
-                print(f"[voice] Gemini TTS {model} failed, trying next: {e}")
-    if engine is None:
-        print(f"[voice] using edge-tts {EDGE_VOICE}")
-        for text, path in zip(texts, paths):
-            _edge_tts(text, path)
-        engine = {"engine": "edge-tts", "voice": EDGE_VOICE}
-
-    for ch, path in zip(chapters, paths):
-        _normalize(path)
-        ch["audio_path"] = path
-        ch["duration"] = duration(path)
-    return engine
+    errors = []
+    for name, fn, voice_name in _engines():
+        try:
+            for ch, path in zip(chapters, paths):
+                fn(ch["narration"], path)
+        except Exception as e:  # noqa: BLE001 - try the next engine for ALL chapters
+            errors.append(f"{name}: {type(e).__name__}: {e}")
+            print(f"[voice] {name} failed, re-voicing everything with the next engine: {e}")
+            continue
+        for ch, path in zip(chapters, paths):
+            _normalize(path)
+            ch["audio_path"] = path
+            ch["duration"] = duration(path)
+        return {"engine": name, "voice": voice_name}
+    raise VoiceError("Every voice engine failed:\n  " + "\n  ".join(errors))

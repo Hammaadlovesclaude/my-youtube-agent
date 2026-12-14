@@ -1,0 +1,68 @@
+{
+ "title": "Galaxy S27 Ultra LEAKS - Samsung Finally Fixes Its Biggest Flaw?",
+ "description": "Fresh Galaxy S27 leaks: a brighter Privacy Display, a smaller camera bump on the S27 Pro, and a 25W magnetic charger that just cleared the FCC.",
+ "tags": ["Galaxy S27 Ultra", "Galaxy S27 Pro", "Samsung leaks", "Galaxy S27", "Privacy Display", "Qi2.2"],
+ "thumbnail_text": "S27 ULTRA FIXED IT",
+ "hero_query": "Samsung Galaxy S24 Ultra",
+ "concept_prompt": "Samsung Galaxy S27 Ultra smartphone, titanium frame, large horizontal camera island across the back, rear view",
+ "chapters": [
+  {
+   "title": "Samsung's Quiet Fix",
+   "narration": "Samsung's coolest feature from this year had one really annoying problem. Turn on Privacy Display on the Galaxy S26 Ultra, and the whole screen gets noticeably dimmer, and colors look washed out. Now a new leak says the Galaxy S27 Ultra could fix that, with a Privacy Display that's forty percent brighter. And that's not the only leak this week. There's a smaller camera bump, a faster magnetic charger, and one big catch. Let's get into it.",
+   "claims": [{"text": "Privacy Display on the S27 Ultra could be 40% brighter than on the S26 Ultra", "status": "rumor", "source": "Ice Universe", "url": "https://www.androidauthority.com/galaxy-s27-ultra-privacy-display-brighter-3745599/"}],
+   "visuals": [
+    {"kind": "concept", "prompt": "Samsung Galaxy S27 Ultra smartphone front view, bright edge-to-edge display, dark studio"},
+    {"kind": "stat", "value": "40%", "label": "brighter Privacy Display (rumored)"},
+    {"kind": "product", "query": "Samsung Galaxy S24 Ultra"}
+   ]
+  },
+  {
+   "title": "Privacy Display 2.0",
+   "narration": "So here's why this matters. To stop people from reading your screen over your shoulder, Privacy Display turns off part of the pixels. That works, but it also cuts brightness when you look at the phone head on, and in daylight it can be hard to see. According to leaker Ice Universe, Samsung is working on exactly that, with the S27 Ultra getting a second generation version that's forty percent brighter with the feature switched on. The main display itself is also expected to be marginally brighter than last year. But here's the catch. The S27 Pro is rumored to keep a very slightly upgraded first generation Privacy Display, which could be Samsung's way of pushing you toward the more expensive Ultra.",
+   "claims": [
+    {"text": "The S27 Pro is rumored to reuse a slightly upgraded first-gen Privacy Display", "status": "rumor", "source": "Android Authority", "url": "https://www.androidauthority.com/galaxy-s27-ultra-privacy-display-brighter-3745599/"}
+   ],
+   "visuals": [
+    {"kind": "product", "query": "Samsung Galaxy smartphone display"},
+    {"kind": "table", "title": "Privacy Display: S27 Pro vs S27 Ultra", "columns": ["Feature", "S27 Pro", "S27 Ultra"],
+     "rows": [["Privacy Display", "Gen 1 (tweaked)", "Gen 2"], ["Brightness with privacy on", "Similar to S26", "Up to 40% brighter"], ["Main display", "Not reported", "Marginally brighter"]]},
+    {"kind": "concept", "prompt": "close-up of a premium smartphone screen viewed at an angle, privacy filter effect, dark background"}
+   ]
+  },
+  {
+   "title": "The Camera Bump",
+   "narration": "Now the camera bump. If your phone rocks every time you tap it on a desk, you'll care about this one. Tipster Ice Universe says the Galaxy S27 Pro's CAD model puts the camera island at two point two six millimeters, with the lens rings adding another two. That's a four point two six millimeter bump on a phone that's just seven point nine seven millimeters thick, so twelve point two three at its thickest point. The S27 Ultra's bump was pegged at around four point six nine millimeters, so the Pro's cameras would stick out roughly zero point four millimeters less.",
+   "claims": [
+    {"text": "S27 Pro camera bump 4.26mm, max thickness 12.23mm", "status": "rumor", "source": "Ice Universe", "url": "https://www.androidauthority.com/samsung-galaxy-s27-pro-camera-bump-leak-3745969/"},
+    {"text": "S27 Ultra camera bump 4.69mm per Ice Universe, 4.64mm per OnLeaks", "status": "rumor", "source": "OnLeaks", "url": "https://www.androidauthority.com/samsung-galaxy-s27-pro-camera-bump-leak-3745969/"}
+   ],
+   "visuals": [
+    {"kind": "concept", "prompt": "Samsung Galaxy S27 Pro smartphone side profile showing camera bump, studio product shot"},
+    {"kind": "table", "title": "Camera bump (leaked CAD)", "columns": ["Model", "Body", "Bump"],
+     "rows": [["Galaxy S26 Ultra", "-", "~4.5 mm"], ["Galaxy S27 Ultra", "-", "4.69 mm"], ["Galaxy S27 Pro", "7.97 mm", "4.26 mm"]]},
+    {"kind": "stat", "value": "12.23mm", "label": "S27 Pro at its thickest (leak)"}
+   ]
+  },
+  {
+   "title": "25W Magnets Incoming?",
+   "narration": "And finally, the charger. Samsung's new Magnet Wireless Charger Trio just showed up at the FCC with model number E P N twenty five thirty, supporting Qi two point two at up to twenty five watts. Last year's version topped out at fifteen. It charges a phone, a watch and earbuds at once, and it lands right as rumors say the S27 series could finally get built in charging magnets. So, is the S27 Ultra worth waiting for, or is the S26 Ultra good enough? Tell me in the comments.",
+   "claims": [
+    {"text": "Magnet Wireless Charger Trio EP-N2530 certified at FCC, Qi2.2 up to 25W", "status": "confirmed", "source": "FCC via Droid Life", "url": "https://www.androidauthority.com/samsung-qi2-2-magnet-wireless-charger-trio-fcc-3745913/"},
+    {"text": "S27 series could feature built-in charging magnets", "status": "rumor", "source": "Android Authority", "url": "https://www.androidauthority.com/samsung-qi2-2-magnet-wireless-charger-trio-fcc-3745913/"}
+   ],
+   "visuals": [
+    {"kind": "stat", "value": "25W", "label": "Qi2.2 magnetic charging"},
+    {"kind": "concept", "prompt": "three-in-one magnetic wireless charging stand holding a smartphone, smartwatch and earbuds, white, studio"},
+    {"kind": "stock", "query": "wireless charging phone"}
+   ]
+  }
+ ],
+ "product": "Galaxy S27 Ultra",
+ "brand": "Samsung",
+ "sources": [
+  {"name": "Android Authority", "title": "Galaxy S27 Pro leak reveals how far its cameras could stick out", "url": "https://www.androidauthority.com/samsung-galaxy-s27-pro-camera-bump-leak-3745969/"},
+  {"name": "Android Authority", "title": "Samsung's Privacy Display could get 40% brighter on the Galaxy S27 Ultra", "url": "https://www.androidauthority.com/galaxy-s27-ultra-privacy-display-brighter-3745599/"},
+  {"name": "Android Authority", "title": "Samsung's new 25W Qi2.2 three-in-one wireless charger surfaces", "url": "https://www.androidauthority.com/samsung-qi2-2-magnet-wireless-charger-trio-fcc-3745913/"}
+ ],
+ "official_links": []
+}

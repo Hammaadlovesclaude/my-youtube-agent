@@ -18,6 +18,8 @@ import time
 
 import requests
 
+from .longform import usage
+
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 
@@ -121,7 +123,13 @@ def generate(prompt: str, system: str = "", want_json: bool = False,
 
     errors = []
     for provider, model, call in chain:
+        cap = "gemini_text" if provider == "gemini" else "openrouter"
         for attempt in range(2):
+            try:
+                usage.take(cap)
+            except usage.CapReached as e:
+                errors.append(str(e))
+                break
             try:
                 text = call(model, prompt, system, want_json, temperature, timeout)
                 if not text.strip():

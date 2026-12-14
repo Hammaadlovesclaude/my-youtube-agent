@@ -197,3 +197,36 @@ changed, and are cleared as soon as a run completes.
   `agent/upload.py` to `"private"` if you want to review before publishing.
 - This is a generic scaffold — script quality, footage relevance, and pacing
   will need some prompt/config tuning once you see the first few outputs.
+
+## Long-form tech videos (in development)
+
+`agent/longform/` makes one 8-10 minute, chaptered 16:9 tech video plus
+Shorts cut from it. Workflow: `.github/workflows/longform.yml` (manual for
+now, uploads private). Everything is free:
+
+| Step | Service | Free limit | Used per video |
+|---|---|---|---|
+| News | RSS from MacRumors, 9to5Mac, The Verge, rumor sites... | unlimited | ~12 feeds |
+| Research + script | Gemini API (Hydrogen first), OpenRouter fallback | per-model daily caps | 2-4 calls (capped at 8/day) |
+| Voice | Kokoro, open-source, on the runner | unlimited | 0 API calls |
+| Product photos | Wikimedia Commons + manufacturer press pages | unlimited | ~10 |
+| Concept renders | Cloudflare Workers AI FLUX, Pollinations fallback | 10k neurons/day; 1 img/45 s | max 5 |
+| B-roll | Pexels | 200/hour | ~5 |
+| Graphics | Drawn locally (tables, stats, titles) | unlimited | - |
+
+Daily caps live in `agent/longform/usage.py`; the ledger is
+`data/longform_usage.json`. Secrets: `GEMINI_API_KEY` (required for
+research), `CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_API_TOKEN` (better concept
+renders), `OPENROUTER_API_KEY` (optional fallback).
+
+Every claim in a script carries confirmed / reported / rumor, the outlet, and
+a URL the pipeline actually fetched; scripts citing anything else are
+rejected. Rumor chapters show a badge with the source on screen, and AI
+images are labelled CONCEPT RENDER.
+
+Local render without uploading:
+
+```bash
+pip install -r requirements.txt -r requirements-longform.txt
+python -m agent.longform.main --no-upload --script tests/fixtures/longform_sample_script.json
+```
