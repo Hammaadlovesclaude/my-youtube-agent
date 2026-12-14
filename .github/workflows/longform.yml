@@ -1,6 +1,8 @@
 name: Long-form Tech Video
 
-# One researched, narrated, chaptered 16:9 video, plus Shorts cut from it.
+# The whole channel, once a day, with no Claude involved: Gemini picks the
+# day's tech news, then this makes one 16:9 video, Shorts cut from it, and
+# separate standalone Shorts about OTHER stories (agent/longform/shorts.py).
 #
 # GitHub cost: this repository is PUBLIC, so its Actions minutes are free and
 # do not come out of the 2,000-minute pool your private repos (Rewind,
@@ -11,10 +13,14 @@ name: Long-form Tech Video
 #   Gemini text 2-4 calls, Cloudflare/Pollinations <= 5 images,
 #   Pexels <= ~10 searches, voice = Kokoro on the runner (no API).
 #
-# Uploads are PRIVATE until the channel switch is approved: the
-# PRIVACY_STATUS below overrides the repository variable the Shorts use.
+# Uploads use the repository variable LONGFORM_PRIVACY (private if unset), so
+# going public is one variable change, not a code change.
 
 on:
+  # 15:41 UTC = 11:41 AM New York; uploads land around US lunchtime. Only
+  # fires from the default branch (main).
+  schedule:
+    - cron: "41 15 * * *"
   workflow_dispatch:
     inputs:
       upload:
@@ -24,6 +30,9 @@ on:
       shorts:
         description: "Shorts to cut from the video"
         default: "3"
+      standalone:
+        description: "Separate Shorts about other stories"
+        default: "2"
   # Render-only check of this development branch; no upload, no research
   # unless a GEMINI_API_KEY secret exists. Remove when merged to main.
   push:
@@ -43,7 +52,7 @@ jobs:
     timeout-minutes: 90
     env:
       PYTHONUNBUFFERED: "1"
-      PRIVACY_STATUS: private
+      PRIVACY_STATUS: ${{ vars.LONGFORM_PRIVACY || 'private' }}
       LONGFORM_MINUTES: ${{ vars.LONGFORM_MINUTES || '5' }}
       KOKORO_VOICE: ${{ vars.KOKORO_VOICE || 'am_michael' }}
       KOKORO_DIR: ${{ github.workspace }}/.kokoro
@@ -78,10 +87,12 @@ jobs:
           path: .kokoro
           key: kokoro-v1.0
 
-      - name: Render (and upload when asked)
+      - name: Long-form video and the Shorts cut from it
+        id: longform
+        continue-on-error: true
         run: |
           args=(--shorts "${{ inputs.shorts || '3' }}")
-          if [ "${{ github.event_name }}" != "workflow_dispatch" ] || [ "${{ inputs.upload }}" != "true" ]; then
+          if [ "${{ github.event_name }}" = "push" ] || { [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.upload }}" != "true" ]; }; then
             args+=(--no-upload)
           fi
           if [ -z "$GEMINI_API_KEY" ] && [ -z "$OPENROUTER_API_KEY" ]; then
@@ -89,6 +100,27 @@ jobs:
             args+=(--script tests/fixtures/longform_sample_script.json)
           fi
           python -m agent.longform.main "${args[@]}"
+
+      # Runs even if the long-form failed: a bad day for one story should
+      # not take the whole channel dark.
+      - name: Standalone Shorts (other stories)
+        id: standalone
+        continue-on-error: true
+        run: |
+          args=(--count "${{ inputs.standalone || '2' }}")
+          if [ "${{ github.event_name }}" = "push" ] || { [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.upload }}" != "true" ]; }; then
+            args+=(--no-upload)
+          fi
+          if [ -z "$GEMINI_API_KEY" ] && [ -z "$OPENROUTER_API_KEY" ]; then
+            args+=(--script tests/fixtures/standalone_short_script.json)
+          fi
+          python -m agent.longform.shorts "${args[@]}"
+
+      - name: Fail the run if nothing was made
+        if: ${{ steps.longform.outcome == 'failure' || steps.standalone.outcome == 'failure' }}
+        run: |
+          echo "::error::long-form: ${{ steps.longform.outcome }}, standalone Shorts: ${{ steps.standalone.outcome }}"
+          [ "${{ steps.longform.outcome }}" = "success" ] || [ "${{ steps.standalone.outcome }}" = "success" ] || exit 1
 
       - name: Keep the rendered files for 7 days
         if: ${{ !cancelled() }}
@@ -103,17 +135,18 @@ jobs:
             workdir/longform/thumbnail.jpg
             workdir/longform/description.txt
             workdir/longform/script.json
+            workdir/shorts/*/short.mp4
 
       # Usage ledger, history and the video record. Same rebase-and-retry push
       # as the Shorts workflow, so two writers never lose each other's data.
       - name: Persist records
-        if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' }}
+        if: ${{ !cancelled() && github.event_name != 'push' && github.ref == 'refs/heads/main' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data content
           git diff --cached --quiet && exit 0
-          git commit -m "Record long-form video and API usage"
+          git commit -m "Record today's videos and API usage"
           for attempt in 1 2 3 4 5; do
             if ! git pull --rebase --autostash origin main; then
               python scripts/resolve_data_conflicts.py

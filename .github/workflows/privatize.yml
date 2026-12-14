@@ -12,6 +12,9 @@ on:
       before:
         description: "Only videos published before this UTC date"
         default: "2026-12-15"
+      max:
+        description: "At most this many per run (50 quota units each)"
+        default: "190"
   push:
     branches: [claude/stoic-dirac-pgaejo]
     paths: [scripts/privatize_channel.py, .github/workflows/privatize.yml]
@@ -35,12 +38,12 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: |
-          python scripts/privatize_channel.py --before "${{ inputs.before || '2026-12-15' }}" \
+          python scripts/privatize_channel.py --before "${{ inputs.before || '2026-12-15' }}" --max "${{ inputs.max || '190' }}" \
             ${{ inputs.apply && '--apply' || '' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: privatized-videos
+          name: privatized-videos-${{ github.run_id }}
           path: workdir/privatized_videos.json
           if-no-files-found: ignore
           retention-days: 90

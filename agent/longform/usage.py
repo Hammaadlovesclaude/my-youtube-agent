@@ -7,7 +7,8 @@ needs. When a cap is reached the caller falls back to the next provider
 instead of making the call.
 
 Free allowances checked 2026-12-14:
-  Gemini API free tier      per-model RPD shown in AI Studio; text calls here <= 6/day
+  Gemini API free tier      per-model RPD shown in AI Studio; this pipeline makes ~10-15 calls/day
+                            (long-form + 2 standalone Shorts), far under it
   OpenRouter :free models   50 requests/day without credits
   Cloudflare Workers AI     10,000 neurons/day (FLUX schnell ~58-154 per image)
   Pollinations              1 image / 45 s per IP, no daily cap published
@@ -22,7 +23,7 @@ from datetime import datetime, timezone
 PATH = os.path.join(os.path.dirname(__file__), "..", "..", "data", "longform_usage.json")
 
 CAPS = {
-    "gemini_text": int(os.getenv("CAP_GEMINI_TEXT", "10")),
+    "gemini_text": int(os.getenv("CAP_GEMINI_TEXT", "24")),
     "openrouter": int(os.getenv("CAP_OPENROUTER", "10")),
     "cloudflare_image": int(os.getenv("CAP_CLOUDFLARE_IMAGE", "30")),
     "pollinations": int(os.getenv("CAP_POLLINATIONS", "15")),
@@ -30,7 +31,7 @@ CAPS = {
     "openverse": int(os.getenv("CAP_OPENVERSE", "80")),
     "gemini_tts": int(os.getenv("CAP_GEMINI_TTS", "0")),
     # News sites' photo-library searches (not an API with a quota; kept polite).
-    "media_library": int(os.getenv("CAP_MEDIA_LIBRARY", "150")),
+    "media_library": int(os.getenv("CAP_MEDIA_LIBRARY", "300")),
 }
 KEEP_DAYS = 30
 

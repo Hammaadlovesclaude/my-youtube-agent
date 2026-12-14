@@ -69,6 +69,8 @@ def main():
     ap.add_argument("--before", default="2026-12-15",
                     help="only videos published before this UTC date")
     ap.add_argument("--log", default="workdir/privatized_videos.json")
+    ap.add_argument("--max", type=int, default=190,
+                    help="change at most this many (50 units each; the API allows 10,000 a day)")
     args = ap.parse_args()
     before = datetime.fromisoformat(args.before).replace(tzinfo=timezone.utc)
 
@@ -91,7 +93,10 @@ def main():
         return
 
     done, failed = [], []
-    for v in targets:
+    if len(targets) > args.max:
+        print(f"Changing the newest {args.max} now; run again after the daily quota resets "
+              "(midnight Pacific) for the rest.")
+    for v in targets[:args.max]:
         status = {k: v["status"][k] for k in WRITABLE if k in v["status"]}
         old = status["privacyStatus"]
         status["privacyStatus"] = "private"
@@ -102,10 +107,14 @@ def main():
         except Exception as e:  # noqa: BLE001 - report and carry on
             failed.append({"id": v["id"], "error": str(e)[:200]})
             print(f"  FAILED {v['id']}: {str(e)[:200]}")
+            if "quotaExceeded" in str(e) or "quota" in str(e).lower():
+                print("Daily quota used up; run again tomorrow for the rest.")
+                break
     os.makedirs(os.path.dirname(args.log) or ".", exist_ok=True)
     with open(args.log, "w") as f:
         json.dump({"changed": done, "failed": failed}, f, indent=2)
-    print(f"Made {len(done)} private, {len(failed)} failed. Log: {args.log}")
+    print(f"Made {len(done)} private, {len(failed)} failed, "
+          f"{len(targets) - len(done) - len(failed)} left for the next run. Log: {args.log}")
     if failed:
         sys.exit(1)
 

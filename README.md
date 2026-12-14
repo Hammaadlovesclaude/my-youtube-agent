@@ -1,4 +1,65 @@
-# Faceless YouTube Agent — 100% free, fully automated
+# Faceless Tech YouTube Agent — 100% free, fully automated
+
+Every day, on GitHub's free runners and with **no Claude usage at all**:
+
+```
+tech news feeds  ->  Gemini picks today's stories (free tier; OpenRouter free as backup)
+                         |
+   1 long-form video (~5 min, 16:9)   +   3 Shorts cut from it
+   2 standalone Shorts about OTHER stories (35-55 s, 9:16)
+                         |
+ exact-model photos/clips from the articles, press pages and news photo
+ libraries (checked by Gemini vision), Kokoro voice, captions -> YouTube
+```
+
+- Workflow: `.github/workflows/longform.yml` (daily 15:41 UTC, plus manual runs).
+- Code: `agent/longform/` (`main.py` long-form, `shorts.py` standalone Shorts).
+- Privacy of uploads: repository variable `LONGFORM_PRIVACY` (`private` until set to `public`).
+- Free-API daily caps: `agent/longform/usage.py`.
+- Pause: `./toggle.sh off` / `./toggle.sh on`.
+
+The old history Shorts pipeline (`daily.yml`, `story-packet.yml`, the weekly
+Claude story packet) was retired on 2026-12-14: its workflows are disabled and
+its videos were set to private with `scripts/privatize_channel.py`
+(`.github/workflows/privatize.yml`). Its notes are kept below for reference.
+
+## Long-form details
+
+`agent/longform/` makes one 8-10 minute, chaptered 16:9 tech video plus
+Shorts cut from it. Workflow: `.github/workflows/longform.yml` (manual for
+now, uploads private). Everything is free:
+
+| Step | Service | Free limit | Used per video |
+|---|---|---|---|
+| News | RSS from MacRumors, 9to5Mac, The Verge, rumor sites... | unlimited | ~12 feeds |
+| Research + script | Gemini API (Hydrogen first), OpenRouter fallback | per-model daily caps | 2-4 calls (capped at 8/day) |
+| Voice | Kokoro, open-source, on the runner | unlimited | 0 API calls |
+| Product photos | Wikimedia Commons + manufacturer press pages | unlimited | ~10 |
+| Concept renders | Cloudflare Workers AI FLUX, Pollinations fallback | 10k neurons/day; 1 img/45 s | max 5 |
+| B-roll | Pexels | 200/hour | ~5 |
+| Graphics | Drawn locally (tables, stats, titles) | unlimited | - |
+
+Daily caps live in `agent/longform/usage.py`; the ledger is
+`data/longform_usage.json`. Secrets: `GEMINI_API_KEY` (required for
+research), `CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_API_TOKEN` (better concept
+renders), `OPENROUTER_API_KEY` (optional fallback).
+
+Every claim in a script carries confirmed / reported / rumor, the outlet, and
+a URL the pipeline actually fetched; scripts citing anything else are
+rejected. Rumor chapters show a badge with the source on screen, and AI
+images are labelled CONCEPT RENDER.
+
+Local render without uploading:
+
+```bash
+pip install -r requirements.txt -r requirements-longform.txt
+python -m agent.longform.main --no-upload --script tests/fixtures/longform_sample_script.json
+```
+
+
+<details><summary>Retired: history Shorts pipeline</summary>
+
+## Retired history pipeline
 
 Narrates a script (edge-tts), pulls stock footage (Pexels), edits the video
 (moviepy/ffmpeg), and uploads to YouTube — on a schedule, with zero manual
@@ -198,35 +259,5 @@ changed, and are cleared as soon as a run completes.
 - This is a generic scaffold — script quality, footage relevance, and pacing
   will need some prompt/config tuning once you see the first few outputs.
 
-## Long-form tech videos (in development)
 
-`agent/longform/` makes one 8-10 minute, chaptered 16:9 tech video plus
-Shorts cut from it. Workflow: `.github/workflows/longform.yml` (manual for
-now, uploads private). Everything is free:
-
-| Step | Service | Free limit | Used per video |
-|---|---|---|---|
-| News | RSS from MacRumors, 9to5Mac, The Verge, rumor sites... | unlimited | ~12 feeds |
-| Research + script | Gemini API (Hydrogen first), OpenRouter fallback | per-model daily caps | 2-4 calls (capped at 8/day) |
-| Voice | Kokoro, open-source, on the runner | unlimited | 0 API calls |
-| Product photos | Wikimedia Commons + manufacturer press pages | unlimited | ~10 |
-| Concept renders | Cloudflare Workers AI FLUX, Pollinations fallback | 10k neurons/day; 1 img/45 s | max 5 |
-| B-roll | Pexels | 200/hour | ~5 |
-| Graphics | Drawn locally (tables, stats, titles) | unlimited | - |
-
-Daily caps live in `agent/longform/usage.py`; the ledger is
-`data/longform_usage.json`. Secrets: `GEMINI_API_KEY` (required for
-research), `CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_API_TOKEN` (better concept
-renders), `OPENROUTER_API_KEY` (optional fallback).
-
-Every claim in a script carries confirmed / reported / rumor, the outlet, and
-a URL the pipeline actually fetched; scripts citing anything else are
-rejected. Rumor chapters show a badge with the source on screen, and AI
-images are labelled CONCEPT RENDER.
-
-Local render without uploading:
-
-```bash
-pip install -r requirements.txt -r requirements-longform.txt
-python -m agent.longform.main --no-upload --script tests/fixtures/longform_sample_script.json
-```
+</details>

@@ -4,11 +4,11 @@
 # already run `gh auth login` while setting this repo up.
 #
 # Usage:
-#   ./toggle.sh off     # pause the daily uploads
-#   ./toggle.sh on       # resume the daily uploads
+#   ./toggle.sh off     # pause the daily tech uploads
+#   ./toggle.sh on       # resume the daily tech uploads
 #   ./toggle.sh status   # check current state
 
-WORKFLOW="daily.yml"
+WORKFLOW="longform.yml"
 
 # gh detects the repo from the current directory's git remote, so this must
 # run from inside the repo regardless of where the caller (e.g. the ytagent

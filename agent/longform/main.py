@@ -90,12 +90,15 @@ def run(args) -> dict:
     credits = media.resolve(script, WORKDIR)
 
     print("[4/5] Rendering...")
+    render.MUSIC_USED.clear()
     video = render.render_longform(script, WORKDIR, os.path.join(WORKDIR, "longform.mp4"))
     thumb = render.thumbnail(script, os.path.join(WORKDIR, "thumbnail.jpg"))
     desc = render.description(script, video["chapters"], credits)
     shorts = []
     for i in render.pick_short_chapters(script, count=args.shorts):
-        shorts.append(render.render_short(script, i, WORKDIR, os.path.join(WORKDIR, f"short_{i}.mp4")))
+        before = len(render.MUSIC_USED)
+        s = render.render_short(script, i, WORKDIR, os.path.join(WORKDIR, f"short_{i}.mp4"))
+        shorts.append({**s, "music": render.MUSIC_USED[before:]})
     with open(os.path.join(WORKDIR, "description.txt"), "w") as f:
         f.write(desc)
     print(f"      long-form {video['duration'] / 60:.1f} min, {len(shorts)} Shorts, thumbnail ready")
@@ -122,7 +125,8 @@ def run(args) -> dict:
         hook = (ch.get("short_title") or "").strip() or f"{ch['title']} | {script.get('product', '')}"
         title = f"{hook[:88]} #shorts"
         sdesc = (f"{ch['narration'][:300]}...\n\nFull video: https://youtube.com/watch?v="
-                 f"{record['video_id']}\n\n#{script.get('brand', 'tech').replace(' ', '')} #tech #shorts")
+                 f"{record['video_id']}\n\n" + (render.music_credit(s["music"]) or "") +
+                 f"\n\n#{script.get('brand', 'tech').replace(' ', '')} #tech #shorts")
         try:
             sid = _upload(s["path"], title, sdesc, tags)
             record["shorts"].append({"video_id": sid, "chapter": s["chapter"], "title": title})

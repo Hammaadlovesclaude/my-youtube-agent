@@ -401,11 +401,28 @@ def _concat(paths: list[str], out: str, workdir: str) -> str:
     return out
 
 
+MUSIC_USED: list[str] = []   # track names, for the description's credit line
+
+
 def _music_track() -> str | None:
     if not os.path.isdir(MUSIC_DIR):
         return None
     tracks = sorted(f for f in os.listdir(MUSIC_DIR) if f.lower().endswith((".mp3", ".m4a", ".wav")))
-    return os.path.join(MUSIC_DIR, random.choice(tracks)) if tracks else None
+    if not tracks:
+        return None
+    pick = random.choice(tracks)
+    MUSIC_USED.append(os.path.splitext(pick)[0])
+    return os.path.join(MUSIC_DIR, pick)
+
+
+def music_credit(names: list[str] = None) -> str | None:
+    """CC BY 4.0 attribution for the bundled Kevin MacLeod tracks."""
+    names = sorted(set(names if names is not None else MUSIC_USED))
+    if not names:
+        return None
+    titles = ", ".join(f'"{n}"' for n in names)
+    return (f"Music: {titles} by Kevin MacLeod (incompetech.com), licensed under "
+            "Creative Commons: By Attribution 4.0 (creativecommons.org/licenses/by/4.0/)")
 
 
 def _mux(video: str, audio_paths: list[str], out: str, workdir: str) -> str:
@@ -541,6 +558,8 @@ def description(script: dict, chapters_meta: list[dict], credits: list[str]) -> 
         lines.append(f"{stamp(0 if i == 0 else c['start'])} {c['title']}")
     lines += ["", "Sources:"]
     lines += [f"- {s['name'] or s['title']}: {s['url']}" for s in script.get("sources", [])]
+    if music_credit():
+        lines += ["", music_credit()]
     if credits:
         lines += ["", "Image and footage credits:"] + [f"- {c}" for c in credits]
     lines += ["", "Rumors and leaks are labelled on screen with who reported them and are not "
