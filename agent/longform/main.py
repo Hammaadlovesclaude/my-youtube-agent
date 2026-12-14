@@ -119,7 +119,8 @@ def run(args) -> dict:
     print(f"      https://youtube.com/watch?v={record['video_id']}")
     for s in shorts:
         ch = script["chapters"][s["chapter"]]
-        title = f"{ch['title']} | {script.get('product', '')} #shorts"[:100]
+        hook = (ch.get("short_title") or "").strip() or f"{ch['title']} | {script.get('product', '')}"
+        title = f"{hook[:88]} #shorts"
         sdesc = (f"{ch['narration'][:300]}...\n\nFull video: https://youtube.com/watch?v="
                  f"{record['video_id']}\n\n#{script.get('brand', 'tech').replace(' ', '')} #tech #shorts")
         try:
@@ -143,7 +144,7 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--script", help="use this script JSON instead of researching")
     p.add_argument("--no-upload", action="store_true")
-    p.add_argument("--shorts", type=int, default=int(os.getenv("LONGFORM_SHORTS", "2")))
+    p.add_argument("--shorts", type=int, default=int(os.getenv("LONGFORM_SHORTS", "3")))
     args = p.parse_args(argv)
     run(args)
 

@@ -25,9 +25,9 @@ WORDS_PER_MINUTE = 155
 
 def target_minutes() -> float:
     try:
-        return max(3.0, float(os.getenv("LONGFORM_MINUTES", "9")))
+        return max(3.0, float(os.getenv("LONGFORM_MINUTES", "5")))
     except ValueError:
-        return 9.0
+        return 5.0
 
 
 def word_range(minutes: float = None) -> tuple[int, int]:
@@ -80,7 +80,7 @@ Truthfulness rules (hard):
 WRITE_PROMPT = """Product: {product} ({brand})
 Angle: {angle}
 Target length: about {words} spoken words ({minutes:.0f} minutes), split into
-{chapters_min}-{chapters_max} chapters. The first chapter is a 20-40 second
+{chapters_min}-{chapters_max} chapters. The first chapter is a 12-25 second
 cold-open hook that teases the most surprising detail; the last chapter is a
 verdict ("should you wait / buy") with a question for the comments.
 
@@ -101,6 +101,7 @@ Return JSON exactly in this shape:
  "chapters": [
   {{
    "title": "short chapter title (<= 32 chars)",
+   "short_title": "if this chapter works alone as a YouTube Short: a hook title <= 60 chars naming the product, e.g. 'Galaxy S27 Ultra fixes Samsung's worst screen feature?'",
    "narration": "what the narrator says in this chapter",
    "claims": [{{"text": "one factual claim made in this chapter", "status": "confirmed|reported|rumor",
                "source": "outlet or person", "url": "one of the article URLs"}}],
@@ -133,7 +134,7 @@ Visual rules (hard) - viewers must always SEE what they HEAR:
   this chapter's (or the previous chapter's) narration. Last year's model? Show last year's
   model (kind "product"). Talking about the rumored one? Show the rumored one
   (kind "concept": a leaked image/CAD or a labelled concept render).
-- "image": the id of a real image above that shows THAT exact model. Prefer
+- "image": the id of a real image (or VIDEO CLIP) above that shows THAT exact model. Prefer
   these real images over everything else. Leave "image" out if none fits;
   never pick an image of a different model.
 - "stock" only while the narration is generic (people, offices, factories),
@@ -179,7 +180,8 @@ def _article_block(articles: list[dict]) -> str:
 def _image_block(images: list[dict]) -> str:
     if not images:
         return "(none found - leave \"image\" out)"
-    return "\n".join(f"{n}: {im['alt'][:160]}" + (f"  [looks like {im['seen']}]" if im.get("seen") else "")
+    return "\n".join(f"{n}: {'VIDEO CLIP ' if im.get('video') else ''}{im['alt'][:160]}"
+                     + (f"  [looks like {im['seen']}]" if im.get("seen") else "")
                      for n, im in enumerate(images))
 
 
@@ -303,7 +305,8 @@ def vet_images(images: list[dict]) -> list[dict]:
     CAD); see vision.py. On any failure the images pass through unchecked."""
     if not images or not os.getenv("GEMINI_API_KEY"):
         return images
-    pairs = [(im, b) for im in images[:24] if (b := vision.thumb(im["url"]))]
+    clips = [im for im in images if im.get("video")]
+    pairs = [(im, b) for im in images[:24] if not im.get("video") and (b := vision.thumb(im["url"]))]
     verdicts = vision.check([b for _, b in pairs])
     if verdicts is None:
         return images
@@ -313,7 +316,7 @@ def vet_images(images: list[dict]) -> list[dict]:
             kept.append({**im, "seen": f"{v.get('kind', '?')}: {str(v.get('shows', ''))[:80]}"} if v else im)
         else:
             print(f"[research] dropped image ({v.get('kind')}): {im['alt'][:60]}")
-    return kept
+    return kept + clips
 
 
 def write_script(story: dict, articles: list[dict]) -> dict:

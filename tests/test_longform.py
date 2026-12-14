@@ -315,3 +315,13 @@ def test_product_with_one_picture_does_not_hog_the_screen(script):
         prev = cur
     assert longest <= render.SHOT_SECONDS * 2 + render.MIN_SHOT["media"] + 1e-6
     assert any("s27" in (s.get("asset") or {}).get("path", "") for s in shots)
+
+
+def test_article_hosted_clips_are_picked_up_but_embeds_are_not():
+    from agent.longform import news
+    page = ('<meta property="og:title" content="Galaxy S27 Ultra privacy display test">'
+            '<article><video src="/media/s27-ultra-privacy-test.mp4"></video>'
+            '<iframe src="https://www.youtube.com/embed/abc"></iframe></article>')
+    found = news.article_images(page, page, "https://x.com/a")
+    assert [f["url"] for f in found] == ["https://x.com/media/s27-ultra-privacy-test.mp4"]
+    assert found[0]["video"] and match.matches("Samsung Galaxy S27 Ultra", found[0]["alt"], found[0]["context"])

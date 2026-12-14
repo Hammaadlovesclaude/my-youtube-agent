@@ -23,7 +23,7 @@ on:
         default: false
       shorts:
         description: "Shorts to cut from the video"
-        default: "2"
+        default: "3"
   # Render-only check of this development branch; no upload, no research
   # unless a GEMINI_API_KEY secret exists. Remove when merged to main.
   push:
@@ -44,7 +44,7 @@ jobs:
     env:
       PYTHONUNBUFFERED: "1"
       PRIVACY_STATUS: private
-      LONGFORM_MINUTES: ${{ vars.LONGFORM_MINUTES || '9' }}
+      LONGFORM_MINUTES: ${{ vars.LONGFORM_MINUTES || '5' }}
       KOKORO_VOICE: ${{ vars.KOKORO_VOICE || 'am_michael' }}
       KOKORO_DIR: ${{ github.workspace }}/.kokoro
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -80,7 +80,7 @@ jobs:
 
       - name: Render (and upload when asked)
         run: |
-          args=(--shorts "${{ inputs.shorts || '2' }}")
+          args=(--shorts "${{ inputs.shorts || '3' }}")
           if [ "${{ github.event_name }}" != "workflow_dispatch" ] || [ "${{ inputs.upload }}" != "true" ]; then
             args+=(--no-upload)
           fi

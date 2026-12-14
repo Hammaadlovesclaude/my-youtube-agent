@@ -187,7 +187,22 @@ def article_images(page: str, body: str, url: str, limit: int = 10) -> list[dict
         alt = re.search(r'alt=["\']([^"\']*)', tag)
         if src:
             add(src.group(1), alt.group(1) if alt else "")
-    return found[:limit]
+    # Clips the article hosts itself (a <video> file, og:video, VideoObject).
+    # YouTube and X embeds belong to other people and are left alone.
+    clips = re.findall(r'(?is)<(?:video|source)\b[^>]*?\bsrc=["\']([^"\']+\.(?:mp4|webm)(?:\?[^"\']*)?)', body)
+    clips += [_meta(page, "og:video:secure_url"), _meta(page, "og:video")]
+    clips += re.findall(r'"contentUrl"\s*:\s*"([^"]+\.mp4[^"]*)"', page)
+    video_title = _meta(page, "og:video:title") or ""
+    for src in clips:
+        if not src or not re.search(r"\.(mp4|webm)(\?|$)", src.lower()):
+            continue
+        src = urljoin(url, html.unescape(src))
+        if any(f["url"] == src for f in found):
+            continue
+        name = re.sub(r"[-_]+", " ", urlparse(src).path.rsplit("/", 1)[-1].rsplit(".", 1)[0])
+        found.append({"url": src, "alt": f"{video_title} | {name}".strip(" |"), "page": url,
+                      "context": _meta(page, "og:title"), "credit": f"Video: {site}", "video": True})
+    return found[:limit + 3]
 
 
 def fetch_article(url: str, max_chars: int = 9000) -> dict:
