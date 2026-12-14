@@ -50,9 +50,9 @@
     }
   },
   "latest_measurement": {
-    "measured_at": "2026-12-13T06:12:22Z",
-    "hours_after_upload": 144.0,
-    "actual_views": 1175,
+    "measured_at": "2026-12-14T03:47:50Z",
+    "hours_after_upload": 165.6,
+    "actual_views": 1181,
     "likes": 21,
     "comment_count": 0,
     "retention": {
@@ -63,409 +63,409 @@
       "curve": [
         {
           "position": 0.01,
-          "watch_ratio": 1.5112
+          "watch_ratio": 1.5279
         },
         {
           "position": 0.02,
-          "watch_ratio": 1.4916
+          "watch_ratio": 1.5084
         },
         {
           "position": 0.03,
-          "watch_ratio": 1.4438
+          "watch_ratio": 1.4609
         },
         {
           "position": 0.04,
-          "watch_ratio": 1.3792
+          "watch_ratio": 1.3966
         },
         {
           "position": 0.05,
-          "watch_ratio": 1.3202
+          "watch_ratio": 1.338
         },
         {
           "position": 0.06,
-          "watch_ratio": 1.2978
+          "watch_ratio": 1.3156
         },
         {
           "position": 0.07,
-          "watch_ratio": 1.2697
+          "watch_ratio": 1.2877
         },
         {
           "position": 0.08,
-          "watch_ratio": 1.236
+          "watch_ratio": 1.2542
         },
         {
           "position": 0.09,
-          "watch_ratio": 1.2275
+          "watch_ratio": 1.2458
         },
         {
           "position": 0.1,
-          "watch_ratio": 1.2219
+          "watch_ratio": 1.2374
         },
         {
           "position": 0.11,
-          "watch_ratio": 1.2079
+          "watch_ratio": 1.2235
         },
         {
           "position": 0.12,
-          "watch_ratio": 1.1966
+          "watch_ratio": 1.2123
         },
         {
           "position": 0.13,
-          "watch_ratio": 1.1657
+          "watch_ratio": 1.1816
         },
         {
           "position": 0.14,
-          "watch_ratio": 1.1489
+          "watch_ratio": 1.1648
         },
         {
           "position": 0.15,
-          "watch_ratio": 1.1292
+          "watch_ratio": 1.1453
         },
         {
           "position": 0.16,
-          "watch_ratio": 1.0899
+          "watch_ratio": 1.1061
         },
         {
           "position": 0.17,
-          "watch_ratio": 1.0618
+          "watch_ratio": 1.0782
         },
         {
           "position": 0.18,
-          "watch_ratio": 1.0421
+          "watch_ratio": 1.0587
         },
         {
           "position": 0.19,
-          "watch_ratio": 1.0309
+          "watch_ratio": 1.0475
         },
         {
           "position": 0.2,
-          "watch_ratio": 1.0197
+          "watch_ratio": 1.0363
         },
         {
           "position": 0.21,
-          "watch_ratio": 1.0084
+          "watch_ratio": 1.0251
         },
         {
           "position": 0.22,
-          "watch_ratio": 1.0
+          "watch_ratio": 1.0168
         },
         {
           "position": 0.23,
-          "watch_ratio": 0.986
+          "watch_ratio": 1.0028
         },
         {
           "position": 0.24,
-          "watch_ratio": 0.9803
+          "watch_ratio": 0.9972
         },
         {
           "position": 0.25,
-          "watch_ratio": 0.9719
+          "watch_ratio": 0.9888
         },
         {
           "position": 0.26,
-          "watch_ratio": 0.9607
+          "watch_ratio": 0.9777
         },
         {
           "position": 0.27,
-          "watch_ratio": 0.941
+          "watch_ratio": 0.9581
         },
         {
           "position": 0.28,
-          "watch_ratio": 0.9242
+          "watch_ratio": 0.9413
         },
         {
           "position": 0.29,
-          "watch_ratio": 0.9045
+          "watch_ratio": 0.9218
         },
         {
           "position": 0.3,
-          "watch_ratio": 0.8933
+          "watch_ratio": 0.9106
         },
         {
           "position": 0.31,
-          "watch_ratio": 0.8876
+          "watch_ratio": 0.905
         },
         {
           "position": 0.32,
-          "watch_ratio": 0.8736
+          "watch_ratio": 0.8883
         },
         {
           "position": 0.33,
-          "watch_ratio": 0.8567
+          "watch_ratio": 0.8715
         },
         {
           "position": 0.34,
-          "watch_ratio": 0.8511
+          "watch_ratio": 0.8659
         },
         {
           "position": 0.35,
-          "watch_ratio": 0.8455
+          "watch_ratio": 0.8603
         },
         {
           "position": 0.36,
-          "watch_ratio": 0.8399
+          "watch_ratio": 0.8547
         },
         {
           "position": 0.37,
-          "watch_ratio": 0.8343
+          "watch_ratio": 0.8492
         },
         {
           "position": 0.38,
-          "watch_ratio": 0.8258
+          "watch_ratio": 0.8408
         },
         {
           "position": 0.39,
-          "watch_ratio": 0.8202
+          "watch_ratio": 0.8352
         },
         {
           "position": 0.4,
-          "watch_ratio": 0.8062
+          "watch_ratio": 0.8212
         },
         {
           "position": 0.41,
-          "watch_ratio": 0.7865
+          "watch_ratio": 0.8017
         },
         {
           "position": 0.42,
-          "watch_ratio": 0.7893
+          "watch_ratio": 0.8045
         },
         {
           "position": 0.43,
-          "watch_ratio": 0.7809
+          "watch_ratio": 0.7961
         },
         {
           "position": 0.44,
-          "watch_ratio": 0.7697
+          "watch_ratio": 0.7849
         },
         {
           "position": 0.45,
-          "watch_ratio": 0.7584
+          "watch_ratio": 0.7737
         },
         {
           "position": 0.46,
-          "watch_ratio": 0.75
+          "watch_ratio": 0.7654
         },
         {
           "position": 0.47,
-          "watch_ratio": 0.7388
+          "watch_ratio": 0.7542
         },
         {
           "position": 0.48,
-          "watch_ratio": 0.7247
+          "watch_ratio": 0.7402
         },
         {
           "position": 0.49,
-          "watch_ratio": 0.7135
+          "watch_ratio": 0.7291
         },
         {
           "position": 0.5,
-          "watch_ratio": 0.7079
+          "watch_ratio": 0.7235
         },
         {
           "position": 0.51,
-          "watch_ratio": 0.6826
+          "watch_ratio": 0.6983
         },
         {
           "position": 0.52,
-          "watch_ratio": 0.6798
+          "watch_ratio": 0.6955
         },
         {
           "position": 0.53,
-          "watch_ratio": 0.6685
+          "watch_ratio": 0.6844
         },
         {
           "position": 0.54,
-          "watch_ratio": 0.6573
+          "watch_ratio": 0.6732
         },
         {
           "position": 0.55,
-          "watch_ratio": 0.6545
+          "watch_ratio": 0.6704
         },
         {
           "position": 0.56,
-          "watch_ratio": 0.6489
+          "watch_ratio": 0.6648
         },
         {
           "position": 0.57,
-          "watch_ratio": 0.6376
+          "watch_ratio": 0.6536
         },
         {
           "position": 0.58,
-          "watch_ratio": 0.6264
+          "watch_ratio": 0.6425
         },
         {
           "position": 0.59,
-          "watch_ratio": 0.6208
+          "watch_ratio": 0.6369
         },
         {
           "position": 0.6,
-          "watch_ratio": 0.6152
+          "watch_ratio": 0.6313
         },
         {
           "position": 0.61,
-          "watch_ratio": 0.6124
+          "watch_ratio": 0.6285
         },
         {
           "position": 0.62,
-          "watch_ratio": 0.6152
+          "watch_ratio": 0.6313
         },
         {
           "position": 0.63,
-          "watch_ratio": 0.6096
+          "watch_ratio": 0.6257
         },
         {
           "position": 0.64,
-          "watch_ratio": 0.6067
+          "watch_ratio": 0.6229
         },
         {
           "position": 0.65,
-          "watch_ratio": 0.6011
+          "watch_ratio": 0.6173
         },
         {
           "position": 0.66,
-          "watch_ratio": 0.5927
+          "watch_ratio": 0.6089
         },
         {
           "position": 0.67,
-          "watch_ratio": 0.5927
+          "watch_ratio": 0.6089
         },
         {
           "position": 0.68,
-          "watch_ratio": 0.5787
+          "watch_ratio": 0.595
         },
         {
           "position": 0.69,
-          "watch_ratio": 0.5787
+          "watch_ratio": 0.595
         },
         {
           "position": 0.7,
-          "watch_ratio": 0.5702
+          "watch_ratio": 0.5866
         },
         {
           "position": 0.71,
-          "watch_ratio": 0.5646
+          "watch_ratio": 0.581
         },
         {
           "position": 0.72,
-          "watch_ratio": 0.5646
+          "watch_ratio": 0.581
         },
         {
           "position": 0.73,
-          "watch_ratio": 0.5618
+          "watch_ratio": 0.5782
         },
         {
           "position": 0.74,
-          "watch_ratio": 0.559
+          "watch_ratio": 0.5754
         },
         {
           "position": 0.75,
-          "watch_ratio": 0.559
+          "watch_ratio": 0.5754
         },
         {
           "position": 0.76,
-          "watch_ratio": 0.5562
+          "watch_ratio": 0.5726
         },
         {
           "position": 0.77,
-          "watch_ratio": 0.5534
+          "watch_ratio": 0.5698
         },
         {
           "position": 0.78,
-          "watch_ratio": 0.5534
+          "watch_ratio": 0.5698
         },
         {
           "position": 0.79,
-          "watch_ratio": 0.5506
+          "watch_ratio": 0.567
         },
         {
           "position": 0.8,
-          "watch_ratio": 0.5449
+          "watch_ratio": 0.5615
         },
         {
           "position": 0.81,
-          "watch_ratio": 0.5421
+          "watch_ratio": 0.5587
         },
         {
           "position": 0.82,
-          "watch_ratio": 0.5393
+          "watch_ratio": 0.5559
         },
         {
           "position": 0.83,
-          "watch_ratio": 0.5365
+          "watch_ratio": 0.5531
         },
         {
           "position": 0.84,
-          "watch_ratio": 0.5337
+          "watch_ratio": 0.5503
         },
         {
           "position": 0.85,
-          "watch_ratio": 0.5337
+          "watch_ratio": 0.5503
         },
         {
           "position": 0.86,
-          "watch_ratio": 0.5309
+          "watch_ratio": 0.5475
         },
         {
           "position": 0.87,
-          "watch_ratio": 0.5309
+          "watch_ratio": 0.5475
         },
         {
           "position": 0.88,
-          "watch_ratio": 0.5253
+          "watch_ratio": 0.5419
         },
         {
           "position": 0.89,
-          "watch_ratio": 0.5197
+          "watch_ratio": 0.5363
         },
         {
           "position": 0.9,
-          "watch_ratio": 0.514
+          "watch_ratio": 0.5307
         },
         {
           "position": 0.91,
-          "watch_ratio": 0.514
+          "watch_ratio": 0.5307
         },
         {
           "position": 0.92,
-          "watch_ratio": 0.514
+          "watch_ratio": 0.5307
         },
         {
           "position": 0.93,
-          "watch_ratio": 0.5084
+          "watch_ratio": 0.5251
         },
         {
           "position": 0.94,
-          "watch_ratio": 0.5084
+          "watch_ratio": 0.5251
         },
         {
           "position": 0.95,
-          "watch_ratio": 0.5084
+          "watch_ratio": 0.5251
         },
         {
           "position": 0.96,
-          "watch_ratio": 0.5084
+          "watch_ratio": 0.5251
         },
         {
           "position": 0.97,
-          "watch_ratio": 0.5028
+          "watch_ratio": 0.5196
         },
         {
           "position": 0.98,
-          "watch_ratio": 0.4944
+          "watch_ratio": 0.5112
         },
         {
           "position": 0.99,
-          "watch_ratio": 0.2725
+          "watch_ratio": 0.2905
         },
         {
           "position": 1.0,
-          "watch_ratio": 0.2725
+          "watch_ratio": 0.2905
         }
       ],
       "biggest_drop_at": 0.99,
-      "biggest_drop_size": 0.2219,
-      "fell_below_half_at": 0.98,
-      "retention_at_end": 0.2725
+      "biggest_drop_size": 0.2207,
+      "fell_below_half_at": 0.99,
+      "retention_at_end": 0.2905
     }
   },
   "measurement_history": [
@@ -512,6 +512,10 @@
     {
       "measured_at": "2026-12-13T06:12:22Z",
       "actual_views": 1175
+    },
+    {
+      "measured_at": "2026-12-14T03:47:50Z",
+      "actual_views": 1181
     }
   ],
   "comments": [],
@@ -700,6 +704,6 @@
     "available": true,
     "reason": null,
     "disabled": false,
-    "checked_at": "2026-12-13T06:12:22Z"
+    "checked_at": "2026-12-14T03:47:50Z"
   }
 }
