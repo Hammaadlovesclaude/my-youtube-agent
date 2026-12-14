@@ -21,7 +21,7 @@ import wave
 
 import requests
 
-from . import usage
+from . import match, usage
 
 SAMPLE_RATE = 24000
 KOKORO_VOICE = os.getenv("KOKORO_VOICE", "am_michael")
@@ -99,11 +99,7 @@ def _speakable(text: str) -> str:
 SENTENCE_GAP = 0.06
 
 
-def sentences(text: str) -> list[tuple[int, str]]:
-    """(character offset, sentence) pairs covering the text."""
-    # A full stop only ends a sentence before a space: "$3.99" and "Qi2.2" stay whole.
-    return [(m.start(), m.group(0)) for m in re.finditer(r"(?s).+?(?:[.!?]+[\"')\]]*(?=\s|$)|$)\s*", text)
-            if m.group(0).strip()]
+sentences = match.sentences
 
 
 def _kokoro_tts(text: str, out_path: str) -> list[list[float]]:

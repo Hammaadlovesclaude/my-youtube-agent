@@ -15,7 +15,7 @@ import os
 import re
 
 from .. import llm
-from . import match, news
+from . import match, news, vision
 
 STATUSES = ("confirmed", "reported", "rumor")
 VISUAL_KINDS = ("product", "concept", "table", "stat", "stock")
@@ -117,9 +117,13 @@ Return JSON exactly in this shape:
   }}
  ]
 }}
-Each chapter needs 2-5 visuals in the order they should appear. Use at least
-two tables (spec comparisons, price tiers, timelines) and two stats across the
-video, filled ONLY with numbers from the articles.
+Each chapter needs 3-6 visuals in the order they should appear. The video is
+mostly real pictures of the products: every time the narration moves to a
+different product, add a product/concept visual for it (the editor then cuts
+between many photos of that product every few seconds). Use one or two tables
+in the whole video (spec comparisons, price tiers) and a few stats; stats are
+small badges over the footage. Fill tables and stats ONLY with numbers from
+the articles.
 
 Visual rules (hard) - viewers must always SEE what they HEAR:
 - Every visual has "say": 3-10 words copied exactly from that chapter's
@@ -202,7 +206,8 @@ def _check_visual(v: dict, narration: str, images: list[dict], where: str,
         if img is not None:
             if not isinstance(img, int) or not 0 <= img < len(images):
                 problems.append(f"{where} image {img!r} is not one of the image ids")
-            elif match.has_model(name) and not match.matches(name, images[img]["alt"] + " " + images[img]["url"]):
+            elif match.has_model(name) and not match.matches(name, images[img]["alt"] + " " + images[img]["url"],
+                                                          images[img].get("context", "")):
                 problems.append(f"{where} image {img} shows {images[img]['alt'][:60]!r}, not {name!r}; "
                                 "pick a matching image or leave \"image\" out")
     return problems
@@ -293,61 +298,19 @@ def collect_images(articles: list[dict], limit: int = 30) -> list[dict]:
     return images[:limit]
 
 
-VET_PROMPT = """These are {n} images taken from tech news articles, in order (image 0 first).
-For EACH image say what it is. Return JSON: a list of
-{{"id": 0, "kind": "photo|render|cad|screenshot|document|chart|logo|person|other",
-  "shows": "the product visible, in under 12 words (model name only if printed on it)"}}
-kind: photo = a real photo of a device; render = an official or leaked product
-render; cad = a technical drawing of a device; screenshot = an app/web/social
-screenshot; document = text, tables, filings; chart = a graph."""
-KEEP_KINDS = {"photo", "render", "cad"}
-
-
-def _thumb_bytes(url: str) -> bytes | None:
-    import io
-
-    import requests
-    from PIL import Image
-    try:
-        r = requests.get(url, headers={"User-Agent": news.USER_AGENT}, timeout=30)
-        r.raise_for_status()
-        img = Image.open(io.BytesIO(r.content)).convert("RGB")
-        img.thumbnail((512, 512))
-        out = io.BytesIO()
-        img.save(out, "JPEG", quality=80)
-        return out.getvalue()
-    except Exception as e:  # noqa: BLE001
-        print(f"[research] image {url[:80]} unreadable: {type(e).__name__}")
-        return None
-
-
 def vet_images(images: list[dict]) -> list[dict]:
-    """One vision call per video: keep only images that actually show a
-    device (photo, render, CAD), because alt text lies: an article's
-    "Galaxy Trio Charger" picture can be a table from an FCC filing.
-    On any failure the images pass through unchecked."""
+    """Keep only article images that actually show a device (photo, render,
+    CAD); see vision.py. On any failure the images pass through unchecked."""
     if not images or not os.getenv("GEMINI_API_KEY"):
         return images
-    pairs = [(im, b) for im in images[:16] if (b := _thumb_bytes(im["url"]))]
-    if not pairs:
-        return []
-    try:
-        verdicts = llm.generate(VET_PROMPT.format(n=len(pairs)), want_json=True, temperature=0.1,
-                                images=[b for _, b in pairs])
-    except llm.LLMError as e:
-        print(f"[research] image check skipped: {str(e)[:200]}")
+    pairs = [(im, b) for im in images[:24] if (b := vision.thumb(im["url"]))]
+    verdicts = vision.check([b for _, b in pairs])
+    if verdicts is None:
         return images
-    if isinstance(verdicts, dict):
-        verdicts = next((v for v in verdicts.values() if isinstance(v, list)), [])
-    by_id = {v.get("id"): v for v in verdicts if isinstance(v, dict)}
     kept = []
-    for n, (im, _) in enumerate(pairs):
-        v = by_id.get(n)
-        if v is None:
-            kept.append(im)
-            continue
-        if str(v.get("kind", "")).lower() in KEEP_KINDS:
-            kept.append({**im, "seen": f"{v.get('kind')}: {str(v.get('shows', ''))[:80]}"})
+    for (im, _), v in zip(pairs, verdicts):
+        if vision.keep(v):
+            kept.append({**im, "seen": f"{v.get('kind', '?')}: {str(v.get('shows', ''))[:80]}"} if v else im)
         else:
             print(f"[research] dropped image ({v.get('kind')}): {im['alt'][:60]}")
     return kept

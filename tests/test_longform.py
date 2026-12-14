@@ -209,9 +209,12 @@ def test_visuals_appear_when_their_words_are_spoken(script):
     for s in shots:
         first_seen.setdefault(id(s.get("visual")), t)
         t += s["duration"]
+    concept = next(v for v in ch["visuals"] if v["kind"] == "concept")
+    spoken = render.time_at(ch, match.phrase_index(concept["say"], ch["narration"]))
+    assert abs(first_seen[id(concept)] - spoken) < 0.6
     stat = next(v for v in ch["visuals"] if v["kind"] == "stat")
-    spoken = render.time_at(ch, match.phrase_index(stat["say"], ch["narration"]))
-    assert abs(first_seen[id(stat)] - spoken) < 0.6
+    badge = next(o for o in render.plan_overlays(ch) if o["spec"] is stat)
+    assert abs(badge["start"] - render.time_at(ch, match.phrase_index(stat["say"], ch["narration"]))) < 0.6
 
 
 def test_sentence_marks_drive_timing():
@@ -228,6 +231,7 @@ def test_no_picture_means_name_card_not_another_device(script, tmp_path, monkeyp
     monkeypatch.setattr(media, "concept_render", lambda *a, **k: None)
     monkeypatch.setattr(media, "stock_clip", lambda *a, **k: None)
     monkeypatch.setattr(media.PressPool, "matching", lambda self, name: [])
+    monkeypatch.setattr(media, "library", lambda name: [])
     media.resolve(script, str(tmp_path))
     first = script["chapters"][0]["visuals"][0]
     assert first["kind"] == "card" and first["title"] == "Samsung Galaxy S26 Ultra"
@@ -253,7 +257,8 @@ def test_vet_images_drops_documents(monkeypatch):
     from agent import llm
     imgs = [{"url": "https://x/a.jpg", "alt": "Galaxy Trio Charger"}, {"url": "https://x/b.jpg", "alt": "S27 Pro CAD"}]
     monkeypatch.setenv("GEMINI_API_KEY", "dummy")
-    monkeypatch.setattr(research, "_thumb_bytes", lambda url: b"jpg")
+    from agent.longform import vision
+    monkeypatch.setattr(vision, "thumb", lambda url: b"jpg")
     monkeypatch.setattr(llm, "generate", lambda *a, **k: [
         {"id": 0, "kind": "document", "shows": "FCC table"}, {"id": 1, "kind": "cad", "shows": "phone drawing"}])
     kept = research.vet_images(imgs)
@@ -263,3 +268,50 @@ def test_vet_images_drops_documents(monkeypatch):
 def test_decimal_model_numbers_stay_whole():
     assert match.matches("Samsung Qi2 Magnet Charger", "New Samsung QI2 Charger")
     assert not match.matches("Charger Qi2.2", "Qi2 charger, 2 pack")
+
+
+def test_pictures_change_every_few_seconds(script):
+    ch = copy.deepcopy(script["chapters"][1])
+    for v in ch["visuals"]:
+        if v["kind"] not in ("table", "stat"):
+            v["assets"] = [{"type": "image", "path": f"{v.get('product')}-{n}.jpg", "credit": "c"} for n in range(6)]
+            v["asset"] = v["assets"][0]
+    ch["duration"] = 40.0
+    shots = render.plan_chapter(ch, 1)
+    media_shots = [s for s in shots if s["kind"] == "media"]
+    assert all(s["duration"] <= render.SHOT_SECONDS * 1.5 for s in media_shots)
+    paths = [s["asset"]["path"] for s in media_shots]
+    assert all(a != b for a, b in zip(paths, paths[1:]))      # never the same picture twice in a row
+    assert len(set(paths)) >= 6
+    assert sum(s["duration"] for s in shots if s["kind"] == "table") <= render.TABLE_MAX + 1e-6
+
+
+def test_auto_cut_follows_the_products_named():
+    script = {"product": "Samsung Galaxy S27 Ultra", "chapters": [{
+        "narration": "The Galaxy S26 Ultra dims a lot. The S27 Ultra fixes it. Meanwhile the S26 Ultra stays.",
+        "visuals": [{"kind": "product", "product": "Samsung Galaxy S26 Ultra", "say": "The Galaxy S26 Ultra dims"}]}]}
+    added = media.auto_cut(script)
+    names = [v["product"] for v in script["chapters"][0]["visuals"]]
+    assert added == 2 and names == ["Samsung Galaxy S26 Ultra", "Samsung Galaxy S27 Ultra", "Samsung Galaxy S26 Ultra"]
+
+
+def test_product_with_one_picture_does_not_hog_the_screen(script):
+    ch = copy.deepcopy(script["chapters"][3])
+    main = {"kind": "concept", "product": "Samsung Galaxy S27 Ultra",
+            "assets": [{"type": "image", "path": f"s27-{n}.jpg", "credit": "c"} for n in range(5)]}
+    for v in ch["visuals"]:
+        if v["kind"] == "product":
+            v["assets"] = [{"type": "image", "path": f"{v['product']}.jpg", "credit": "c"}]
+            v["asset"] = v["assets"][0]
+    ch["duration"] = 45.0
+    shots = render.plan_chapter(ch, 3, fallback=main)
+    t = run = longest = 0.0
+    prev = None
+    for s in shots:
+        cur = s.get("asset", {}).get("path")
+        run = run + s["duration"] if cur == prev or (cur and prev and cur.split("-")[0] == prev.split("-")[0] and "s27" not in cur) else s["duration"]
+        if cur and "s27" not in cur:
+            longest = max(longest, run)
+        prev = cur
+    assert longest <= render.SHOT_SECONDS * 2 + render.MIN_SHOT["media"] + 1e-6
+    assert any("s27" in (s.get("asset") or {}).get("path", "") for s in shots)

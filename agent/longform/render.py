@@ -23,8 +23,11 @@ from . import graphics, match
 FPS = graphics.FPS
 LANDSCAPE = (1920, 1080)
 PORTRAIT = (1080, 1920)
-TITLE_SECONDS = 2.6
-MAX_MEDIA_SHOT = 6.0
+TITLE_SECONDS = 0.0   # no full-screen chapter cards: the chapter name rides on the footage
+SHOT_SECONDS = float(os.getenv("LONGFORM_SHOT_SECONDS", "2.6"))
+MAX_MEDIA_SHOT = SHOT_SECONDS * 1.5
+TABLE_MAX = 5.0
+STAT_SECONDS = 3.2
 MUSIC_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "assets", "music", "tech")
 MUSIC_VOLUME = 0.07
 STATUS_RANK = {"confirmed": 0, "reported": 1, "rumor": 2}
@@ -47,8 +50,9 @@ def chapter_status(ch: dict) -> tuple[str | None, str | None]:
     return worst["status"], worst.get("source")
 
 
+FULLSCREEN_KINDS = ("table", "card")
 GRAPHIC_KINDS = ("table", "stat", "card")
-MIN_SHOT = {"table": 5.0, "stat": 3.5, "card": 3.0, "media": 2.2}
+MIN_SHOT = {"table": 3.5, "card": 2.0, "media": 1.2}
 
 
 def time_at(ch: dict, char_index: int) -> float:
@@ -74,9 +78,8 @@ def _starts(ch: dict, visuals: list[dict], kinds: list[str], begin: float, total
     shot gets its minimum time. None when they cannot all fit."""
     raw = [_anchor(ch, v) for v in visuals]
     raw[0] = begin
-    # Visuals without words: spread evenly between their timed neighbours.
     i = 0
-    while i < len(raw):
+    while i < len(raw):  # visuals without words: spread between timed neighbours
         if raw[i] is not None:
             i += 1
             continue
@@ -90,8 +93,7 @@ def _starts(ch: dict, visuals: list[dict], kinds: list[str], begin: float, total
     starts = [max(begin, min(r, total)) for r in raw]
     for i in range(1, len(starts)):
         starts[i] = max(starts[i], starts[i - 1] + MIN_SHOT[kinds[i - 1]])
-    need = starts[-1] + MIN_SHOT[kinds[-1]]
-    if need > total:
+    if starts[-1] + MIN_SHOT[kinds[-1]] > total:
         span, room = starts[-1] - begin, total - MIN_SHOT[kinds[-1]] - begin
         if span <= 0 or room <= 0:
             return None
@@ -99,47 +101,102 @@ def _starts(ch: dict, visuals: list[dict], kinds: list[str], begin: float, total
     return starts
 
 
-def plan_chapter(ch: dict, index: int, with_title: bool = True) -> list[dict]:
-    """Shots covering exactly ch['duration'] seconds, each visual appearing
-    when the narration reaches its "say" words."""
+def _assets(v: dict) -> list[dict]:
+    return v.get("assets") or ([v["asset"]] if v.get("asset") else [])
+
+
+class Cursor:
+    """Hands out a product's pictures in turn, across the whole video, so
+    consecutive cuts (and later chapters) show different ones."""
+
+    def __init__(self):
+        self.used: dict[str, int] = {}
+        self.last: str | None = None
+
+    def next(self, v: dict) -> dict:
+        assets = _assets(v)
+        key = str(v.get("product") or v.get("query") or id(v))
+        n = self.used.get(key, 0)
+        a = assets[n % len(assets)]
+        if len(assets) > 1 and a["path"] == self.last:
+            n += 1
+            a = assets[n % len(assets)]
+        self.used[key] = n + 1
+        self.last = a["path"]
+        return a
+
+
+def plan_chapter(ch: dict, index: int, with_title: bool = True, cursor: Cursor = None,
+                 fallback: dict = None) -> list[dict]:
+    """Shots covering exactly ch['duration'] seconds. Pictures change every
+    ~SHOT_SECONDS; each visual starts when its "say" words are spoken; tables
+    and name cards are brief; stats are overlays (plan_overlays)."""
+    cursor = cursor or Cursor()
     total = float(ch["duration"])
-    shots = []
-    title = TITLE_SECONDS if with_title and index > 0 and total > 12 else 0.0
-    if title:
-        shots.append({"kind": "title", "duration": title})
-    visuals = [v for v in ch["visuals"] if v.get("kind") in GRAPHIC_KINDS or v.get("asset")]
+    shots: list[dict] = []
+    visuals = [v for v in ch["visuals"] if v.get("kind") in FULLSCREEN_KINDS or _assets(v)]
+    media = [v for v in visuals if _assets(v)]
+    if not media and fallback and _assets(fallback):
+        media = [fallback]
+        visuals = [fallback] + visuals
     if not visuals:
-        card = {"title": ch.get("title", ""), "label": ""}
-        shots.append({"kind": "card", "visual": card, "duration": total - title})
-        return shots
-    kinds = [v["kind"] if v["kind"] in GRAPHIC_KINDS else "media" for v in visuals]
-    starts = _starts(ch, visuals, kinds, title, total)
-    if starts is None:  # more visuals than time: share it out evenly
-        step = (total - title) / len(visuals)
-        starts = [title + n * step for n in range(len(visuals))]
+        return [{"kind": "card", "visual": {"title": ch.get("title", ""), "label": ""}, "duration": total}]
+    kinds = ["media" if _assets(v) else v["kind"] for v in visuals]
+    starts = _starts(ch, visuals, kinds, 0.0, total)
+    if starts is None:
+        step = total / len(visuals)
+        starts = [n * step for n in range(len(visuals))]
     ends = starts[1:] + [total]
-    media = [v for v, k in zip(visuals, kinds) if k == "media"]
-    def add_media(v: dict, d: float, variant: int):
-        reps = max(1, math.ceil(d / MAX_MEDIA_SHOT - 1e-9))
-        for r in range(reps):
-            shots.append({"kind": "media", "visual": v, "duration": d / reps, "variant": variant + r})
+
+    def add_media(v: dict, d: float):
+        # A product with only a picture or two can't carry a long stretch:
+        # hold it ~2 cuts per picture, then cut to the headline product.
+        few = len(_assets(v)) < 3 and fallback is not None and _assets(fallback) and v is not fallback
+        if few:
+            keep = min(d, max(SHOT_SECONDS * 2, len(_assets(v)) * SHOT_SECONDS * 2))
+            if d - keep >= MIN_SHOT["media"]:
+                pieces = max(1, round(keep / SHOT_SECONDS))
+                for _ in range(pieces):
+                    shots.append({"kind": "media", "visual": v, "asset": cursor.next(v),
+                                  "duration": keep / pieces, "variant": len(shots)})
+                v, d = fallback, d - keep
+        pieces = max(1, round(d / SHOT_SECONDS))
+        for _ in range(pieces):
+            shots.append({"kind": "media", "visual": v, "asset": cursor.next(v), "duration": d / pieces,
+                          "variant": len(shots)})
 
     for n, (v, k, a, b) in enumerate(zip(visuals, kinds, starts, ends)):
         d = b - a
         if k == "media":
-            add_media(v, d, n)
+            add_media(v, d)
             continue
-        hold = (_graphic_seconds(v) if k != "card" else 4.0) * 1.5
+        hold = TABLE_MAX if k == "table" else 3.0
         if d > hold + MIN_SHOT["media"] and media:
-            # A long gap after a graphic: go back to the nearest picture.
-            near = min(media, key=lambda m: abs(visuals.index(m) - n))
+            near = min(media, key=lambda m: abs(visuals.index(m) - n) if m in visuals else 0)
             shots.append({"kind": k, "visual": v, "duration": hold})
-            add_media(near, d - hold, n + 7)
+            add_media(near, d - hold)
         else:
             shots.append({"kind": k, "visual": v, "duration": d})
-    # Absorb float error into the last shot so the chapter is exact.
     shots[-1]["duration"] += total - sum(s["duration"] for s in shots)
     return shots
+
+
+def plan_overlays(ch: dict) -> list[dict]:
+    """Stats appear over the footage when their words are spoken."""
+    total = float(ch["duration"])
+    out, free_at = [], 0.0
+    stats = [v for v in ch["visuals"] if v.get("kind") == "stat"]
+    for n, v in enumerate(stats):
+        at = _anchor(ch, v)
+        if at is None:
+            at = total * (n + 1) / (len(stats) + 1)
+        at = max(at, free_at)
+        dur = min(STAT_SECONDS, total - at)
+        if dur < 1.5:
+            continue
+        out.append({"spec": v, "start": at, "duration": dur})
+        free_at = at + dur + 0.3
+    return out
 
 
 # ----------------------------------------------------------------- frames ---
@@ -175,21 +232,33 @@ def _plate(path: str, size, zoom_room: float = 1.12, whole: bool = False) -> Ima
 
 
 def _ken_burns(path: str, duration: float, size, variant: int, seed: int, whole: bool = False):
+    """A moving camera over a still: push in, pull out, pan either way, or
+    (photos only) a slow drift over a detail, so a 2-3 s still never sits dead."""
     plate = _plate(path, size, whole=whole)
     pw, ph = plate.size
     w, h = size
-    rnd = random.Random(seed)
-    zoom_in = (variant + seed) % 2 == 0
-    z0, z1 = (1.0, 1.1) if zoom_in else (1.1, 1.0)
-    # Pan endpoints within the spare margin.
+    rnd = random.Random(seed * 31 + variant)
+    move = variant % (4 if whole else 5)
     ax, ay = rnd.uniform(-1, 1), rnd.uniform(-0.6, 0.6)
+    if move == 0:
+        z0, z1, p0, p1 = 1.0, 1.12, (0, 0), (ax * 0.4, ay * 0.4)
+    elif move == 1:
+        z0, z1, p0, p1 = 1.14, 1.0, (ax * 0.4, ay * 0.4), (0, 0)
+    elif move == 2:
+        z0, z1, p0, p1 = 1.1, 1.1, (-0.9, ay * 0.3), (0.9, ay * 0.3)
+    elif move == 3:
+        z0, z1, p0, p1 = 1.1, 1.1, (0.9, ay * 0.3), (-0.9, ay * 0.3)
+    else:
+        z0, z1, p0, p1 = 1.45, 1.6, (ax, ay), (ax * 0.7, ay * 0.7)
     n = max(1, int(round(duration * FPS)))
     for f in range(n):
-        t = graphics.ease_in_out(f / max(n - 1, 1))
+        t = graphics.ease_in_out(f / max(n - 1, 1)) if move < 4 else f / max(n - 1, 1)
         z = z0 + (z1 - z0) * t
         bw, bh = pw / (1.12 * z), ph / (1.12 * z)
-        cx = pw / 2 + ax * (pw - bw) / 2 * (t - 0.5)
-        cy = ph / 2 + ay * (ph - bh) / 2 * (t - 0.5)
+        px = p0[0] + (p1[0] - p0[0]) * t
+        py = p0[1] + (p1[1] - p0[1]) * t
+        cx = pw / 2 + px * (pw - bw) / 2
+        cy = ph / 2 + py * (ph - bh) / 2
         box = (cx - bw / 2, cy - bh / 2, cx + bw / 2, cy + bh / 2)
         yield plate.resize((w, h), Image.BILINEAR, box=box)
 
@@ -231,9 +300,9 @@ def _shot_frames(shot: dict, size, chapter_number: int, chapter_title: str, seed
         return graphics.stat_frames(shot["visual"], d, size)
     if shot["kind"] == "card":
         return graphics.card_frames(shot["visual"], d, size)
-    asset = shot["visual"]["asset"]
+    asset = shot.get("asset") or shot["visual"]["asset"]
     if asset["type"] == "video":
-        return _video_frames(asset["path"], d, size, start=shot.get("variant", 0) * d)
+        return _video_frames(asset["path"], d, size, start=(shot.get("variant", 0) * 2.3) % 20)
     return _ken_burns(asset["path"], d, size, shot.get("variant", 0), seed, whole=asset.get("whole", False))
 
 
@@ -269,6 +338,7 @@ def render_chapter(job: dict) -> str:
     ch, size, out = job["chapter"], tuple(job["size"]), job["out"]
     shots = job["shots"]
     captions = job.get("captions") or []
+    stat_overlays = job.get("overlays") or []
     status, source = chapter_status(ch)
     enc = _Encoder(out, size)
     budget = _frame_budget(job["start"], ch["duration"])
@@ -278,7 +348,7 @@ def render_chapter(job: dict) -> str:
     for s_i, shot in enumerate(shots):
         overlay = None
         if shot["kind"] == "media":
-            asset = shot["visual"]["asset"]
+            asset = shot.get("asset") or shot["visual"]["asset"]
             ov_path = f"{out}.ov{s_i}.png"
             graphics.overlay_png(ov_path, size, status=status, source=source,
                                  label=asset.get("label") or str(shot["visual"].get("product") or "").upper() or None,
@@ -296,6 +366,10 @@ def render_chapter(job: dict) -> str:
             frame = frame.convert("RGBA")
             if overlay is not None:
                 frame.alpha_composite(overlay)
+            now_s = t_frame / FPS
+            for ov in stat_overlays:
+                if ov["start"] <= now_s < ov["start"] + ov["duration"]:
+                    frame.alpha_composite(graphics.stat_badge(ov["spec"], now_s - ov["start"], ov["duration"], size))
             if captions:
                 now = (t_frame) / FPS
                 cap = next((c for c in captions if c["start"] <= now < c["end"]), None)
@@ -360,12 +434,22 @@ def _run_jobs(jobs: list[dict]) -> list[str]:
 
 # ------------------------------------------------------------ public API ---
 
+def main_visual(script: dict) -> dict | None:
+    """The headline product's visual with the most pictures: fills chapters
+    that have nothing else to show."""
+    pics = [v for ch in script["chapters"] for v in ch["visuals"] if _assets(v)]
+    main = script.get("product", "")
+    pics.sort(key=lambda v: (not match.matches(main, str(v.get("product") or "")), -len(_assets(v))))
+    return pics[0] if pics else None
+
+
 def render_longform(script: dict, workdir: str, out_path: str) -> dict:
     jobs, start, chapters_meta = [], 0.0, []
+    cursor, fallback = Cursor(), main_visual(script)
     for i, ch in enumerate(script["chapters"]):
-        shots = plan_chapter(ch, i)
+        shots = plan_chapter(ch, i, cursor=cursor, fallback=fallback)
         jobs.append({"chapter": ch, "shots": shots, "size": LANDSCAPE, "index": i,
-                     "start": start, "seed": i * 97,
+                     "start": start, "seed": i * 97, "overlays": plan_overlays(ch),
                      "out": os.path.join(workdir, f"lf_chapter_{i}.mp4")})
         chapters_meta.append({"title": ch["title"], "start": start})
         start += ch["duration"]
@@ -400,9 +484,9 @@ def pick_short_chapters(script: dict, count: int = 2, min_s: float = 20, max_s: 
 
 def render_short(script: dict, chapter_index: int, workdir: str, out_path: str) -> dict:
     ch = script["chapters"][chapter_index]
-    shots = plan_chapter(ch, chapter_index, with_title=False)
+    shots = plan_chapter(ch, chapter_index, with_title=False, fallback=main_visual(script))
     job = {"chapter": ch, "shots": shots, "size": PORTRAIT, "index": chapter_index,
-           "start": 0.0, "seed": 1000 + chapter_index,
+           "start": 0.0, "seed": 1000 + chapter_index, "overlays": plan_overlays(ch),
            "captions": _caption_chunks(ch),
            "out": os.path.join(workdir, f"short_{chapter_index}_video.mp4")}
     render_chapter(job)

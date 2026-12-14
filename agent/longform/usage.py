@@ -22,13 +22,15 @@ from datetime import datetime, timezone
 PATH = os.path.join(os.path.dirname(__file__), "..", "..", "data", "longform_usage.json")
 
 CAPS = {
-    "gemini_text": int(os.getenv("CAP_GEMINI_TEXT", "8")),
+    "gemini_text": int(os.getenv("CAP_GEMINI_TEXT", "10")),
     "openrouter": int(os.getenv("CAP_OPENROUTER", "10")),
     "cloudflare_image": int(os.getenv("CAP_CLOUDFLARE_IMAGE", "30")),
     "pollinations": int(os.getenv("CAP_POLLINATIONS", "15")),
     "pexels": int(os.getenv("CAP_PEXELS", "40")),
     "openverse": int(os.getenv("CAP_OPENVERSE", "80")),
     "gemini_tts": int(os.getenv("CAP_GEMINI_TTS", "0")),
+    # News sites' photo-library searches (not an API with a quota; kept polite).
+    "media_library": int(os.getenv("CAP_MEDIA_LIBRARY", "150")),
 }
 KEEP_DAYS = 30
 

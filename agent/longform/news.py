@@ -166,6 +166,7 @@ def article_images(page: str, body: str, url: str, limit: int = 10) -> list[dict
                     f["alt"] = f"{text} | {f['alt']}"
                 return
         found.append({"url": src, "alt": f"{text} | {name}".strip(" |"), "page": url,
+                      "context": _meta(page, "og:title"),
                       "credit": f"Image: {site}"})
 
     og = _meta(page, "og:image")
@@ -243,3 +244,52 @@ def fetch_sources(urls: list[str], pause: float = 0.5) -> list[dict]:
             print(f"[news] article {url} skipped: {type(e).__name__}: {e}")
         time.sleep(pause)
     return articles
+
+
+# ----------------------------------------------------- site photo libraries ---
+
+# WordPress tech sites whose media libraries answer /wp-json/wp/v2/media?search=
+# (checked 2026-12; others refuse or are not WordPress). Each holds hundreds of
+# hands-on photos, official renders and leaks, titled with the model name.
+MEDIA_LIBRARIES = ("9to5google.com", "www.androidheadlines.com", "wccftech.com", "9to5mac.com",
+                   "www.macworld.com", "www.yankodesign.com",
+                   # cameras
+                   "www.fujirumors.com", "nikonrumors.com", "www.sonyalpharumors.com", "www.canonrumors.com")
+
+
+def wp_media(site: str, search: str, per_page: int = 100) -> list[dict]:
+    """Images and clips in one site's media library whose search matches."""
+    try:
+        r = requests.get(f"https://{site}/wp-json/wp/v2/media", headers={"User-Agent": USER_AGENT},
+                         params={"search": search, "per_page": per_page,
+                                 "_fields": "source_url,title,alt_text,caption,mime_type,media_details,link"},
+                         timeout=25)
+        r.raise_for_status()
+        rows = r.json()
+    except (requests.RequestException, ValueError) as e:
+        print(f"[news] {site} media search failed: {type(e).__name__}")
+        return []
+    out = []
+    for row in rows if isinstance(rows, list) else []:
+        mime = row.get("mime_type", "")
+        if mime not in ("image/jpeg", "image/png", "image/webp", "video/mp4"):
+            continue
+        details = row.get("media_details") or {}
+        if mime.startswith("image/") and (details.get("width") or 0) < 900:
+            continue
+        url = row.get("source_url", "")
+        # Originals run to 6000 px / 8 MB: take the smallest copy >= 1600 px wide.
+        sizes = [v for v in (details.get("sizes") or {}).values()
+                 if isinstance(v, dict) and (v.get("width") or 0) >= 1600 and v.get("source_url")]
+        if sizes:
+            url = min(sizes, key=lambda v: v["width"])["source_url"]
+        title = html.unescape(((row.get("title") or {}).get("rendered")) or "")
+        caption = strip_html(((row.get("caption") or {}).get("rendered")) or "")
+        out.append({
+            "url": url,
+            "alt": " | ".join(x for x in (title, row.get("alt_text", ""), caption, row.get("source_url", "")) if x),
+            "page": row.get("link", ""),
+            "credit": f"Image: {site.removeprefix('www.')}",
+            "video": mime == "video/mp4",
+        })
+    return out

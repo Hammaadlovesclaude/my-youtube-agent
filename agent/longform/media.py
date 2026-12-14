@@ -18,6 +18,7 @@ import hashlib
 import io
 import os
 import re
+import subprocess
 import time
 from urllib.parse import quote, urlparse
 
@@ -25,7 +26,7 @@ import requests
 from PIL import Image
 
 from .. import config
-from . import match, news, usage
+from . import match, news, usage, vision
 
 # Wikimedia and Flickr ask automated clients for an honest, descriptive user
 # agent with a way to reach the operator, and refuse (429 "robot policy")
@@ -339,72 +340,183 @@ def stock_clip(query: str, path: str) -> dict | None:
 # ---------------------------------------------------------------- resolve ---
 
 MAX_CONCEPTS = int(os.getenv("LONGFORM_MAX_CONCEPTS", "5"))
+# Different pictures kept per product; the renderer cuts between them.
+POOL_SIZE = int(os.getenv("LONGFORM_POOL", "14"))
+MAX_VIDEO_BYTES = 80 * 1024 * 1024
+BRANDS = {"samsung", "apple", "google", "sony", "nikon", "canon", "fujifilm", "fuji", "oneplus",
+          "xiaomi", "nothing", "motorola", "huawei", "oppo", "vivo", "asus", "microsoft"}
+# Library uploads that carry the model name but are not the device itself.
+NOT_THE_DEVICE = ("case", "cases", "cover", "wallpaper", "wallpapers", "screenshot", "deal", "deals",
+                  "logo", "chart", "graph", "box", "packaging", "charger", "cable", "strap", "sale",
+                  "price", "coupon", "featured image", "header", "banner", "icon", "app", "settings",
+                  "protector", "vs", "leaderboard", "benchmark", "geekbench", "certification", "3c",
+                  "tenaa", "fcc", "listing", "database", "weibo", "tweet", "post", "ui", "one ui",
+                  "teardown", "internals", "vapor", "battery", "comparison", "infographic", "table",
+                  "spec sheet", "specs", "survey", "poll", "render vs", "mount")
+
+_library_cache: dict[str, list[dict]] = {}
 
 
-class _Picker:
-    """Finds a picture of exactly the named model, or nothing.
+def _search_text(name: str) -> str:
+    words = name.split()
+    while len(words) > 2 and words[0].lower() in BRANDS:
+        words = words[1:]
+    return " ".join(words)
 
-    Order: the article image the script chose, other article images of that
-    model, manufacturer press images of it, freely licensed photos whose
-    title names it. A model already shown can be shown again (another camera
-    move) rather than swapping in a different device."""
+
+def _is_device_shot(name: str, alt: str) -> bool:
+    low, own = alt.lower(), name.lower()
+    return not any(re.search(rf"\b{re.escape(w)}\b", low) and w not in own for w in NOT_THE_DEVICE)
+
+
+def library(name: str) -> list[dict]:
+    """Photos (and the odd clip) of exactly `name` from tech sites' media
+    libraries, alternating between sites so consecutive cuts look different."""
+    if not match.has_model(name):
+        return []
+    key = " ".join(sorted(match.model_tokens(name)))
+    if key in _library_cache:
+        return _library_cache[key]
+    per_site = []
+    for site in news.MEDIA_LIBRARIES:
+        try:
+            usage.take("media_library")
+        except usage.CapReached as e:
+            print(f"[media] {e}")
+            break
+        rows = [r for r in news.wp_media(site, _search_text(name))
+                if match.matches(name, r["alt"]) and _is_device_shot(name, r["alt"])]
+        if rows:
+            per_site.append(rows)
+    out, seen = [], set()
+    for i in range(max((len(r) for r in per_site), default=0)):
+        for rows in per_site:
+            if i < len(rows) and rows[i]["url"] not in seen:
+                seen.add(rows[i]["url"])
+                out.append(rows[i])
+    _library_cache[key] = out
+    return out
+
+
+def _download_video(url: str, path: str) -> str | None:
+    if url in _url_failed:
+        return None
+    try:
+        with requests.get(url, headers={"User-Agent": news.USER_AGENT}, stream=True, timeout=60) as r:
+            r.raise_for_status()
+            size = 0
+            with open(path, "wb") as fh:
+                for chunk in r.iter_content(1 << 16):
+                    size += len(chunk)
+                    if size > MAX_VIDEO_BYTES:
+                        raise ValueError("clip too large")
+                    fh.write(chunk)
+        return path
+    except (requests.RequestException, ValueError) as e:
+        _url_failed.add(url)
+        print(f"[media] clip {url[:80]} skipped: {e}")
+        return None
+
+
+def _video_thumb(path: str) -> str | None:
+    out = path + ".jpg"
+    try:
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "1", "-i", path, "-frames:v", "1", out],
+                       check=True, timeout=60)
+        return out
+    except (subprocess.SubprocessError, OSError):
+        return None
+
+
+class _Pools:
+    """Per product: many different pictures of exactly that model, checked by
+    one Gemini vision call for the whole video."""
 
     def __init__(self, script: dict, workdir: str):
         self.images = script.get("images") or []
         self.press = PressPool(script.get("official_links", []))
         self.workdir = workdir
-        self.used: set[str] = set()
-        self.shown: dict[str, list[dict]] = {}
-        self.renders = 0
+        self.pools: dict[str, list[dict]] = {}
         self.n = 0
+        self.renders = 0
 
-    def _key(self, name: str) -> str:
+    @staticmethod
+    def key(name: str) -> str:
         return " ".join(sorted(match.model_tokens(name)))
 
     def _fetch(self, hit: dict) -> dict | None:
-        if hit["url"] in self.used:
-            return None
         self.n += 1
+        if hit.get("video"):
+            path = _download_video(hit["url"], os.path.join(self.workdir, f"clip_{self.n}.mp4"))
+            return {"type": "video", "path": path, "credit": hit["credit"], "url": hit["url"],
+                    "source_page": hit.get("page", ""), "alt": hit.get("alt", "")} if path else None
         path = _download(hit["url"], os.path.join(self.workdir, f"img_{self.n}.jpg"))
         if not path:
             return None
-        self.used.add(hit["url"])
-        # Diagrams and CAD carry labels and numbers at the edges: never crop them.
+        with Image.open(path) as im:
+            if im.width < MIN_IMAGE_WIDTH:
+                return None
         diagram = str(hit.get("seen", "")).startswith(("cad", "chart")) or re.search(
             r"\b(cad|diagram|illustration|dimensions?|schematic|drawing)\b", hit.get("alt", ""), re.I)
-        return {"type": "image", "path": path, "credit": hit["credit"],
-                "source_page": hit.get("page", ""), "whole": bool(diagram)}
+        return {"type": "image", "path": path, "credit": hit["credit"], "source_page": hit.get("page", ""),
+                "alt": hit.get("alt", ""), "url": hit["url"], "whole": bool(diagram)}
 
-    def _remember(self, name: str, asset: dict) -> dict:
-        self.shown.setdefault(self._key(name), []).append(asset)
-        return asset
-
-    def real(self, name: str, image_id=None) -> dict | None:
-        if not match.has_model(name):
-            return None
-        cands = []
-        if isinstance(image_id, int) and 0 <= image_id < len(self.images):
-            im = self.images[image_id]
-            if match.matches(name, im["alt"] + " " + im["url"]):
-                cands.append(im)
-        cands += [im for im in self.images if match.matches(name, im["alt"] + " " + im["url"])]
-        cands += self.press.matching(name)
-        for hit in cands:
-            asset = self._fetch(hit)
-            if asset:
-                return self._remember(name, asset)
-        if self.shown.get(self._key(name)):
-            return None  # already have a picture of it: reuse that, don't spend searches
-        for hit in openverse_search(name) + commons_search(name):
-            if match.matches(name, hit.get("title", "") + " " + hit["url"]):
+    def gather(self, names: dict[str, int | None]) -> None:
+        """names: product name -> the article image the script chose for it."""
+        fetched: dict[str, list[dict]] = {}
+        for name, chosen in names.items():
+            k = self.key(name)
+            if k in fetched or not match.has_model(name):
+                continue
+            cands = []
+            if isinstance(chosen, int) and 0 <= chosen < len(self.images):
+                cands.append(self.images[chosen])
+            cands += [im for im in self.images if match.matches(name, im["alt"] + " " + im["url"], im.get("context", ""))]
+            cands += self.press.matching(name)
+            cands += library(name)
+            if len(cands) < 4:
+                cands += [h for h in openverse_search(name) + commons_search(name)
+                          if match.matches(name, h.get("title", "") + " " + h["url"])]
+            got, urls = [], set()
+            for hit in cands:
+                if len(got) >= POOL_SIZE + 4:
+                    break
+                if hit["url"] in urls:
+                    continue
+                urls.add(hit["url"])
                 asset = self._fetch(hit)
                 if asset:
-                    return self._remember(name, asset)
-        return None
+                    got.append(asset)
+            fetched[k] = got
+            print(f"[media] {name}: {len(got)} pictures/clips")
+        # One vision call for every picture in the video.
+        flat = [(k, a) for k, assets in fetched.items() for a in assets]
+        thumbs, idx = [], []
+        for n, (k, a) in enumerate(flat[:80]):
+            src = a["path"] if a["type"] == "image" else _video_thumb(a["path"])
+            b = vision.thumb(src) if src else None
+            if b:
+                thumbs.append(b)
+                idx.append(n)
+        verdicts = vision.check_many(thumbs, [next(nm for nm in names if self.key(nm) == flat[n][0])
+                                               for n in idx]) if thumbs else None
+        dropped = set()
+        if verdicts is not None:
+            for n, v in zip(idx, verdicts):
+                if not vision.keep(v):
+                    dropped.add(n)
+                elif v and str(v.get("kind", "")).startswith(("cad",)):
+                    flat[n][1]["whole"] = True
+        for n, (k, a) in enumerate(flat):
+            if n not in dropped:
+                self.pools.setdefault(k, [])
+                if len(self.pools[k]) < POOL_SIZE:
+                    self.pools[k].append(a)
+        if dropped:
+            print(f"[media] vision check dropped {len(dropped)} pictures that were not the device")
 
-    def again(self, name: str, salt: int) -> dict | None:
-        seen = self.shown.get(self._key(name)) if match.has_model(name) else None
-        return seen[salt % len(seen)] if seen else None
+    def pool(self, name: str) -> list[dict]:
+        return self.pools.get(self.key(name), []) if match.has_model(name) else []
 
     def render(self, name: str, prompt: str) -> dict | None:
         if self.renders >= MAX_CONCEPTS:
@@ -413,37 +525,93 @@ class _Picker:
         self.n += 1
         asset = concept_render(prompt or f"{name} concept, studio product render",
                                os.path.join(self.workdir, f"ai_{self.n}.jpg"))
-        return self._remember(name, asset) if asset else None
+        if asset:
+            self.pools.setdefault(self.key(name), []).append(asset)
+        return asset
+
+
+def _visual_name(v: dict) -> str:
+    return str(v.get("product") or (v.get("query") if v.get("kind") != "stock" else "") or "")
+
+
+def auto_cut(script: dict) -> int:
+    """Adds a visual wherever the narration names a product that is not
+    already on screen, so the picture follows the words sentence by sentence.
+    Returns how many were added."""
+    kinds: dict[str, str] = {}
+    for ch in script["chapters"]:
+        for v in ch["visuals"]:
+            if v.get("kind") in ("product", "concept") and match.has_model(_visual_name(v)):
+                kinds.setdefault(_visual_name(v), v["kind"])
+    if script.get("product") and match.has_model(script["product"]):
+        kinds.setdefault(script["product"], "concept")
+    added = 0
+    for ch in script["chapters"]:
+        text = ch.get("narration") or ""
+        anchored = []
+        for v in ch["visuals"]:
+            at = match.phrase_index(v.get("say") or "", text)
+            anchored.append((at, v))
+        for start, sentence in match.sentences(text):
+            end = start + len(sentence)
+            for name, kind in kinds.items():
+                if not match.mentioned(name, sentence):
+                    continue
+                shown = any(start <= at < end and _visual_name(v) and
+                            match.model_tokens(_visual_name(v)) == match.model_tokens(name)
+                            for at, v in anchored)
+                if shown:
+                    continue
+                say = " ".join(sentence.split()[:6])
+                v = {"kind": kind, "product": name, "say": say, "auto": True}
+                anchored.append((match.phrase_index(say, text), v))
+                added += 1
+                break  # one new cut per sentence
+        order = {id(v): n for n, (_, v) in enumerate(anchored)}
+        anchored.sort(key=lambda p: (p[0] if p[0] >= 0 else 10 ** 9, order[id(p[1])]))
+        ch["visuals"] = [v for _, v in anchored]
+    return added
 
 
 def resolve(script: dict, workdir: str) -> list[dict]:
-    """Sets v['asset'] on every product/concept/stock visual and returns the
-    credits list. Nothing is ever shown in place of a different product: a
-    model with no picture is shown again from earlier in the video, or gets a
-    name card (kind "card"). Generic stock with no clip is dropped."""
-    pick = _Picker(script, workdir)
+    """Sets v['assets'] (many different pictures/clips of exactly the product
+    named) and v['asset'] (the first) on every product/concept/stock visual,
+    and returns the credits list. Nothing is ever shown in place of a
+    different product: a model with no picture gets a name card."""
+    added = auto_cut(script)
+    if added:
+        print(f"[media] added {added} cuts where the narration names a product")
+    pools = _Pools(script, workdir)
+    wanted: dict[str, int | None] = {}
+    for ch in script["chapters"]:
+        for v in ch["visuals"]:
+            if v.get("kind") in ("product", "concept"):
+                name = _visual_name(v)
+                if wanted.get(name) is None:
+                    wanted[name] = v.get("image")
+    pools.gather(wanted)
     credits = []
     for c, ch in enumerate(script["chapters"]):
         for i, v in enumerate(ch["visuals"]):
             kind = v.get("kind")
             if kind not in ("product", "concept", "stock"):
                 continue
-            name = str(v.get("product") or (v.get("query") if kind != "stock" else "") or "")
-            asset = None
-            if kind == "product":
-                asset = pick.real(name, v.get("image")) or pick.again(name, c + i)
-            elif kind == "concept":
-                # A leak photo already shown beats an AI guess at the design.
-                asset = (pick.real(name, v.get("image")) or pick.again(name, c + i)
-                         or pick.render(name, v.get("prompt")))
-                if asset and asset["credit"].startswith(("AI concept", "Concept render")):
-                    v["is_render"] = True
+            name = _visual_name(v)
+            if kind == "stock":
+                clip = stock_clip(v.get("query") or "technology closeup", os.path.join(workdir, f"stock_{c}_{i}.mp4"))
+                assets = [clip] if clip else []
             else:
-                asset = stock_clip(v.get("query") or "technology closeup",
-                                   os.path.join(workdir, f"stock_{c}_{i}.mp4"))
-            if asset is None:
+                assets = pools.pool(name)
+                if not assets and kind == "concept":
+                    r = pools.render(name, v.get("prompt"))
+                    assets = [r] if r else []
+                    v["is_render"] = bool(r)
+                elif isinstance(v.get("image"), int) and 0 <= v["image"] < len(script.get("images") or []):
+                    # The picture the script picked for this moment goes first.
+                    url = script["images"][v["image"]]["url"]
+                    assets = sorted(assets, key=lambda a: a.get("url") != url)
+            if not assets:
                 if kind == "stock":
-                    print(f"[media] chapter {c} stock visual dropped (no clip)")
                     v["asset"] = None
                     continue
                 print(f"[media] no picture of {name!r}; showing a name card instead")
@@ -451,9 +619,11 @@ def resolve(script: dict, workdir: str) -> list[dict]:
                 v["title"] = name or script.get("product", "")
                 v["label"] = "RUMORED" if kind == "concept" else (script.get("brand") or "").upper()
                 continue
-            v["asset"] = asset
-            if asset["credit"] not in credits:
-                credits.append(asset["credit"])
+            v["assets"] = assets
+            v["asset"] = assets[0]
+            for a in assets:
+                if a["credit"] not in credits:
+                    credits.append(a["credit"])
     for ch in script["chapters"]:
         ch["visuals"] = [v for v in ch["visuals"] if v.get("kind") not in ("product", "concept", "stock")
                          or v.get("asset")]

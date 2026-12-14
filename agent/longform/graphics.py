@@ -208,6 +208,34 @@ def stat_frames(spec: dict, duration: float, size=(1920, 1080)):
         yield img.convert("RGB")
 
 
+def stat_badge(spec: dict, t: float, duration: float, size=(1920, 1080)) -> Image.Image:
+    """A number laid over the footage (not a full screen): slides in, counts
+    up, slides out. Transparent RGBA frame for time t of the badge."""
+    w, h = size
+    portrait = h > w
+    img = Image.new("RGBA", size, (0, 0, 0, 0))
+    value, label = str(spec.get("value", "")), str(spec.get("label", "")).upper()
+    vfont = _fit(value, "Black", int(h * (0.065 if portrait else 0.11)), int(w * (0.8 if portrait else 0.42)))
+    lfont = _fit(label, "Bold", int(h * (0.017 if portrait else 0.026)), int(w * (0.8 if portrait else 0.42)))
+    pad = int(h * 0.025)
+    bw = int(max(vfont.getlength(_counted(value, 1.0)), lfont.getlength(label)) + pad * 2.4)
+    bh = int(vfont.size * 1.05 + lfont.size * 1.6 + pad * 1.6)
+    k_in, k_out = ease_out(t / 0.35), ease_out((duration - t) / 0.3)
+    k = min(k_in, k_out)
+    x = int(w * 0.04 - (1 - k) * (bw + w * 0.04))
+    y = int(h * (0.16 if portrait else 0.6))
+    panel = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
+    d = ImageDraw.Draw(panel)
+    d.rounded_rectangle([0, 0, bw - 1, bh - 1], radius=int(pad * 0.8), fill=(10, 14, 28, 215))
+    d.rectangle([0, int(pad * 0.6), int(pad * 0.28), bh - int(pad * 0.6)], fill=ACCENT_2 + (255,))
+    d.text((int(pad * 1.2), pad), _counted(value, ease_out(t / 0.9)), font=vfont, fill=TEXT, anchor="la")
+    d.text((int(pad * 1.2), int(pad + vfont.size * 1.12)), label, font=lfont, fill=ACCENT_2, anchor="la")
+    img.paste(panel, (x, y), panel)
+    if k < 1:
+        img.putalpha(img.getchannel("A").point(lambda a: int(a * max(k, 0))))
+    return img
+
+
 # ------------------------------------------------------------------ title ---
 
 def card_frames(spec: dict, duration: float, size=(1920, 1080)):

@@ -35,15 +35,36 @@ def _present(token: str, text: str) -> bool:
     return re.search(rf"(?<![a-z]){re.escape(token)}s?(?![a-z])", text) is not None
 
 
-def matches(name: str, text: str) -> bool:
-    """Does `text` describe exactly the model in `name`?"""
+def matches(name: str, text: str, context: str = "") -> bool:
+    """Does `text` describe exactly the model in `name`? The model number must
+    be in `text` itself; the family/brand may also come from `context` (the
+    headline of the article the picture sits in)."""
     tokens = model_tokens(name)
     if not has_model(name):
         return False
     hay = _norm(text)
     # File names glue words together ("S26Ultra"): also look in a spaced copy.
     hay = hay + " " + re.sub(r"(?<=\d)(?=[a-z])|(?<=[a-z])(?=\d)", " ", hay)
-    return all(_present(t, hay) for t in tokens)
+    if not all(_present(t, hay) for t in tokens):
+        return False
+    # The family or brand must be there too: "iPhone 17" is not "Pixel 17",
+    # a Samsung Qi2 charger is not any Qi2 charger.
+    family = _family(name)
+    where = hay + " " + _norm(context)
+    return not family or any(re.search(rf"(?<![a-z]){re.escape(f)}", where) for f in family)
+
+
+def _family(name: str) -> set[str]:
+    words = _norm(name).split()
+    first_num = next((i for i, w in enumerate(words) if re.search(r"\d", w)), None)
+    out = set()
+    if words and not re.search(r"\d", words[0]):
+        out.add(words[0])
+    if first_num:
+        prev = [w for w in words[:first_num] if len(w) >= 2]
+        if prev:
+            out.add(prev[-1])
+    return out
 
 
 GENERIC = {"samsung", "galaxy", "apple", "google", "pixel", "sony", "nikon", "canon", "fujifilm",
@@ -84,3 +105,10 @@ def phrase_index(phrase: str, narration: str) -> int:
     hay = "".join(norm_chars)
     at = hay.find(want)
     return offsets[at] if at >= 0 else -1
+
+
+def sentences(text: str) -> list[tuple[int, str]]:
+    """(character offset, sentence) pairs covering the text. A full stop only
+    ends a sentence before a space, so "$3.99" and "Qi2.2" stay whole."""
+    return [(m.start(), m.group(0)) for m in re.finditer(r"(?s).+?(?:[.!?]+[\"')\]]*(?=\s|$)|$)\s*", text or "")
+            if m.group(0).strip()]
