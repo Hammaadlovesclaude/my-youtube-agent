@@ -12,12 +12,13 @@ parallel processes and are joined without re-encoding.
 import math
 import os
 import random
+import re
 import subprocess
 from concurrent.futures import ProcessPoolExecutor
 
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
-from . import graphics
+from . import graphics, match
 
 FPS = graphics.FPS
 LANDSCAPE = (1920, 1080)
@@ -46,54 +47,116 @@ def chapter_status(ch: dict) -> tuple[str | None, str | None]:
     return worst["status"], worst.get("source")
 
 
+GRAPHIC_KINDS = ("table", "stat", "card")
+MIN_SHOT = {"table": 5.0, "stat": 3.5, "card": 3.0, "media": 2.2}
+
+
+def time_at(ch: dict, char_index: int) -> float:
+    """When the narrator reaches `char_index` of the chapter's narration.
+    ch['marks'] ([char, seconds] per sentence, from voice.py) makes this
+    exact to the sentence; without them, time is proportional to characters."""
+    text = ch.get("narration") or ""
+    speech = max(float(ch["duration"]) - 0.35, 0.5)  # voice.py pads 0.35 s
+    pts = sorted({(0, 0.0), (len(text), speech), *((int(c), float(t)) for c, t in ch.get("marks") or [])})
+    for (c0, t0), (c1, t1) in zip(pts, pts[1:]):
+        if c0 <= char_index <= c1:
+            return t0 + (t1 - t0) * ((char_index - c0) / (c1 - c0) if c1 > c0 else 0.0)
+    return speech
+
+
+def _anchor(ch: dict, v: dict) -> float | None:
+    idx = match.phrase_index(v.get("say") or "", ch.get("narration") or "")
+    return time_at(ch, idx) if idx >= 0 else None
+
+
+def _starts(ch: dict, visuals: list[dict], kinds: list[str], begin: float, total: float) -> list[float] | None:
+    """Start time of each visual: when its words are spoken, nudged so every
+    shot gets its minimum time. None when they cannot all fit."""
+    raw = [_anchor(ch, v) for v in visuals]
+    raw[0] = begin
+    # Visuals without words: spread evenly between their timed neighbours.
+    i = 0
+    while i < len(raw):
+        if raw[i] is not None:
+            i += 1
+            continue
+        j = i
+        while j < len(raw) and raw[j] is None:
+            j += 1
+        lo, hi = raw[i - 1], (raw[j] if j < len(raw) else total)
+        for k in range(i, j):
+            raw[k] = lo + (hi - lo) * (k - i + 1) / (j - i + 1)
+        i = j
+    starts = [max(begin, min(r, total)) for r in raw]
+    for i in range(1, len(starts)):
+        starts[i] = max(starts[i], starts[i - 1] + MIN_SHOT[kinds[i - 1]])
+    need = starts[-1] + MIN_SHOT[kinds[-1]]
+    if need > total:
+        span, room = starts[-1] - begin, total - MIN_SHOT[kinds[-1]] - begin
+        if span <= 0 or room <= 0:
+            return None
+        starts = [begin + (s - begin) * room / span for s in starts]
+    return starts
+
+
 def plan_chapter(ch: dict, index: int, with_title: bool = True) -> list[dict]:
-    """Shots covering exactly ch['duration'] seconds."""
+    """Shots covering exactly ch['duration'] seconds, each visual appearing
+    when the narration reaches its "say" words."""
     total = float(ch["duration"])
     shots = []
     title = TITLE_SECONDS if with_title and index > 0 and total > 12 else 0.0
     if title:
         shots.append({"kind": "title", "duration": title})
-    visuals = [v for v in ch["visuals"] if v.get("kind") in ("table", "stat") or v.get("asset")]
-    graphic_time = sum(_graphic_seconds(v) for v in visuals if v["kind"] in ("table", "stat"))
-    media = [v for v in visuals if v["kind"] not in ("table", "stat")]
-    remaining = total - title
-    scale = 1.0
-    if graphic_time > remaining * (0.85 if media else 1.0):
-        scale = remaining * (0.85 if media else 1.0) / max(graphic_time, 0.01)
-    media_time = remaining - graphic_time * scale
-    if not media:
-        # Only graphics: stretch them to fill the chapter.
-        scale = remaining / max(graphic_time, 0.01)
-        media_time = 0.0
-    per_visual = media_time / len(media) if media else 0.0
-    reps = max(1, math.ceil(per_visual / MAX_MEDIA_SHOT)) if media else 0
-    for v in visuals:
-        if v["kind"] in ("table", "stat"):
-            shots.append({"kind": v["kind"], "visual": v, "duration": _graphic_seconds(v) * scale})
+    visuals = [v for v in ch["visuals"] if v.get("kind") in GRAPHIC_KINDS or v.get("asset")]
+    if not visuals:
+        card = {"title": ch.get("title", ""), "label": ""}
+        shots.append({"kind": "card", "visual": card, "duration": total - title})
+        return shots
+    kinds = [v["kind"] if v["kind"] in GRAPHIC_KINDS else "media" for v in visuals]
+    starts = _starts(ch, visuals, kinds, title, total)
+    if starts is None:  # more visuals than time: share it out evenly
+        step = (total - title) / len(visuals)
+        starts = [title + n * step for n in range(len(visuals))]
+    ends = starts[1:] + [total]
+    media = [v for v, k in zip(visuals, kinds) if k == "media"]
+    def add_media(v: dict, d: float, variant: int):
+        reps = max(1, math.ceil(d / MAX_MEDIA_SHOT - 1e-9))
+        for r in range(reps):
+            shots.append({"kind": "media", "visual": v, "duration": d / reps, "variant": variant + r})
+
+    for n, (v, k, a, b) in enumerate(zip(visuals, kinds, starts, ends)):
+        d = b - a
+        if k == "media":
+            add_media(v, d, n)
+            continue
+        hold = (_graphic_seconds(v) if k != "card" else 4.0) * 1.5
+        if d > hold + MIN_SHOT["media"] and media:
+            # A long gap after a graphic: go back to the nearest picture.
+            near = min(media, key=lambda m: abs(visuals.index(m) - n))
+            shots.append({"kind": k, "visual": v, "duration": hold})
+            add_media(near, d - hold, n + 7)
         else:
-            for r in range(reps):
-                shots.append({"kind": "media", "visual": v, "duration": per_visual / reps, "variant": r})
+            shots.append({"kind": k, "visual": v, "duration": d})
     # Absorb float error into the last shot so the chapter is exact.
-    drift = total - sum(s["duration"] for s in shots)
-    shots[-1]["duration"] += drift
+    shots[-1]["duration"] += total - sum(s["duration"] for s in shots)
     return shots
 
 
 # ----------------------------------------------------------------- frames ---
 
-def _plate(path: str, size, zoom_room: float = 1.12) -> Image.Image:
+def _plate(path: str, size, zoom_room: float = 1.12, whole: bool = False) -> Image.Image:
     """A frame slightly larger than the output: the photo contained over a
     blurred, darkened copy of itself, so product shots on white backgrounds
     and portrait photos both fill a 16:9 frame cleanly."""
     w, h = int(size[0] * zoom_room), int(size[1] * zoom_room)
     src = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
     ratio_src, ratio_out = src.width / src.height, w / h
-    if abs(ratio_src - ratio_out) / ratio_out < 0.12:
+    if not whole and abs(ratio_src - ratio_out) / ratio_out < 0.12:
         return ImageOps.fit(src, (w, h), Image.LANCZOS)
     bg = ImageOps.fit(src, (w // 8, h // 8), Image.BILINEAR).filter(ImageFilter.GaussianBlur(6))
     bg = bg.resize((w, h), Image.BILINEAR)
     bg = Image.blend(bg, Image.new("RGB", (w, h), (8, 10, 18)), 0.55)
-    if h > w and ratio_src > 1:
+    if h > w and ratio_src > 1 and not whole:
         # Landscape photo in a Short: contained, it is a thin strip in the
         # middle of the phone. Crop the sides to a near-square, large panel.
         fg = ImageOps.fit(src, (int(w * 0.94), int(h * 0.52)), Image.LANCZOS)
@@ -111,8 +174,8 @@ def _plate(path: str, size, zoom_room: float = 1.12) -> Image.Image:
     return out.convert("RGB")
 
 
-def _ken_burns(path: str, duration: float, size, variant: int, seed: int):
-    plate = _plate(path, size)
+def _ken_burns(path: str, duration: float, size, variant: int, seed: int, whole: bool = False):
+    plate = _plate(path, size, whole=whole)
     pw, ph = plate.size
     w, h = size
     rnd = random.Random(seed)
@@ -166,10 +229,12 @@ def _shot_frames(shot: dict, size, chapter_number: int, chapter_title: str, seed
         return graphics.table_frames(shot["visual"], d, size)
     if shot["kind"] == "stat":
         return graphics.stat_frames(shot["visual"], d, size)
+    if shot["kind"] == "card":
+        return graphics.card_frames(shot["visual"], d, size)
     asset = shot["visual"]["asset"]
     if asset["type"] == "video":
         return _video_frames(asset["path"], d, size, start=shot.get("variant", 0) * d)
-    return _ken_burns(asset["path"], d, size, shot.get("variant", 0), seed)
+    return _ken_burns(asset["path"], d, size, shot.get("variant", 0), seed, whole=asset.get("whole", False))
 
 
 class _Encoder:
@@ -216,7 +281,8 @@ def render_chapter(job: dict) -> str:
             asset = shot["visual"]["asset"]
             ov_path = f"{out}.ov{s_i}.png"
             graphics.overlay_png(ov_path, size, status=status, source=source,
-                                 label=asset.get("label"), credit=asset.get("credit"),
+                                 label=asset.get("label") or str(shot["visual"].get("product") or "").upper() or None,
+                                 credit=asset.get("credit"),
                                  heading=ch["title"] if first_media and job["index"] > 0 else None)
             overlay = Image.open(ov_path).convert("RGBA")
             first_media = False
@@ -309,19 +375,17 @@ def render_longform(script: dict, workdir: str, out_path: str) -> dict:
     return {"path": out_path, "duration": start, "chapters": chapters_meta}
 
 
-def _caption_chunks(text: str, duration: float, words_per: int = 4) -> list[dict]:
-    """Caption timing proportional to characters: the TTS engines used here
-    return no word timings, and character count tracks speech closely enough
-    for 3-4 word captions."""
-    words = text.split()
-    chunks = [" ".join(words[i:i + words_per]) for i in range(0, len(words), words_per)]
-    speech = max(duration - 0.35, 0.5)  # voice.py pads 0.35 s of silence
-    total_chars = sum(len(c) + 1 for c in chunks) or 1
-    t, out = 0.0, []
-    for c in chunks:
-        d = speech * (len(c) + 1) / total_chars
-        out.append({"text": c, "start": t, "end": t + d})
-        t += d
+def _caption_chunks(ch: dict, words_per: int = 4) -> list[dict]:
+    """3-4 word captions timed by time_at(): exact to the sentence when the
+    voice engine reported sentence marks, character-proportional within it."""
+    text = ch["narration"]
+    spans = [(m.start(), m.group(0)) for m in re.finditer(r"\S+", text)]
+    out = []
+    for i in range(0, len(spans), words_per):
+        group = spans[i:i + words_per]
+        start = time_at(ch, group[0][0])
+        nxt = spans[i + words_per][0] if i + words_per < len(spans) else len(text)
+        out.append({"text": " ".join(w for _, w in group), "start": start, "end": time_at(ch, nxt)})
     return out
 
 
@@ -339,7 +403,7 @@ def render_short(script: dict, chapter_index: int, workdir: str, out_path: str) 
     shots = plan_chapter(ch, chapter_index, with_title=False)
     job = {"chapter": ch, "shots": shots, "size": PORTRAIT, "index": chapter_index,
            "start": 0.0, "seed": 1000 + chapter_index,
-           "captions": _caption_chunks(ch["narration"], ch["duration"]),
+           "captions": _caption_chunks(ch),
            "out": os.path.join(workdir, f"short_{chapter_index}_video.mp4")}
     render_chapter(job)
     _mux(job["out"], [ch["audio_path"]], out_path, workdir)
@@ -349,8 +413,15 @@ def render_short(script: dict, chapter_index: int, workdir: str, out_path: str) 
 def thumbnail(script: dict, out_path: str) -> str:
     w, h = 1280, 720
     img = graphics.background(w, h).convert("RGBA")
-    hero = next((v["asset"]["path"] for ch in script["chapters"] for v in ch["visuals"]
-                 if v.get("asset") and v["asset"]["type"] == "image"), None)
+    pics = [v for ch in script["chapters"] for v in ch["visuals"]
+            if v.get("asset") and v["asset"]["type"] == "image"]
+    main = script.get("product", "")
+    # The headline product, from a real image if there is one.
+    # Real pictures first (an AI render never fronts the video), then the
+    # headline product, then photos over diagrams.
+    pics.sort(key=lambda v: (bool(v.get("is_render")), not match.matches(main, str(v.get("product") or "")),
+                             bool(v["asset"].get("whole"))))
+    hero = pics[0]["asset"]["path"] if pics else None
     if hero:
         src = ImageOps.exif_transpose(Image.open(hero)).convert("RGB")
         fg = ImageOps.contain(src, (int(w * 0.58), int(h * 0.86)), Image.LANCZOS)

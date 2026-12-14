@@ -210,11 +210,17 @@ def stat_frames(spec: dict, duration: float, size=(1920, 1080)):
 
 # ------------------------------------------------------------------ title ---
 
-def title_frames(number: int, title: str, duration: float, size=(1920, 1080)):
+def card_frames(spec: dict, duration: float, size=(1920, 1080)):
+    """A product name card: used when no real picture of the model exists,
+    instead of showing some other device."""
+    return title_frames(0, spec.get("title", ""), duration, size, kicker=spec.get("label") or "")
+
+
+def title_frames(number: int, title: str, duration: float, size=(1920, 1080), kicker: str = None):
     w, h = size
     tfont = _fit(title, "Black", int(h * (0.06 if h > w else 0.1)), int(w * 0.84))
     kfont = font("Bold", int(h * (0.022 if h > w else 0.032)))
-    kicker = f"PART {number:02d}"
+    kicker = f"PART {number:02d}" if kicker is None else kicker
     base = background(w, h)
     x = int(w * 0.08)
     y = int(h * 0.5)

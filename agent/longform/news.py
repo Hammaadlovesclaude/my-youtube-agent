@@ -138,6 +138,57 @@ def is_official(url: str) -> bool:
     return any(host == d or host.endswith("." + d) for d in OFFICIAL_DOMAINS)
 
 
+_SKIP_IMG = ("gravatar", "avatar", "logo", "icon", "sprite", "favicon", "badge", "emoji",
+             "/static/", "1x1", "pixel", "placeholder", "google_", "google-", "/authors/")
+
+
+def article_images(page: str, body: str, url: str, limit: int = 10) -> list[dict]:
+    """Photos inside an article with the words that describe them (alt text,
+    caption or file name). These are the shots leak channels use: the device
+    itself, leaked renders and CAD, official teasers."""
+    site = (urlparse(url).hostname or "").removeprefix("www.")
+    found: list[dict] = []
+
+    def add(src: str, text: str):
+        src = urljoin(url, html.unescape(src.strip()))
+        low = urlparse(src).path.lower()
+        if not re.search(r"\.(jpe?g|png|webp)$", low) or any(b in low for b in _SKIP_IMG):
+            return
+        # WordPress serves resized copies like name-300x200.jpg; take the original.
+        src = re.sub(r"-\d{2,4}x\d{2,4}(?=\.(?:jpe?g|png|webp)$)", "", src, flags=re.I)
+        name = re.sub(r"[-_]+", " ", src.rsplit("/", 1)[-1].rsplit(".", 1)[0])
+        text = strip_html(html.unescape(text or ""))
+        if text.lower() == name.lower():
+            text = ""
+        for f in found:
+            if f["url"] == src:
+                if text and text not in f["alt"]:
+                    f["alt"] = f"{text} | {f['alt']}"
+                return
+        found.append({"url": src, "alt": f"{text} | {name}".strip(" |"), "page": url,
+                      "credit": f"Image: {site}"})
+
+    og = _meta(page, "og:image")
+    if og:
+        # Not og:title: a headline about the S27 often sits on a photo of the S26.
+        add(og, _meta(page, "og:image:alt"))
+    for fig in re.findall(r"(?is)<figure\b.*?</figure>", body):
+        img = re.search(r"(?is)<img\b[^>]*>", fig)
+        if not img:
+            continue
+        src = re.search(r'(?:data-src|src)=["\']([^"\']+)', img.group(0))
+        alt = re.search(r'alt=["\']([^"\']*)', img.group(0))
+        cap = re.search(r"(?is)<figcaption[^>]*>(.*?)</figcaption>", fig)
+        if src:
+            add(src.group(1), " ".join(x for x in ((alt.group(1) if alt else ""), cap.group(1) if cap else "") if x))
+    for tag in re.findall(r"(?is)<img\b[^>]*>", body):
+        src = re.search(r'(?:data-src|src)=["\']([^"\']+)', tag)
+        alt = re.search(r'alt=["\']([^"\']*)', tag)
+        if src:
+            add(src.group(1), alt.group(1) if alt else "")
+    return found[:limit]
+
+
 def fetch_article(url: str, max_chars: int = 9000) -> dict:
     """Readable text of one article plus any links it makes to manufacturer
     press pages (where real product images live)."""
@@ -152,6 +203,7 @@ def fetch_article(url: str, max_chars: int = 9000) -> dict:
         "title": _meta(page, "og:title") or "",
         "text": strip_html(body)[:max_chars],
         "official_links": sorted(l for l in links if is_official(l))[:8],
+        "images": article_images(page, body, url),
     }
 
 

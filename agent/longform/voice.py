@@ -96,12 +96,33 @@ def _speakable(text: str) -> str:
     return text.replace("&", " and ")
 
 
-def _kokoro_tts(text: str, out_path: str) -> None:
+SENTENCE_GAP = 0.06
+
+
+def sentences(text: str) -> list[tuple[int, str]]:
+    """(character offset, sentence) pairs covering the text."""
+    # A full stop only ends a sentence before a space: "$3.99" and "Qi2.2" stay whole.
+    return [(m.start(), m.group(0)) for m in re.finditer(r"(?s).+?(?:[.!?]+[\"')\]]*(?=\s|$)|$)\s*", text)
+            if m.group(0).strip()]
+
+
+def _kokoro_tts(text: str, out_path: str) -> list[list[float]]:
+    """Voices one sentence at a time so the start of every sentence is known
+    exactly; returns [[char offset, seconds], ...] for shot and caption timing."""
     import numpy as np
     model = _kokoro_model()
-    samples, rate = model.create(_speakable(text), voice=KOKORO_VOICE, speed=KOKORO_SPEED, lang="en-us")
-    pcm = (np.clip(samples, -1, 1) * 32767).astype("<i2").tobytes()
+    parts, marks, t, rate = [], [], 0.0, SAMPLE_RATE
+    for start, sentence in sentences(text):
+        samples, rate = model.create(_speakable(sentence), voice=KOKORO_VOICE, speed=KOKORO_SPEED,
+                                     lang="en-us")
+        marks.append([start, t])
+        gap = np.zeros(int(rate * SENTENCE_GAP), dtype=samples.dtype)
+        parts += [samples, gap]
+        t += (len(samples) + len(gap)) / rate
+    audio = np.concatenate(parts) if parts else np.zeros(rate // 2, dtype="float32")
+    pcm = (np.clip(audio, -1, 1) * 32767).astype("<i2").tobytes()
     _write_wav(pcm, out_path, rate)
+    return marks
 
 
 # -------------------------------------------------------------- edge-tts ---
@@ -179,15 +200,21 @@ def narrate(chapters: list[dict], workdir: str) -> dict:
     errors = []
     for name, fn, voice_name in _engines():
         try:
-            for ch, path in zip(chapters, paths):
-                fn(ch["narration"], path)
+            marks = [fn(ch["narration"], path) for ch, path in zip(chapters, paths)]
         except Exception as e:  # noqa: BLE001 - try the next engine for ALL chapters
             errors.append(f"{name}: {type(e).__name__}: {e}")
             print(f"[voice] {name} failed, re-voicing everything with the next engine: {e}")
             continue
-        for ch, path in zip(chapters, paths):
+        for ch, path, m in zip(chapters, paths, marks):
+            raw = duration(path)
             _normalize(path)
             ch["audio_path"] = path
             ch["duration"] = duration(path)
+            if m:
+                # Normalising trims edge silence and pads 0.35 s: rescale.
+                k = max(ch["duration"] - 0.35, 0.1) / max(raw, 0.1)
+                ch["marks"] = [[c, round(t * k, 3)] for c, t in m]
+            else:
+                ch.pop("marks", None)
         return {"engine": name, "voice": voice_name}
     raise VoiceError("Every voice engine failed:\n  " + "\n  ".join(errors))

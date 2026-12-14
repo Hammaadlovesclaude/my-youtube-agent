@@ -15,10 +15,11 @@ import os
 import re
 
 from .. import llm
-from . import news
+from . import match, news
 
 STATUSES = ("confirmed", "reported", "rumor")
 VISUAL_KINDS = ("product", "concept", "table", "stat", "stock")
+MEDIA_KINDS = ("product", "concept", "stock")
 WORDS_PER_MINUTE = 155
 
 
@@ -86,6 +87,9 @@ verdict ("should you wait / buy") with a question for the comments.
 Source articles:
 {articles}
 
+Real images from those articles (id: what the image shows):
+{images}
+
 Return JSON exactly in this shape:
 {{
  "title": "YouTube title, <= 90 chars, curiosity + product name, e.g. 'iPhone 18 Pro LEAKS - Apple's Biggest Camera Change Yet?'",
@@ -101,20 +105,35 @@ Return JSON exactly in this shape:
    "claims": [{{"text": "one factual claim made in this chapter", "status": "confirmed|reported|rumor",
                "source": "outlet or person", "url": "one of the article URLs"}}],
    "visuals": [
-     {{"kind": "product", "query": "Wikimedia Commons search for a real photo of an existing product"}},
-     {{"kind": "concept", "prompt": "photoreal render prompt of the rumored product/feature"}},
+     {{"kind": "product", "product": "exact model shown, e.g. 'Samsung Galaxy S26 Ultra'", "image": 0,
+       "say": "exact words from this chapter's narration during which it appears"}},
+     {{"kind": "concept", "product": "exact rumored model, e.g. 'Samsung Galaxy S27 Ultra'", "image": 3,
+       "prompt": "photoreal render prompt of the rumored product, from the leaked details", "say": "..."}},
      {{"kind": "table", "title": "table title", "columns": ["Spec", "Old model", "Rumored"],
        "rows": [["Chip", "M4", "M5"], ["Price", "$599", "$399"]]}},
      {{"kind": "stat", "value": "$399", "label": "rumored starting price"}},
-     {{"kind": "stock", "query": "generic b-roll, e.g. 'person typing on laptop'"}}
+     {{"kind": "stock", "query": "generic b-roll, e.g. 'person typing on laptop'", "say": "..."}}
    ]
   }}
  ]
 }}
 Each chapter needs 2-5 visuals in the order they should appear. Use at least
 two tables (spec comparisons, price tiers, timelines) and two stats across the
-video, filled ONLY with numbers from the articles. Use "concept" for anything
-unreleased, "product" for things that exist today."""
+video, filled ONLY with numbers from the articles.
+
+Visual rules (hard) - viewers must always SEE what they HEAR:
+- Every visual has "say": 3-10 words copied exactly from that chapter's
+  narration. It appears on screen when those words are spoken.
+- "product"/"concept" name ONE exact model ("Samsung Galaxy S26 Ultra", never
+  "Samsung phone" or "smartphone display"), and that model must be named in
+  this chapter's (or the previous chapter's) narration. Last year's model? Show last year's
+  model (kind "product"). Talking about the rumored one? Show the rumored one
+  (kind "concept": a leaked image/CAD or a labelled concept render).
+- "image": the id of a real image above that shows THAT exact model. Prefer
+  these real images over everything else. Leave "image" out if none fits;
+  never pick an image of a different model.
+- "stock" only while the narration is generic (people, offices, factories),
+  never when a product is named."""
 
 
 def _headline_table(items: list[dict]) -> str:
@@ -153,9 +172,47 @@ def _article_block(articles: list[dict]) -> str:
         for n, a in enumerate(articles))
 
 
-def validate(script: dict, allowed_urls: set[str], minutes: float = None) -> list[str]:
+def _image_block(images: list[dict]) -> str:
+    if not images:
+        return "(none found - leave \"image\" out)"
+    return "\n".join(f"{n}: {im['alt'][:160]}" + (f"  [looks like {im['seen']}]" if im.get("seen") else "")
+                     for n, im in enumerate(images))
+
+
+def _check_visual(v: dict, narration: str, images: list[dict], where: str,
+                  previous: str = "") -> list[str]:
+    """What's on screen must be what's being said (in this chapter, or the
+    one before it when this chapter carries on with the same subject)."""
+    problems = []
+    kind = v["kind"]
+    say = v.get("say")
+    if kind in MEDIA_KINDS or say:
+        if not isinstance(say, str) or match.phrase_index(say, narration) < 0:
+            problems.append(f"{where} {kind} visual: \"say\" {say!r} must be words copied exactly "
+                            "from this chapter's narration")
+    if kind in ("product", "concept"):
+        name = str(v.get("product") or v.get("query") or "")
+        if not match.has_model(name):
+            problems.append(f"{where} {kind} visual must name one exact model with its number, "
+                            f"not {name!r}")
+        elif not (match.mentioned(name, narration) or match.mentioned(name, previous)):
+            problems.append(f"{where} {kind} visual shows {name!r}, which this chapter's narration "
+                            "never names; show what is being talked about")
+        img = v.get("image")
+        if img is not None:
+            if not isinstance(img, int) or not 0 <= img < len(images):
+                problems.append(f"{where} image {img!r} is not one of the image ids")
+            elif match.has_model(name) and not match.matches(name, images[img]["alt"] + " " + images[img]["url"]):
+                problems.append(f"{where} image {img} shows {images[img]['alt'][:60]!r}, not {name!r}; "
+                                "pick a matching image or leave \"image\" out")
+    return problems
+
+
+def validate(script: dict, allowed_urls: set[str], minutes: float = None,
+             images: list[dict] = None) -> list[str]:
     """Problems with a written script; empty means publishable."""
     problems = []
+    images = images if images is not None else script.get("images") or []
     if not isinstance(script, dict):
         return ["script is not a JSON object"]
     title = script.get("title", "")
@@ -212,10 +269,13 @@ def validate(script: dict, allowed_urls: set[str], minutes: float = None) -> lis
                     problems.append(f"{where} stat has no value")
                 else:
                     stats += 1
-            elif kind in ("product", "stock") and not str(v.get("query", "")).strip():
-                problems.append(f"{where} {kind} visual has no query")
-            elif kind == "concept" and not str(v.get("prompt", "")).strip():
-                problems.append(f"{where} concept visual has no prompt")
+            elif kind == "stock" and not str(v.get("query", "")).strip():
+                problems.append(f"{where} stock visual has no query")
+            elif kind == "concept" and not str(v.get("prompt", "")).strip() and v.get("image") is None:
+                problems.append(f"{where} concept visual needs an image id or a prompt")
+            if kind in VISUAL_KINDS and isinstance(narration, str):
+                prev = chapters[n - 1].get("narration", "") if n and isinstance(chapters[n - 1], dict) else ""
+                problems += _check_visual(v, narration, images, where, prev if isinstance(prev, str) else "")
     low, high = word_range(minutes)
     if not low <= total_words <= high:
         problems.append(f"narration totals {total_words} words; needs {low}-{high}")
@@ -224,22 +284,93 @@ def validate(script: dict, allowed_urls: set[str], minutes: float = None) -> lis
     return problems
 
 
+def collect_images(articles: list[dict], limit: int = 30) -> list[dict]:
+    images = []
+    for a in articles:
+        for im in a.get("images", []):
+            if all(im["url"] != x["url"] for x in images):
+                images.append(im)
+    return images[:limit]
+
+
+VET_PROMPT = """These are {n} images taken from tech news articles, in order (image 0 first).
+For EACH image say what it is. Return JSON: a list of
+{{"id": 0, "kind": "photo|render|cad|screenshot|document|chart|logo|person|other",
+  "shows": "the product visible, in under 12 words (model name only if printed on it)"}}
+kind: photo = a real photo of a device; render = an official or leaked product
+render; cad = a technical drawing of a device; screenshot = an app/web/social
+screenshot; document = text, tables, filings; chart = a graph."""
+KEEP_KINDS = {"photo", "render", "cad"}
+
+
+def _thumb_bytes(url: str) -> bytes | None:
+    import io
+
+    import requests
+    from PIL import Image
+    try:
+        r = requests.get(url, headers={"User-Agent": news.USER_AGENT}, timeout=30)
+        r.raise_for_status()
+        img = Image.open(io.BytesIO(r.content)).convert("RGB")
+        img.thumbnail((512, 512))
+        out = io.BytesIO()
+        img.save(out, "JPEG", quality=80)
+        return out.getvalue()
+    except Exception as e:  # noqa: BLE001
+        print(f"[research] image {url[:80]} unreadable: {type(e).__name__}")
+        return None
+
+
+def vet_images(images: list[dict]) -> list[dict]:
+    """One vision call per video: keep only images that actually show a
+    device (photo, render, CAD), because alt text lies: an article's
+    "Galaxy Trio Charger" picture can be a table from an FCC filing.
+    On any failure the images pass through unchecked."""
+    if not images or not os.getenv("GEMINI_API_KEY"):
+        return images
+    pairs = [(im, b) for im in images[:16] if (b := _thumb_bytes(im["url"]))]
+    if not pairs:
+        return []
+    try:
+        verdicts = llm.generate(VET_PROMPT.format(n=len(pairs)), want_json=True, temperature=0.1,
+                                images=[b for _, b in pairs])
+    except llm.LLMError as e:
+        print(f"[research] image check skipped: {str(e)[:200]}")
+        return images
+    if isinstance(verdicts, dict):
+        verdicts = next((v for v in verdicts.values() if isinstance(v, list)), [])
+    by_id = {v.get("id"): v for v in verdicts if isinstance(v, dict)}
+    kept = []
+    for n, (im, _) in enumerate(pairs):
+        v = by_id.get(n)
+        if v is None:
+            kept.append(im)
+            continue
+        if str(v.get("kind", "")).lower() in KEEP_KINDS:
+            kept.append({**im, "seen": f"{v.get('kind')}: {str(v.get('shows', ''))[:80]}"})
+        else:
+            print(f"[research] dropped image ({v.get('kind')}): {im['alt'][:60]}")
+    return kept
+
+
 def write_script(story: dict, articles: list[dict]) -> dict:
     minutes = target_minutes()
     low, high = word_range(minutes)
     allowed = {a["url"] for a in articles}
+    images = vet_images(collect_images(articles))
     prompt = WRITE_PROMPT.format(
         product=story["product"], brand=story.get("brand", ""),
         angle=story.get("angle", ""), words=int(minutes * WORDS_PER_MINUTE),
         minutes=minutes, chapters_min=max(5, int(minutes * 0.6)),
-        chapters_max=max(7, int(minutes)), articles=_article_block(articles))
+        chapters_max=max(7, int(minutes)), articles=_article_block(articles),
+        images=_image_block(images))
     script, problems = None, []
     for attempt in range(3):
         ask = prompt if not problems else (
             prompt + "\n\nYour previous answer was rejected for these problems; fix ALL of them:\n- "
             + "\n- ".join(problems[:25]) + "\n\nPrevious answer:\n" + json.dumps(script)[:20000])
         script = llm.generate(ask, system=WRITE_SYSTEM, want_json=True, temperature=0.8)
-        problems = validate(script, allowed, minutes)
+        problems = validate(script, allowed, minutes, images)
         if not problems:
             break
         print(f"[research] attempt {attempt + 1} rejected: {problems[:5]}")
@@ -250,6 +381,7 @@ def write_script(story: dict, articles: list[dict]) -> dict:
     script["sources"] = [{"name": a.get("source", ""), "title": a.get("title", ""), "url": a["url"]}
                          for a in articles]
     script["official_links"] = sorted({l for a in articles for l in a.get("official_links", [])})
+    script["images"] = images
     return script
 
 

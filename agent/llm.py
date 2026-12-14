@@ -11,6 +11,7 @@ The model chain is tried in order. A model that is unknown, over quota or
 overloaded is skipped and the next one is asked; only when every provider has
 failed does generate() raise. Free-tier quotas reset at midnight Pacific.
 """
+import base64
 import json
 import os
 import re
@@ -28,6 +29,9 @@ OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 DEFAULT_GEMINI_MODELS = ("gemini-4-hydrogen", "gemini-3.8-flash", "gemini-2.5-flash-lite")
 # openrouter/free routes to whichever free model is up right now.
 DEFAULT_OPENROUTER_MODELS = ("openrouter/free",)
+# Models that can look at pictures (Hydrogen is text and code only).
+# Override with GEMINI_VISION_MODELS="a,b".
+DEFAULT_GEMINI_VISION_MODELS = ("gemini-3.8-flash", "gemini-2.5-flash-lite")
 
 # HTTP statuses that mean "try the next model", not "the request is wrong".
 _SKIP_STATUSES = {404, 408, 429, 500, 502, 503, 504}
@@ -47,9 +51,12 @@ def available() -> bool:
 
 
 def _gemini(model: str, prompt: str, system: str, want_json: bool,
-            temperature: float, timeout: int) -> str:
+            temperature: float, timeout: int, images: list[bytes] = None) -> str:
+    parts = [{"text": prompt}] + [
+        {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(b).decode()}}
+        for b in images or []]
     body = {
-        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+        "contents": [{"role": "user", "parts": parts}],
         "generationConfig": {"temperature": temperature},
     }
     if system:
@@ -110,12 +117,15 @@ def parse_json(text: str):
 
 
 def generate(prompt: str, system: str = "", want_json: bool = False,
-             temperature: float = 0.7, timeout: int = 240):
-    """Returns the first successful answer (parsed when want_json)."""
+             temperature: float = 0.7, timeout: int = 240, images: list[bytes] = None):
+    """Returns the first successful answer (parsed when want_json). `images`
+    (JPEG bytes) go only to Gemini models that can see."""
     chain = []
     if os.getenv("GEMINI_API_KEY"):
-        chain += [("gemini", m, _gemini) for m in _models("GEMINI_MODELS", DEFAULT_GEMINI_MODELS)]
-    if os.getenv("OPENROUTER_API_KEY"):
+        models = (_models("GEMINI_VISION_MODELS", DEFAULT_GEMINI_VISION_MODELS) if images
+                  else _models("GEMINI_MODELS", DEFAULT_GEMINI_MODELS))
+        chain += [("gemini", m, _gemini) for m in models]
+    if os.getenv("OPENROUTER_API_KEY") and not images:
         chain += [("openrouter", m, _openrouter)
                   for m in _models("OPENROUTER_MODELS", DEFAULT_OPENROUTER_MODELS)]
     if not chain:
@@ -131,7 +141,8 @@ def generate(prompt: str, system: str = "", want_json: bool = False,
                 errors.append(str(e))
                 break
             try:
-                text = call(model, prompt, system, want_json, temperature, timeout)
+                text = (call(model, prompt, system, want_json, temperature, timeout, images=images)
+                        if images else call(model, prompt, system, want_json, temperature, timeout))
                 if not text.strip():
                     raise _HTTPFailure(503, "empty answer")
                 result = parse_json(text) if want_json else text

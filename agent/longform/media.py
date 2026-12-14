@@ -4,8 +4,8 @@ Turns a script's visual plan into files on disk.
   product  real photos: manufacturer press pages linked from the source
            articles, then Wikimedia Commons (freely licensed, credited)
   concept  AI renders of rumored products, labelled CONCEPT on screen:
-           Cloudflare Workers AI FLUX (free daily allowance, needs an account)
-           or Pollinations (free, no key, 1 image per ~45 s)
+           Cloudflare Workers AI FLUX (free daily allowance, needs an account);
+           Pollinations only with LONGFORM_POLLINATIONS=1 (low quality)
   stock    landscape b-roll from Pexels (free, already used by the Shorts)
   table / stat  drawn by graphics.py, nothing to fetch
 
@@ -25,7 +25,7 @@ import requests
 from PIL import Image
 
 from .. import config
-from . import news, usage
+from . import match, news, usage
 
 # Wikimedia and Flickr ask automated clients for an honest, descriptive user
 # agent with a way to reach the operator, and refuse (429 "robot policy")
@@ -223,15 +223,14 @@ class PressPool:
         for link in self._links[:6]:
             host = link.split("/")[2] if "//" in link else link
             for url in news.press_images(link):
-                self._images.append({"url": url, "credit": f"Press image: {host}", "page": link})
+                self._images.append({"url": url, "credit": f"Press image: {host}", "page": link,
+                                     "alt": f"{link} {url}"})
 
-    def take(self) -> dict | None:
+    def matching(self, name: str) -> list[dict]:
+        """Press images whose page or file name names exactly this model."""
         if self._images is None:
             self._load()
-        if self._next >= len(self._images):
-            return None
-        self._next += 1
-        return self._images[self._next - 1]
+        return [im for im in self._images if match.matches(name, im["alt"])]
 
 
 # ---------------------------------------------------------------- concept ---
@@ -286,7 +285,12 @@ def _pollinations(prompt: str, path: str) -> str | None:
 def concept_render(prompt: str, path: str) -> dict | None:
     full = (f"{prompt}. Photorealistic product photography, studio lighting, "
             "dark gradient background, sharp focus, 8k, no text, no watermark")
-    for name, fn in (("Cloudflare FLUX", _cloudflare), ("Pollinations", _pollinations)):
+    engines = [("Cloudflare FLUX", _cloudflare)]
+    if os.getenv("LONGFORM_POLLINATIONS") == "1":
+        # Off by default: its free model gives soft, smeary phones that look
+        # worse on screen than an honest name card.
+        engines.append(("Pollinations", _pollinations))
+    for name, fn in engines:
         got = fn(full, path)
         if got:
             return {"type": "image", "path": got, "credit": f"AI concept render ({name})",
@@ -334,70 +338,123 @@ def stock_clip(query: str, path: str) -> dict | None:
 
 # ---------------------------------------------------------------- resolve ---
 
-def _product(query: str, base: str, press: PressPool, used: set[str]) -> dict | None:
-    hits = openverse_search(query) or commons_search(query)
-    for n, hit in enumerate(hits):
-        if hit["url"] in used:
-            continue
-        path = _download(hit["url"], f"{base}_c{n}.jpg")
-        if path:
-            used.add(hit["url"])
-            return {"type": "image", "path": path, "credit": hit["credit"], "source_page": hit["page"]}
-    while True:
-        hit = press.take()
-        if not hit:
-            return None
-        if hit["url"] in used:
-            continue
-        path = _download(hit["url"], f"{base}_p.jpg")
-        if path:
-            used.add(hit["url"])
-            return {"type": "image", "path": path, "credit": hit["credit"], "source_page": hit["page"]}
-
-
 MAX_CONCEPTS = int(os.getenv("LONGFORM_MAX_CONCEPTS", "5"))
 
 
-def resolve(script: dict, workdir: str) -> list[dict]:
-    """Sets v['asset'] on every image/video visual. Returns the credits list.
+class _Picker:
+    """Finds a picture of exactly the named model, or nothing.
 
-    At most MAX_CONCEPTS images are generated per video; later concept
-    visuals reuse those renders (with a different camera move), so one video
-    never spends more than a handful of the day's free image allowance."""
-    press = PressPool(script.get("official_links", []))
-    concepts: list[dict] = []
-    used: set[str] = set()
+    Order: the article image the script chose, other article images of that
+    model, manufacturer press images of it, freely licensed photos whose
+    title names it. A model already shown can be shown again (another camera
+    move) rather than swapping in a different device."""
+
+    def __init__(self, script: dict, workdir: str):
+        self.images = script.get("images") or []
+        self.press = PressPool(script.get("official_links", []))
+        self.workdir = workdir
+        self.used: set[str] = set()
+        self.shown: dict[str, list[dict]] = {}
+        self.renders = 0
+        self.n = 0
+
+    def _key(self, name: str) -> str:
+        return " ".join(sorted(match.model_tokens(name)))
+
+    def _fetch(self, hit: dict) -> dict | None:
+        if hit["url"] in self.used:
+            return None
+        self.n += 1
+        path = _download(hit["url"], os.path.join(self.workdir, f"img_{self.n}.jpg"))
+        if not path:
+            return None
+        self.used.add(hit["url"])
+        # Diagrams and CAD carry labels and numbers at the edges: never crop them.
+        diagram = str(hit.get("seen", "")).startswith(("cad", "chart")) or re.search(
+            r"\b(cad|diagram|illustration|dimensions?|schematic|drawing)\b", hit.get("alt", ""), re.I)
+        return {"type": "image", "path": path, "credit": hit["credit"],
+                "source_page": hit.get("page", ""), "whole": bool(diagram)}
+
+    def _remember(self, name: str, asset: dict) -> dict:
+        self.shown.setdefault(self._key(name), []).append(asset)
+        return asset
+
+    def real(self, name: str, image_id=None) -> dict | None:
+        if not match.has_model(name):
+            return None
+        cands = []
+        if isinstance(image_id, int) and 0 <= image_id < len(self.images):
+            im = self.images[image_id]
+            if match.matches(name, im["alt"] + " " + im["url"]):
+                cands.append(im)
+        cands += [im for im in self.images if match.matches(name, im["alt"] + " " + im["url"])]
+        cands += self.press.matching(name)
+        for hit in cands:
+            asset = self._fetch(hit)
+            if asset:
+                return self._remember(name, asset)
+        if self.shown.get(self._key(name)):
+            return None  # already have a picture of it: reuse that, don't spend searches
+        for hit in openverse_search(name) + commons_search(name):
+            if match.matches(name, hit.get("title", "") + " " + hit["url"]):
+                asset = self._fetch(hit)
+                if asset:
+                    return self._remember(name, asset)
+        return None
+
+    def again(self, name: str, salt: int) -> dict | None:
+        seen = self.shown.get(self._key(name)) if match.has_model(name) else None
+        return seen[salt % len(seen)] if seen else None
+
+    def render(self, name: str, prompt: str) -> dict | None:
+        if self.renders >= MAX_CONCEPTS:
+            return None
+        self.renders += 1
+        self.n += 1
+        asset = concept_render(prompt or f"{name} concept, studio product render",
+                               os.path.join(self.workdir, f"ai_{self.n}.jpg"))
+        return self._remember(name, asset) if asset else None
+
+
+def resolve(script: dict, workdir: str) -> list[dict]:
+    """Sets v['asset'] on every product/concept/stock visual and returns the
+    credits list. Nothing is ever shown in place of a different product: a
+    model with no picture is shown again from earlier in the video, or gets a
+    name card (kind "card"). Generic stock with no clip is dropped."""
+    pick = _Picker(script, workdir)
     credits = []
-    hero_q = script.get("hero_query") or script.get("product", "")
     for c, ch in enumerate(script["chapters"]):
         for i, v in enumerate(ch["visuals"]):
             kind = v.get("kind")
-            if kind in ("table", "stat"):
+            if kind not in ("product", "concept", "stock"):
                 continue
-            base = os.path.join(workdir, f"v{c}_{i}")
+            name = str(v.get("product") or (v.get("query") if kind != "stock" else "") or "")
             asset = None
             if kind == "product":
-                asset = _product(v.get("query", hero_q), base, press, used) \
-                    or _product(hero_q, base, press, used)
-            if kind == "concept" or (kind == "product" and asset is None):
-                if len(concepts) < MAX_CONCEPTS:
-                    asset = concept_render(v.get("prompt") or script.get("concept_prompt")
-                                           or f"{script.get('product', '')} concept", base + "_ai.jpg")
-                    if asset:
-                        concepts.append(asset)
-                if asset is None and concepts:
-                    asset = concepts[(c + i) % len(concepts)]
-            if kind == "stock" or asset is None:
-                asset = stock_clip(v.get("query") or "technology closeup", base + ".mp4")
+                asset = pick.real(name, v.get("image")) or pick.again(name, c + i)
+            elif kind == "concept":
+                # A leak photo already shown beats an AI guess at the design.
+                asset = (pick.real(name, v.get("image")) or pick.again(name, c + i)
+                         or pick.render(name, v.get("prompt")))
+                if asset and asset["credit"].startswith(("AI concept", "Concept render")):
+                    v["is_render"] = True
+            else:
+                asset = stock_clip(v.get("query") or "technology closeup",
+                                   os.path.join(workdir, f"stock_{c}_{i}.mp4"))
             if asset is None:
-                asset = _product(hero_q, base, press, used)
-            if asset is None:
-                print(f"[media] chapter {c} visual {i} ({kind}) has no asset; dropped")
-                v["asset"] = None
+                if kind == "stock":
+                    print(f"[media] chapter {c} stock visual dropped (no clip)")
+                    v["asset"] = None
+                    continue
+                print(f"[media] no picture of {name!r}; showing a name card instead")
+                v["kind"] = "card"
+                v["title"] = name or script.get("product", "")
+                v["label"] = "RUMORED" if kind == "concept" else (script.get("brand") or "").upper()
                 continue
             v["asset"] = asset
             if asset["credit"] not in credits:
                 credits.append(asset["credit"])
     for ch in script["chapters"]:
-        ch["visuals"] = [v for v in ch["visuals"] if v.get("kind") in ("table", "stat") or v.get("asset")]
+        ch["visuals"] = [v for v in ch["visuals"] if v.get("kind") not in ("product", "concept", "stock")
+                         or v.get("asset")]
     return credits

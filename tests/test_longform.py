@@ -79,7 +79,8 @@ def test_chapter_badge_uses_least_certain_claim(script):
 
 
 def test_caption_chunks_tile_the_speech():
-    chunks = render._caption_chunks("one two three four five six seven eight nine", 5.0)
+    ch = {"narration": "one two three four five six seven eight nine", "duration": 5.0}
+    chunks = render._caption_chunks(ch)
     assert chunks[0]["start"] == 0
     for a, b in zip(chunks, chunks[1:]):
         assert a["end"] == pytest.approx(b["start"])
@@ -146,3 +147,119 @@ def test_download_stops_asking_a_host_after_refusal(monkeypatch, tmp_path):
     assert media._download(b, str(tmp_path / "b.jpg")) is None
     assert len(calls) == 1                      # host left alone after the 429
     assert calls[0][1].startswith("TechVideoAgent/")  # honest agent, not a browser
+
+
+# ------------------------------------------------- showing the right thing ---
+
+from agent.longform import match, media  # noqa: E402
+
+
+@pytest.mark.parametrize("name,text,ok", [
+    ("Samsung Galaxy S26 Ultra", "Samsung Galaxy S26 Ultra&#x27;s design and camera module", True),
+    ("Samsung Galaxy S26 Ultra", "SAMSUNG_Galaxy_S24_Ultra.jpg", False),
+    ("Samsung Galaxy S27 Ultra", "Leaked Galaxy S27 Pro CAD illustration", False),
+    ("iPhone 17 Pro Max", "iPhone 17 Pro in Cosmic Orange", False),
+    ("Fujifilm X-T6", "fujifilm-xt6-leak.jpg", True),
+    ("Samsung Galaxy smartphone", "Samsung Galaxy S26 Ultra", False),   # no model: never matches
+])
+def test_exact_model_matching(name, text, ok):
+    assert match.matches(name, text) is ok
+
+
+def test_phrase_index_ignores_punctuation():
+    text = "Now the camera bump. There\u2019s a smaller one, and it\'s 4.26 mm."
+    assert match.phrase_index("theres a smaller one", text) == -1
+    assert match.phrase_index("There's a smaller one", text) == text.index("There")
+    assert match.phrase_index("it's 4.26 mm", text) > 0
+
+
+def test_visual_of_unmentioned_model_rejected(script, monkeypatch):
+    monkeypatch.setenv("LONGFORM_MINUTES", "3")
+    v = script["chapters"][2]["visuals"][0]
+    v["product"] = "Samsung Galaxy S24 Ultra"
+    v.pop("image", None)
+    assert any("never names" in p for p in research.validate(script, _urls(script)))
+
+
+def test_generic_product_and_wrong_image_rejected(script, monkeypatch):
+    monkeypatch.setenv("LONGFORM_MINUTES", "3")
+    ch = script["chapters"][0]["visuals"]
+    ch[0]["product"] = "Samsung smartphone display"
+    s27 = next(v for v in ch if v.get("product") == "Samsung Galaxy S27 Ultra")
+    s27["image"] = next(n for n, im in enumerate(script["images"]) if "S26" in im["alt"])
+    problems = research.validate(script, _urls(script))
+    assert any("exact model" in p for p in problems)
+    assert any("not 'Samsung Galaxy S27 Ultra'" in p for p in problems)
+
+
+def test_say_must_quote_the_narration(script, monkeypatch):
+    monkeypatch.setenv("LONGFORM_MINUTES", "3")
+    script["chapters"][1]["visuals"][0]["say"] = "words nobody says"
+    assert any('"say"' in p for p in research.validate(script, _urls(script)))
+
+
+def test_visuals_appear_when_their_words_are_spoken(script):
+    ch = copy.deepcopy(script["chapters"][0])
+    for v in ch["visuals"]:
+        if v["kind"] not in ("table", "stat"):
+            v["asset"] = {"type": "image", "path": "x.jpg", "credit": "c"}
+    ch["duration"] = 30.0
+    shots = render.plan_chapter(ch, 0)
+    t, first_seen = 0.0, {}
+    for s in shots:
+        first_seen.setdefault(id(s.get("visual")), t)
+        t += s["duration"]
+    stat = next(v for v in ch["visuals"] if v["kind"] == "stat")
+    spoken = render.time_at(ch, match.phrase_index(stat["say"], ch["narration"]))
+    assert abs(first_seen[id(stat)] - spoken) < 0.6
+
+
+def test_sentence_marks_drive_timing():
+    ch = {"narration": "Short one. A much much longer second sentence here.", "duration": 10.35,
+          "marks": [[0, 0.0], [11, 8.0]]}
+    assert render.time_at(ch, 11) == pytest.approx(8.0)
+    assert render.time_at(ch, 5) == pytest.approx(8.0 * 5 / 11)
+
+
+def test_no_picture_means_name_card_not_another_device(script, tmp_path, monkeypatch):
+    monkeypatch.setattr(media, "_download", lambda *a, **k: None)
+    monkeypatch.setattr(media, "openverse_search", lambda q: [])
+    monkeypatch.setattr(media, "commons_search", lambda q: [])
+    monkeypatch.setattr(media, "concept_render", lambda *a, **k: None)
+    monkeypatch.setattr(media, "stock_clip", lambda *a, **k: None)
+    monkeypatch.setattr(media.PressPool, "matching", lambda self, name: [])
+    media.resolve(script, str(tmp_path))
+    first = script["chapters"][0]["visuals"][0]
+    assert first["kind"] == "card" and first["title"] == "Samsung Galaxy S26 Ultra"
+    assert not any(v.get("asset") for ch in script["chapters"] for v in ch["visuals"])
+
+
+def test_article_images_keep_their_descriptions():
+    from agent.longform import news
+    page = (
+        '<meta property="og:title" content="Galaxy S27 Ultra leak">'
+        '<meta property="og:image" content="https://x.com/up/Samsung-Galaxy-S26-Ultra-back-1200x675.jpg">'
+        '<article><img src="https://secure.gravatar.com/avatar/1"><figure>'
+        '<img src="/up/s27-cad.jpg" alt="Leaked Galaxy S27 Ultra CAD"><figcaption>Credit: OnLeaks</figcaption>'
+        '</figure></article>')
+    imgs = news.article_images(page, page, "https://x.com/a")
+    assert [i["url"] for i in imgs] == ["https://x.com/up/Samsung-Galaxy-S26-Ultra-back.jpg",
+                                        "https://x.com/up/s27-cad.jpg"]
+    assert "S27" not in imgs[0]["alt"]                      # headline is not the photo's caption
+    assert match.matches("Galaxy S27 Ultra", imgs[1]["alt"])
+
+
+def test_vet_images_drops_documents(monkeypatch):
+    from agent import llm
+    imgs = [{"url": "https://x/a.jpg", "alt": "Galaxy Trio Charger"}, {"url": "https://x/b.jpg", "alt": "S27 Pro CAD"}]
+    monkeypatch.setenv("GEMINI_API_KEY", "dummy")
+    monkeypatch.setattr(research, "_thumb_bytes", lambda url: b"jpg")
+    monkeypatch.setattr(llm, "generate", lambda *a, **k: [
+        {"id": 0, "kind": "document", "shows": "FCC table"}, {"id": 1, "kind": "cad", "shows": "phone drawing"}])
+    kept = research.vet_images(imgs)
+    assert [i["url"] for i in kept] == ["https://x/b.jpg"] and kept[0]["seen"].startswith("cad")
+
+
+def test_decimal_model_numbers_stay_whole():
+    assert match.matches("Samsung Qi2 Magnet Charger", "New Samsung QI2 Charger")
+    assert not match.matches("Charger Qi2.2", "Qi2 charger, 2 pack")
