@@ -7,7 +7,8 @@ needs. When a cap is reached the caller falls back to the next provider
 instead of making the call.
 
 Free allowances checked 2026-12-14:
-  Gemini API free tier      per-model RPD shown in AI Studio; this pipeline makes ~10-15 calls/day
+  Gemini API free tier      per-model RPD shown in AI Studio, two keys; a video with motion graphics
+                            makes ~15-20 calls and retries count too, so 2 videos/day needs headroom
                             (long-form + 2 standalone Shorts), far under it
   OpenRouter :free models   50 requests/day without credits
   Cloudflare Workers AI     10,000 neurons/day (FLUX schnell ~58-154 per image)
@@ -23,7 +24,7 @@ from datetime import datetime, timezone
 PATH = os.path.join(os.path.dirname(__file__), "..", "..", "data", "longform_usage.json")
 
 CAPS = {
-    "gemini_text": int(os.getenv("CAP_GEMINI_TEXT", "100")),
+    "gemini_text": int(os.getenv("CAP_GEMINI_TEXT", "400")),
     "openrouter": int(os.getenv("CAP_OPENROUTER", "10")),
     "cloudflare_image": int(os.getenv("CAP_CLOUDFLARE_IMAGE", "30")),
     "pollinations": int(os.getenv("CAP_POLLINATIONS", "15")),
