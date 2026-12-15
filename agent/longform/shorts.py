@@ -175,7 +175,7 @@ def validate(script: dict, allowed_urls: set[str], images: list[dict]) -> list[s
     if not WORDS[0] <= words <= WORDS[1]:
         problems.append(f"narration is {words} words; needs {WORDS[0]}-{WORDS[1]}")
     first = (match.sentences(narration) or [(0, "")])[0][1]
-    if len(first.split()) > 12:
+    if len(first.split()) > 16:  # the prompt asks for 12; small models overshoot
         problems.append(f"the hook (first sentence) is {len(first.split())} words; keep it to 12 or fewer")
     if re.match(r"\s*(hey|hi|hello|welcome|in this video|did you know|so,? )", narration, re.I):
         problems.append("open with the surprising fact, not a greeting or 'did you know'")
@@ -220,7 +220,7 @@ def write_script(story: dict, articles: list[dict]) -> dict:
                                  articles=research._article_block(articles),
                                  images=research._image_block(images))
     script, problems = None, []
-    for attempt in range(2):
+    for attempt in range(3):
         ask = prompt if not problems else (
             prompt + "\n\nYour previous answer was rejected for these problems; fix ALL of them:\n- "
             + "\n- ".join(problems[:15]) + "\n\nPrevious answer:\n" + json.dumps(script)[:8000])

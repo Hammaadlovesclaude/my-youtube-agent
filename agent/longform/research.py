@@ -279,7 +279,16 @@ def repair(script: dict, images: list[dict]) -> dict:
                 else:
                     v.update({k: x for k, x in clean.items() if x is not None})
             if isinstance(v, dict) and v.get("kind") in ("product", "concept") + PHOTO_GRAPHICS:
+                say = v.get("say")
                 name = str(v.get("product") or v.get("query") or "")
+                if name.strip() and not match.has_model(name):
+                    if v["kind"] in PHOTO_GRAPHICS:
+                        continue          # callouts need a photo of an exact model
+                    # "ChatGPT Mac App" has no model number: search footage for it instead.
+                    v.clear()
+                    v.update({"kind": "stock", "query": name, **({"say": say} if say else {})})
+                    kept.append(v)
+                    continue
                 img = v.get("image")
                 if img is not None and (not isinstance(img, int) or not 0 <= img < len(images) or (
                         match.has_model(name) and not match.matches(

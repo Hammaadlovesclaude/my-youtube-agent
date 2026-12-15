@@ -355,3 +355,11 @@ def test_repair_drops_wrong_photo_and_unnamed_product():
     visuals = research.repair(script, images)["chapters"][0]["visuals"]
     assert [v.get("product") for v in visuals] == ["Apple Watch Ultra 4", None]
     assert "image" not in visuals[0]
+
+
+def test_repair_turns_modelless_product_into_stock():
+    from agent.longform import research
+    script = {"chapters": [{"narration": "The ChatGPT Mac App now reads your screen.", "visuals": [
+        {"kind": "product", "product": "ChatGPT Mac App", "say": "reads your screen"}]}]}
+    v = research.repair(script, [])["chapters"][0]["visuals"][0]
+    assert v == {"kind": "stock", "query": "ChatGPT Mac App", "say": "reads your screen"}
