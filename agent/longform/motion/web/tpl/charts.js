@@ -32,7 +32,7 @@
         vs.style.cssText += `;position:absolute;top:${by + bh / 2 - parseFloat(vs.style.fontSize) * .5}px;${V === 2 ? (k === 0 ? `right:${R.w - (barX - R.x + barW / 2 - full * ratio) + 12 * u}px` : `left:${barX - R.x + barW / 2 + full * ratio + 12 * u}px`) : `left:${barX - R.x + full * ratio + 12 * u}px`}`;
         vs.style.color = lead ? 'var(--a)' : 'var(--mute)'; C.num(vs, str, C.base + .3 + i * C.pers.gap, 1);
       });
-      if (delW && it.win >= 0) { const dl = C.txt(row, 'n acc', (it.win === 0 || it.win === 1 ? (LOWER.test(it.label) || (d.items[i] && d.items[i].better === 'lower') ? '-' : '+') : '') + pct(it.a, it.b) + '%', { size: 44, maxW: delW }); dl.style.cssText += `;position:absolute;right:0;top:${rh / 2 - 24 * u}px`; C.enter(dl, i + 2, { dir: 'r', dist: 30, at: C.base + 1 }); }
+      if (delW && it.win >= 0) { const dl = C.txt(row, 'n acc', ((it.win === 0 || it.win === 1 ? (LOWER.test(it.label) || (d.items[i] && d.items[i].better === 'lower') ? '-' : '+') : '') + (pct(it.a, it.b) > 999 ? '>999' : pct(it.a, it.b)) + '%').replace(/^[+-]>/, '>'), { size: 44, maxW: delW }); dl.style.cssText += `;position:absolute;right:0;top:${rh / 2 - 24 * u}px`; C.enter(dl, i + 2, { dir: 'r', dist: 30, at: C.base + 1 }); }
     });
     // legend chips at the top right
     const lg = C.abs('row', C.stage, R.x, R.y - 6 * u, R.w, 30 * u); lg.style.cssText += `;gap:${24 * u}px;justify-content:flex-end;align-items:center;font-size:${16 * u}px`; lg.dataset.layer = 1;
@@ -44,7 +44,7 @@
   function versusCols(C, d, V) {
     const { names, items } = vsData(d), u = C.u, R = C.head(d.title, d.kicker || 'Head to head'), n = items.length; if (!n) return;
     const gap = 26 * u, cs = C.cols(n, R.w, gap), axisH = 56 * u, plotH = R.h - axisH - 44 * u, y0 = R.y + 44 * u;
-    names.slice(0, 2).forEach((nm, k) => { const c = C.txt(C.stage, 'm', nm, { size: 16, maxW: 300 * u }); c.style.cssText += `;position:absolute;left:${R.x + k * 220 * u + 24 * u}px;top:${R.y}px;color:var(--ink)`; const sw = C.abs('', C.stage, R.x + k * 220 * u, R.y + 2 * u, 14 * u, 14 * u); sw.style.background = k ? DIM : 'var(--a)'; C.enter(c, 0); C.enter(sw, 0); });
+    names.slice(0, 2).forEach((nm, k) => { const c = C.txt(C.stage, 'm', nm, { size: 16, maxW: 190 * u }); c.style.cssText += `;position:absolute;left:${R.x + k * 220 * u + 24 * u}px;top:${R.y}px;color:var(--ink)`; const sw = C.abs('', C.stage, R.x + k * 220 * u, R.y + 2 * u, 14 * u, 14 * u); sw.style.background = k ? DIM : 'var(--a)'; C.enter(c, 0); C.enter(sw, 0); });
     items.forEach((it, i) => {
       const cell = C.abs('', C.stage, R.x + cs[i].x, y0, cs[i].w, plotH + axisH), bw = Math.min(cs[i].w * .36, 120 * u);
       const base = C.abs('rule', cell, 0, plotH, cs[i].w, 2);
