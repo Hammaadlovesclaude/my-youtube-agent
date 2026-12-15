@@ -145,11 +145,10 @@
       const rh = Math.min(R.h / n, 130 * u), y0 = R.y + (R.h - rh * n) / 2, tw = R.w - 170 * u - (P ? 0 : 0);
       items.forEach((it, i) => {
         const y = y0 + i * rh, top = i === 0, bh = Math.max(14 * u, rh * .2), by = y + rh * .62, gap = it.v - lead;
-        const nm = txt(C, 'b', it.l, 30, R.x, y + 6 * u, R.w * .56, { min: 12 }); if (top) nm.style.color = 'var(--a)'; C.enter(nm, i, { dir: 'l', dist: 30 });
-        const vs = txt(C, 'n', it.s + (unit ? ' ' + unit : ''), 34, R.x + R.w, y + 2 * u, R.w * .4, { anchor: 'r', min: 12 }); C.num(vs, vs.textContent, C.base + .2 + i * .08, .8);
+        const vs = txt(C, 'n', it.s + (unit ? ' ' + unit : ''), 34, R.x + R.w, y + 2 * u, R.w * .3, { anchor: 'r', min: 12 }); C.num(vs, vs.textContent, C.base + .2 + i * .08, .8);
+        const nm = txt(C, 'b', it.l, 30, R.x, y + 2 * u + vs.__m.h / 2, R.w * .4, { mid: true, min: 12 }); if (top) nm.style.color = 'var(--a)'; C.enter(nm, i, { dir: 'l', dist: 30 });
         box(C, 'bgL', R.x, by, R.w, bh, 'opacity:.6'); const f = box(C, top ? 'bgA' : '', R.x + R.w * Math.min(z0, X0(it.v)), by, Math.max(2, R.w * Math.abs(X0(it.v) - z0)), bh, top ? '' : 'background:var(--ink);opacity:.85'); grow(C, f, C.base + i * .08, .9, it.v < 0 ? '100% 50%' : '0 50%');
-        if (!top) { const g = txt(C, 'm', (gap > 0 ? '+' : '-') + fmtN(Math.abs(gap)) + (unit ? ' ' + unit : ''), 22, R.x + R.w, by - 30 * u - 0, 220 * u, { anchor: 'r', min: 10 }); g.style.color = 'var(--neg)'; C.enter(g, i, { at: C.base + .5, mode: 'rise', dist: 10 }); }
-        else { const g = txt(C, 'm', 'Leader', 22, R.x + R.w, by - 30 * u, 220 * u, { anchor: 'r' }); g.style.color = 'var(--a)'; C.enter(g, i, { at: C.base + .5, mode: 'rise', dist: 10 }); }
+        const g = txt(C, 'm', top ? 'Leader' : (gap > 0 ? '+' : '-') + fmtN(Math.abs(gap)) + (unit ? ' ' + unit : ''), 22, R.x + R.w - vs.__m.w - 28 * u, y + 2 * u + vs.__m.h / 2, R.w * .25, { anchor: 'r', mid: true, min: 10 }); g.style.color = top ? 'var(--a)' : 'var(--neg)'; C.enter(g, i, { at: C.base + .5, mode: 'rise', dist: 10 });
       });
     }
   }
@@ -170,19 +169,19 @@
         const y = y0 + hh + 10 * u + i * rh;
         [[it.a, it.sa, 0], [it.b, it.sb, 1]].forEach(([, s, k]) => {
           const win = it.win === k, cell = box(C, '', R.x + k * hw + (k ? 4 * u : 0), y + 4 * u, hw - 4 * u, rh - 8 * u, win ? 'background:var(--a)' : 'border:var(--bw) solid var(--line);background:var(--panel)'); cell.dataset.layer = 1; C.enter(cell, i, { dir: k ? 'r' : 'l', dist: 80 });
-          const v = txt(C, 'n', s + (it.unit ? ' ' + it.unit : ''), 100, R.x + k * hw + hw / 2, y + rh / 2 + 16 * u, hw - 50 * u, { anchor: 'c', mid: true, min: 18 }); v.style.color = win ? 'var(--ona)' : 'var(--ink)'; C.num(v, v.textContent, C.base + .2 + i * .1, .9);
+          const v = txt(C, 'n', s + (it.unit ? ' ' + it.unit : ''), Math.min(100, rh / u * .5), R.x + k * hw + hw / 2, y + rh * .6, hw - 50 * u, { anchor: 'c', mid: true, min: 18 }); v.style.color = win ? 'var(--ona)' : 'var(--ink)'; C.num(v, v.textContent, C.base + .2 + i * .1, .9);
         });
         const l = txt(C, 'm', it.l, 18, R.x + hw, y + 16 * u, hw * .9, { anchor: 'c', min: 11 }); l.style.cssText += ';background:var(--bg);padding:.25em .7em;border:var(--bw) solid var(--line)'; l.style.left = (parseFloat(l.style.left) - 0) + 'px'; C.enter(l, i, { at: C.base + .3, mode: 'rise', dist: 10 });
       });
     } else if (V === 1) { // tug of war: one bar per item split by the ratio
-      const rh = Math.min(R.h / n, 200 * u), y0 = R.y + (R.h - rh * n) / 2, bh = Math.min(rh * .36, 56 * u);
-      const h0 = txt(C, 'h', names[0], 30, R.x, y0 - 28 * u, hw - 20 * u, { min: 12 }); h0.style.color = 'var(--a)'; const h1 = txt(C, 'h', names[1], 30, R.x + R.w, y0 - 28 * u, hw - 20 * u, { anchor: 'r', min: 12 }); C.enter(h0, 0); C.enter(h1, 1);
+      const hh = 48 * u, rh = Math.min((R.h - hh) / n, 200 * u), y0 = R.y + hh + (R.h - hh - rh * n) / 2, bh = Math.min(rh * .3, 56 * u), vsz = Math.max(22, Math.min(40, rh / u * .2));
+      const h0 = txt(C, 'h', names[0], 30, R.x, R.y + 4 * u, hw - 20 * u, { min: 12 }); h0.style.color = 'var(--a)'; const h1 = txt(C, 'h', names[1], 30, R.x + R.w, R.y + 4 * u, hw - 20 * u, { anchor: 'r', min: 12 }); C.enter(h0, 0); C.enter(h1, 1);
       items.forEach((it, i) => {
-        const y = y0 + i * rh + 12 * u, tot = Math.abs(it.a) + Math.abs(it.b) || 1, wa = (R.w - 6 * u) * Math.abs(it.a) / tot, wb = R.w - 6 * u - wa, by = y + rh * .4;
+        const y = y0 + i * rh, tot = Math.abs(it.a) + Math.abs(it.b) || 1, wa = (R.w - 6 * u) * Math.abs(it.a) / tot, wb = R.w - 6 * u - wa, by = y + rh * .32;
         const l = txt(C, 'm', it.l, 20, R.x + R.w / 2, y + 4 * u, R.w * .5, { anchor: 'c', min: 11 }); C.enter(l, i, { mode: 'rise', dist: 10 });
         const ba = box(C, it.win === 0 ? 'bgA' : '', R.x, by, wa, bh, it.win === 0 ? '' : 'background:color-mix(in srgb,var(--a) 45%,var(--bg))'); grow(C, ba, C.base + i * .1, 1, '0 50%');
         const bb = box(C, '', R.x + wa + 6 * u, by, wb, bh, 'background:' + (it.win === 1 ? 'var(--ink)' : DIM)); grow(C, bb, C.base + i * .1, 1, '100% 50%');
-        const va = txt(C, 'n', it.sa + (it.unit ? ' ' + it.unit : ''), 40, R.x, by + bh + 8 * u, R.w * .4, { min: 14 }), vb = txt(C, 'n', it.sb + (it.unit ? ' ' + it.unit : ''), 40, R.x + R.w, by + bh + 8 * u, R.w * .4, { anchor: 'r', min: 14 });
+        const va = txt(C, 'n', it.sa + (it.unit ? ' ' + it.unit : ''), vsz, R.x, by + bh + 4 * u, R.w * .4, { min: 12 }), vb = txt(C, 'n', it.sb + (it.unit ? ' ' + it.unit : ''), vsz, R.x + R.w, by + bh + 4 * u, R.w * .4, { anchor: 'r', min: 12 });
         if (it.win === 0) va.style.color = 'var(--a)'; C.num(va, va.textContent, C.base + .2 + i * .1, .9); C.num(vb, vb.textContent, C.base + .2 + i * .1, .9);
       });
     } else { // butterfly: bars out from a centre axis, each row on its own scale (units differ)

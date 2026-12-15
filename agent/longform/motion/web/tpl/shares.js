@@ -98,7 +98,7 @@
     const sp = sc.max - sc.min || 1, lastI = n - 1, hiI = vals.indexOf(mx);
     const geo = (x0, y0, w, h) => ({ X: i => x0 + w * i / (n - 1), Y: v => y0 + h * (1 - (v - sc.min) / sp) });
     const labels = (X, yb, step) => pts.forEach((p, i) => { if (i % step && i !== lastI) return; const l = txt(C, 'm', p.l, 17, X(i), yb, 140 * u, { anchor: i === 0 ? 'l' : i === lastI ? 'r' : 'c', min: 9 }); C.enter(l, i * .3, { mode: 'rise', dist: 8 }); });
-    const step = P && n > 6 ? 2 : 1;
+    const step = n > 8 || (P && n > 6) ? 2 : 1;
     const gradient = (id, y0, y1) => { const defs = C.sv(svg, 'defs', {}), g = C.sv(defs, 'linearGradient', { id, x1: 0, y1: 0, x2: 0, y2: 1, gradientUnits: 'userSpaceOnUse' }); g.setAttribute('y1', y0); g.setAttribute('y2', y1); [[0, .55], [1, 0]].forEach(([o, a]) => { const s = C.sv(g, 'stop', { offset: o }); s.style.stopColor = 'var(--a)'; s.style.stopOpacity = a; }); };
     const reveal = (el, t0, dur) => C.run(t0, dur, p => { el.style.clipPath = `inset(0 ${((1 - p) * 100).toFixed(2)}% 0 0)`; }, 'out5');
     if (V === 0) { // axis, gradient area, line, dots
