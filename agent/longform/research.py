@@ -215,6 +215,41 @@ def _check_visual(v: dict, narration: str, images: list[dict], where: str,
     return problems
 
 
+def repair(script: dict, images: list[dict]) -> dict:
+    """Fixes, in place, the picture mistakes a small model keeps repeating
+    instead of rejecting the whole script for them: a photo of the wrong
+    model is dropped (the visual falls back to a search for the right one),
+    and a product/concept visual for a model the narration never names is
+    removed when the chapter has other visuals left."""
+    if not isinstance(script, dict) or not isinstance(script.get("chapters"), list):
+        return script
+    chapters = script["chapters"]
+    for n, ch in enumerate(chapters):
+        if not isinstance(ch, dict) or not isinstance(ch.get("visuals"), list):
+            continue
+        narration = ch.get("narration") if isinstance(ch.get("narration"), str) else ""
+        prev = chapters[n - 1].get("narration", "") if n and isinstance(chapters[n - 1], dict) else ""
+        prev = prev if isinstance(prev, str) else ""
+        kept = []
+        for v in ch["visuals"]:
+            if isinstance(v, dict) and v.get("kind") in ("product", "concept"):
+                name = str(v.get("product") or v.get("query") or "")
+                img = v.get("image")
+                if img is not None and (not isinstance(img, int) or not 0 <= img < len(images) or (
+                        match.has_model(name) and not match.matches(
+                            name, images[img]["alt"] + " " + images[img]["url"], images[img].get("context", "")))):
+                    v.pop("image")
+                    if v["kind"] == "concept" and not str(v.get("prompt", "")).strip():
+                        v["prompt"] = name
+                if (match.has_model(name) and narration
+                        and not (match.mentioned(name, narration) or match.mentioned(name, prev))):
+                    continue
+            kept.append(v)
+        if kept:
+            ch["visuals"] = kept
+    return script
+
+
 def validate(script: dict, allowed_urls: set[str], minutes: float = None,
              images: list[dict] = None) -> list[str]:
     """Problems with a written script; empty means publishable."""
@@ -336,7 +371,7 @@ def write_script(story: dict, articles: list[dict]) -> dict:
             prompt + "\n\nYour previous answer was rejected for these problems; fix ALL of them:\n- "
             + "\n- ".join(problems[:25]) + "\n\nPrevious answer:\n" + json.dumps(script)[:20000])
         script = llm.generate(ask, system=WRITE_SYSTEM, want_json=True, temperature=0.8)
-        problems = validate(script, allowed, minutes, images)
+        problems = validate(repair(script, images), allowed, minutes, images)
         if not problems:
             break
         print(f"[research] attempt {attempt + 1} rejected: {problems[:5]}")

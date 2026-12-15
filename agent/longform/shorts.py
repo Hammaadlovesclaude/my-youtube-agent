@@ -207,7 +207,7 @@ def write_script(story: dict, articles: list[dict]) -> dict:
             prompt + "\n\nYour previous answer was rejected for these problems; fix ALL of them:\n- "
             + "\n- ".join(problems[:15]) + "\n\nPrevious answer:\n" + json.dumps(script)[:8000])
         script = research.llm.generate(ask, system=research.WRITE_SYSTEM, want_json=True, temperature=0.8)
-        problems = validate(script, allowed, images)
+        problems = validate(research.repair(script, images), allowed, images)
         if not problems:
             break
         print(f"[shorts] attempt {attempt + 1} rejected: {problems[:4]}")

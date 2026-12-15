@@ -325,3 +325,17 @@ def test_article_hosted_clips_are_picked_up_but_embeds_are_not():
     found = news.article_images(page, page, "https://x.com/a")
     assert [f["url"] for f in found] == ["https://x.com/media/s27-ultra-privacy-test.mp4"]
     assert found[0]["video"] and match.matches("Samsung Galaxy S27 Ultra", found[0]["alt"], found[0]["context"])
+
+
+def test_repair_drops_wrong_photo_and_unnamed_product():
+    from agent.longform import research
+    narration = "The Apple Watch Ultra 4 adds a brighter screen and a longer battery this year for runners."
+    script = {"chapters": [{"narration": narration, "visuals": [
+        {"kind": "product", "product": "Apple Watch Ultra 4", "say": "brighter screen", "image": 0},
+        {"kind": "product", "product": "Apple Watch Series 12", "say": "longer battery"},
+        {"kind": "stat", "value": "36 h"},
+    ]}]}
+    images = [{"alt": "Siri recap screenshot", "url": "https://x/siri.jpg"}]
+    visuals = research.repair(script, images)["chapters"][0]["visuals"]
+    assert [v.get("product") for v in visuals] == ["Apple Watch Ultra 4", None]
+    assert "image" not in visuals[0]
