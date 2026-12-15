@@ -17,14 +17,20 @@ name: Long-form Tech Video
 # going public is one variable change, not a code change.
 
 on:
-  # 15:41 UTC = 11:41 AM New York; uploads land around US lunchtime. Only
-  # fires from the default branch (main).
+  # Two videos a day: 11:41 and 15:41 UTC (6:41 and 10:41 AM New York).
+  # GitHub's timer runs late or skips, so the Mac sends a longform-slot
+  # dispatch on time (~/.local/bin/yt-longform-slot.sh) and these crons are
+  # the backup; scripts/longform_slot.py skips a slot that is already filled.
+  # Only fires from the default branch (main).
   schedule:
+    - cron: "41 11 * * *"
     - cron: "41 15 * * *"
+  repository_dispatch:
+    types: [longform-slot]
   workflow_dispatch:
     inputs:
       upload:
-        description: "Upload to YouTube (private)"
+        description: "Upload to YouTube"
         type: boolean
         default: false
       shorts:
@@ -32,7 +38,7 @@ on:
         default: "3"
       standalone:
         description: "Separate Shorts about other stories"
-        default: "2"
+        default: "0"
 
 concurrency:
   group: longform
@@ -42,7 +48,27 @@ permissions:
   contents: write
 
 jobs:
+  # Each slot fires twice (Mac dispatch + backup cron); skip it if it is already filled.
+  slot:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.slot.outputs.go }}
+      shorts: ${{ steps.slot.outputs.shorts }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - id: slot
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            printf 'go=true\nshorts=%s\n' "${{ inputs.shorts }}" | tee -a "$GITHUB_OUTPUT"
+          else
+            python3 scripts/longform_slot.py | tee -a "$GITHUB_OUTPUT"
+          fi
+
   longform:
+    needs: slot
+    if: needs.slot.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
@@ -65,7 +91,11 @@ jobs:
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
     steps:
+      # Latest main, not the commit at trigger time: a queued second run must
+      # see the first run's history, or it repeats the same product.
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-python@v5
         with:
@@ -116,7 +146,7 @@ jobs:
         id: longform
         continue-on-error: true
         run: |
-          args=(--shorts "${{ inputs.shorts || '3' }}")
+          args=(--shorts "${{ needs.slot.outputs.shorts }}")
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.upload }}" != "true" ]; then
             args+=(--no-upload)
           fi
@@ -128,11 +158,13 @@ jobs:
 
       # Runs even if the long-form failed: a bad day for one story should
       # not take the whole channel dark.
+      # Off on the automatic runs: the five daily Shorts are cut from the two videos.
       - name: Standalone Shorts (other stories)
         id: standalone
+        if: ${{ (inputs.standalone || '0') != '0' }}
         continue-on-error: true
         run: |
-          args=(--count "${{ inputs.standalone || '2' }}")
+          args=(--count "${{ inputs.standalone || '0' }}")
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.upload }}" != "true" ]; then
             args+=(--no-upload)
           fi
