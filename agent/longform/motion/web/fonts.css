@@ -1,0 +1,16 @@
+/* Only OFL fonts, bundled in assets/fonts (licence files sit beside them). */
+@font-face{font-family:"Inter";font-weight:400;src:url("../../../../assets/fonts/Inter-Regular.ttf");font-display:block}
+@font-face{font-family:"Inter";font-weight:600;src:url("../../../../assets/fonts/Inter-SemiBold.ttf");font-display:block}
+@font-face{font-family:"Inter";font-weight:700;src:url("../../../../assets/fonts/Inter-Bold.ttf");font-display:block}
+@font-face{font-family:"Inter";font-weight:800 900;src:url("../../../../assets/fonts/Inter-Black.ttf");font-display:block}
+@font-face{font-family:"JetBrains Mono";font-weight:100 800;src:url("../../../../assets/fonts/JetBrainsMono.ttf");font-display:block}
+@font-face{font-family:"Space Grotesk";font-weight:300 700;src:url("../../../../assets/fonts/SpaceGrotesk.ttf");font-display:block}
+@font-face{font-family:"Barlow Condensed";font-weight:600;src:url("../../../../assets/fonts/BarlowCondensed-SemiBold.ttf");font-display:block}
+@font-face{font-family:"Barlow Condensed";font-weight:700;src:url("../../../../assets/fonts/BarlowCondensed-Bold.ttf");font-display:block}
+@font-face{font-family:"Barlow Condensed";font-weight:800 900;src:url("../../../../assets/fonts/BarlowCondensed-Black.ttf");font-display:block}
+@font-face{font-family:"Archivo";font-weight:100 900;font-stretch:62% 125%;src:url("../../../../assets/fonts/Archivo.ttf");font-display:block}
+@font-face{font-family:"VT323";font-weight:400;src:url("../../../../assets/fonts/VT323-Regular.ttf");font-display:block}
+@font-face{font-family:"Playfair Display";font-weight:400 900;src:url("../../../../assets/fonts/PlayfairDisplay.ttf");font-display:block}
+@font-face{font-family:"Syne";font-weight:400 800;src:url("../../../../assets/fonts/Syne.ttf");font-display:block}
+@font-face{font-family:"Bricolage Grotesque";font-weight:200 800;font-stretch:75% 100%;src:url("../../../../assets/fonts/BricolageGrotesque.ttf");font-display:block}
+@font-face{font-family:"Orbitron";font-weight:400 900;src:url("../../../../assets/fonts/Orbitron.ttf");font-display:block}

@@ -9,16 +9,20 @@ Every frame is produced in Python (Pillow) and piped into ffmpeg, so photos,
 stock clips and motion graphics share one code path. Chapters render in
 parallel processes and are joined without re-encoding.
 """
+import itertools
 import math
 import os
 import random
 import re
 import subprocess
+import zlib
 from concurrent.futures import ProcessPoolExecutor
 
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 from . import graphics, match
+from .motion import catalog as mcatalog, data as mdata, planner as mplanner, renderer as mrender
+from .motion import themes as mthemes, transitions as mtrans
 
 FPS = graphics.FPS
 LANDSCAPE = (1920, 1080)
@@ -50,9 +54,14 @@ def chapter_status(ch: dict) -> tuple[str | None, str | None]:
     return worst["status"], worst.get("source")
 
 
+MOTION = mrender.enabled()   # HTML motion graphics (Chromium); the Pillow graphics are the fallback
 FULLSCREEN_KINDS = ("table", "card")
 GRAPHIC_KINDS = ("table", "stat", "card")
 MIN_SHOT = {"table": 3.5, "card": 2.0, "media": 1.2}
+if MOTION:
+    FULLSCREEN_KINDS = ("table", "card") + tuple(k for k in mcatalog.KINDS if k not in ("title", "table", "callouts"))
+    GRAPHIC_KINDS = FULLSCREEN_KINDS
+    MIN_SHOT.update({k: mcatalog.min_seconds(k) for k in mcatalog.KINDS if k not in ("table",)})
 
 
 def time_at(ch: dict, char_index: int) -> float:
@@ -170,7 +179,7 @@ def plan_chapter(ch: dict, index: int, with_title: bool = True, cursor: Cursor =
         if k == "media":
             add_media(v, d)
             continue
-        hold = TABLE_MAX if k == "table" else 3.0
+        hold = TABLE_MAX if k == "table" else max(3.0, MIN_SHOT.get(k, 2.0) + .6)
         if d > hold + MIN_SHOT["media"] and media:
             near = min(media, key=lambda m: abs(visuals.index(m) - n) if m in visuals else 0)
             shots.append({"kind": k, "visual": v, "duration": hold})
@@ -185,6 +194,8 @@ def plan_overlays(ch: dict) -> list[dict]:
     """Stats appear over the footage when their words are spoken."""
     total = float(ch["duration"])
     out, free_at = [], 0.0
+    if "stat" in FULLSCREEN_KINDS:   # motion graphics draw stats full screen instead
+        return out
     stats = [v for v in ch["visuals"] if v.get("kind") == "stat"]
     for n, v in enumerate(stats):
         at = _anchor(ch, v)
@@ -231,7 +242,7 @@ def _plate(path: str, size, zoom_room: float = 1.12, whole: bool = False) -> Ima
     return out.convert("RGB")
 
 
-def _ken_burns(path: str, duration: float, size, variant: int, seed: int, whole: bool = False):
+def _ken_burns(path: str, duration: float, size, variant: int, seed: int, whole: bool = False, skip: int = 0):
     """A moving camera over a still: push in, pull out, pan either way, or
     (photos only) a slow drift over a detail, so a 2-3 s still never sits dead."""
     plate = _plate(path, size, whole=whole)
@@ -251,7 +262,7 @@ def _ken_burns(path: str, duration: float, size, variant: int, seed: int, whole:
     else:
         z0, z1, p0, p1 = 1.45, 1.6, (ax, ay), (ax * 0.7, ay * 0.7)
     n = max(1, int(round(duration * FPS)))
-    for f in range(n):
+    for f in range(skip, n):
         t = graphics.ease_in_out(f / max(n - 1, 1)) if move < 4 else f / max(n - 1, 1)
         z = z0 + (z1 - z0) * t
         bw, bh = pw / (1.12 * z), ph / (1.12 * z)
@@ -263,9 +274,11 @@ def _ken_burns(path: str, duration: float, size, variant: int, seed: int, whole:
         yield plate.resize((w, h), Image.BILINEAR, box=box)
 
 
-def _video_frames(path: str, duration: float, size, start: float = 0.0):
+def _video_frames(path: str, duration: float, size, start: float = 0.0, skip: int = 0):
     w, h = size
     n = max(1, int(round(duration * FPS)))
+    start += skip / FPS
+    n = max(1, n - skip)
     vf = (f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},"
           f"fps={FPS},eq=saturation=1.05")
     proc = subprocess.Popen(
@@ -290,20 +303,36 @@ def _video_frames(path: str, duration: float, size, start: float = 0.0):
         n -= 1
 
 
-def _shot_frames(shot: dict, size, chapter_number: int, chapter_title: str, seed: int):
+def _graphic_frames(shot: dict, size, n: int, look: dict, seed: int, skip: int):
+    """Frames of one graphic shot: HTML motion graphic if Chromium works, else the basic Pillow one."""
+    kind, v = shot["kind"], shot["visual"]
+    data = mdata.normalize(kind, v) or {}
+    gtype = shot.get("gtype")
+    if gtype and look and mrender.get_renderer() is not None:
+        try:
+            spec = mrender.build_spec(gtype, shot.get("gvariant", 0), data, size, look, shot["duration"], seed)
+            return mrender.get_renderer().frames(spec, n, mrender.FPS, start=skip)
+        except mrender.MotionError as e:
+            print(f"[render] motion graphic {gtype} failed, drawing the basic one: {e}")
+    basic, spec = mdata.to_basic(kind, data or v)
+    d = n / FPS
+    gen = {"table": graphics.table_frames, "stat": graphics.stat_frames, "card": graphics.card_frames}[basic](spec, d, size)
+    return itertools.islice(gen, skip, None)
+
+
+def _shot_frames(shot: dict, size, chapter_number: int, chapter_title: str, seed: int, look: dict = None, skip: int = 0):
+    """Frames of a shot: its own duration plus `extra` frames that keep playing under the next
+    shot's transition, plus two spare. Callers take what they need."""
     d = shot["duration"]
+    total = d + (shot.get("extra", 0) + 2) / FPS
     if shot["kind"] == "title":
-        return graphics.title_frames(chapter_number, chapter_title, d, size)
-    if shot["kind"] == "table":
-        return graphics.table_frames(shot["visual"], d, size)
-    if shot["kind"] == "stat":
-        return graphics.stat_frames(shot["visual"], d, size)
-    if shot["kind"] == "card":
-        return graphics.card_frames(shot["visual"], d, size)
+        return itertools.islice(graphics.title_frames(chapter_number, chapter_title, total, size), skip, None)
+    if shot["kind"] != "media":
+        return _graphic_frames(shot, size, int(round(total * FPS)), look, seed, skip)
     asset = shot.get("asset") or shot["visual"]["asset"]
     if asset["type"] == "video":
-        return _video_frames(asset["path"], d, size, start=(shot.get("variant", 0) * 2.3) % 20)
-    return _ken_burns(asset["path"], d, size, shot.get("variant", 0), seed, whole=asset.get("whole", False))
+        return _video_frames(asset["path"], total, size, start=(shot.get("variant", 0) * 2.3) % 20, skip=skip)
+    return _ken_burns(asset["path"], total, size, shot.get("variant", 0), seed, whole=asset.get("whole", False), skip=skip)
 
 
 class _Encoder:
@@ -333,18 +362,35 @@ def _frame_budget(start: float, duration: float) -> int:
     return int(round((start + duration) * FPS)) - int(round(start * FPS))
 
 
+def _wants(shots: list[dict], start: float, total: float) -> list[int]:
+    """Frames each shot occupies on the timeline; they add up to the chapter's exact frame budget."""
+    out, t = [], 0.0
+    for s in shots:
+        out.append(_frame_budget(start + t, s["duration"]))
+        t += s["duration"]
+    out[-1] = _frame_budget(start, total) - sum(out[:-1])
+    return out
+
+
 def render_chapter(job: dict) -> str:
     """Encodes one chapter's video (no audio). Runs in a worker process."""
     ch, size, out = job["chapter"], tuple(job["size"]), job["out"]
-    shots = job["shots"]
+    shots, look = job["shots"], job.get("look")
     captions = job.get("captions") or []
     stat_overlays = job.get("overlays") or []
     status, source = chapter_status(ch)
     enc = _Encoder(out, size)
-    budget = _frame_budget(job["start"], ch["duration"])
+    wants = job.get("wants") or _wants(shots, job["start"], ch["duration"])
     t_frame = 0
     cap_cache: dict[int, Image.Image] = {}
     first_media = True
+    tail: list = []
+    last_frame = None
+    prev = job.get("prev")
+    if prev and shots[0].get("transition"):
+        # the previous chapter's last shot keeps playing under this chapter's first frames
+        tail = list(itertools.islice(_shot_frames(prev["shot"], size, prev["index"], prev["title"], prev["seed"],
+                                                  look=look, skip=prev["want"]), prev["shot"].get("extra", 0)))
     for s_i, shot in enumerate(shots):
         overlay = None
         if shot["kind"] == "media":
@@ -356,13 +402,21 @@ def render_chapter(job: dict) -> str:
                                  heading=ch["title"] if first_media and job["index"] > 0 else None)
             overlay = Image.open(ov_path).convert("RGBA")
             first_media = False
-        want = _frame_budget(sum(s["duration"] for s in shots[:s_i]) + job["start"], shot["duration"])
-        if s_i == len(shots) - 1:
-            want = budget - enc.frames
+        want = wants[s_i]
+        tr = shot.get("transition")
+        n_tr = min(tr["frames"], want, len(tail)) if tr and tail else 0
+        tctx = mplanner.transition_ctx(look, tr) if n_tr else None
+        last_shot = s_i == len(shots) - 1
+        new_tail: list = []
         produced = 0
-        for frame in _shot_frames(shot, size, job["index"], ch["title"], job["seed"] + s_i):
-            if produced >= want:
-                break
+        for k, frame in enumerate(_shot_frames(shot, size, job["index"], ch["title"], job["seed"] + s_i, look=look)):
+            if k >= want:
+                if last_shot or k >= want + shot.get("extra", 0):
+                    break
+                new_tail.append(frame)
+                continue
+            if k < n_tr:
+                frame = mtrans.blend(tr["style"], tail[k], frame, (k + 1) / (n_tr + 1), tctx)
             frame = frame.convert("RGBA")
             if overlay is not None:
                 frame.alpha_composite(overlay)
@@ -371,8 +425,7 @@ def render_chapter(job: dict) -> str:
                 if ov["start"] <= now_s < ov["start"] + ov["duration"]:
                     frame.alpha_composite(graphics.stat_badge(ov["spec"], now_s - ov["start"], ov["duration"], size))
             if captions:
-                now = (t_frame) / FPS
-                cap = next((c for c in captions if c["start"] <= now < c["end"]), None)
+                cap = next((c for c in captions if c["start"] <= now_s < c["end"]), None)
                 if cap is not None:
                     key = id(cap)
                     if key not in cap_cache:
@@ -380,13 +433,15 @@ def render_chapter(job: dict) -> str:
                         graphics.caption_png(p, cap["text"], size)
                         cap_cache[key] = Image.open(p).convert("RGBA")
                     frame.alpha_composite(cap_cache[key])
-            enc.write(frame.convert("RGB"))
+            last_frame = frame.convert("RGB")
+            enc.write(last_frame)
             produced += 1
             t_frame += 1
-        while produced < want:  # generator came up short: hold a dark frame
-            enc.write(Image.new("RGB", size, graphics.BG_TOP))
+        while produced < want:  # generator came up short: hold the last frame
+            enc.write(last_frame if produced else Image.new("RGB", size, graphics.BG_TOP))
             produced += 1
             t_frame += 1
+        tail = new_tail
     enc.close()
     return out
 
@@ -460,9 +515,35 @@ def main_visual(script: dict) -> dict | None:
     return pics[0] if pics else None
 
 
-def render_longform(script: dict, workdir: str, out_path: str) -> dict:
+def video_look(script: dict, slot: int = 0) -> dict:
+    """Theme, accent set and motion personality for one video: rotates by date, so consecutive
+    days differ. LONGFORM_THEME forces a theme (for previews)."""
+    return mthemes.pick_look(slot=slot)
+
+
+def _video_seed(script: dict) -> int:
+    return zlib.crc32(str(script.get("title", "")).encode()) & 0x7fffffff
+
+
+def _decorate(chapter_shots: list[list[dict]], chapters: list[dict], jobs: list[dict], look: dict, seed: int):
+    """Picks graphic variants and transitions across the whole video, then tells each chapter
+    job what it needs to blend its first shot with the previous chapter's last one."""
+    if not (MOTION and look):
+        return
+    mplanner.decorate(chapter_shots, look, seed, graphic_kinds=set(GRAPHIC_KINDS) | {"card"})
+    for i, (job, shots) in enumerate(zip(jobs, chapter_shots)):
+        job["look"] = look
+        job["wants"] = _wants(shots, job["start"], chapters[i]["duration"])
+        if i and shots[0].get("transition"):
+            pj, ps = jobs[i - 1], chapter_shots[i - 1]
+            job["prev"] = {"shot": ps[-1], "want": pj["wants"][-1], "index": pj["index"],
+                           "title": pj["chapter"]["title"], "seed": pj["seed"] + len(ps) - 1}
+
+
+def render_longform(script: dict, workdir: str, out_path: str, look: dict = None) -> dict:
     jobs, start, chapters_meta = [], 0.0, []
     cursor, fallback = Cursor(), main_visual(script)
+    look = look or video_look(script)
     for i, ch in enumerate(script["chapters"]):
         shots = plan_chapter(ch, i, cursor=cursor, fallback=fallback)
         jobs.append({"chapter": ch, "shots": shots, "size": LANDSCAPE, "index": i,
@@ -470,10 +551,11 @@ def render_longform(script: dict, workdir: str, out_path: str) -> dict:
                      "out": os.path.join(workdir, f"lf_chapter_{i}.mp4")})
         chapters_meta.append({"title": ch["title"], "start": start})
         start += ch["duration"]
+    _decorate([j["shots"] for j in jobs], script["chapters"], jobs, look, _video_seed(script))
     parts = _run_jobs(jobs)
     silent = _concat(parts, os.path.join(workdir, "lf_video.mp4"), workdir)
     _mux(silent, [ch["audio_path"] for ch in script["chapters"]], out_path, workdir)
-    return {"path": out_path, "duration": start, "chapters": chapters_meta}
+    return {"path": out_path, "duration": start, "chapters": chapters_meta, "look": look}
 
 
 def _caption_chunks(ch: dict, words_per: int = 4) -> list[dict]:
@@ -499,16 +581,18 @@ def pick_short_chapters(script: dict, count: int = 2, min_s: float = 20, max_s: 
     return sorted(candidates, key=score, reverse=True)[:count]
 
 
-def render_short(script: dict, chapter_index: int, workdir: str, out_path: str) -> dict:
+def render_short(script: dict, chapter_index: int, workdir: str, out_path: str, look: dict = None) -> dict:
     ch = script["chapters"][chapter_index]
     shots = plan_chapter(ch, chapter_index, with_title=False, fallback=main_visual(script))
     job = {"chapter": ch, "shots": shots, "size": PORTRAIT, "index": chapter_index,
            "start": 0.0, "seed": 1000 + chapter_index, "overlays": plan_overlays(ch),
            "captions": _caption_chunks(ch),
            "out": os.path.join(workdir, f"short_{chapter_index}_video.mp4")}
+    look = look or video_look(script)
+    _decorate([shots], [ch], [job], look, _video_seed(script) + chapter_index)
     render_chapter(job)
     _mux(job["out"], [ch["audio_path"]], out_path, workdir)
-    return {"path": out_path, "duration": ch["duration"], "chapter": chapter_index}
+    return {"path": out_path, "duration": ch["duration"], "chapter": chapter_index, "look": look}
 
 
 def thumbnail(script: dict, out_path: str) -> str:

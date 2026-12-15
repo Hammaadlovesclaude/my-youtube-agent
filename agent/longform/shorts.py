@@ -237,13 +237,14 @@ def research_shorts(count: int, avoid: list[str]) -> list[dict]:
     return scripts
 
 
-def produce(script: dict, workdir: str) -> dict:
+def produce(script: dict, workdir: str, slot: int = 1) -> dict:
     """Voice, pictures and the vertical render for one standalone Short."""
     os.makedirs(workdir, exist_ok=True)
     voice.narrate(script["chapters"], workdir)
     credits = media.resolve(script, workdir)
     before = len(render.MUSIC_USED)
-    out = render.render_short(script, 0, workdir, os.path.join(workdir, "short.mp4"))
+    out = render.render_short(script, 0, workdir, os.path.join(workdir, "short.mp4"),
+                              look=render.video_look(script, slot=slot))
     return {**out, "credits": credits, "music": render.MUSIC_USED[before:]}
 
 
@@ -278,7 +279,7 @@ def run(args) -> list[dict]:
     for n, script in enumerate(scripts):
         work = os.path.join(WORKDIR, str(n))
         try:
-            out = produce(script, work)
+            out = produce(script, work, slot=n + 1)
         except Exception as e:  # noqa: BLE001
             print(f"[shorts] {script.get('product')!r} failed to render: {e}")
             continue
