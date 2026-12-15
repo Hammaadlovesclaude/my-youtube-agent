@@ -157,7 +157,19 @@ def plan_chapter(ch: dict, index: int, with_title: bool = True, cursor: Cursor =
         starts = [n * step for n in range(len(visuals))]
     ends = starts[1:] + [total]
 
+    shown_callouts: set[int] = set()
+
     def add_media(v: dict, d: float):
+        if (v.get("kind") == "callouts" and MOTION and id(v) not in shown_callouts and d >= 3.6
+                and (_assets(v) or [{}])[0].get("type") == "image"):
+            shown_callouts.add(id(v))        # the photo, with labels pointing at it, once; plain photo after
+            seg = min(d, MIN_SHOT.get("callouts", 4.0) + 1.0)
+            if d - seg < MIN_SHOT["media"] * .8:
+                seg = d
+            shots.append({"kind": "callouts", "visual": v, "asset": cursor.next(v), "duration": seg})
+            d -= seg
+            if d <= 1e-6:
+                return
         # A product with only a picture or two can't carry a long stretch:
         # hold it ~2 cuts per picture, then cut to the headline product.
         few = len(_assets(v)) < 3 and fallback is not None and _assets(fallback) and v is not fallback
@@ -306,7 +318,7 @@ def _video_frames(path: str, duration: float, size, start: float = 0.0, skip: in
 def _graphic_frames(shot: dict, size, n: int, look: dict, seed: int, skip: int):
     """Frames of one graphic shot: HTML motion graphic if Chromium works, else the basic Pillow one."""
     kind, v = shot["kind"], shot["visual"]
-    data = mdata.normalize(kind, v) or {}
+    data = mdata.normalize(kind, {**v, "asset": shot.get("asset") or v.get("asset")}) or {}
     gtype = shot.get("gtype")
     if gtype and look and mrender.get_renderer() is not None:
         try:
@@ -530,7 +542,7 @@ def _decorate(chapter_shots: list[list[dict]], chapters: list[dict], jobs: list[
     job what it needs to blend its first shot with the previous chapter's last one."""
     if not (MOTION and look):
         return
-    mplanner.decorate(chapter_shots, look, seed, graphic_kinds=set(GRAPHIC_KINDS) | {"card"})
+    mplanner.decorate(chapter_shots, look, seed, graphic_kinds=set(GRAPHIC_KINDS) | {"card", "callouts"})
     for i, (job, shots) in enumerate(zip(jobs, chapter_shots)):
         job["look"] = look
         job["wants"] = _wants(shots, job["start"], chapters[i]["duration"])

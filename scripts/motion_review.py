@@ -96,24 +96,27 @@ def render_sample(name, size, total, look, seed, workdir):
     return out
 
 
+SHEET_TYPES = ["table_ruled", "versus_bars", "stat_giant", "quote_big", "gauge_dial", "timeline_rail", "price_tag", "proscons_split"]
+
+
 def sheets(names):
+    """One PNG per theme: 8 different graphic types, rotating through the layout variants."""
     r = renderer.get_renderer()
-    for theme in names or themes.THEME_ORDER:
-        look = {"theme": theme, "accent": 0, "personality": "snappy"}
-        tiles, labels = [], []
-        for typ, (kind, nv, _) in catalog.TYPES.items():
-            v = 0
+    for ti, theme in enumerate(names or themes.THEME_ORDER):
+        look = {"theme": theme, "accent": 0, "personality": themes.PERSONALITIES[ti % 6]}
+        tiles = []
+        for i, typ in enumerate(SHEET_TYPES):
+            kind, nv, _ = catalog.TYPES[typ]
+            v = (ti + i) % nv
             spec = renderer.build_spec(typ, v, samples.sample_for_kind(kind), (1920, 1080), look, 6)
-            tiles.append(r.still(spec).resize((640, 360)))
-            labels.append(f"{typ}/{v}")
-        cols = 4
-        rows = (len(tiles) + cols - 1) // cols
-        sheet = Image.new("RGB", (640 * cols, 360 * rows))
+            tile = r.still(spec).resize((960, 540))
+            ImageDraw.Draw(tile).text((8, 520), f"{theme} / {typ} / v{v}", fill=(255, 0, 255))
+            tiles.append(tile)
+        sheet = Image.new("RGB", (960 * 2, 540 * 4))
         for i, tile in enumerate(tiles):
-            ImageDraw.Draw(tile).text((8, 340), labels[i], fill=(255, 0, 255))
-            sheet.paste(tile, ((i % cols) * 640, (i // cols) * 360))
+            sheet.paste(tile, ((i % 2) * 960, (i // 2) * 540))
         sheet.save(os.path.join(OUT, f"sheet_{theme}.png"))
-        print("wrote", f"sheet_{theme}.png", len(tiles), "tiles")
+        print("wrote", f"sheet_{theme}.png")
 
 
 if __name__ == "__main__":

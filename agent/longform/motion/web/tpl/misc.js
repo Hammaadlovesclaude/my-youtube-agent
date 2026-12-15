@@ -51,7 +51,7 @@
   function quote(C, d, V) {
     const u = C.u, text = S(d.text), src = S(d.source), role = S(d.role), b = C.box, cy = b.y + b.h / 2; if (!text) return;
     if (V === 0) {
-      const q = C.txt(C.stage, 'h acc', '“', { size: 520, maxW: 600 * u }); place(q, `left:${b.x - 10 * u}px;top:${b.y - 120 * u}px;line-height:1;opacity:.9`); q.dataset.layer = 1; C.tw(q, { s: [.5, 1], o: [0, 1] }, .1, .8, 'back');
+      const q = C.txt(C.stage, 'h acc', '“', { size: 520, maxW: 600 * u }); place(q, `left:${b.x - 10 * u}px;top:${b.y - 120 * u}px;line-height:1;opacity:.9`); q.dataset.layer = 1; q.dataset.bleed = 1; C.tw(q, { s: [.5, 1], o: [0, 1] }, .1, .8, 'back');
       const t = wrapTxt(C, C.stage, 'h', text, 72, b.w * .9, b.h * .6, { min: 24 }); t.style.textTransform = 'none'; const m = C.measure('h', text, parseFloat(t.style.fontSize), b.w * .9, 'text-transform:none'); place(t, `left:${b.x}px;top:${cy - m.h / 2 + 20 * u}px`); C.enter(t, 1, { dir: 'u', dist: 40 });
       const s = C.txt(C.stage, 'm acc', src + (role ? '  /  ' + role : ''), { size: 28, maxW: b.w }); place(s, `left:${b.x}px;top:${cy + m.h / 2 + 50 * u}px`); C.enter(s, 3, { dir: 'l', dist: 30 });
     } else if (V === 1) { // card

@@ -17,13 +17,13 @@
   function versus(C, d, V) {
     const { names, items } = vsData(d), u = C.u, R = C.head(d.title, d.kicker || 'Head to head'), n = items.length; if (!n) return;
     const { rh, y0 } = rowBox(C, R, n, C.portrait ? 230 : 190);
-    const labW = V === 1 || C.portrait ? 0 : R.w * .24, delW = C.portrait ? 0 : R.w * .13, barX = R.x + labW, barW = R.w - labW - delW - 10 * u;
+    const labW = V === 1 || C.portrait ? 0 : R.w * .24, delW = C.portrait ? 0 : R.w * .13, barX = R.x + labW, barW = R.w - labW - delW - (V === 2 ? 0 : 200 * u);
     items.forEach((it, i) => {
       const y = y0 + i * rh, bh = Math.min(rh * (V === 1 ? .26 : .3), 54 * u), row = C.abs('', C.stage, R.x, y, R.w, rh); row.dataset.row = i;
       const lab = C.txt(row, 'b', it.label, { size: 30, maxW: (labW || R.w) - 10 * u, min: 14 }); lab.style.cssText += `;position:absolute;left:0;top:${V === 1 || C.portrait ? 0 : rh / 2 - 18 * u}px;font-weight:600`; C.enter(lab, i, { dir: 'l', dist: 40 });
       [it.a, it.b].forEach((v, k) => {
         const lead = it.win === k, tiedWin = it.win === -1, by = (V === 1 || C.portrait ? 40 * u : rh / 2 - bh - 3 * u) + k * (bh + 6 * u);
-        const full = V === 2 ? barW / 2 : barW, ratio = v / it.sc.max; C.check('versus bar', v, it.sc.max);
+        const full = V === 2 ? (R.w - labW - delW - 400 * u) / 2 : barW, ratio = Math.max(0, v) / it.sc.max; C.check('versus bar', v, it.sc.max);
         const bar = C.abs('', row, V === 2 ? barX - R.x + barW / 2 - (k === 0 ? full * ratio : 0) : barX - R.x, by, full * ratio, bh);
         bar.style.background = lead || tiedWin ? 'var(--a)' : DIM; bar.style.borderRadius = 'var(--r)';
         if (V === 1) { bar.style.background = lead ? 'var(--a)' : 'transparent'; bar.style.border = `2px solid ${lead ? 'var(--a)' : 'var(--mute)'}`; }
@@ -50,7 +50,7 @@
       const base = C.abs('rule', cell, 0, plotH, cs[i].w, 2);
       if (V === 1) it.sc.ticks.forEach(t => { const gy = plotH - plotH * .9 * t / it.sc.max; if (t > 0) { const gl = C.abs('rule', cell, 0, gy, cs[i].w, 1); gl.style.opacity = .6; const tl = C.txt(cell, 'm', fmtN(t), { size: 13, maxW: 80 * u }); tl.style.cssText += `;position:absolute;left:0;top:${gy - 15 * u}px`; } });
       [it.a, it.b].forEach((v, k) => {
-        const lead = it.win === k || it.win === -1, ratio = v / it.sc.max, hgt = plotH * .9 * ratio; C.check('versus col', v, it.sc.max);
+        const lead = it.win === k || it.win === -1, ratio = Math.max(0, v) / it.sc.max, hgt = plotH * .9 * ratio; C.check('versus col', v, it.sc.max);
         const x = cs[i].w / 2 + (k ? 6 * u : -bw - 6 * u);
         const bar = C.abs('', cell, x, plotH - hgt, bw, hgt); bar.style.background = lead ? 'var(--a)' : DIM; bar.style.transformOrigin = '50% 100%'; bar.style.borderRadius = 'var(--r)';
         if (V === 2 && !lead) { bar.style.background = 'repeating-linear-gradient(135deg,var(--mute) 0 3px,transparent 3px 9px)'; bar.style.border = '2px solid var(--mute)'; }
@@ -76,7 +76,7 @@
     items.forEach((it, i) => {
       const y = y0 + i * rh, lead = i === hi, bh = rh * (V === 1 ? .34 : .62), row = C.abs('', C.stage, R.x, y, R.w, rh);
       const lab = C.txt(row, 'b', it.name, { size: 30, maxW: labW - 16 * u, min: 13 }); lab.style.cssText += `;position:absolute;left:0;top:${rh / 2 - parseFloat(lab.style.fontSize) * .62}px;font-weight:${lead ? 800 : 500};color:${lead ? 'var(--ink)' : 'var(--mute)'}`; C.enter(lab, i, { dir: 'l', dist: 40 });
-      C.check('rank bar', it.v, sc.max); const w = barW * it.v / sc.max;
+      C.check('rank bar', it.v, sc.max); const w = barW * Math.max(0, it.v) / sc.max;
       const bar = C.abs('', row, labW, rh / 2 - bh / 2, w, bh); bar.style.background = lead ? 'var(--a)' : (V === 1 ? 'var(--ink)' : DIM); bar.style.borderRadius = 'var(--r)'; bar.style.transformOrigin = '0 50%';
       if (V === 1 && !lead) bar.style.opacity = .55;
       C.tw(bar, { sx: [0, 1] }, C.base + .15 + i * C.pers.gap, 1, C.pers.mode === 'snap' ? 'step9' : 'out5');
@@ -88,7 +88,7 @@
     const { items, hi, sc, unit } = rdata(d), u = C.u, R = C.head(d.title, d.kicker || 'Ranked'); if (items.length < 2) return rankBars(C, d, V);
     const top = items.slice(0, 3), rest = items.slice(3), order = top.length === 3 ? [1, 0, 2] : [1, 0], plotH = R.h * (rest.length && !C.portrait ? .8 : rest.length ? .6 : .88), cw = Math.min(R.w / (rest.length && !C.portrait ? 1.8 : 1) / order.length, 360 * u), x0 = R.x + (C.portrait || !rest.length ? (R.w - cw * order.length) / 2 : 0);
     order.forEach((idx, k) => {
-      const it = top[idx], lead = idx === 0, hgt = (plotH - 90 * u) * (V === 1 ? .35 + .65 * it.v / sc.max : [.96, .7, .52][idx]), x = x0 + k * cw; C.check('podium', it.v, sc.max);
+      const it = top[idx], lead = idx === 0, hgt = (plotH - 90 * u) * (V === 1 ? .35 + .65 * Math.max(0, it.v) / sc.max : [.96, .7, .52][idx]), x = x0 + k * cw; C.check('podium', it.v, sc.max);
       const blk = C.abs('', C.stage, x + 6 * u, R.y + plotH - hgt + (R.h - plotH) * .0, cw - 12 * u, hgt); blk.style.background = V === 2 ? 'transparent' : (lead ? 'var(--a)' : DIM); if (V === 2) blk.style.border = `4px solid ${lead ? 'var(--a)' : 'var(--ink)'}`; blk.style.borderRadius = 'var(--r)'; blk.style.transformOrigin = '50% 100%';
       C.tw(blk, { sy: [0, 1] }, C.base + .1 + (2 - idx) * .2, .9, 'out5');
       const vs = C.txt(C.stage, 'n', it.s, { size: lead ? 70 : 52, maxW: cw - 24 * u, min: 14 }); vs.style.cssText += `;position:absolute;left:${x + 6 * u}px;width:${cw - 12 * u}px;text-align:center;top:${R.y + plotH - hgt - parseFloat(vs.style.fontSize) * 1.1}px;color:${lead ? 'var(--a)' : 'var(--ink)'}`; C.num(vs, it.s, C.base + .4 + (2 - idx) * .2, .9);
@@ -232,14 +232,14 @@
   function sizes(C, d, V) {
     const items = (d.items || []).map(i => ({ l: S(i.label), w: parseNum(i.w), h: parseNum(i.h) })).filter(i => i.w > 0 && i.h > 0).slice(0, 4), u = C.u, unit = S(d.unit); if (items.length < 2) return;
     const R = C.head(d.title, d.kicker || 'To scale'), mw = Math.max(...items.map(i => i.w)), mh = Math.max(...items.map(i => i.h));
-    const overlay = V !== 1, totalW = overlay ? mw : items.reduce((a, i) => a + i.w, 0) + (items.length - 1) * mw * .12, k = Math.min((R.w * (C.portrait ? .92 : .6)) / totalW, (R.h * .78) / mh);
+    const overlay = V !== 1, totalW = overlay ? mw : items.reduce((a, i) => a + i.w, 0) + (items.length - 1) * mw * .12, k = Math.min((R.w * (C.portrait ? .92 : .6)) / totalW, (R.h * (C.portrait && overlay ? .42 : .78)) / mh);
     C.check('sizes w', mw * k, R.w); C.check('sizes h', mh * k, R.h);
-    const x0 = overlay ? R.x + (C.portrait ? (R.w - mw * k) / 2 : 40 * u) : R.x + (R.w * (C.portrait ? 1 : .64) - totalW * k) / 2, yb = R.y + R.h * .86;
+    const x0 = overlay ? R.x + (C.portrait ? (R.w - mw * k) / 2 : 40 * u) : R.x + (R.w * (C.portrait ? 1 : .64) - totalW * k) / 2, yb = R.y + R.h * (C.portrait && overlay ? .5 : .86);
     let x = x0; const cols = [ 'var(--a)', 'var(--ink)', 'var(--b)', 'var(--mute)' ];
     items.forEach((it, i) => {
       const w = it.w * k, h = it.h * k, ox = overlay ? x0 + (V === 2 ? (mw * k - w) / 2 : 0) : x, oy = overlay && V === 2 ? yb - (mh * k + h) / 2 : yb - h;
       const b = C.abs('', C.stage, ox, oy, w, h); b.style.border = `${i ? 3 : 4}px solid ${cols[i]}`; b.style.borderRadius = 'var(--r)'; if (!overlay || i === 0) b.style.background = `color-mix(in srgb,${cols[i]} 10%,transparent)`; b.style.transformOrigin = '0 100%'; C.tw(b, { sx: [0, 1], sy: [0, 1] }, C.base + i * .25, .9, 'out5');
-      const lx = overlay ? x0 + mw * k + 36 * u : ox, ly = overlay ? R.y + 20 * u + i * 96 * u : yb + 16 * u;
+      const lx = overlay ? (C.portrait ? R.x : x0 + mw * k + 36 * u) : ox, ly = overlay ? (C.portrait ? yb + 24 * u + i * 80 * u : R.y + 20 * u + i * 96 * u) : yb + 16 * u;
       const lb = C.txt(C.stage, 'h', it.l, { size: 30, maxW: Math.max(w, 260 * u), min: 12 }); lb.style.cssText += `;position:absolute;left:${lx}px;top:${ly}px;color:${cols[i]}`; C.enter(lb, i, { at: C.base + .5, mode: 'rise', dist: 14 });
       const dm = C.txt(C.stage, 'm', `${fmtN(it.w, it.w % 1 ? 1 : 0)} x ${fmtN(it.h, it.h % 1 ? 1 : 0)} ${unit}`, { size: 18, maxW: 360 * u }); dm.style.cssText += `;position:absolute;left:${lx}px;top:${ly + 38 * u}px;color:var(--ink)`; C.enter(dm, i, { at: C.base + .6, mode: 'rise', dist: 10 });
       if (!overlay) x += w + mw * k * .12;

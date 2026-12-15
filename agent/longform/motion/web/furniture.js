@@ -61,10 +61,10 @@
   FURN.synth = C => {
     const hz = C.H * (C.portrait ? .60 : .66);
     const sun = box(C, `left:${C.W * .5 - C.H * .18}px;top:${hz - C.H * .30}px;width:${C.H * .36}px;height:${C.H * .30}px;background:linear-gradient(180deg,var(--b),var(--a));border-radius:${C.H * .18}px ${C.H * .18}px 0 0;opacity:.9;-webkit-mask:repeating-linear-gradient(180deg,#000 0 ${10 * C.u}px,transparent ${10 * C.u}px ${15 * C.u}px)`);
-    const floor = box(C, `left:-50%;top:${hz}px;width:200%;height:${C.H - hz}px;background:repeating-linear-gradient(90deg,var(--a) 0 2px,transparent 2px ${C.W * .1}px),repeating-linear-gradient(0deg,var(--a) 0 2px,transparent 2px ${C.H * .05}px);opacity:.32;transform:perspective(${C.H * .7}px) rotateX(58deg);transform-origin:50% 0`);
+    const floor = box(C, `left:-50%;top:${hz}px;width:200%;height:${C.H - hz}px;background:repeating-linear-gradient(90deg,var(--a) 0 2px,transparent 2px ${C.W * .1}px),repeating-linear-gradient(0deg,var(--a) 0 2px,transparent 2px ${C.H * .05}px);opacity:.2;transform:perspective(${C.H * .7}px) rotateX(58deg);transform-origin:50% 0`);
     C.amb(t => { floor.style.backgroundPosition = `0 ${(t * 30 * C.u) % (C.H * .05)}px`; });
     box(C, `left:0;top:${hz}px;width:100%;height:2px;background:var(--a);box-shadow:0 0 12px var(--a)`);
-    sun.style.opacity = .55;
+    sun.style.opacity = .22;
   };
   FURN.newsprint = C => {
     box(C, `left:${C.W * .035}px;right:${C.W * .035}px;top:${C.H * (C.portrait ? .075 : .1)}px;height:3px;background:var(--ink)`);

@@ -23,6 +23,7 @@ from datetime import datetime, timezone
 
 from .. import config
 from . import match, media, news, render, research, voice
+from .motion import data as mdata
 from .main import ROOT, _tags, _upload, load_history
 
 HISTORY_PATH = os.path.join(ROOT, "content", "shorts_history.json")
@@ -30,6 +31,8 @@ RECORD_DIR = os.path.join(ROOT, "data", "shorts")
 WORKDIR = os.path.join(config.WORKDIR, "shorts")
 WORDS = (90, 150)          # ~35-55 s at the narrator's pace
 AVOID_DAYS = 21
+SHORT_GRAPHICS = ("price", "versus", "gauge", "countdown", "quote", "meter", "list", "before_after", "keyword",
+                  "numbers", "share", "score", "tiers", "proscons", "timeline")
 
 PICK_PROMPT = """Fresh headlines (index | outlet | date | title | summary):
 
@@ -84,7 +87,17 @@ Return JSON exactly in this shape:
    ]}}]
 }}
 Exactly ONE chapter. 4-8 visuals, mostly real images of the exact model being
-talked about; one or two stats at most; no tables.
+talked about; one or two graphics at most (a stat, or one of the kinds below); no tables.
+Graphics for a Short (vertical screen, keep them tiny: 2-4 items, short labels, numbers from the articles only):
+{{"kind": "price", "label": "Pixel 11 Pro", "value": "$999", "old": "$1,099"}}
+{{"kind": "versus", "names": ["A20 Pro", "Snapdragon 9 Gen 6"], "items": [{{"label": "Single-core", "a": "3,920", "b": "3,410"}}]}}
+{{"kind": "gauge", "label": "Peak brightness", "value": "2,600", "max": "3,000", "unit": "nits"}}
+{{"kind": "countdown", "label": "On sale", "date": "2026-09-11"}}
+{{"kind": "quote", "text": "exact words", "source": "Mark Gurman", "role": "Bloomberg"}}
+{{"kind": "meter", "claim": "short claim", "status": "rumor", "source": "Ice Universe"}}
+{{"kind": "list", "title": "What is new", "items": ["Titanium frame", "120 Hz display"]}}
+{{"kind": "before_after", "title": "Battery", "before": {{"label": "Last year", "value": "24 h"}}, "after": {{"label": "This year", "value": "36 h"}}}}
+{{"kind": "keyword", "text": "Thinner", "sub": "7.9 mm"}}
 
 Visual rules (hard) - viewers must always SEE what they HEAR:
 - Every product/concept visual has "say": 3-10 words copied exactly from the
@@ -180,14 +193,19 @@ def validate(script: dict, allowed_urls: set[str], images: list[dict]) -> list[s
     pictures = 0
     for v in visuals:
         kind = v.get("kind") if isinstance(v, dict) else None
-        if kind not in ("product", "concept", "stat", "stock"):
+        if kind not in ("product", "concept", "stat", "stock") + SHORT_GRAPHICS:
             problems.append(f"visual kind {kind!r} is not allowed in a Short")
             continue
         if kind == "stat" and not str(v.get("value", "")).strip():
             problems.append("stat has no value")
+        if kind in SHORT_GRAPHICS and mdata.normalize(kind, v) is None:
+            problems.append(f"{kind} graphic is missing required fields; fix it or use another visual")
+            continue
         if kind == "concept" and not str(v.get("prompt", "")).strip() and v.get("image") is None:
             problems.append("concept visual needs an image id or a prompt")
         pictures += kind in ("product", "concept")
+        if kind in SHORT_GRAPHICS:
+            continue
         problems += research._check_visual(v, narration, images, "the Short")
     if pictures < 2:
         problems.append("a Short needs at least 2 product/concept visuals")

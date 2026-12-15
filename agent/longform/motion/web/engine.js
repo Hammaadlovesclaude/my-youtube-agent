@@ -93,7 +93,7 @@ function makeCtx(spec) {
   const meas = document.createElement('div'); meas.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap'; stage.appendChild(meas);
   C.measure = (cls, text, size, wrapW, extra) => {
     const e = document.createElement('span'); e.className = cls; e.style.fontSize = size + 'px'; e.style.cssText += (extra || '') + ';display:inline-block;' + (wrapW ? `white-space:normal;width:${wrapW}px;` : '');
-    e.textContent = text; meas.appendChild(e); const r = e.getBoundingClientRect(); meas.removeChild(e); return { w: r.width, h: r.height };
+    e.textContent = text; meas.appendChild(e); const r = e.getBoundingClientRect(), sw = wrapW ? e.scrollWidth : 0; meas.removeChild(e); return { w: Math.max(r.width, sw), h: r.height };
   };
   /* text that is always sized to fit its box: shrinks, then wraps */
   C.fitSize = (cls, text, size, maxW, maxH, min, wrapFirst) => {

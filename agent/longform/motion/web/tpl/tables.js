@@ -37,7 +37,7 @@
     cols.forEach((c, i) => { const e = C.txt(hdr, i ? 'h' : 'm', c, { size: i ? Math.min(34, rh * .3 / u) : 18, maxW: (i ? vw : lw) - 24 * u, min: 12 }); e.style.width = (i ? vw : lw) + 'px'; e.style.paddingLeft = (i ? 22 : 0) * u + 'px'; });
     C.enter(hdr, 0.5, { dir: 'd', dist: 20 });
     rows.forEach((r, ri) => {
-      const y = y0 + rh * (ri + 1), row = C.abs('', C.stage, R.x, y, R.w, rh); row.style.cssText += `;display:flex;align-items:center;border-bottom:1px solid var(--line);${V === 2 && ri % 2 ? 'background:color-mix(in srgb,var(--line) 35%,transparent);' : ''}`;
+      const y = y0 + rh * (ri + 1), row = C.abs('', C.stage, R.x, y, R.w, rh); row.style.cssText += `;display:flex;align-items:center;border-bottom:1px solid var(--line);${V === 2 && ri % 2 ? 'background:color-mix(in srgb,var(--ink) 7%,transparent);' : ''}`;
       const lab = C.txt(row, 'b mute', r[0], { size: Math.min(34, rh * .3 / u), maxW: lw - 16 * u, min: 14 }); lab.style.width = lw + 'px'; lab.style.fontWeight = 600;
       const j = J.rows[ri];
       r.slice(1).forEach((v, k) => {

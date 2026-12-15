@@ -16,9 +16,15 @@ import re
 
 from .. import llm
 from . import match, news, vision
+from .motion import data as mdata
 
 STATUSES = ("confirmed", "reported", "rumor")
-VISUAL_KINDS = ("product", "concept", "table", "stat", "stock")
+# Data graphics drawn by the motion engine (agent/longform/motion): each is plain JSON the script fills in.
+DATA_KINDS = ("versus", "ranking", "bars", "line", "share", "gauge", "score", "sizes", "timeline", "price", "tiers",
+              "proscons", "list", "numbers", "specs", "matrix", "before_after", "quote", "source", "countdown",
+              "meter", "regions", "keyword")
+PHOTO_GRAPHICS = ("callouts",)   # a graphic laid over a real product photo
+VISUAL_KINDS = ("product", "concept", "table", "stat", "stock") + DATA_KINDS + PHOTO_GRAPHICS
 MEDIA_KINDS = ("product", "concept", "stock")
 WORDS_PER_MINUTE = 155
 
@@ -112,12 +118,15 @@ Return JSON exactly in this shape:
        "prompt": "photoreal render prompt of the rumored product, from the leaked details", "say": "..."}},
      {{"kind": "table", "title": "table title", "columns": ["Spec", "Old model", "Rumored"],
        "rows": [["Chip", "M4", "M5"], ["Price", "$599", "$399"]]}},
-     {{"kind": "stat", "value": "$399", "label": "rumored starting price"}},
+     {{"kind": "stat", "value": "$399", "label": "rumored starting price", "context": "optional short note"}},
      {{"kind": "stock", "query": "generic b-roll, e.g. 'person typing on laptop'", "say": "..."}}
    ]
   }}
  ]
 }}
+More graphics you may use instead of a table or stat, when the articles give the numbers or facts (all fields simple;
+numbers as the text you would show on screen, e.g. "3,920", "$999", "36 h"; every graphic may carry an optional "say"):
+{graphics}
 Each chapter needs 3-6 visuals in the order they should appear. The video is
 mostly real pictures of the products: every time the narration moves to a
 different product, add a product/concept visual for it (the editor then cuts
@@ -125,6 +134,10 @@ between many photos of that product every few seconds). Use one or two tables
 in the whole video (spec comparisons, price tiers) and a few stats; stats are
 small badges over the footage. Fill tables and stats ONLY with numbers from
 the articles.
+
+Graphic rules: pick the graphic that fits the fact (a price drop is "price", two chips compared is "versus", a
+release date is "countdown"). Use 2-4 different graphic kinds per video, never the same kind back to back, only
+facts from the articles, and keep every label short. Skip a graphic rather than invent a number.
 
 Visual rules (hard) - viewers must always SEE what they HEAR:
 - Every visual has "say": 3-10 words copied exactly from that chapter's
@@ -139,6 +152,32 @@ Visual rules (hard) - viewers must always SEE what they HEAR:
   never pick an image of a different model.
 - "stock" only while the narration is generic (people, offices, factories),
   never when a product is named."""
+
+
+GRAPHICS_DOC = """ {"kind": "versus", "names": ["A20 Pro", "Snapdragon 9 Gen 6"], "items": [{"label": "Single-core", "a": "3,920", "b": "3,410", "better": "higher"}]}   (2-5 items)
+ {"kind": "ranking", "title": "Fastest charging", "unit": "W", "items": [{"name": "OnePlus 15", "value": "120"}, ...]}   (3-8 items)
+ {"kind": "bars", "title": "Battery life", "unit": "hours", "points": [{"label": "S26", "value": "31"}, ...]}   (2-8 bars)
+ {"kind": "line", "title": "Sales", "unit": "million", "points": [{"label": "Q1", "value": "6.2"}, ...]}   (3-10 points over time)
+ {"kind": "share", "title": "Market share", "items": [{"label": "Apple", "value": "19"}, ...]}   (2-6 parts)
+ {"kind": "gauge", "label": "Peak brightness", "value": "2,600", "max": "3,000", "unit": "nits"}
+ {"kind": "score", "title": "Verdict", "value": "8.6", "max": "10", "breakdown": [{"label": "Camera", "value": "9.2"}]}
+ {"kind": "sizes", "title": "Screen sizes", "unit": "mm", "items": [{"label": "S27 Ultra", "w": 78.1, "h": 163.4}, ...]}   (2-4, drawn to scale)
+ {"kind": "timeline", "title": "Release path", "events": [{"when": "Aug 12", "what": "Invites go out"}, ...]}   (2-6)
+ {"kind": "price", "label": "Pixel 11 Pro, 256 GB", "value": "$999", "old": "$1,099"}   ("old" optional: shows the change)
+ {"kind": "tiers", "title": "Storage", "items": [{"label": "128 GB", "price": "$799"}, ...]}   (2-4)
+ {"kind": "proscons", "title": "Galaxy S27 Ultra", "pros": ["..."], "cons": ["..."]}   (1-5 each, under 8 words each)
+ {"kind": "list", "title": "What is new", "items": ["Titanium frame", ...]}   (2-7 short items)
+ {"kind": "numbers", "title": "By the numbers", "items": [{"value": "200 MP", "label": "main camera"}, ...]}   (3-6)
+ {"kind": "specs", "product": "Galaxy S27 Ultra", "rows": [["Display", "6.9 in OLED"], ...]}   (2-8 rows)
+ {"kind": "matrix", "title": "Features", "columns": ["Pixel 11", "S27 Ultra"], "rows": [["Satellite SOS", true, false]]}   (true/false or short text)
+ {"kind": "before_after", "title": "Battery", "before": {"label": "Last year", "value": "24 h"}, "after": {"label": "This year", "value": "36 h"}}
+ {"kind": "quote", "text": "exact words said by the source", "source": "Mark Gurman", "role": "Bloomberg"}
+ {"kind": "source", "outlet": "Bloomberg", "headline": "headline as published", "date": "Dec 14"}
+ {"kind": "countdown", "label": "Pixel 11 goes on sale", "date": "2026-09-11"}   (ISO date in the future)
+ {"kind": "meter", "claim": "Samsung drops the S Pen slot", "status": "rumor", "source": "Ice Universe"}   (status as for claims)
+ {"kind": "regions", "title": "Where it launches", "regions": [{"name": "United States", "status": "available|soon|no"}, ...]}
+ {"kind": "keyword", "text": "Thinner", "sub": "7.9 mm, the slimmest iPhone ever"}   (one word of at most 24 characters)
+ {"kind": "callouts", "product": "exact model shown", "image": 2, "say": "...", "callouts": [{"label": "Main camera", "value": "200 MP"}, ...]}   (2-5; labels over a real photo, same rules as "product")"""
 
 
 def _headline_table(items: list[dict]) -> str:
@@ -192,11 +231,11 @@ def _check_visual(v: dict, narration: str, images: list[dict], where: str,
     problems = []
     kind = v["kind"]
     say = v.get("say")
-    if kind in MEDIA_KINDS or say:
+    if kind in MEDIA_KINDS or kind in PHOTO_GRAPHICS or say:
         if not isinstance(say, str) or match.phrase_index(say, narration) < 0:
             problems.append(f"{where} {kind} visual: \"say\" {say!r} must be words copied exactly "
                             "from this chapter's narration")
-    if kind in ("product", "concept"):
+    if kind in ("product", "concept") + PHOTO_GRAPHICS:
         name = str(v.get("product") or v.get("query") or "")
         if not match.has_model(name):
             problems.append(f"{where} {kind} visual must name one exact model with its number, "
@@ -232,7 +271,14 @@ def repair(script: dict, images: list[dict]) -> dict:
         prev = prev if isinstance(prev, str) else ""
         kept = []
         for v in ch["visuals"]:
-            if isinstance(v, dict) and v.get("kind") in ("product", "concept"):
+            if isinstance(v, dict) and v.get("kind") in DATA_KINDS + ("table", "stat"):
+                clean = mdata.normalize(v["kind"], v)       # coerce, trim, clamp; drop what cannot be drawn
+                if clean is None:
+                    if len(ch["visuals"]) > 1 and v.get("kind") != "table":
+                        continue
+                else:
+                    v.update({k: x for k, x in clean.items() if x is not None})
+            if isinstance(v, dict) and v.get("kind") in ("product", "concept") + PHOTO_GRAPHICS:
                 name = str(v.get("product") or v.get("query") or "")
                 img = v.get("image")
                 if img is not None and (not isinstance(img, int) or not 0 <= img < len(images) or (
@@ -241,6 +287,8 @@ def repair(script: dict, images: list[dict]) -> dict:
                     v.pop("image")
                     if v["kind"] == "concept" and not str(v.get("prompt", "")).strip():
                         v["prompt"] = name
+                    if v["kind"] in PHOTO_GRAPHICS:
+                        continue          # no photo of that exact model: no callouts graphic
                 if (match.has_model(name) and narration
                         and not (match.mentioned(name, narration) or match.mentioned(name, prev))):
                     continue
@@ -311,11 +359,14 @@ def validate(script: dict, allowed_urls: set[str], minutes: float = None,
                     problems.append(f"{where} stat has no value")
                 else:
                     stats += 1
+            elif kind in DATA_KINDS + PHOTO_GRAPHICS:
+                if mdata.normalize(kind, v) is None:
+                    problems.append(f"{where} {kind} graphic is missing required fields; fix it or use another visual")
             elif kind == "stock" and not str(v.get("query", "")).strip():
                 problems.append(f"{where} stock visual has no query")
             elif kind == "concept" and not str(v.get("prompt", "")).strip() and v.get("image") is None:
                 problems.append(f"{where} concept visual needs an image id or a prompt")
-            if kind in VISUAL_KINDS and isinstance(narration, str):
+            if kind in VISUAL_KINDS and isinstance(narration, str) and kind not in DATA_KINDS:
                 prev = chapters[n - 1].get("narration", "") if n and isinstance(chapters[n - 1], dict) else ""
                 problems += _check_visual(v, narration, images, where, prev if isinstance(prev, str) else "")
     low, high = word_range(minutes)
@@ -364,7 +415,7 @@ def write_script(story: dict, articles: list[dict]) -> dict:
         angle=story.get("angle", ""), words=int(minutes * WORDS_PER_MINUTE),
         minutes=minutes, chapters_min=max(5, int(minutes * 0.6)),
         chapters_max=max(7, int(minutes)), articles=_article_block(articles),
-        images=_image_block(images))
+        images=_image_block(images), graphics=GRAPHICS_DOC)
     script, problems = None, []
     for attempt in range(3):
         ask = prompt if not problems else (

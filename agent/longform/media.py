@@ -585,7 +585,7 @@ def resolve(script: dict, workdir: str) -> list[dict]:
     wanted: dict[str, int | None] = {}
     for ch in script["chapters"]:
         for v in ch["visuals"]:
-            if v.get("kind") in ("product", "concept"):
+            if v.get("kind") in ("product", "concept", "callouts"):
                 name = _visual_name(v)
                 if wanted.get(name) is None:
                     wanted[name] = v.get("image")
@@ -594,7 +594,7 @@ def resolve(script: dict, workdir: str) -> list[dict]:
     for c, ch in enumerate(script["chapters"]):
         for i, v in enumerate(ch["visuals"]):
             kind = v.get("kind")
-            if kind not in ("product", "concept", "stock"):
+            if kind not in ("product", "concept", "stock", "callouts"):
                 continue
             name = _visual_name(v)
             if kind == "stock":
@@ -611,8 +611,8 @@ def resolve(script: dict, workdir: str) -> list[dict]:
                     url = script["images"][v["image"]]["url"]
                     assets = sorted(assets, key=lambda a: a.get("url") != url)
             if not assets:
-                if kind == "stock":
-                    v["asset"] = None
+                if kind in ("stock", "callouts"):
+                    v["asset"] = None      # callouts need a real photo; without one the visual is dropped
                     continue
                 print(f"[media] no picture of {name!r}; showing a name card instead")
                 v["kind"] = "card"
@@ -625,6 +625,6 @@ def resolve(script: dict, workdir: str) -> list[dict]:
                 if a["credit"] not in credits:
                     credits.append(a["credit"])
     for ch in script["chapters"]:
-        ch["visuals"] = [v for v in ch["visuals"] if v.get("kind") not in ("product", "concept", "stock")
+        ch["visuals"] = [v for v in ch["visuals"] if v.get("kind") not in ("product", "concept", "stock", "callouts")
                          or v.get("asset")]
     return credits
