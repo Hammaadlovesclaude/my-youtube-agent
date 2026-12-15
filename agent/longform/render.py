@@ -411,7 +411,8 @@ def render_chapter(job: dict) -> str:
             graphics.overlay_png(ov_path, size, status=status, source=source,
                                  label=asset.get("label") or str(shot["visual"].get("product") or "").upper() or None,
                                  credit=asset.get("credit"),
-                                 heading=ch["title"] if first_media and job["index"] > 0 else None)
+                                 heading=ch["title"] if first_media and job["index"] > 0 else None,
+                                 accent=mplanner.accent_rgb(look) if look else None)
             overlay = Image.open(ov_path).convert("RGBA")
             first_media = False
         want = wants[s_i]

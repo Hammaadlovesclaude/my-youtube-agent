@@ -71,7 +71,11 @@ def sample_shots(photos, kinds, total, seed, per_graphic=3.4, per_photo=2.2):
             kind = kinds[k % len(kinds)]
             k += 1
             d = max(per_graphic, catalog.min_seconds(kind))
-            shots.append({"kind": kind, "visual": samples.sample_for_kind(kind), "duration": d})
+            vis = samples.sample_for_kind(kind)
+            shot = {"kind": kind, "visual": vis, "duration": d}
+            if kind == "callouts":
+                shot["asset"] = vis["asset"] = {"type": "image", "path": photos[0], "credit": ""}
+            shots.append(shot)
         t += shots[-1]["duration"]
         i += 1
     return shots
@@ -119,11 +123,52 @@ def sheets(names):
         print("wrote", f"sheet_{theme}.png")
 
 
+def bench(chapters=10, seconds=30.0, size=(1920, 1080), graphic_share=.3, workers=4, workdir="/private/tmp/claude-501/s/141790632899/scratchpad/bench_work"):
+    """Renders `chapters` x `seconds` of video the way render_longform does (parallel chapter jobs) and times it."""
+    import time
+    os.makedirs(workdir, exist_ok=True)
+    photos = placeholder_photos(workdir)
+    kinds = [k for k in catalog.KINDS if k != "callouts"]
+    rnd = random.Random(3)
+    jobs, shots_all, start, gframes = [], [], 0.0, 0
+    for i in range(chapters):
+        shots, t = [], 0.0
+        while t < seconds - .01:
+            if rnd.random() < graphic_share / (graphic_share + (1 - graphic_share) * 3.4 / 2.6) * 1.0 or (shots and shots[-1]["kind"] != "media" and False):
+                kind = rnd.choice(kinds)
+                d = min(max(catalog.min_seconds(kind), 3.4) + rnd.random(), seconds - t)
+                shots.append({"kind": "card" if kind == "title" else kind, "visual": samples.sample_for_kind(kind), "duration": d})
+                gframes += int(d * 30)
+            else:
+                d = min(2.2 + rnd.random() * .8, seconds - t)
+                shots.append(media_shot(photos[len(shots) % len(photos)], d, len(shots)))
+            t += d
+        if shots[-1]["duration"] < .4 and len(shots) > 1:
+            shots[-2]["duration"] += shots.pop()["duration"]
+        shots_all.append(shots)
+        jobs.append({"chapter": {"title": f"c{i}", "duration": seconds, "claims": []}, "shots": shots, "size": size, "index": i,
+                     "start": start, "seed": i * 97, "overlays": [], "out": os.path.join(workdir, f"b{i}.mp4")})
+        start += seconds
+    look = {"theme": "spec", "accent": 0, "personality": "snappy"}
+    render._decorate(shots_all, [j["chapter"] for j in jobs], jobs, look, 11)
+    os.environ["LONGFORM_WORKERS"] = str(workers)
+    t0 = time.time()
+    render._run_jobs(jobs)
+    el = time.time() - t0
+    total = int(chapters * seconds * 30)
+    print(f"{chapters * seconds:.0f}s of {size[0]}x{size[1]} video, {workers} workers: {el:.0f}s wall, "
+          f"{total / el:.1f} video frames/s overall; graphic frames {gframes} ({gframes / total:.0%} of the video)")
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "sheets"
     if cmd == "sheets":
         sheets(sys.argv[2:])
     elif cmd == "video":
         render_sample("sample_1080p.mp4", (1920, 1080), 45, {"theme": "spec", "accent": 0, "personality": "snappy"}, 7, "/private/tmp/claude-501/s/141790632899/scratchpad/sample_work")
+    elif cmd == "bench":
+        a = sys.argv[2:]
+        bench(chapters=int(a[0]) if a else 10, seconds=float(a[1]) if len(a) > 1 else 30.0,
+              size=(1080, 1920) if len(a) > 2 and a[2] == "p" else (1920, 1080), workers=int(a[3]) if len(a) > 3 else 4)
     elif cmd == "short":
         render_sample("sample_short_1080x1920.mp4", (1080, 1920), 20, {"theme": "neon", "accent": 0, "personality": "kinetic"}, 11, "/private/tmp/claude-501/s/141790632899/scratchpad/sample_work_s")

@@ -270,8 +270,9 @@ def title_frames(number: int, title: str, duration: float, size=(1920, 1080), ki
 # --------------------------------------------------------------- overlays ---
 
 def overlay_png(path: str, size=(1920, 1080), status: str = None, source: str = None,
-                label: str = None, credit: str = None, heading: str = None) -> str:
-    """Transparent PNG laid over a photo/video shot."""
+                label: str = None, credit: str = None, heading: str = None, accent: tuple = None) -> str:
+    """Transparent PNG laid over a photo/video shot. `accent` is the video's theme colour."""
+    accent = tuple(accent) if accent else None
     w, h = size
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
@@ -298,14 +299,14 @@ def overlay_png(path: str, size=(1920, 1080), status: str = None, source: str = 
         lw = lfont.getlength(label)
         y0 = pad + (int(h * 0.08) if portrait else 0)
         d.rounded_rectangle([w - pad - lw - 36 * s, y0, w - pad, y0 + int(56 * s)], radius=int(10 * s), fill=(0, 0, 0, 180),
-                            outline=ACCENT_2 + (255,), width=3)
-        d.text((w - pad - 18 * s, y0 + 28 * s), label, font=lfont, fill=ACCENT_2, anchor="rm")
+                            outline=(accent or ACCENT_2) + (255,), width=3)
+        d.text((w - pad - 18 * s, y0 + 28 * s), label, font=lfont, fill=accent or ACCENT_2, anchor="rm")
     if heading and not portrait:
         hfont = _fit(heading, "Bold", int(34 * s), int(w * 0.5))
         hw = hfont.getlength(heading)
         y0 = h - pad - int(70 * s)
         d.rounded_rectangle([pad, y0, pad + hw + 44 * s, y0 + int(62 * s)], radius=int(8 * s), fill=(0, 0, 0, 170))
-        d.rectangle([pad, y0, pad + 8 * s, y0 + int(62 * s)], fill=ACCENT + (255,))
+        d.rectangle([pad, y0, pad + 8 * s, y0 + int(62 * s)], fill=(accent or ACCENT) + (255,))
         d.text((pad + 26 * s, y0 + 31 * s), heading, font=hfont, fill=TEXT, anchor="lm")
     if credit:
         cfont = font("Regular", int(20 * s))
