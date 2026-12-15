@@ -12,12 +12,12 @@
   function rail(C, d, V) {
     const ev = evs(d), u = C.u, R = C.head(d.title, d.kicker || 'Timeline'), n = ev.length; if (!n) return;
     if (V === 1 || C.portrait) { // vertical
-      const rh = Math.min(R.h / n, 150 * u), y0 = R.y + (R.h - rh * n) / 2, rx = R.x + (V === 2 ? 0 : 230 * u);
+      const stk = C.portrait && V === 1, rh = Math.min(R.h / n, (stk ? 190 : 150) * u), y0 = R.y + (R.h - rh * n) / 2, rx = R.x + (V === 2 ? 0 : stk ? 30 * u : 230 * u);
       const ln = C.abs('bgL', C.stage, rx - 2, y0 + rh * .3, 4 * u, rh * (n - 1)); ln.style.transformOrigin = '0 0'; C.tw(ln, { sy: [0, 1] }, C.base, 1.2, 'io');
       ev.forEach((e, i) => { const y = y0 + i * rh, last = i === n - 1;
         const dot = C.abs('', C.stage, rx - 12 * u, y + rh * .3 - 12 * u, 24 * u, 24 * u); dot.style.background = last ? 'var(--a)' : 'var(--bg)'; dot.style.border = '4px solid var(--a)'; dot.style.borderRadius = d.shape === 'sq' ? 0 : '50%'; C.tw(dot, { s: [0, 1] }, C.base + .25 * i, .3, 'back');
-        const w = cell(C, 'n' + (last ? ' acc' : ''), e.when, 44, 210 * u - 20 * u, { min: 14 }); place(w, `left:${R.x}px;top:${y + rh * .3 - parseFloat(w.style.fontSize) * .5}px;width:${200 * u}px;text-align:right;${V === 2 ? 'display:none' : ''}`);
-        const t = cell(C, 'b', V === 2 ? e.when + '   ' + e.what : e.what, 32, R.x + R.w - rx - 50 * u, { maxH: rh * .9, min: 13 }); place(t, `left:${rx + 36 * u}px;top:${y + rh * .3 - parseFloat(t.style.fontSize) * .65}px;width:${R.x + R.w - rx - 50 * u}px`);
+        const w = cell(C, 'n' + (last ? ' acc' : ''), e.when, 44, stk ? R.x + R.w - rx - 50 * u : 210 * u - 20 * u, { min: 14 }); place(w, stk ? `left:${rx + 36 * u}px;top:${y + rh * .3 - parseFloat(w.style.fontSize) * .5 - 34 * u}px;width:${R.x + R.w - rx - 50 * u}px;text-align:left` : `left:${R.x}px;top:${y + rh * .3 - parseFloat(w.style.fontSize) * .5}px;width:${200 * u}px;text-align:right;${V === 2 ? 'display:none' : ''}`);
+        const t = cell(C, 'b', V === 2 ? e.when + '   ' + e.what : e.what, 32, R.x + R.w - rx - 50 * u, { maxH: rh * .9, min: 13 }); place(t, `left:${rx + 36 * u}px;top:${y + rh * .3 - parseFloat(t.style.fontSize) * .65 + (stk ? 40 * u : 0)}px;width:${R.x + R.w - rx - 50 * u}px`);
         C.enter(w, i, { dir: 'l', dist: 30, at: C.base + .25 * i }); C.enter(t, i, { dir: 'r', dist: 40, at: C.base + .25 * i + .1 }); });
       return;
     }
@@ -124,6 +124,9 @@
       const cs = C.cols(n, R.w, 0), y = R.y + R.h * .2, h = R.h * .6; items.forEach((it, i) => { const x = R.x + cs[i].x, c = C.abs('', C.stage, x, y, cs[i].w, h); c.style.cssText += `;padding:0 ${22 * u}px;display:flex;flex-direction:column;justify-content:center;gap:${14 * u}px;${i ? 'border-left:1px solid var(--line)' : ''}`; const v = C.txt(c, 'n' + (i === 0 ? ' acc' : ''), it.v, { size: 130, maxW: cs[i].w - 44 * u, min: 20 }); C.num(v, it.v, C.base + i * .12, 1); const l = C.txt(c, 'm', it.l, { size: 20, maxW: cs[i].w - 44 * u, maxH: 90 * u, min: 11 }); l.style.whiteSpace = 'normal'; l.style.width = cs[i].w - 44 * u + 'px'; l.style.color = 'var(--ink)'; C.enter(l, i, { at: C.base + .4, dir: 'u', dist: 20 }); const tk = C.abs('bgA', c, 0, 0, 100 * u, 6 * u); tk.style.position = 'relative'; tk.style.order = -1; C.tw(tk, { sx: [0, 1] }, C.base + i * .12, .5); tk.style.transformOrigin = '0 50%'; });
       return;
     }
+    if (V === 1 && C.portrait && n <= 5) { // one column, number over label, ruled
+      const rh = Math.min(R.h / n, 230 * u), y0 = R.y + (R.h - rh * n) / 2; items.forEach((it, i) => { const row = C.abs('', C.stage, R.x, y0 + i * rh, R.w, rh); row.style.cssText += `;display:flex;flex-direction:column;justify-content:center;gap:${6 * u}px;border-top:${i ? 1 : 3}px solid ${i ? 'var(--line)' : 'var(--a)'}`; const v = C.txt(row, 'n' + (i === 0 ? ' acc' : ''), it.v, { size: 120, maxW: R.w, min: 20 }); C.num(v, it.v, C.base + i * .12, 1); const l = C.txt(row, 'm', it.l, { size: 24, maxW: R.w, maxH: rh * .3, min: 11 }); l.style.color = 'var(--ink)'; C.enter(row, i, { dir: 'u', dist: 40 }); }); return;
+    }
     if (V === 2 || (C.portrait && n > 4)) { // stacked rows
       const rh = Math.min(R.h / n, 150 * u), y0 = R.y + (R.h - rh * n) / 2; items.forEach((it, i) => { const row = C.abs('', C.stage, R.x, y0 + i * rh, R.w, rh); row.style.cssText += `;display:flex;align-items:center;gap:${30 * u}px;border-bottom:1px solid var(--line)`; const v = C.txt(row, 'n' + (i === 0 ? ' acc' : ''), it.v, { size: 96, maxW: R.w * .42, min: 18 }); v.style.minWidth = R.w * .3 + 'px'; C.num(v, it.v, C.base + i * .12, .9); const l = C.txt(row, 'b', it.l, { size: 34, maxW: R.w * .5, maxH: rh * .9, min: 13 }); l.style.whiteSpace = 'normal'; C.enter(row, i, { dir: 'l', dist: 80 }); }); return;
     }
@@ -168,7 +171,7 @@
     } else if (V === 1) { // arrow flow
       const nb = C.txt(C.stage, 'n', bv, { size: 170, maxW: port ? R.w : R.w * .36, min: 24 }); nb.style.color = 'var(--mute)'; const m1 = C.measure('n', bv, parseFloat(nb.style.fontSize)); place(nb, `left:${R.x}px;top:${port ? R.y + R.h * .1 : R.y + R.h / 2 - m1.h / 2}px`); C.num(nb, bv, C.base, .8);
       const na = C.txt(C.stage, 'n acc', av, { size: 230, maxW: port ? R.w : R.w * .44, min: 24 }); const m2 = C.measure('n', av, parseFloat(na.style.fontSize)); place(na, `left:${port ? R.x : R.x + R.w - m2.w}px;top:${port ? R.y + R.h * .62 : R.y + R.h / 2 - m2.h / 2}px`); C.num(na, av, C.base + .9, 1.1);
-      [[bl, nb, m1], [al, na, m2]].forEach(([l, e, m], k) => { const t = C.txt(C.stage, 'm', l, { size: 24, maxW: 400 * u }); place(t, `left:${e.style.left};top:${parseFloat(e.style.top) + m.h + 10 * u}px;color:var(--ink)`); C.enter(t, k, { at: C.base + k * .9, mode: 'rise', dist: 14 }); });
+      [[bl, nb, m1], [al, na, m2]].forEach(([l, e, m], k) => { const t = C.txt(C.stage, 'm', l, { size: 24, maxW: 400 * u }); place(t, `left:${Math.min(parseFloat(e.style.left), R.x + R.w - C.measure('m', l, parseFloat(t.style.fontSize)).w)}px;top:${parseFloat(e.style.top) + m.h + 10 * u}px;color:var(--ink)`); C.enter(t, k, { at: C.base + k * .9, mode: 'rise', dist: 14 }); });
       const sv = C.svg(C.stage, 0, 0, C.W, C.H), ax = port ? R.x + R.w / 2 : R.x + R.w / 2, ay = port ? R.y + R.h * .44 : R.y + R.h / 2; const p = C.sv(sv, 'path', { d: port ? `M${ax} ${ay - 70 * u}V${ay + 70 * u}M${ax - 30 * u} ${ay + 40 * u}L${ax} ${ay + 72 * u}L${ax + 30 * u} ${ay + 40 * u}` : `M${ax - 90 * u} ${ay}H${ax + 90 * u}M${ax + 60 * u} ${ay - 30 * u}L${ax + 92 * u} ${ay}L${ax + 60 * u} ${ay + 30 * u}`, fill: 'none', stroke: 'var(--a)', 'stroke-width': 9 * u }); C.draw(p, C.base + .6, .6, 'out');
     } else { // stacked bars with delta
       const bn = parseNum(bv), an = parseNum(av), mx = niceScale([bn, an], 4).max, w = R.w * .9;

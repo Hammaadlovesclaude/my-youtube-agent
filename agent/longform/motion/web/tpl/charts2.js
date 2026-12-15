@@ -120,7 +120,7 @@
   function rankLadder(C, d, V) {
     const items = pairs(d.items, 'name', 'value').sort((a, b) => d.order === 'asc' ? a.v - b.v : b.v - a.v).slice(0, 8), n = items.length, unit = S(d.unit), u = C.u; if (!n) return;
     const R = C.head(d.title, d.kicker || (unit ? 'Ranked in ' + unit : 'Ranking')), P = C.portrait, sc = niceScale(items.map(i => i.v), 4); items.forEach(i => C.check('rank', i.v, sc.max));
-    const lead = items[0].v;
+    const lead = items[0].v, X0 = v => (v - sc.min) / (sc.max - sc.min), z0 = X0(0);
     if (V === 0) { // leaderboard whose rows shrink down the list
       const wts = items.map((_, i) => 1 - i * .075), sum = wts.reduce((a, b) => a + b, 0), cap = (P ? 190 : 150) * u; let y = R.y + Math.max(0, (R.h - Math.min(R.h, cap * sum)) / 2);
       const k = Math.min(R.h / sum, cap);
@@ -132,13 +132,13 @@
         C.enter(nm, i, { dir: 'l', dist: 40 }); C.num(vs, vs.textContent, C.base + .1 + i * .08, .9); y += rh;
       });
     } else if (V === 1) { // dots on a shared track
-      const labW = P ? 0 : R.w * .26, axH = 50 * u, px = R.x + labW + (P ? 10 * u : 20 * u), pw = R.w - labW - (P ? 20 * u : 40 * u) - 130 * u, rh = Math.min((R.h - axH) / n, (P ? 150 : 110) * u), y0 = R.y + (R.h - axH - rh * n) / 2, X = v => px + pw * v / sc.max;
+      const labW = P ? 0 : R.w * .26, axH = 50 * u, px = R.x + labW + (P ? 10 * u : 20 * u), pw = R.w - labW - (P ? 20 * u : 40 * u) - 130 * u, rh = Math.min((R.h - axH) / n, (P ? 150 : 110) * u), y0 = R.y + (R.h - axH - rh * n) / 2, X = v => px + pw * X0(v);
       sc.ticks.forEach((t, i) => { const g = box(C, 'rule', X(t), y0, 1.5, rh * n); g.style.opacity = .5; C.tw(g, { sy: [0, 1] }, C.base + i * .05, .5, 'out'); g.style.transformOrigin = '50% 0'; const l = txt(C, 'm', fmtN(t), 16, X(t), y0 + rh * n + 14 * u, 100 * u, { anchor: 'c' }); C.enter(l, i * .4, { mode: 'rise', dist: 8 }); });
       items.forEach((it, i) => {
         const y = y0 + i * rh, ty = P ? y + rh * .68 : y + rh / 2, top = i === 0, r = (top ? 17 : 12) * u;
         const nm = txt(C, 'b', it.l, 28, P ? R.x : R.x, P ? y + rh * .3 : ty, P ? R.w * .8 : labW - 10 * u, { mid: true, min: 12 }); C.enter(nm, i, { dir: 'l', dist: 30 });
-        const ln = box(C, '', px, ty - 1.5, X(it.v) - px, 3, 'background:' + (top ? 'var(--a)' : 'var(--mute)')); grow(C, ln, C.base + i * .08, .9);
-        const dot = box(C, '', X(it.v) - r, ty - r, r * 2, r * 2, `border-radius:50%;background:${top ? 'var(--a)' : 'var(--bg)'};border:${4 * u}px solid ${top ? 'var(--a)' : 'var(--ink)'}`); C.tw(dot, { x: [px - X(it.v), 0], o: [0, 1] }, C.base + i * .08, .9, 'out5');
+        const ln = box(C, '', Math.min(X(0), X(it.v)), ty - 1.5, Math.abs(X(it.v) - X(0)), 3, 'background:' + (top ? 'var(--a)' : 'var(--mute)')); grow(C, ln, C.base + i * .08, .9);
+        const dot = box(C, '', X(it.v) - r, ty - r, r * 2, r * 2, `border-radius:50%;background:${top ? 'var(--a)' : 'var(--bg)'};border:${4 * u}px solid ${top ? 'var(--a)' : 'var(--ink)'}`); C.tw(dot, { x: [X(0) - X(it.v), 0], o: [0, 1] }, C.base + i * .08, .9, 'out5');
         const vs = txt(C, 'n', it.s, 32, X(it.v) + r + 16 * u, ty, 140 * u, { mid: true, min: 12 }); if (top) vs.style.color = 'var(--a)'; C.num(vs, it.s, C.base + .3 + i * .08, .8);
       });
     } else { // gap to the leader
@@ -147,7 +147,7 @@
         const y = y0 + i * rh, top = i === 0, bh = Math.max(14 * u, rh * .2), by = y + rh * .62, gap = it.v - lead;
         const nm = txt(C, 'b', it.l, 30, R.x, y + 6 * u, R.w * .56, { min: 12 }); if (top) nm.style.color = 'var(--a)'; C.enter(nm, i, { dir: 'l', dist: 30 });
         const vs = txt(C, 'n', it.s + (unit ? ' ' + unit : ''), 34, R.x + R.w, y + 2 * u, R.w * .4, { anchor: 'r', min: 12 }); C.num(vs, vs.textContent, C.base + .2 + i * .08, .8);
-        box(C, 'bgL', R.x, by, R.w, bh, 'opacity:.6'); const f = box(C, top ? 'bgA' : '', R.x, by, R.w * (lead ? it.v / sc.max : 0), bh, top ? '' : 'background:var(--ink);opacity:.85'); grow(C, f, C.base + i * .08, .9);
+        box(C, 'bgL', R.x, by, R.w, bh, 'opacity:.6'); const f = box(C, top ? 'bgA' : '', R.x + R.w * Math.min(z0, X0(it.v)), by, Math.max(2, R.w * Math.abs(X0(it.v) - z0)), bh, top ? '' : 'background:var(--ink);opacity:.85'); grow(C, f, C.base + i * .08, .9, it.v < 0 ? '100% 50%' : '0 50%');
         if (!top) { const g = txt(C, 'm', (gap > 0 ? '+' : '-') + fmtN(Math.abs(gap)) + (unit ? ' ' + unit : ''), 22, R.x + R.w, by - 30 * u - 0, 220 * u, { anchor: 'r', min: 10 }); g.style.color = 'var(--neg)'; C.enter(g, i, { at: C.base + .5, mode: 'rise', dist: 10 }); }
         else { const g = txt(C, 'm', 'Leader', 22, R.x + R.w, by - 30 * u, 220 * u, { anchor: 'r' }); g.style.color = 'var(--a)'; C.enter(g, i, { at: C.base + .5, mode: 'rise', dist: 10 }); }
       });

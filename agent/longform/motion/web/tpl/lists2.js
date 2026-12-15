@@ -116,8 +116,12 @@
         const t = wrap(C, 'b', s, 40, x + 38 * u, y + 14 * u, cw - 64 * u, ch - 28 * u, { mid: true, min: 16 }); C.enter(t, i, { at: C.base + .15, mode: 'rise', dist: 14 });
       });
     } else { // chips that flow and wrap
-      const fs = P ? 56 : 76, ph = 30 * u, gx = 18 * u, rowH = fs * u * 1.25 + ph * 2 + 16 * u; let x = R.x, y = R.y, rowsUsed = 1; const pos = [];
-      items.forEach((s, i) => { const f = C.fitSize('b', s, fs * u, R.w - ph * 2, 0, 18 * u), w = Math.min(R.w, C.measure('b', s, f.size).w + ph * 2 + 4); if (x + w > R.x + R.w + 1 && x > R.x) { x = R.x; y += rowH; rowsUsed++; } pos.push([x, y, w, f.size]); x += w + gx; });
+      let fs = P ? 56 : 76, ph, gx = 18 * u, rowH, rowsUsed, pos;
+      for (let tries = 0; tries < 14; tries++) { // shrink until every row fits the free height
+        ph = Math.max(14, fs * .4) * u; rowH = fs * u * 1.25 + ph * 2 + 16 * u; let x = R.x, y = R.y; rowsUsed = 1; pos = [];
+        items.forEach(s => { const f = C.fitSize('b', s, fs * u, R.w - ph * 2, 0, 14 * u), w = Math.min(R.w, C.measure('b', s, f.size).w + ph * 2 + 4); if (x + w > R.x + R.w + 1 && x > R.x) { x = R.x; y += rowH; rowsUsed++; } pos.push([x, y, w, f.size]); x += w + gx; });
+        if (rowsUsed * rowH <= R.h || fs < 26) break; fs *= .86;
+      }
       const off = Math.max(0, (R.h - rowsUsed * rowH) / 2);
       items.forEach((s, i) => { const [x, y, w, fz] = pos[i], hot = i % 3 === 0, c = box(C, '', x, y + off, w, rowH - 16 * u, hot ? 'background:var(--a)' : 'border:var(--bw) solid var(--ink);background:var(--panel)'); c.dataset.layer = 1; C.enter(c, i, { dir: 'u', dist: 40 });
         const t = txt(C, 'b', s, fz / u, x + w / 2, y + off + (rowH - 16 * u) / 2, w - ph, { anchor: 'c', mid: true, min: 14 }); t.style.color = hot ? 'var(--ona)' : 'var(--ink)'; C.enter(t, i, { at: C.base + .1, mode: 'rise', dist: 10 }); });
