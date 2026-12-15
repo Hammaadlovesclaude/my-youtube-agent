@@ -130,6 +130,25 @@ def generate(prompt: str, system: str = "", want_json: bool = False,
         raise LLMError("No GEMINI_API_KEY or OPENROUTER_API_KEY is set.")
 
     errors = []
+    for wait in (0, 45, 120, 240):
+        if wait:
+            # Busy models (503) usually recover within minutes; a daily cap (429) does not.
+            print(f"[llm] every model was busy; trying again in {wait} s")
+            time.sleep(wait)
+        result, busy = _try_chain(chain, prompt, system, want_json, temperature, timeout, images, errors)
+        if result is not _NONE:
+            return result
+        if not busy:
+            break
+    raise LLMError("Every model failed:\n  " + "\n  ".join(errors[-8:]))
+
+
+_NONE = object()
+
+
+def _try_chain(chain, prompt, system, want_json, temperature, timeout, images, errors):
+    """(answer, False) on success; (_NONE, busy) otherwise, busy = some model failed in a way that can heal."""
+    busy = False
     for provider, model, call in chain:
         cap = "gemini_text" if provider == "gemini" else "openrouter"
         for attempt in range(2):
@@ -145,17 +164,21 @@ def generate(prompt: str, system: str = "", want_json: bool = False,
                     raise _HTTPFailure(503, "empty answer")
                 result = parse_json(text) if want_json else text
                 print(f"[llm] answered by {provider}:{model}")
-                return result
+                return result, False
             except _HTTPFailure as e:
                 errors.append(f"{provider}:{model}: {e}")
                 if e.status not in _SKIP_STATUSES:
                     break  # a 400/401/403 will not heal on retry
-                if e.status == 429 or attempt:
+                if e.status == 429:
                     break  # quota: move to the next model straight away
+                busy = True
+                if attempt:
+                    break
                 time.sleep(5)
             except (json.JSONDecodeError, ValueError) as e:
                 errors.append(f"{provider}:{model}: unparseable JSON: {e}")
             except requests.RequestException as e:
                 errors.append(f"{provider}:{model}: {type(e).__name__}: {e}")
+                busy = True
                 time.sleep(3)
-    raise LLMError("Every model failed:\n  " + "\n  ".join(errors[-8:]))
+    return _NONE, busy

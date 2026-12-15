@@ -101,9 +101,9 @@ def _starts(ch: dict, visuals: list[dict], kinds: list[str], begin: float, total
         i = j
     starts = [max(begin, min(r, total)) for r in raw]
     for i in range(1, len(starts)):
-        starts[i] = max(starts[i], starts[i - 1] + MIN_SHOT[kinds[i - 1]])
-    if starts[-1] + MIN_SHOT[kinds[-1]] > total:
-        span, room = starts[-1] - begin, total - MIN_SHOT[kinds[-1]] - begin
+        starts[i] = max(starts[i], starts[i - 1] + MIN_SHOT.get(kinds[i - 1], 2.0))
+    if starts[-1] + MIN_SHOT.get(kinds[-1], 2.0) > total:
+        span, room = starts[-1] - begin, total - MIN_SHOT.get(kinds[-1], 2.0) - begin
         if span <= 0 or room <= 0:
             return None
         starts = [begin + (s - begin) * room / span for s in starts]
@@ -164,7 +164,7 @@ def plan_chapter(ch: dict, index: int, with_title: bool = True, cursor: Cursor =
                 and (_assets(v) or [{}])[0].get("type") == "image"):
             shown_callouts.add(id(v))        # the photo, with labels pointing at it, once; plain photo after
             seg = min(d, MIN_SHOT.get("callouts", 4.0) + 1.0)
-            if d - seg < MIN_SHOT["media"] * .8:
+            if d - seg < MIN_SHOT.get("media", 2.0) * .8:
                 seg = d
             shots.append({"kind": "callouts", "visual": v, "asset": cursor.next(v), "duration": seg})
             d -= seg
@@ -175,7 +175,7 @@ def plan_chapter(ch: dict, index: int, with_title: bool = True, cursor: Cursor =
         few = len(_assets(v)) < 3 and fallback is not None and _assets(fallback) and v is not fallback
         if few:
             keep = min(d, max(SHOT_SECONDS * 2, len(_assets(v)) * SHOT_SECONDS * 2))
-            if d - keep >= MIN_SHOT["media"]:
+            if d - keep >= MIN_SHOT.get("media", 2.0):
                 pieces = max(1, round(keep / SHOT_SECONDS))
                 for _ in range(pieces):
                     shots.append({"kind": "media", "visual": v, "asset": cursor.next(v),
@@ -192,7 +192,7 @@ def plan_chapter(ch: dict, index: int, with_title: bool = True, cursor: Cursor =
             add_media(v, d)
             continue
         hold = TABLE_MAX if k == "table" else max(3.0, MIN_SHOT.get(k, 2.0) + .6)
-        if d > hold + MIN_SHOT["media"] and media:
+        if d > hold + MIN_SHOT.get("media", 2.0) and media:
             near = min(media, key=lambda m: abs(visuals.index(m) - n) if m in visuals else 0)
             shots.append({"kind": k, "visual": v, "duration": hold})
             add_media(near, d - hold)

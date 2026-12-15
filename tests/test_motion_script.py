@@ -631,3 +631,40 @@ def test_short_below_70_words_fails_after_every_try(monkeypatch):
         return [bad, {}] * 3
     with pytest.raises(RuntimeError, match="Short failed validation"):
         _run_short(monkeypatch, replies)
+
+
+def test_llm_retries_whole_chain_when_models_are_busy(monkeypatch):
+    from agent import llm
+    calls, slept = [], []
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    monkeypatch.setenv("GEMINI_MODELS", "m1")
+    monkeypatch.setattr(llm.usage, "take", lambda *_: None)
+    monkeypatch.setattr(llm.time, "sleep", lambda s: slept.append(s))
+
+    def fake(model, *a, **k):
+        calls.append(model)
+        if len(calls) < 4:
+            raise llm._HTTPFailure(503, "busy")
+        return "ok"
+    monkeypatch.setattr(llm, "_gemini", fake)
+    assert llm.generate("hi") == "ok"
+    assert 45 in slept
+
+
+def test_llm_gives_up_at_once_on_daily_caps(monkeypatch):
+    from agent import llm
+    slept = []
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    monkeypatch.setenv("GEMINI_MODELS", "m1")
+    monkeypatch.setattr(llm.usage, "take", lambda *_: None)
+    monkeypatch.setattr(llm.time, "sleep", lambda s: slept.append(s))
+
+    def fake(model, *a, **k):
+        raise llm._HTTPFailure(429, "cap")
+    monkeypatch.setattr(llm, "_gemini", fake)
+    import pytest
+    with pytest.raises(llm.LLMError):
+        llm.generate("hi")
+    assert not slept
