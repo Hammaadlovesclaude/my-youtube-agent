@@ -38,6 +38,18 @@ TYPES = {
     "regions_map": ("regions", 3, 4.0),
     "keyword_slam": ("keyword", 3, 2.4),
     "callouts_leader": ("callouts", 3, 4.0),
+    "score_ring": ("score", 3, 3.5),
+    "gauge_bar": ("gauge", 3, 3.5),
+    "bars_horizontal": ("bars", 3, 4.0),
+    "rank_ladder": ("ranking", 3, 4.0),
+    "versus_split": ("versus", 3, 4.0),
+    "price_compare": ("price", 3, 3.2),
+    "stat_counter": ("stat", 3, 3.0),
+    "list_stripes": ("list", 3, 4.0),
+    "timeline_vertical": ("timeline", 3, 4.0),
+    "share_waffle": ("share", 3, 4.0),
+    "share_treemap": ("share", 3, 4.0),
+    "line_area": ("line", 3, 4.0),
 }
 
 KINDS = sorted({k for k, _, _ in TYPES.values()})

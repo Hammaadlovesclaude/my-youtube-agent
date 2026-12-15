@@ -53,3 +53,60 @@ def sample_for_kind(kind: str) -> dict:
 def sample_for_type(type_: str) -> dict:
     from . import catalog
     return sample_for_kind(catalog.TYPES[type_][0])
+
+
+_L = "An unreasonably long label that nobody should ever write in a script"
+
+
+def edge_cases(kind: str) -> list[tuple[str, dict]]:
+    """(name, raw data) pairs that stress a kind: the smallest data the normalizer accepts, a single item (the
+    templates must degrade quietly), and maximum item counts with very long labels, big numbers and units."""
+    pts = lambda n, v, lab=_L: [{"label": lab if i == 0 else f"P{i}", "value": v(i)} for i in range(n)]
+    cases = {
+        "title": [("min", {"title": "Hi"}), ("long", {"title": _L, "kicker": _L, "sub": _L})],
+        "table": [("min", {"title": "T", "columns": ["A", "B"], "rows": [["x", "1"]]}),
+                  ("max", {"title": _L, "columns": ["A", _L, "C", "D"], "rows": [[_L, "1 TB", "512 GB", "$1,299.99"]] * 7})],
+        "stat": [("min", {"value": "7"}), ("big", {"value": "12,345,678,901 requests", "label": _L, "context": _L * 2}), ("money", {"value": "$1,199", "label": "Price"}),
+                 ("neg", {"value": "-4.5%", "label": "Change", "context": "down on last year"})],
+        "versus": [("min", {"names": ["A", "B"], "items": [{"label": "x", "a": "1", "b": "2"}]}),
+                   ("max", {"title": _L, "names": [_L, _L], "items": [{"label": _L, "a": "0.003", "b": "98,765,432", "unit": "fps"}, {"label": "x", "a": "4", "b": "12"},
+                                                                      {"label": "Price", "a": "$1,199", "b": "$999"}, {"label": "y", "a": "36 h", "b": "24 h"}, {"label": "z", "a": "5", "b": "5"}, {"label": "w", "a": "1", "b": "2"}]})],
+        "ranking": [("min", {"unit": "W", "items": [{"name": "a", "value": "1"}, {"name": "b", "value": "2"}]}), ("one", {"items": [{"name": "a", "value": "1"}]}),
+                    ("max", {"title": _L, "unit": "nits", "items": [{"name": _L, "value": "1,000,000"}] + [{"name": f"{_L} {i}", "value": str(100 - i * 7)} for i in range(9)]}),
+                    ("neg", {"items": [{"name": "a", "value": "-5"}, {"name": "b", "value": "12"}, {"name": "c", "value": "0"}]}),
+                    ("units", {"items": [{"name": "a", "value": "120 W"}, {"name": "b", "value": "$1,199"}, {"name": "c", "value": "36 h"}, {"name": "d", "value": "2,600 nits"}]})],
+        "bars": [("min", {"points": pts(2, lambda i: str(i + 1), "a")}), ("one", {"points": pts(1, lambda i: "5", "a")}), ("max", {"title": _L, "unit": "hours", "points": pts(8, lambda i: str(36 - i * 3))}),
+                 ("neg", {"unit": "%", "points": pts(4, lambda i: str([-5, 10, -12, 3][i]), "a")}), ("big", {"unit": "x", "points": pts(5, lambda i: str(10 ** (i + 2)), "a")}),
+                 ("units", {"unit": "h", "points": pts(5, lambda i: ["36 h", "$1,199", "2,600 nits", "12.5%", "4,000 mAh"][i], "x")})],
+        "line": [("min", {"points": pts(3, lambda i: str(i + 1), "a")}), ("max", {"title": _L, "unit": "million units", "points": pts(10, lambda i: str(1000 + i * 3), "Q1 2026")}),
+                 ("neg", {"points": pts(5, lambda i: str([-5, 3, -2, 8, 1][i]), "a")}), ("flat", {"points": pts(4, lambda i: "7", "a")}),
+                 ("units", {"unit": "USD", "points": pts(5, lambda i: ["$1.2B", "$3.4B", "$2.9B", "$5,000M", "$6.1B"][i], "x")})],
+        "share": [("min", {"items": [{"label": "a", "value": "1"}, {"label": "b", "value": "1"}]}), ("one", {"items": [{"label": "a", "value": "100"}]}),
+                  ("max", {"title": _L, "items": [{"label": f"{_L} {i}", "value": str(50 - i * 7)} for i in range(6)]}), ("units", {"items": [{"label": "a", "value": "22%"}, {"label": "b", "value": "19.5 %"}, {"label": "c", "value": "$14"}]}), ("tiny", {"items": [{"label": "a", "value": "99.5"}, {"label": "b", "value": "0.3"}, {"label": "c", "value": "0.2"}]})],
+        "gauge": [("min", {"value": "5"}), ("big", {"title": _L, "label": _L, "value": "2,600", "max": "3,000", "unit": "nits"}), ("over", {"value": "120", "max": "100", "unit": "%"}),
+                  ("huge", {"value": "98,765,432", "unit": "requests per second"}), ("small", {"value": "0.4", "max": "1", "unit": "ms"}), ("with unit", {"value": "2,600 nits", "max": "3,000 nits"}), ("pct", {"value": "87%", "max": "100%"})],
+        "score": [("min", {"value": "7"}), ("max", {"title": _L, "value": "10", "max": "10", "breakdown": [{"label": _L, "value": "10"}] + [{"label": f"b{i}", "value": "0"} for i in range(4)]}),
+                  ("odd", {"value": "87", "max": "100", "breakdown": [{"label": "a", "value": "92"}, {"label": "b", "value": "3"}]})],
+        "sizes": [("min", {"unit": "mm", "items": [{"label": "a", "w": 70, "h": 150}, {"label": "b", "w": 71, "h": 151}]}),
+                  ("max", {"title": _L, "unit": "mm", "items": [{"label": _L, "w": 1000.5, "h": 2000}, {"label": "b", "w": 3, "h": 4}, {"label": "c", "w": 80, "h": 160}, {"label": "d", "w": 500, "h": 20}]})],
+        "timeline": [("min", {"events": [{"when": "Aug 1", "what": "a"}, {"when": "", "what": "b"}]}), ("one", {"events": [{"when": "Aug 1", "what": "a"}]}),
+                     ("max", {"title": _L, "events": [{"when": "September 2026", "what": _L}] * 6})],
+        "price": [("min", {"value": "$5"}), ("old", {"title": _L, "label": _L, "value": "$1,199.99", "old": "$99,999.00"}), ("up", {"value": "$1,299", "old": "$999"}), ("same", {"value": "$999", "old": "$999"}), ("eur", {"value": "1.299 EUR", "old": "1.499 EUR"})],
+        "tiers": [("min", {"items": [{"label": "a", "price": "$1"}, {"label": "b", "price": "$2"}]}), ("max", {"title": _L, "items": [{"label": _L, "price": "$1,299.99", "note": _L}] * 4})],
+        "proscons": [("min", {"pros": ["a"], "cons": ["b"]}), ("max", {"title": _L, "pros": [_L] * 5, "cons": [_L] * 5})],
+        "list": [("min", {"items": ["a", "b"]}), ("one", {"items": ["a"]}), ("max", {"title": _L, "items": [_L] * 7})],
+        "numbers": [("min", {"items": [{"value": "1", "label": "a"}, {"value": "2", "label": "b"}, {"value": "3", "label": "c"}]}),
+                    ("max", {"title": _L, "items": [{"value": "123,456,789 MP", "label": _L}] * 6})],
+        "specs": [("min", {"product": "P", "rows": [["a", "b"], ["c", "d"]]}), ("max", {"product": _L, "rows": [[_L, _L]] * 8})],
+        "matrix": [("min", {"columns": ["A"], "rows": [["x", True], ["y", False]]}), ("max", {"title": _L, "columns": [_L] * 4, "rows": [[_L, True, False, "3D", _L]] * 7})],
+        "before_after": [("min", {"before": {"value": "1"}, "after": {"value": "2"}}), ("big", {"title": _L, "before": {"label": _L, "value": "1,000,000 h"}, "after": {"label": _L, "value": "36"}}),
+                         ("down", {"before": {"label": "a", "value": "$999"}, "after": {"label": "b", "value": "$499"}})],
+        "quote": [("min", {"text": "Short quote."}), ("max", {"text": _L * 4, "source": _L, "role": _L})],
+        "source": [("min", {"headline": "H"}), ("max", {"outlet": _L, "headline": _L * 3, "date": _L})],
+        "countdown": [("min", {"label": "x", "date": "2099-01-01"}), ("max", {"label": _L, "date": "2099-12-31"})],
+        "meter": [("min", {"claim": "c", "status": "rumor"}), ("max", {"claim": _L * 3, "status": "confirmed", "source": _L})],
+        "regions": [("min", {"regions": [{"name": "US", "status": "available"}]}), ("max", {"title": _L, "regions": [{"name": f"{_L[:20]} {i}", "status": ["available", "soon", "no"][i % 3]} for i in range(14)]})],
+        "keyword": [("min", {"text": "Hi"}), ("max", {"text": "Extraordinarily", "sub": _L})],
+        "callouts": [("min", {"callouts": [{"label": "a", "value": "1"}]}), ("max", {"title": _L, "callouts": [{"label": _L, "value": "5,000 mAh plus more"}] * 5})],
+    }
+    return cases.get(kind, [])
