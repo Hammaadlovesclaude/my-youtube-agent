@@ -96,24 +96,23 @@
   }
   T.stat_counter = three(statCounter);
 
-  /* ------------------------------------------------------------ checklist */
+  /* -------------------------------------------------------------- stripes */
   function checklist(C, d, V) {
     const items = (Array.isArray(d.items) ? d.items : []).map(S).filter(Boolean).slice(0, 7), n = items.length, u = C.u, P = C.portrait; if (!n) return;
-    const R = C.head(d.title, d.kicker || 'Checklist');
-    if (V === 0) { // ticked boxes in ruled rows
-      const rh = Math.min(R.h / n, 124 * u), y0 = R.y + (R.h - rh * n) / 2, sq = Math.min(rh * .56, 64 * u), svg = C.svg(C.stage, 0, 0, C.W, C.H);
+    const R = C.head(d.title, d.kicker || 'Points');
+    if (V === 0) { // full-width bands, accent and panel alternating
+      const gap = 8 * u, rh = Math.min((R.h - gap * (n - 1)) / n, 130 * u), y0 = R.y + (R.h - rh * n - gap * (n - 1)) / 2;
       items.forEach((s, i) => {
-        const y = y0 + i * rh, by = y + (rh - sq) / 2, bx = box(C, '', R.x, by, sq, sq, 'border:4px solid var(--a);border-radius:var(--r)'); C.tw(bx, { s: [0, 1] }, C.base + i * .16, .3, 'back');
-        const p = C.sv(svg, 'path', { d: `M${R.x + sq * .2} ${by + sq * .52}L${R.x + sq * .42} ${by + sq * .74}L${R.x + sq * .82} ${by + sq * .26}`, fill: 'none', stroke: 'var(--a)', 'stroke-width': Math.max(5, sq * .14), 'stroke-linecap': 'square' }); C.draw(p, C.base + i * .16 + .25, .3, 'out');
-        const t = wrap(C, 'b', s, 44, R.x + sq + 34 * u, y, R.w - sq - 34 * u, rh, { mid: true, min: 16 }); C.enter(t, i, { dir: 'l', dist: 40 });
-        const r = box(C, 'rule', R.x, y + rh - 1, R.w, 2); r.style.transformOrigin = '0 50%'; C.tw(r, { sx: [0, 1] }, C.base + i * .1, .6, 'out');
+        const y = y0 + i * (rh + gap), hot = i % 2 === 0, c = box(C, '', R.x, y, R.w, rh, hot ? 'background:var(--a)' : 'background:var(--panel);border:var(--bw) solid var(--line)'); c.dataset.layer = 1; C.enter(c, i, { dir: i % 2 ? 'r' : 'l', dist: 160 });
+        const t = wrap(C, 'h', s, 46, R.x + 36 * u, y, R.w - 72 * u, rh, { mid: true, min: 16 }); t.style.color = hot ? 'var(--ona)' : 'var(--ink)'; C.enter(t, i, { at: C.base + .15, dir: i % 2 ? 'r' : 'l', dist: 60 });
       });
-    } else if (V === 1) { // cards in a grid
-      const cols = P || n < 3 ? 1 : 2, rows = Math.ceil(n / cols), gap = 22 * u, cw = (R.w - gap * (cols - 1)) / cols, ch = Math.min((R.h - gap * (rows - 1)) / rows, 200 * u), y0 = R.y + (R.h - ch * rows - gap * (rows - 1)) / 2;
+    } else if (V === 1) { // cascade: each line steps further in
+      const step = n > 1 ? Math.min(70 * u, R.w * .3 / (n - 1)) : 0, rh = Math.min(R.h / n, 130 * u), y0 = R.y + (R.h - rh * n) / 2;
       items.forEach((s, i) => {
-        const x = R.x + (i % cols) * (cw + gap), y = y0 + Math.floor(i / cols) * (ch + gap), c = box(C, 'panel', x, y, cw, ch, ''); c.dataset.layer = 1; C.enter(c, i, { dir: 'u', dist: 50 });
-        box(C, 'bgA', x, y, 10 * u, ch).dataset.layer = 1;
-        const t = wrap(C, 'b', s, 40, x + 38 * u, y + 14 * u, cw - 64 * u, ch - 28 * u, { mid: true, min: 16 }); C.enter(t, i, { at: C.base + .15, mode: 'rise', dist: 14 });
+        const x = R.x + i * step, y = y0 + i * rh, w = R.w - i * step; box(C, 'bgA', x, y + rh / 2 - 13 * u, 26 * u, 26 * u).remove();
+        const t = wrap(C, 'b', s, 42, x + 50 * u, y, w - 50 * u, rh, { mid: true, min: 15 }); C.enter(t, i, { dir: 'l', dist: 50 });
+        const r = box(C, 'rule', x, y + rh - 1, w, 2); r.style.transformOrigin = '0 50%'; C.tw(r, { sx: [0, 1] }, C.base + i * .1, .6, 'out');
+        C.tw(box(C, 'bgA', x, y + rh / 2 - 13 * u, 26 * u, 26 * u), { s: [0, 1] }, C.base + i * .12, .3, 'back');
       });
     } else { // chips that flow and wrap
       let fs = P ? 56 : 76, ph, gx = 18 * u, rowH, rowsUsed, pos;
@@ -127,7 +126,7 @@
         const t = txt(C, 'b', s, fz / u, x + w / 2, y + off + (rowH - 16 * u) / 2, w - ph, { anchor: 'c', mid: true, min: 14 }); t.style.color = hot ? 'var(--ona)' : 'var(--ink)'; C.enter(t, i, { at: C.base + .1, mode: 'rise', dist: 10 }); });
     }
   }
-  T.list_checklist = three(checklist);
+  T.list_stripes = three(checklist);
 
   /* ----------------------------------------------------- vertical timeline */
   function timelineV(C, d, V) {
@@ -143,15 +142,17 @@
         const wt = wrap(C, 'b', e.what, 46, px, y + 40 * u, w, rh - 44 * u, { min: 14, align: left ? 'right' : 'left' }); wt.style.textAlign = left ? 'right' : 'left';
         C.enter(wh, i, { at: C.base + .2, dir: left ? 'r' : 'l', dist: 40 }); C.enter(wt, i, { at: C.base + .3, dir: left ? 'r' : 'l', dist: 40 });
       });
-    } else if (V === 1) { // dates in a column, spine fills as it goes
-      const dw = Math.min(R.w * (P ? .3 : .24), 330 * u), sx = R.x + dw + 36 * u, tx = sx + 40 * u;
+    } else if (V === 1) { // ladder: a spine with a rung to every card
+      const sx = R.x + 24 * u, cx = sx + 70 * u, cw = R.x + R.w - cx, ch = Math.min(rh - 14 * u, 150 * u), fillT = 1.2 + n * .12;
       box(C, 'bgL', sx - 2 * u, y0 + rh / 2, 4 * u, rh * (n - 1));
-      const fill = box(C, 'bgA', sx - 3 * u, y0 + rh / 2, 6 * u, rh * (n - 1)); fill.style.transformOrigin = '50% 0'; C.tw(fill, { sy: [0, 1] }, C.base, 1.2 + n * .12, 'lin');
+      const fill = box(C, 'bgA', sx - 3 * u, y0 + rh / 2, 6 * u, rh * (n - 1)); fill.style.transformOrigin = '50% 0'; C.tw(fill, { sy: [0, 1] }, C.base, fillT, 'lin');
       ev.forEach((e, i) => {
-        const y = y0 + i * rh, wh = txt(C, 'h', e.when, 56, R.x + dw, y + rh / 2, dw, { anchor: 'r', mid: true, min: 14 }); wh.style.color = 'var(--a)';
-        const dot = box(C, 'bgA', sx - 12 * u, y + rh / 2 - 12 * u, 24 * u, 24 * u, 'border-radius:50%'); C.tw(dot, { s: [0, 1] }, C.base + (i / Math.max(n - 1, 1)) * (1.2 + n * .12) - .1, .3, 'back');
-        const wt = wrap(C, 'b', e.what, 50, tx, y, R.x + R.w - tx, rh, { mid: true, min: 14 });
-        C.enter(wh, i, { at: C.base + .1, dir: 'r', dist: 30 }); C.enter(wt, i, { at: C.base + .2, dir: 'l', dist: 40 });
+        const y = y0 + i * rh + (rh - ch) / 2, at = C.base + (i / Math.max(n - 1, 1)) * fillT - .1;
+        const dot = box(C, 'bgA', sx - 12 * u, y + ch / 2 - 12 * u, 24 * u, 24 * u, 'border-radius:50%'); C.tw(dot, { s: [0, 1] }, at, .3, 'back');
+        const rung = box(C, 'bgA', sx + 12 * u, y + ch / 2 - 2 * u, cx - sx - 12 * u, 4 * u); grow(C, rung, at + .1, .3);
+        const c = box(C, 'panel', cx, y, cw, ch, ''); c.dataset.layer = 1; C.enter(c, 0, { at: at + .2, dir: 'l', dist: 60 });
+        const wh = txt(C, 'm acc', e.when, 22, cx + 28 * u, y + 14 * u, cw - 56 * u, { min: 10 }), wt = wrap(C, 'b', e.what, 42, cx + 28 * u, y + 44 * u, cw - 56 * u, ch - 52 * u, { min: 14 });
+        C.enter(wh, 0, { at: at + .3, mode: 'rise', dist: 10 }); C.enter(wt, 0, { at: at + .35, mode: 'rise', dist: 10 });
       });
     } else { // cascade of cards stepping down and across
       const cw = R.w * (P ? .74 : .5), step = n > 1 ? (R.w - cw) / (n - 1) : 0, ch = Math.min(rh - 14 * u, 140 * u);

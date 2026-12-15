@@ -33,12 +33,21 @@
       });
       return;
     }
+    if (V === 0) { // a wide band of 20 x 5 cells (the donut's third layout is the square grid), legend in columns under it
+      const g = 5 * u, lc = P ? 2 : 3, lr = Math.ceil(items.length / lc), lh = 66 * u, cs = Math.min((R.w - g * 19) / 20, (R.h * .62 - g * 4) / 5), gh = cs * 5 + g * 4, total = gh + 44 * u + lr * lh, y0 = R.y + Math.max(0, (R.h - total) / 2), gx0 = R.x + (R.w - (cs * 20 + g * 19)) / 2;
+      owner.forEach((o, idx) => { const e = box(C, '', gx0 + (idx % 20) * (cs + g), y0 + Math.floor(idx / 20) * (cs + g), cs, cs, `background:${PAL(o)}`); C.tw(e, { sy: [0, 1], o: [0, 1] }, C.base + (idx % 20) * .02 + Math.floor(idx / 20) * .05, .3, 'out'); });
+      const cw = R.w / lc; items.forEach((it, i) => {
+        const x = R.x + (i % lc) * cw, y = y0 + gh + 44 * u + Math.floor(i / lc) * lh; box(C, '', x, y + lh / 2 - 11 * u, 22 * u, 22 * u, `background:${PAL(i)}`);
+        const l = txt(C, 'b', it.l, 30, x + 40 * u, y + lh / 2, cw * .52, { mid: true, min: 12 }), p = txt(C, 'n', it.pc + '%', 34, x + cw - 24 * u, y + lh / 2, cw * .26, { mid: true, anchor: 'r', min: 12 });
+        C.enter(l, i, { at: C.base + .5, dir: 'l', dist: 30 }); C.num(p, it.pc + '%', C.base + .6 + i * .08, .8);
+      });
+      return;
+    }
     const gridS = V === 0 ? Math.min(P ? R.w : R.w * .46, P ? R.h * .56 : R.h * .96) : Math.min(P ? R.w * .96 : R.w * .5, P ? R.h * .5 : R.h * .9), gx = P ? R.x + (R.w - gridS) / 2 : (V === 0 ? R.x : R.x + R.w - gridS), gy = P ? R.y : R.y + (R.h - gridS) / 2, g = gridS * .018, cs = (gridS - g * 9) / 10;
     owner.forEach((o, idx) => {
       const r = Math.floor(idx / 10), c = idx % 10, x = gx + c * (cs + g), y = gy + r * (cs + g), e = box(C, '', x, y, cs, cs, `background:${PAL(o)};${V === 2 ? 'border-radius:50%' : ''}`); C.tw(e, { s: [0, 1], o: [0, 1] }, C.base + idx * .008 + o * .1, .3, 'back');
     });
-    if (V === 0) { const lx = P ? R.x : gx + gridS + 70 * u, ly = P ? gy + gridS + 30 * u : R.y, lw = P ? R.w : R.x + R.w - lx, lh = P ? R.h - gridS - 30 * u : R.h; const rh = Math.min(lh / items.length, 110 * u); legend(C, items, lx, ly + (lh - rh * items.length) / 2, lw, rh, 34); }
-    else { // dots, with the biggest share as the headline
+    { // dots, with the biggest share as the headline
       const top = items.reduce((a, b) => b.p > a.p ? b : a), hx = P ? R.x : R.x, hy = P ? gy + gridS + 30 * u : R.y, hw = P ? R.w : R.w - gridS - 60 * u;
       const big = txt(C, 'n acc', top.pc + '%', P ? 230 : 300, hx, hy, hw, { min: 50 }); C.num(big, top.pc + '%', C.base, 1.2); const hl = txt(C, 'h', top.l, 44, hx, hy + big.__m.h + 6 * u, hw, { min: 16 }); C.enter(hl, 2);
       const rest = items.filter(i => i !== top), ly = hy + big.__m.h + 80 * u, lh = R.y + R.h - ly, rh = Math.min(lh / Math.max(rest.length, 1), 70 * u); if (lh > 60 * u && rest.length) legend(C, rest.map((i) => Object.assign({}, i)), hx, ly, Math.min(hw, 520 * u), rh, 26);
@@ -122,14 +131,17 @@
       [[loI, 'low'], [hiI, 'high']].forEach(([i, nm], k) => { if (i === lastI && nm === 'low') return; C.sv(svg, 'circle', { cx: gx(i), cy: Y(vals[i]), r: 8 * u, fill: 'var(--ink)' }); const t = txt(C, 'm', pts[i].s + (unit ? '' : ''), 20, gx(i), nm === 'high' ? Y(vals[i]) - 30 * u : Y(vals[i]) + 14 * u, 160 * u, { anchor: i === 0 ? 'l' : i === lastI ? 'r' : 'c', min: 10 }); t.style.color = 'var(--ink)'; C.enter(t, k, { at: C.base + 1.3, mode: 'rise', dist: 8 }); });
       const dot = C.sv(svg, 'circle', { cx: gx(lastI), cy: Y(last), r: 13 * u, fill: 'var(--a)' }); C.run(C.base + 1.4, .3, q => dot.setAttribute('opacity', q > 0 ? 1 : 0), 'lin');
       labels(gx, cy0 + ch + 40 * u, step);
-    } else { // step chart: each period a held level, value over its step
-      const axW = 90 * u, x0 = R.x + axW + 20 * u, w = R.w - axW - 40 * u, y0 = R.y + 50 * u, h = R.h - 120 * u, bw = w / n, Y = v => y0 + h * (1 - (v - sc.min) / sp), zy = Y(Math.max(sc.min, 0));
-      sc.ticks.forEach((t, i) => { const y = Y(t), g = box(C, 'rule', x0, y, w, 1); g.style.opacity = .35; const l = txt(C, 'm', fmtN(t), 16, R.x + axW, y, axW, { anchor: 'r', mid: true }); C.enter(l, i * .5, { mode: 'rise', dist: 8 }); });
-      let dstr = `M${x0} ${zy}`; pts.forEach((p, i) => { dstr += `L${x0 + i * bw} ${Y(p.v)}L${x0 + (i + 1) * bw} ${Y(p.v)}`; }); const fillD = dstr + `L${x0 + w} ${zy}Z`;
-      const ar = C.sv(svg, 'path', { d: fillD, fill: 'var(--a)', opacity: .22, stroke: 'none' }); reveal(ar, C.base, 1.4);
-      const ln = C.sv(svg, 'path', { d: dstr.replace(/^M[^L]*/, `M${x0} ${Y(vals[0])}`), fill: 'none', stroke: 'var(--a)', 'stroke-width': 5 * u }); C.draw(ln, C.base, 1.4, 'out5');
-      pts.forEach((p, i) => { const l = txt(C, 'n', p.s, P ? 30 : 38, x0 + (i + .5) * bw, Y(p.v) - 24 * u, bw, { anchor: 'c', mid: true, min: 10 }); if (i === hiI) l.style.color = 'var(--a)'; C.num(l, p.s, C.base + 1.4 * i / n, .6); });
-      pts.forEach((p, i) => { if (i % step && i !== lastI) return; const l = txt(C, 'm', p.l, 17, x0 + (i + .5) * bw, y0 + h + 24 * u, bw + 20 * u, { anchor: 'c', min: 9 }); C.enter(l, i * .3, { mode: 'rise', dist: 8 }); });
+    } else { // period-on-period change as columns up and down from zero, level shown under each period
+      const ds = pts.slice(1).map((p, i) => ({ d: p.v - pts[i].v, l: p.l, s: p.s })), dsc = niceScale(ds.every(x => x.d === 0) ? [1, 0] : ds.map(x => x.d), 4), m = ds.length, axW = 90 * u, x0 = R.x + axW + 20 * u, w = R.w - axW - 40 * u, y0 = R.y + 40 * u, h = R.h - 130 * u, bw = Math.min(w / m * .6, 150 * u), cw = w / m;
+      const Y = v => y0 + h * (1 - (v - dsc.min) / (dsc.max - dsc.min)), zy = Y(0); ds.forEach(x => C.check('line', x.d, dsc.max));
+      dsc.ticks.forEach((t, i) => { const y = Y(t), g = box(C, 'rule', x0, y, w, t === 0 ? 2 : 1); g.style.opacity = t === 0 ? 1 : .35; const l = txt(C, 'm', (t > 0 ? '+' : '') + fmtN(t), 16, R.x + axW, y, axW, { anchor: 'r', mid: true }); C.enter(l, i * .5, { mode: 'rise', dist: 8 }); });
+      const bigI = ds.reduce((b2, x, i) => Math.abs(x.d) > Math.abs(ds[b2].d) ? i : b2, 0);
+      ds.forEach((x, i) => {
+        const cx = x0 + (i + .5) * cw, up = x.d >= 0, top = Math.min(zy, Y(x.d)), hgt = Math.max(3, Math.abs(zy - Y(x.d)));
+        const b = box(C, '', cx - bw / 2, top, bw, hgt, `background:${up ? (i === bigI ? 'var(--a)' : 'color-mix(in srgb,var(--a) 62%,var(--bg))') : 'var(--neg)'}`); b.style.transformOrigin = up ? '50% 100%' : '50% 0'; C.tw(b, { sy: [0, 1] }, C.base + i * .1, .8, C.pers.mode === 'snap' ? 'step8' : 'out5');
+        const dl = (x.d > 0 ? '+' : x.d < 0 ? '-' : '') + fmtN(Math.abs(x.d)), v = txt(C, 'n', dl, P ? 30 : 38, cx, up ? top - 10 * u : top + hgt + 10 * u, cw, { anchor: 'c', min: 10 }); if (up) v.style.top = (top - 10 * u - v.__m.h) + 'px'; if (i === bigI) v.style.color = up ? 'var(--a)' : 'var(--neg)'; C.num(v, dl, C.base + i * .1, .7);
+        const l = txt(C, 'm', x.l, 17, cx, y0 + h + 20 * u, cw, { anchor: 'c', min: 9 }), l2 = txt(C, 'm', x.s, 17, cx, y0 + h + 44 * u, cw, { anchor: 'c', min: 9 }); l2.style.color = 'var(--ink)'; C.enter(l, i * .3, { mode: 'rise', dist: 8 }); C.enter(l2, i * .3 + .1, { mode: 'rise', dist: 8 });
+      });
     }
   }
   T.line_area = three(areaLine);

@@ -11,7 +11,7 @@ from agent.longform.motion import catalog, data as mdata, renderer, samples  # n
 
 SIZES = [(1920, 1080), (1080, 1920)]
 NEW_TYPES = ["score_ring", "gauge_bar", "bars_horizontal", "rank_ladder", "versus_split", "price_compare", "stat_counter",
-             "list_checklist", "timeline_vertical", "share_waffle", "share_treemap", "line_area"]
+             "list_stripes", "timeline_vertical", "share_waffle", "share_treemap", "line_area"]
 
 
 @pytest.fixture(scope="module")
@@ -123,3 +123,17 @@ def test_new_types_render_in_other_themes(chrome, photo):
                     if problems(a):
                         bad.append((theme, typ, v, size, problems(a)))
     assert not bad, bad[:8]
+
+
+def test_bars_that_cannot_show_a_negative_reject_it_and_zero_based_charts_keep_it():
+    assert mdata.normalize("ranking", {"items": [{"name": "a", "value": "-5"}, {"name": "b", "value": "12"}]}) is None
+    assert mdata.normalize("versus", {"names": ["A", "B"], "items": [{"label": "x", "a": "-4", "b": "12"}]}) is None
+    assert mdata.normalize("bars", {"points": [{"label": "a", "value": "-5"}, {"label": "b", "value": "12"}]}) is not None
+
+
+def test_zero_based_bars_hang_below_the_axis_for_negative_values(chrome):
+    d = {"unit": "%", "points": [{"label": "a", "value": "-5"}, {"label": "b", "value": "10"}, {"label": "c", "value": "-12"}]}
+    for typ in ("bars_columns", "bars_lollipop", "bars_horizontal"):
+        for v in range(3):
+            a = chrome.audit(spec(typ, v, SIZES[0], d))
+            assert not problems(a), (typ, v, problems(a))

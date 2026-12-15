@@ -45,7 +45,7 @@ TYPES = {
     "versus_split": ("versus", 3, 4.0),
     "price_compare": ("price", 3, 3.2),
     "stat_counter": ("stat", 3, 3.0),
-    "list_checklist": ("list", 3, 4.0),
+    "list_stripes": ("list", 3, 4.0),
     "timeline_vertical": ("timeline", 3, 4.0),
     "share_waffle": ("share", 3, 4.0),
     "share_treemap": ("share", 3, 4.0),
