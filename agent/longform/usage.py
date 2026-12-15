@@ -23,7 +23,7 @@ from datetime import datetime, timezone
 PATH = os.path.join(os.path.dirname(__file__), "..", "..", "data", "longform_usage.json")
 
 CAPS = {
-    "gemini_text": int(os.getenv("CAP_GEMINI_TEXT", "24")),
+    "gemini_text": int(os.getenv("CAP_GEMINI_TEXT", "100")),
     "openrouter": int(os.getenv("CAP_OPENROUTER", "10")),
     "cloudflare_image": int(os.getenv("CAP_CLOUDFLARE_IMAGE", "30")),
     "pollinations": int(os.getenv("CAP_POLLINATIONS", "15")),
