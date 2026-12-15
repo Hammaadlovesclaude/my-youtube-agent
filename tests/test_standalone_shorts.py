@@ -29,7 +29,7 @@ def test_fixture_is_valid(short):
 def test_long_hook_is_rejected(short):
     ch = short["chapters"][0]
     ch["narration"] = ("Samsung is quietly fixing one very annoying thing about the brand new "
-                       "Galaxy S27 Ultra screen. ") + ch["narration"].split(". ", 1)[1]
+                       "Galaxy S27 Ultra screen that every owner keeps complaining about. ") + ch["narration"].split(". ", 1)[1]
     assert any("hook" in p for p in _check(short))
 
 
