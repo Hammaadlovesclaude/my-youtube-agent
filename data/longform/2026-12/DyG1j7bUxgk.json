@@ -1,0 +1,175 @@
+{
+  "rendered_at": "2026-12-15T17:20:53+00:00",
+  "product": "NVIDIA Shield TV",
+  "title": "NVIDIA Shield 2 LEAKS - 4GB RAM, AV1 and Android 16!",
+  "duration_seconds": 309.0,
+  "voice": {
+    "engine": "kokoro",
+    "voice": "am_michael"
+  },
+  "sources": [
+    {
+      "name": "Android Authority",
+      "title": "NVIDIA and Google code now points to the next Shield TV with 4GB RAM and Dolby Vision",
+      "url": "https://www.androidauthority.com/nvidia-shield-tv-darcy-nova-dolby-vision-aosp-3746459/"
+    },
+    {
+      "name": "Android Authority",
+      "title": "NVIDIA's long-awaited Shield TV successor appears in YouTube code with Android 16",
+      "url": "https://www.androidauthority.com/nvidia-shield-2-youtube-code-android-16-3746432/"
+    }
+  ],
+  "credits": [
+    "Image: androidauthority.com",
+    "Image: 9to5google.com",
+    "Image: wccftech.com",
+    "Pexels: Jakub Zerdzicki"
+  ],
+  "chapters": [
+    {
+      "title": "The Seven-Year Wait Is Ending",
+      "narration": "After seven long years of waiting, the king of streaming boxes is finally getting a successor. Buried deep inside official YouTube engine updates and Android open source code, engineers from both Google and NVIDIA have been caught testing an unreleased device codenamed darcy nova. It packs four gigabytes of memory, a long-overdue modern Android upgrade, and the video formats home theater enthusiasts have been begging for since 2019. Android Authority reports that Google and NVIDIA engineers are heavily testing this unreleased device believed to be the next Shield TV, as detailed by writers Adamya Sharma and Hadlee Simons. The current generation of streaming hardware has been left behind, making this new discovery a massive turning point.",
+      "claims": [
+        {
+          "text": "YouTube code and Android Open Source Project commits reveal an unreleased NVIDIA device codenamed darcy_nova.",
+          "status": "reported",
+          "source": "Android Authority",
+          "url": "https://www.androidauthority.com/nvidia-shield-tv-darcy-nova-dolby-vision-aosp-3746459/"
+        },
+        {
+          "text": "NVIDIA has not released new Shield TV hardware since 2019.",
+          "status": "reported",
+          "source": "Android Authority",
+          "url": "https://www.androidauthority.com/nvidia-shield-2-youtube-code-android-16-3746432/"
+        }
+      ]
+    },
+    {
+      "title": "Busted in YouTube's Code",
+      "narration": "This trail of breadcrumbs started in the public repository for Cobalt, the engine Google builds to run YouTube on living room hardware. As first spotted on Reddit and reported by Android Authority, a pull request merged in early November directly referred to an unreleased box as darcy nova slash Shield 2. Even wilder, the YouTube engineer labeled internal dogfood testing on this hardware as a launch blocker. That tells us Google is actively fixing YouTube compatibility so the app works out of the box when this device ships. According to Android Authority, the pull request was opened on October thirtieth and merged into the main branch on November first.",
+      "claims": [
+        {
+          "text": "YouTube's Cobalt repository directly references an unreleased NVIDIA device as 'darcy_nova / Shield 2'.",
+          "status": "reported",
+          "source": "Android Authority",
+          "url": "https://www.androidauthority.com/nvidia-shield-2-youtube-code-android-16-3746432/"
+        },
+        {
+          "text": "A pull request opened October 30 and merged November 1 notes that 'darcy_nova dogfood is a launch blocker'.",
+          "status": "reported",
+          "source": "Android Authority",
+          "url": "https://www.androidauthority.com/nvidia-shield-2-youtube-code-android-16-3746432/"
+        }
+      ]
+    },
+    {
+      "title": "Dolby Vision and AV1 Evidence",
+      "narration": "The leak did not stop at Google. Android Authority followed up by digging through the Android Open Source Project and uncovered commits submitted directly by two NVIDIA engineers. NVIDIA adjusted Android's Dolby Vision handling so streaming hardware rejects invalid video files, specifically to pass Dolby certification tests. And at the bottom of the commit, the engineers confirmed the fix was verified directly on darcy nova hardware. Even better, Android Authority notes those certification tests include AV1-based Dolby Vision video, a newer format the 2019 Shield TV simply cannot decode. Android Authority points out that Dolby Vision is the primary HDR format utilized by major streaming platforms like Netflix and Disney Plus.",
+      "claims": [
+        {
+          "text": "Two NVIDIA engineers submitted a change to Android to adjust Dolby Vision handling, verified on darcy_nova.",
+          "status": "reported",
+          "source": "Android Authority",
+          "url": "https://www.androidauthority.com/nvidia-shield-tv-darcy-nova-dolby-vision-aosp-3746459/"
+        },
+        {
+          "text": "The Dolby certification tests mentioned in NVIDIA's submission include AV1-based Dolby Vision video.",
+          "status": "reported",
+          "source": "Android Authority",
+          "url": "https://www.androidauthority.com/nvidia-shield-tv-darcy-nova-dolby-vision-aosp-3746459/"
+        },
+        {
+          "text": "The current Shield TV's Tegra X1+ processor predates AV1 support.",
+          "status": "reported",
+          "source": "Android Authority",
+          "url": "https://www.androidauthority.com/nvidia-shield-tv-darcy-nova-dolby-vision-aosp-3746459/"
+        }
+      ]
+    },
+    {
+      "title": "The Spec Sheet Bump",
+      "narration": "We also have hard numbers on what is under the hood. Additional pull requests in YouTube's repository explicitly describe darcy nova as a 64-bit device featuring a 4K user interface, four gigabytes of RAM, and Android 16. That extra memory is huge. Right now, the cylindrical base Shield TV limps along with just two gigabytes, while the Shield TV Pro tops out at three. Moving to four gigabytes should eliminate app reloads entirely. Furthermore, while existing Shield devices are stranded on Android 11, NVIDIA even submitted its Dolby Vision fix to Android 17 branches. Whatever version it boots, it is a massive generational leap. Android Authority highlights that Google engineers also resolved YouTube bugs ranging from graphics glitches to initial startup flickering for this hardware.",
+      "claims": [
+        {
+          "text": "YouTube code describes darcy_nova as a 64-bit Android 16 device with a 4K UI and 4GB of RAM.",
+          "status": "reported",
+          "source": "Android Authority",
+          "url": "https://www.androidauthority.com/nvidia-shield-tv-darcy-nova-dolby-vision-aosp-3746459/"
+        },
+        {
+          "text": "The 2019 tube-shaped Shield TV has 2GB of RAM, while the Shield TV Pro has 3GB.",
+          "status": "reported",
+          "source": "Android Authority",
+          "url": "https://www.androidauthority.com/nvidia-shield-tv-darcy-nova-dolby-vision-aosp-3746459/"
+        },
+        {
+          "text": "Existing Shield TV models are stuck on Android 11.",
+          "status": "reported",
+          "source": "Android Authority",
+          "url": "https://www.androidauthority.com/nvidia-shield-tv-darcy-nova-dolby-vision-aosp-3746459/"
+        },
+        {
+          "text": "NVIDIA submitted its Dolby Vision change to Android 17's release branch.",
+          "status": "reported",
+          "source": "Android Authority",
+          "url": "https://www.androidauthority.com/nvidia-shield-tv-darcy-nova-dolby-vision-aosp-3746459/"
+        }
+      ]
+    },
+    {
+      "title": "Connecting the Breadcrumbs",
+      "narration": "If you are skeptical, look at NVIDIA's naming history. The 2017 Shield TV was codenamed darcy, and the 2019 revision was mdarcy, making darcy nova the exact pattern you would expect. Back in January, NVIDIA's senior vice president of hardware engineering, Andrew Bell, told Ars Technica that the company was experimenting with new Shield TV hardware, citing modern codec support like AV1 and HDR10 plus as potential upgrades. Then in July, the entry-level one-hundred-forty-nine dollar Shield TV began disappearing from shelves, with NVIDIA admitting it was largely out of stock due to demand. Android Authority notes that Reddit users also spotted a darcy plus codename, potentially hinting at multiple upcoming models.",
+      "claims": [
+        {
+          "text": "The 2017 Shield TV was codenamed darcy, while the 2019 models were codenamed mdarcy.",
+          "status": "reported",
+          "source": "Android Authority",
+          "url": "https://www.androidauthority.com/nvidia-shield-2-youtube-code-android-16-3746432/"
+        },
+        {
+          "text": "NVIDIA hardware VP Andrew Bell told Ars Technica the company was experimenting with new Shield hardware with AV1, HDR10+, and VP9 Profile 2.",
+          "status": "reported",
+          "source": "Android Authority",
+          "url": "https://www.androidauthority.com/nvidia-shield-2-youtube-code-android-16-3746432/"
+        },
+        {
+          "text": "The base $149 Shield TV began disappearing from retailers in July due to demand.",
+          "status": "reported",
+          "source": "Android Authority",
+          "url": "https://www.androidauthority.com/nvidia-shield-2-youtube-code-android-16-3746432/"
+        }
+      ]
+    },
+    {
+      "title": "The Verdict: Buy or Wait?",
+      "narration": "So what should you do right now? If you are looking at buying a streaming box today, do not buy a current Shield TV at full price. With internal dogfood testing blocking app launches at Google and hardware in the hands of NVIDIA engineers passing Dolby certification, this box is clearly well past the early prototype stage. Pricing, release dates, and the exact processor remain under wraps for now, but real hardware is running in the wild. If NVIDIA launches a new Shield TV next year with AV1 and four gigabytes of memory, will you buy one on day one? Drop your thoughts in the comments. Android Authority emphasizes that while we wait for official confirmation, the growing pile of code changes proves a successor is finally close.",
+      "claims": [
+        {
+          "text": "NVIDIA has not officially announced a new Shield TV, pricing, processor, or release date.",
+          "status": "reported",
+          "source": "Android Authority",
+          "url": "https://www.androidauthority.com/nvidia-shield-tv-darcy-nova-dolby-vision-aosp-3746459/"
+        },
+        {
+          "text": "72 percent of polled Android Authority readers said they would absolutely buy a new Shield TV.",
+          "status": "reported",
+          "source": "Android Authority",
+          "url": "https://www.androidauthority.com/nvidia-shield-tv-darcy-nova-dolby-vision-aosp-3746459/"
+        }
+      ]
+    }
+  ],
+  "shorts": [
+    {
+      "video_id": "dyyegPjrfYQ",
+      "chapter": 0,
+      "title": "NVIDIA Shield 2 just leaked after 7 years #shorts"
+    },
+    {
+      "video_id": "1RuH7rcbJOI",
+      "chapter": 3,
+      "title": "NVIDIA Shield 2 specs: 4GB RAM & Android 16 #shorts"
+    }
+  ],
+  "video_id": "DyG1j7bUxgk"
+}
