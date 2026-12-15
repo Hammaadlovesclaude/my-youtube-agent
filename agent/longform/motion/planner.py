@@ -11,11 +11,24 @@ from . import catalog, themes, transitions
 FPS = 30
 # seconds each style needs to read well
 DURATIONS = {
-    "push": .45, "slide_over": .5, "reveal_under": .55, "zoom_through": .6, "zoom_cross": .5, "shutter": .5,
+    "push": .45, "slide_over": .5, "reveal_under": .55, "zoom_through": .65, "zoom_cross": .5, "shutter": .5,
     "split": .5, "mask_reveal": .6, "block_wipe": .6, "pixelate": .5, "glitch": .4, "whip_blur": .4,
     "ink_sweep": .55, "dip_flash": .35, "radial_wipe": .55, "bars_stagger": .6, "rgb_split": .45, "ripple": .55,
-    "scan_line": .5, "dissolve": .5, "stripe_wipe": .55, "card_lift": .75,
+    "scan_line": .5, "dissolve": .55, "stripe_wipe": .55, "card_lift": .75,
+    "luma_wipe": .6, "venetian": .6, "page_slide": .65, "zoom_blur_punch": .4, "light_leak": .7, "iris_close": .6,
 }
+# how long a personality lets a transition run, relative to the table above
+PACE = {"snappy": .95, "cinematic": 1.2, "mechanical": 1.0, "typewriter": 1.0, "glitch": .9, "kinetic": .9}
+# transitions that suit a personality come round three times per shuffle instead of once
+FAVOURS = {
+    "snappy": {"push", "slide_over", "page_slide", "whip_blur", "zoom_blur_punch"},
+    "cinematic": {"dissolve", "zoom_through", "zoom_cross", "light_leak", "iris_close"},
+    "mechanical": {"block_wipe", "shutter", "bars_stagger", "venetian", "scan_line"},
+    "typewriter": {"scan_line", "shutter", "reveal_under", "stripe_wipe", "split"},
+    "glitch": {"glitch", "rgb_split", "pixelate", "dip_flash", "ripple"},
+    "kinetic": {"whip_blur", "zoom_blur_punch", "ink_sweep", "mask_reveal", "push", "luma_wipe"},
+}
+FAVOUR_COPIES = 3
 ONLY_MEDIA_TO_GRAPHIC = {"card_lift"}
 
 
@@ -46,7 +59,10 @@ class Sequencer:
         self.rnd = random.Random(seed)
         self.look = look
         self.bags: dict[str, Bag] = {}
-        self.trans = Bag(transitions.NAMES, self.rnd)
+        pers = look.get("personality")
+        fav = FAVOURS.get(pers, set())
+        self.pace = PACE.get(pers, 1.0)
+        self.trans = Bag([n for n in transitions.NAMES for _ in range(FAVOUR_COPIES if n in fav else 1)], self.rnd)
         self.last_type = None
         self.last_dir: dict[str, int] = {}
 
@@ -66,7 +82,7 @@ class Sequencer:
         d = (self.last_dir.get(style, -1) + 1 + self.rnd.randrange(3)) % 4
         self.last_dir[style] = d
         return {"style": style, "dir": d, "seed": self.rnd.randrange(1 << 16),
-                "frames": max(4, int(round(DURATIONS[style] * FPS)))}
+                "frames": max(4, int(round(DURATIONS[style] * self.pace * FPS)))}
 
 
 def accent_rgb(look: dict) -> tuple:
