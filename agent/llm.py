@@ -21,17 +21,18 @@ import requests
 
 from .longform import usage
 
-GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+# Interactions API: keys made since late 2026 get 404 from models/{model}:generateContent.
+GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 
 # Free on the Gemini API free tier as of 2026-12 (aistudio.google.com/docs/pricing).
 # Override with GEMINI_MODELS="a,b,c".
-DEFAULT_GEMINI_MODELS = ("gemini-4-hydrogen", "gemini-3.8-flash", "gemini-2.5-flash-lite")
+DEFAULT_GEMINI_MODELS = ("gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.5-flash-lite")
 # openrouter/free routes to whichever free model is up right now.
 DEFAULT_OPENROUTER_MODELS = ("openrouter/free",)
 # Models that can look at pictures (Hydrogen is text and code only).
 # Override with GEMINI_VISION_MODELS="a,b".
-DEFAULT_GEMINI_VISION_MODELS = ("gemini-3.8-flash", "gemini-2.5-flash-lite")
+DEFAULT_GEMINI_VISION_MODELS = ("gemini-3.8-flash", "gemini-3.5-flash-lite")
 
 # HTTP statuses that mean "try the next model", not "the request is wrong".
 _SKIP_STATUSES = {404, 408, 429, 500, 502, 503, 504}
@@ -52,29 +53,26 @@ def available() -> bool:
 
 def _gemini(model: str, prompt: str, system: str, want_json: bool,
             temperature: float, timeout: int, images: list[bytes] = None) -> str:
-    parts = [{"text": prompt}] + [
-        {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(b).decode()}}
+    # JSON mode would need a full responseFormat schema here; parse_json
+    # already tolerates fenced or wrapped JSON, so want_json is unused.
+    parts = [{"type": "text", "text": prompt}] + [
+        {"type": "image", "mime_type": "image/jpeg", "data": base64.b64encode(b).decode()}
         for b in images or []]
-    body = {
-        "contents": [{"role": "user", "parts": parts}],
-        "generationConfig": {"temperature": temperature},
-    }
+    body = {"model": model, "input": parts if images else prompt,
+            "generation_config": {"temperature": temperature}}
     if system:
-        body["systemInstruction"] = {"parts": [{"text": system}]}
-    if want_json:
-        body["generationConfig"]["responseMimeType"] = "application/json"
-    r = requests.post(GEMINI_URL.format(model=model),
-                      params={"key": os.environ["GEMINI_API_KEY"]},
+        body["system_instruction"] = system
+    r = requests.post(GEMINI_URL, headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]},
                       json=body, timeout=timeout)
     if r.status_code != 200:
         raise _HTTPFailure(r.status_code, r.text[:300])
     data = r.json()
-    try:
-        parts = data["candidates"][0]["content"]["parts"]
-    except (KeyError, IndexError) as e:
-        raise _HTTPFailure(503, f"no candidates: {str(data)[:300]}") from e
-    # Thinking models can return a thought part first; keep only answer text.
-    return "".join(p.get("text", "") for p in parts if not p.get("thought"))
+    # Thought steps come first; keep only the model's answer text.
+    text = "".join(c.get("text", "") for step in data.get("steps", [])
+                   if step.get("type") == "model_output" for c in step.get("content", []))
+    if not text:
+        raise _HTTPFailure(503, f"no model_output: {str(data)[:300]}")
+    return text
 
 
 def _openrouter(model: str, prompt: str, system: str, want_json: bool,
