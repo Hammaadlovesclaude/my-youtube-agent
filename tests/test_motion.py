@@ -337,6 +337,48 @@ def test_pillow_graphics_still_draw_when_chromium_is_missing(monkeypatch):
         assert len(frames) == 12 and frames[0].size == (320, 180)
 
 
+def test_a_failing_template_falls_back_to_pillow_frames_not_a_crash(chrome):
+    for gtype in ("no_such_type", "table_ruled"):
+        data = {"title": "t", "columns": ["a", "b"], "rows": [["1", "2"]]} if gtype == "table_ruled" else {"columns": ["a", "b"], "rows": [["1", "2"]]}
+        shot = {"kind": "table", "visual": data, "duration": .5, "gtype": gtype, "gvariant": 0}
+        if gtype == "table_ruled":
+            shot["gvariant"] = 99                       # fine: variants wrap; this one must simply work
+        frames = list(render._graphic_frames(shot, (320, 180), 15, {"theme": "spec", "accent": 0, "personality": "snappy"}, 1, 0))
+        assert len(frames) == 15 and frames[0].size == (320, 180)
+    shot = {"kind": "table", "visual": data, "duration": .5, "gtype": "no_such_type", "gvariant": 0}
+    with pytest.raises(renderer.MotionError):
+        next(chrome.frames(renderer.build_spec("no_such_type", 0, {}, (320, 180), {"theme": "spec"}, 1), 3))
+
+
+def test_accent_text_is_readable_on_every_theme_background():
+    def lin(c):
+        c /= 255
+        return c / 12.92 if c <= .03928 else ((c + .055) / 1.055) ** 2.4
+
+    def lum(h):
+        h = h.lstrip("#")
+        r, g, b = (lin(int(h[i:i + 2], 16)) for i in (0, 2, 4))
+        return .2126 * r + .7152 * g + .0722 * b
+    for t in themes.THEMES.values():
+        for i, a in enumerate(t["accents"]):
+            hi, lo = max(lum(a["a"]), lum(t["vars"]["bg"])), min(lum(a["a"]), lum(t["vars"]["bg"]))
+            assert (hi + .05) / (lo + .05) >= 3.0, (t["name"], i, a["a"])
+
+
+def test_text_on_an_accent_fill_is_readable_on_every_theme_and_accent():
+    def lum(h):
+        h = h.lstrip("#")
+        r, g, b = (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+        f = lambda c: c / 12.92 if c <= .03928 else ((c + .055) / 1.055) ** 2.4
+        return .2126 * f(r) + .7152 * f(g) + .0722 * f(b)
+    for t in themes.THEMES.values():
+        for i in range(len(t["accents"])):
+            sp = renderer.build_spec("table_ruled", 0, {}, (1920, 1080), {"theme": t["name"], "accent": i}, 1)
+            a, on = sp["accent"]["a"], sp["accent"]["ona"]
+            hi, lo = max(lum(a), lum(on)), min(lum(a), lum(on))
+            assert (hi + .05) / (lo + .05) >= 4.0, (t["name"], i, a, on)
+
+
 # --------------------------------------------------------- full pipeline ---
 
 def _ffprobe_frames(path):

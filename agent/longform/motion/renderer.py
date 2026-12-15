@@ -52,7 +52,7 @@ def get_renderer():
                     _renderer = MotionRenderer()
                     atexit.register(_renderer.close)
                 except Exception as e:  # noqa: BLE001 - any launch problem means "use the Pillow fallback"
-                    print(f"[motion] Chromium unavailable, using the basic graphics: {e}")
+                    print(f"::warning::Motion graphics disabled, drawing the basic Pillow graphics instead: {e}")
                     _failed = True
         return _renderer
 
@@ -61,9 +61,24 @@ def available() -> bool:
     return get_renderer() is not None
 
 
+def on_color(hex_color: str) -> str:
+    """Text colour for a surface filled with `hex_color`: whichever of near-black and white contrasts more (WCAG)."""
+    h = hex_color.lstrip("#")
+
+    def lin(c):
+        c /= 255
+        return c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = (lin(int(h[i:i + 2], 16)) for i in (0, 2, 4))
+    lum = 0.2126 * r + 0.7152 * g + 0.0722 * b
+    dark = (lum + 0.05) / (0.004 + 0.05)          # contrast against #0d0d0d
+    light = 1.05 / (lum + 0.05)                   # contrast against white
+    return "#0d0d0d" if dark >= light else "#ffffff"
+
+
 def build_spec(type_: str, variant: int, data: dict, size, look: dict, duration: float, seed: int = 1) -> dict:
     theme = themes.THEMES[look["theme"]]
-    acc = theme["accents"][look.get("accent", 0) % len(theme["accents"])]
+    acc = dict(theme["accents"][look.get("accent", 0) % len(theme["accents"])])
+    acc["ona"] = on_color(acc["a"])
     return {"type": type_, "variant": variant, "data": data, "w": int(size[0]), "h": int(size[1]),
             "theme": {k: theme[k] for k in ("name", "furn", "vars")}, "accent": acc,
             "pers": look.get("personality", "snappy"), "seed": seed, "duration": duration}

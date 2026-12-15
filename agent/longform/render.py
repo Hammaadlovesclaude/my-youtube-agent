@@ -323,8 +323,11 @@ def _graphic_frames(shot: dict, size, n: int, look: dict, seed: int, skip: int):
     if gtype and look and mrender.get_renderer() is not None:
         try:
             spec = mrender.build_spec(gtype, shot.get("gvariant", 0), data, size, look, shot["duration"], seed)
-            return mrender.get_renderer().frames(spec, n, mrender.FPS, start=skip)
-        except mrender.MotionError as e:
+            gen = mrender.get_renderer().frames(spec, n, mrender.FPS, start=skip)
+            first = next(gen, None)          # the page is mounted (and template errors raised) on the first frame
+            if first is not None:
+                return itertools.chain([first], gen)
+        except Exception as e:  # noqa: BLE001 - a bad graphic must cost one shot its looks, not the chapter
             print(f"[render] motion graphic {gtype} failed, drawing the basic one: {e}")
     basic, spec = mdata.to_basic(kind, data or v)
     d = n / FPS

@@ -220,6 +220,8 @@ async function mount(spec) {
 function brand(C) {
   const b = C.el('div', 'bug', C.fx); const u = C.u;
   b.style.cssText = `position:absolute;left:${C.W * .035}px;top:${C.H * (C.portrait ? .03 : .045)}px;font-size:${22 * u}px;`;
+  const bgc = (C.theme.vars.bg || '#000').replace('#', ''), lum = (.299 * parseInt(bgc.slice(0, 2), 16) + .587 * parseInt(bgc.slice(2, 4), 16) + .114 * parseInt(bgc.slice(4, 6), 16)) / 255;
+  if (lum > .6) b.classList.add('plate');
   const ic = C.el('span', 'bugi', b); for (let i = 0; i < 3; i++) C.el('i', '', ic);
   C.el('b', '', b, 'Spec Sheet');
   if (C.pers.mode !== 'type') C.enter(b, 0, { at: .05, dur: .5, dir: 'l', dist: 24, mode: 'rise' });

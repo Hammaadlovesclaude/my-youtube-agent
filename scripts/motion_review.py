@@ -107,7 +107,7 @@ def sheets(names):
     """One PNG per theme: 8 different graphic types, rotating through the layout variants."""
     r = renderer.get_renderer()
     for ti, theme in enumerate(names or themes.THEME_ORDER):
-        look = {"theme": theme, "accent": 0, "personality": themes.PERSONALITIES[ti % 6]}
+        look = {"theme": theme, "accent": ti % 3, "personality": themes.PERSONALITIES[ti % 6]}
         tiles = []
         for i, typ in enumerate(SHEET_TYPES):
             kind, nv, _ = catalog.TYPES[typ]

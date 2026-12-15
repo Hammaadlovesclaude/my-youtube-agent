@@ -22,7 +22,7 @@
     (C, d) => { // centred, banner slab
       const b = C.box, u = C.u, slab = C.abs('bgA', C.stage, 0, C.H * .5 - 120 * u, C.W, 240 * u); C.tw(slab, { sx: [0, 1] }, .1, .7, 'expo'); slab.style.transformOrigin = '0 50%';
       const t = C.txt(C.stage, 'h', cap(d.title), { size: 140, maxW: C.W * .86, maxH: 230 * u, min: 44, align: 'center' });
-      t.style.position = 'absolute'; t.style.left = C.W * .07 + 'px'; t.style.width = C.W * .86 + 'px'; t.style.top = C.H * .5 - Math.min(t.offsetHeight, 230 * u) / 2 + 'px'; t.style.color = 'var(--bg)'; t.style.textAlign = 'center'; C.enter(t, 1);
+      t.style.position = 'absolute'; t.style.left = C.W * .07 + 'px'; t.style.width = C.W * .86 + 'px'; t.style.top = C.H * .5 - Math.min(t.offsetHeight, 230 * u) / 2 + 'px'; t.style.color = 'var(--ona)'; t.style.textAlign = 'center'; C.enter(t, 1);
       const k = C.txt(C.stage, 'm', d.kicker || 'Next up', { size: 26, maxW: b.w }); k.style.position = 'absolute'; k.style.left = b.x + 'px'; k.style.top = C.H * .5 - 190 * u + 'px'; C.enter(k, 0, { dir: 'd' });
       if (d.sub) { const s = C.txt(C.stage, 'b', d.sub, { size: 34, maxW: b.w, align: 'center' }); s.style.position = 'absolute'; s.style.left = b.x + 'px'; s.style.width = b.w + 'px'; s.style.top = C.H * .5 + 150 * u + 'px'; C.enter(s, 2); }
     },
