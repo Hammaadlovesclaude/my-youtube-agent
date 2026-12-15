@@ -5,6 +5,8 @@ a run.
 
 Keys (GitHub Actions secrets):
   GEMINI_API_KEY      aistudio.google.com -> Get API key (free tier)
+  GEMINI_API_KEY_2    optional backup key from a second Google account; its
+                      models are asked after the first key's all failed
   OPENROUTER_API_KEY  openrouter.ai/keys (optional fallback, free models)
 
 The model chain is tried in order. A model that is unknown, over quota or
@@ -12,6 +14,7 @@ overloaded is skipped and the next one is asked; only when every provider has
 failed does generate() raise. Free-tier quotas reset at midnight Pacific.
 """
 import base64
+import functools
 import json
 import os
 import re
@@ -47,12 +50,21 @@ def _models(env: str, default: tuple[str, ...]) -> list[str]:
     return [m.strip() for m in raw.split(",") if m.strip()] or list(default)
 
 
+def _gemini_keys() -> list[str]:
+    keys = []
+    for env in ("GEMINI_API_KEY", "GEMINI_API_KEY_2"):
+        k = os.getenv(env, "").strip()
+        if k and k not in keys:
+            keys.append(k)
+    return keys
+
+
 def available() -> bool:
-    return bool(os.getenv("GEMINI_API_KEY") or os.getenv("OPENROUTER_API_KEY"))
+    return bool(_gemini_keys() or os.getenv("OPENROUTER_API_KEY"))
 
 
 def _gemini(model: str, prompt: str, system: str, want_json: bool,
-            temperature: float, timeout: int, images: list[bytes] = None) -> str:
+            temperature: float, timeout: int, images: list[bytes] = None, key: str = None) -> str:
     # JSON mode would need a full responseFormat schema here; parse_json
     # already tolerates fenced or wrapped JSON, so want_json is unused.
     parts = [{"type": "text", "text": prompt}] + [
@@ -62,7 +74,7 @@ def _gemini(model: str, prompt: str, system: str, want_json: bool,
             "generation_config": {"temperature": temperature}}
     if system:
         body["system_instruction"] = system
-    r = requests.post(GEMINI_URL, headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]},
+    r = requests.post(GEMINI_URL, headers={"x-goog-api-key": key or os.environ["GEMINI_API_KEY"]},
                       json=body, timeout=timeout)
     if r.status_code != 200:
         raise _HTTPFailure(r.status_code, r.text[:300])
@@ -119,10 +131,11 @@ def generate(prompt: str, system: str = "", want_json: bool = False,
     """Returns the first successful answer (parsed when want_json). `images`
     (JPEG bytes) go only to Gemini models that can see."""
     chain = []
-    if os.getenv("GEMINI_API_KEY"):
-        models = (_models("GEMINI_VISION_MODELS", DEFAULT_GEMINI_VISION_MODELS) if images
-                  else _models("GEMINI_MODELS", DEFAULT_GEMINI_MODELS))
-        chain += [("gemini", m, _gemini) for m in models]
+    models = (_models("GEMINI_VISION_MODELS", DEFAULT_GEMINI_VISION_MODELS) if images
+              else _models("GEMINI_MODELS", DEFAULT_GEMINI_MODELS))
+    for n, key in enumerate(_gemini_keys(), 1):
+        name = "gemini" if n == 1 else f"gemini{n}"
+        chain += [(name, m, functools.partial(_gemini, key=key)) for m in models]
     if os.getenv("OPENROUTER_API_KEY") and not images:
         chain += [("openrouter", m, _openrouter)
                   for m in _models("OPENROUTER_MODELS", DEFAULT_OPENROUTER_MODELS)]
@@ -150,7 +163,7 @@ def _try_chain(chain, prompt, system, want_json, temperature, timeout, images, e
     """(answer, False) on success; (_NONE, busy) otherwise, busy = some model failed in a way that can heal."""
     busy = False
     for provider, model, call in chain:
-        cap = "gemini_text" if provider == "gemini" else "openrouter"
+        cap = "gemini_text" if provider.startswith("gemini") else "openrouter"
         for attempt in range(2):
             try:
                 usage.take(cap)

@@ -56,6 +56,18 @@ def _get(url: str, timeout: int = 25) -> requests.Response:
     return r
 
 
+# Free, keyless reader (rate-limited, ~20 requests/min) that fetches a page
+# from its own servers; used only for sites that block datacenter IPs.
+READER_URL = "https://r.jina.ai/"
+
+
+def _get_via_reader(url: str, timeout: int = 60) -> str:
+    print(f"[news] {urlparse(url).hostname} blocked us; fetching through the reader")
+    r = requests.get(READER_URL + url, headers={"X-Return-Format": "html"}, timeout=timeout)
+    r.raise_for_status()
+    return r.text
+
+
 def strip_html(text: str) -> str:
     text = re.sub(r"(?is)<(script|style|noscript|svg|figure|nav|footer|aside|form)\b.*?</\1>", " ", text)
     text = re.sub(r"(?i)<br\s*/?>|</p>|</h\d>|</li>", "\n", text)
@@ -208,7 +220,13 @@ def article_images(page: str, body: str, url: str, limit: int = 10) -> list[dict
 def fetch_article(url: str, max_chars: int = 9000) -> dict:
     """Readable text of one article plus any links it makes to manufacturer
     press pages (where real product images live)."""
-    page = _get(url).text
+    try:
+        page = _get(url).text
+    except requests.HTTPError as e:
+        # Some sites (AppleInsider, Android Authority) 403 GitHub's runner IPs.
+        if e.response is None or e.response.status_code not in (401, 403, 429):
+            raise
+        page = _get_via_reader(url)
     body = page
     m = re.search(r"(?is)<article\b.*?</article>", page)
     if m:
