@@ -17,9 +17,10 @@ function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>>
 const E = {
   lin: p => p, out: p => 1 - Math.pow(1 - p, 3), out5: p => 1 - Math.pow(1 - p, 5),
   in: p => p * p * p, io: p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2,
-  back: p => 1 + 2.7 * Math.pow(p - 1, 3) + 1.9 * Math.pow(p - 1, 2),
+  back: p => Math.max(0, 1 + 2.7 * Math.pow(p - 1, 3) + 1.7 * Math.pow(p - 1, 2)),
   elastic: p => p <= 0 ? 0 : p >= 1 ? 1 : Math.pow(2, -9 * p) * Math.sin((p * 10 - .75) * 2.0944) + 1,
   expo: p => p >= 1 ? 1 : 1 - Math.pow(2, -10 * p),
+  over: p => Math.max(0, 1 + 1.8 * Math.pow(p - 1, 3) + .8 * Math.pow(p - 1, 2)),
 };
 function ease(n) {
   if (typeof n === 'function') return n;
@@ -27,14 +28,19 @@ function ease(n) {
   return E[n] || E.out;
 }
 
-/* Motion personalities: how things arrive. Independent of the theme. */
+/* Motion personalities: how things arrive. Independent of the theme.
+ * mode: pop (scale-in with overshoot) | rise (slow drift up) | snap (stepped jump) | type (typed-out reveal)
+ *       | glitch (torn flicker) | mask (wipe-reveal that overshoots).
+ * count: bounce (overshoots the number) | out (smooth) | tick (odometer steps) | type (digits typed)
+ *        | scramble (random digits lock in) | rush (lands almost at once).
+ * gap is kept small: staggered rows must all be legible by ~2.2 s. */
 const PERS = {
-  snappy:     { ease: 'back',   dur: .5,  gap: .07, mode: 'pop',    count: 'out',      dist: 70 },
-  cinematic:  { ease: 'out5',   dur: 1.0, gap: .15, mode: 'rise',   count: 'out',      dist: 34 },
-  mechanical: { ease: 'step7',  dur: .5,  gap: .10, mode: 'snap',   count: 'tick',     dist: 90 },
-  typewriter: { ease: 'lin',    dur: .6,  gap: .14, mode: 'type',   count: 'tick',     dist: 0 },
-  glitch:     { ease: 'out',    dur: .45, gap: .07, mode: 'glitch', count: 'scramble', dist: 46 },
-  kinetic:    { ease: 'expo',   dur: .7,  gap: .09, mode: 'mask',   count: 'out',      dist: 120 },
+  snappy:     { ease: 'back',   dur: .45, gap: .06, mode: 'pop',    count: 'bounce',   dist: 70 },
+  cinematic:  { ease: 'out5',   dur: .95, gap: .09, mode: 'rise',   count: 'out',      dist: 34 },
+  mechanical: { ease: 'step7',  dur: .5,  gap: .07, mode: 'snap',   count: 'tick',     dist: 90 },
+  typewriter: { ease: 'lin',    dur: .5,  gap: .09, mode: 'type',   count: 'type',     dist: 0 },
+  glitch:     { ease: 'out',    dur: .45, gap: .06, mode: 'glitch', count: 'scramble', dist: 46 },
+  kinetic:    { ease: 'expo',   dur: .65, gap: .06, mode: 'mask',   count: 'rush',     dist: 120 },
 };
 const VEC = { u: [0, 1], d: [0, -1], l: [-1, 0], r: [1, 0], n: [0, 0] };
 
@@ -54,7 +60,7 @@ function runTw(w, t) {
   for (const k in w.props) {
     const [a, b] = w.props[k];
     if (KEYS.has(k)) { s[k] = lerp(a, b, p); box = true; }
-    else if (k === 'cl') { box = true; s.cl = `inset(${a.map((v, i) => lerp(v, b[i], p).toFixed(2) + '%').join(' ')})`; }
+    else if (k === 'cl') { box = true; s.cl = p >= 1 ? '' : `inset(${a.map((v, i) => lerp(v, b[i], p).toFixed(2) + '%').join(' ')})`; }
     else if (k[0] === '@') el.setAttribute(k.slice(1), lerp(a, b, p));
     else if (k[0] === '-') el.style.setProperty(k, lerp(a, b, p));
     else el.style[k] = lerp(a, b, p) + (w.units && w.units[k] || 'px');
@@ -116,12 +122,14 @@ function makeCtx(spec) {
   C.check = (name, value, bound) => { C.checks.push({ name, value, bound, ok: value <= bound + 1e-9 }); };
   /* personality-driven entrance */
   C.enter = (el, i = 0, o = {}) => {
-    const P = C.pers, d = o.dur || P.dur, t0 = (o.at != null ? o.at : C.base) + i * (o.gap != null ? o.gap : P.gap);
+    const P = C.pers, d = o.dur || P.dur, at = o.at != null ? o.at : C.base, st0 = i * (o.gap != null ? o.gap : P.gap);
+    /* long lists squeeze their stagger so the last item still lands by ~2 s */
+    const cap = Math.max(.05, 2 - d - at), kn = cap * .6, t0 = at + (st0 <= kn ? st0 : kn + (cap - kn) * (1 - Math.exp(-(st0 - kn) / (cap - kn))));
     const dist = (o.dist != null ? o.dist : P.dist) * u, v = VEC[o.dir || 'u'], ox = v[0] * dist, oy = v[1] * dist;
     const mode = o.mode || P.mode;
     if (mode === 'pop') { C.tw(el, { x: [ox * .5, 0], y: [oy * .5, 0], s: [.72, 1] }, t0, d, 'back'); C.tw(el, { o: [0, 1] }, t0, d * .4, 'out'); }
     else if (mode === 'rise') { C.tw(el, { x: [ox * .6, 0], y: [oy * .6, 0], o: [0, 1] }, t0, d, 'out5'); }
-    else if (mode === 'snap') { C.tw(el, { x: [ox, 0], y: [oy, 0], o: [0, 1] }, t0, d, 'step6'); }
+    else if (mode === 'snap') { C.tw(el, { x: [ox, 0], y: [oy, 0] }, t0, d, 'step6'); C.tw(el, { o: [0, 1] }, t0, .04, 'step2'); }
     else if (mode === 'type') { const n = clamp((el.textContent || '').length, 6, 30); C.tw(el, { cl: [[0, 100, 0, 0], [0, 0, 0, 0]], o: [1, 1] }, t0, d + n * .012, 'step' + Math.round(n)); }
     else if (mode === 'glitch') {
       const sd = Math.floor(hash(i * 7 + 3) * 999);
@@ -135,7 +143,11 @@ function makeCtx(spec) {
         el.style.setProperty('--gx', (6 * (1 - p) * (b > .5 ? 1 : -1)).toFixed(1) + 'px'); put(el);
       }, 'lin');
     }
-    else { C.tw(el, { cl: [[100, 0, 0, 0], [0, 0, 0, 0]], y: [oy * .35 || dist * .35, 0], sy: [1.12, 1], o: [1, 1] }, t0, d, 'expo'); }
+    else {
+      const hide = { u: [100, 0, 0, 0], d: [0, 0, 100, 0], l: [0, 100, 0, 0], r: [0, 0, 0, 100], n: [100, 0, 0, 0] }[o.dir || 'u'];
+      C.tw(el, { cl: [hide, [0, 0, 0, 0]], o: [1, 1] }, t0, d, 'expo');
+      C.tw(el, { x: [ox * .35, 0], y: [oy * .35 || dist * .35, 0], sy: [1.12, 1] }, t0, d * 1.1, 'back');
+    }
     return t0 + d;
   };
   C.enterAll = (els, o = {}) => els.forEach((e, i) => C.enter(e, i, o));
@@ -146,17 +158,28 @@ function makeCtx(spec) {
     const raw = m[2].replace(/,/g, ''), target = parseFloat(raw), dec = raw.includes('.') ? raw.split('.')[1].length : 0, comma = m[2].includes(',');
     const from = o.from != null ? o.from : 0, mode = o.count || C.pers.count;
     const fmt = v => { let s = v.toFixed(dec); if (comma) { const [a, b] = s.split('.'); s = a.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (b ? '.' + b : ''); } return m[1] + s + m[3]; };
+    const ez = { out: 'out5', tick: 'lin', scramble: 'out', type: 'lin', bounce: 'over', rush: 'expo' }[mode] || 'out5';
+    const len = dur * (mode === 'rush' ? .7 : mode === 'type' ? .8 : 1);
     el.textContent = str;
-    C.run(t0, dur, (p, t) => {
-      if (p >= 1) { el.textContent = str; return; }
-      if (mode === 'tick') p = Math.floor(p * 9) / 9;
+    let tw;
+    C.run(t0, len, (p, t) => {
+      el.style.visibility = t < tw.t0 - 1e-6 ? 'hidden' : '';
+      if (t >= tw.t1 - 1e-6) { el.textContent = str; return; }
+      if (mode === 'type') {
+        const k = Math.min(str.length, Math.floor(p * (str.length + 1)));
+        el.textContent = ''; el.appendChild(document.createTextNode(str.slice(0, k)));
+        const rest = C.el('span', '', el, str.slice(k)); rest.style.visibility = 'hidden';
+        return;
+      }
+      if (mode === 'tick') p = Math.floor(p * 10) / 10;
       let s = fmt(lerp(from, target, p));
-      if (mode === 'scramble' && p < 1) {
+      if (mode === 'scramble') {
         const f = Math.floor(t * 30), n = s.length;
         s = s.split('').map((c, i) => /\d/.test(c) && p < .55 + .4 * (i / n) ? String(Math.floor(hash(f * 9.1 + i) * 10)) : c).join('');
       }
       el.textContent = s;
-    }, 'out5');
+    }, ez);
+    tw = S.tws[S.tws.length - 1];
   };
 
   /* header block: kicker + title; returns the free rectangle below it */
@@ -213,6 +236,9 @@ async function mount(spec) {
   tpl.v[spec.variant % tpl.v.length](C, spec.data || {});
   brand(C);
   C.stage.style.setProperty('--gx', '0px');
+  /* every entrance is legible by 2.2 s whatever the personality or template: squeeze the whole timeline if it runs over */
+  const lim = 2.2, over = C.settle();
+  if (over > lim && over < 4) { const k = lim / over; for (const w of S.tws) { w.t0 *= k; w.t1 *= k; } S.ev = S.ev.map(([a, b]) => [a * k, b * k]); }
   seek(0);
   return { settle: C.settle(), events: S.ev, ambient: S.ambient, checks: C.checks, errors: window.__errors.slice() };
 }
