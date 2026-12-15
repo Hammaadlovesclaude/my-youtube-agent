@@ -50,16 +50,16 @@ const KEYS = new Set(['x', 'y', 's', 'r', 'o', 'sx', 'sy', 'k']);
 function runTw(w, t) {
   const p = w.e(clamp((t - w.t0) / Math.max(w.t1 - w.t0, 1e-6)));
   if (w.fn) { w.fn(p, t); return; }
-  const el = w.el, s = st(el);
+  const el = w.el, s = st(el); let box = false;
   for (const k in w.props) {
     const [a, b] = w.props[k];
-    if (KEYS.has(k)) s[k] = lerp(a, b, p);
-    else if (k === 'cl') s.cl = `inset(${a.map((v, i) => lerp(v, b[i], p).toFixed(2) + '%').join(' ')})`;
+    if (KEYS.has(k)) { s[k] = lerp(a, b, p); box = true; }
+    else if (k === 'cl') { box = true; s.cl = `inset(${a.map((v, i) => lerp(v, b[i], p).toFixed(2) + '%').join(' ')})`; }
     else if (k[0] === '@') el.setAttribute(k.slice(1), lerp(a, b, p));
     else if (k[0] === '-') el.style.setProperty(k, lerp(a, b, p));
     else el.style[k] = lerp(a, b, p) + (w.units && w.units[k] || 'px');
   }
-  put(el);
+  if (box) put(el);
 }
 
 function seek(t) {
@@ -96,8 +96,8 @@ function makeCtx(spec) {
     e.textContent = text; meas.appendChild(e); const r = e.getBoundingClientRect(); meas.removeChild(e); return { w: r.width, h: r.height };
   };
   /* text that is always sized to fit its box: shrinks, then wraps */
-  C.fitSize = (cls, text, size, maxW, maxH, min) => {
-    min = min || size * .45; let s = size, wrap = false;
+  C.fitSize = (cls, text, size, maxW, maxH, min, wrapFirst) => {
+    min = min || size * .45; let s = size, wrap = !!wrapFirst;
     for (let i = 0; i < 40; i++) {
       const m = C.measure(cls, text, s, wrap ? maxW : 0);
       if (m.w <= maxW + .5 && (!maxH || m.h <= maxH + .5)) break;
@@ -108,7 +108,7 @@ function makeCtx(spec) {
   };
   C.txt = (parent, cls, text, o = {}) => {
     const e = C.el(o.tag || 'div', cls, parent); e.textContent = text; const size = o.size || 40;
-    const f = C.fitSize(cls, text, size * u, o.maxW ? o.maxW : 1e5, o.maxH, (o.min || size * .45) * u);
+    const f = C.fitSize(cls, text, size * u, o.maxW ? o.maxW : 1e5, o.maxH, (o.min || size * .45) * u, o.wrap);
     e.style.fontSize = f.size + 'px'; if (f.wrap) { e.style.whiteSpace = 'normal'; if (o.maxW) e.style.width = o.maxW + 'px'; } else e.style.whiteSpace = 'nowrap';
     if (o.color) e.style.color = o.color; if (o.align) e.style.textAlign = o.align;
     return e;
