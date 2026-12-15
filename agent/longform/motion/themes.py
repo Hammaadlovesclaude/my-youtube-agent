@@ -66,7 +66,7 @@ THEMES = {t["name"]: t for t in [
     _t("neon", "Neon duotone", "circle", "neon",
        _ac(("#ff2d8a", "#00f0d0"), ("#ff7a00", "#00e5c8"), ("#b6ff00", "#2de2ff"), ("#2de2ff", "#ffd23f"), ("#ff4d4d", "#00f0d0")),
        bg="#06070a", bg2="#0b0c11", ink="#f4f4f6", mute="#8b8e99", line="#262a32", panel="#0c0d11", pos="#00f0d0", neg="#ff2d8a",
-       fh="Syne", fb="Space Grotesk", fhw="800", hls="-0.02em", r="4px", bw="1.5px", fnw="800", nls="-0.02em"),
+       fh="Space Grotesk", fb="Space Grotesk", fhw="700", hls="-0.02em", r="4px", bw="1.5px", fnw="800", nls="-0.02em"),
     _t("swiss", "Swiss grid", "square", "swiss",
        _ac(("#c72a00", "#0c0c0c"), ("#0a3cff", "#0c0c0c"), ("#00794a", "#0c0c0c"), ("#b8007a", "#0c0c0c"), ("#0c0c0c", "#c72a00")),
        bg="#eceef0", bg2="#e3e6e9", ink="#0c0c0c", mute="#5a5e64", line="#0c0c0c", panel="#ffffff", pos="#00794a", neg="#c72a00",
