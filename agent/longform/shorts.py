@@ -23,16 +23,15 @@ from datetime import datetime, timezone
 
 from .. import config
 from . import match, media, news, render, research, voice
-from .motion import data as mdata
 from .main import ROOT, _tags, _upload, load_history
 
 HISTORY_PATH = os.path.join(ROOT, "content", "shorts_history.json")
 RECORD_DIR = os.path.join(ROOT, "data", "shorts")
 WORKDIR = os.path.join(config.WORKDIR, "shorts")
 WORDS = (90, 150)          # ~35-55 s at the narrator's pace
+FLOOR_WORDS = 70           # a Short from thin sources may be this short rather than fail
 AVOID_DAYS = 21
-SHORT_GRAPHICS = ("price", "versus", "gauge", "countdown", "quote", "meter", "list", "before_after", "keyword",
-                  "numbers", "share", "score", "tiers", "proscons", "timeline")
+SHORT_GRAPHICS = research.DATA_KINDS   # every motion graphic works in portrait; only tables are left out
 
 PICK_PROMPT = """Fresh headlines (index | outlet | date | title | summary):
 
@@ -88,16 +87,8 @@ Return JSON exactly in this shape:
 }}
 Exactly ONE chapter. 4-8 visuals, mostly real images of the exact model being
 talked about; one or two graphics at most (a stat, or one of the kinds below); no tables.
-Graphics for a Short (vertical screen, keep them tiny: 2-4 items, short labels, numbers from the articles only):
-{{"kind": "price", "label": "Pixel 11 Pro", "value": "$999", "old": "$1,099"}}
-{{"kind": "versus", "names": ["A20 Pro", "Snapdragon 9 Gen 6"], "items": [{{"label": "Single-core", "a": "3,920", "b": "3,410"}}]}}
-{{"kind": "gauge", "label": "Peak brightness", "value": "2,600", "max": "3,000", "unit": "nits"}}
-{{"kind": "countdown", "label": "On sale", "date": "2026-09-11"}}
-{{"kind": "quote", "text": "exact words", "source": "Mark Gurman", "role": "Bloomberg"}}
-{{"kind": "meter", "claim": "short claim", "status": "rumor", "source": "Ice Universe"}}
-{{"kind": "list", "title": "What is new", "items": ["Titanium frame", "120 Hz display"]}}
-{{"kind": "before_after", "title": "Battery", "before": {{"label": "Last year", "value": "24 h"}}, "after": {{"label": "This year", "value": "36 h"}}}}
-{{"kind": "keyword", "text": "Thinner", "sub": "7.9 mm"}}
+Graphics for a Short ({short_note}):
+{graphics}
 
 Visual rules (hard) - viewers must always SEE what they HEAR:
 - Every product/concept visual has "say": 3-10 words copied exactly from the
@@ -158,7 +149,49 @@ def pick_stories(headlines: list[dict], avoid: list[str], count: int) -> list[di
     return picked[:count]
 
 
-def validate(script: dict, allowed_urls: set[str], images: list[dict]) -> list[str]:
+def _one_chapter(script):
+    """A Short is one chapter: fold extra chapters (or a bare chapter object) into the first."""
+    if not isinstance(script, dict):
+        return script
+    chapters = script.get("chapters")
+    if isinstance(chapters, dict):
+        chapters = [chapters]
+    if not isinstance(chapters, list):
+        return script
+    chapters = [c for c in chapters if isinstance(c, dict)]
+    if len(chapters) > 1:
+        first = chapters[0]
+        first["narration"] = " ".join(
+            " ".join(map(str, c["narration"])) if isinstance(c.get("narration"), list) else str(c.get("narration") or "")
+            for c in chapters).strip()
+        for key in ("claims", "visuals"):
+            first[key] = [x for c in chapters for x in (c.get(key) if isinstance(c.get(key), list) else [])]
+        chapters = chapters[:1]
+    script["chapters"] = chapters
+    return script
+
+
+def _fill_visuals(script, product: str):
+    """A Short needs 4-8 pictures: top up a thin list with product or stock visuals taken from the narration, and
+    trim an overlong one (graphics first)."""
+    chapters = script.get("chapters") if isinstance(script, dict) else None
+    ch = chapters[0] if isinstance(chapters, list) and len(chapters) == 1 and isinstance(chapters[0], dict) else None
+    if ch is None or not isinstance(ch.get("narration"), str):
+        return script
+    visuals = ch["visuals"] = [v for v in ch.get("visuals") or [] if isinstance(v, dict)] if isinstance(ch.get("visuals"), list) else []
+    media = ("product", "concept", "stock")
+    while len(visuals) > 10:
+        drop = next((i for i in range(len(visuals) - 1, -1, -1) if visuals[i].get("kind") not in media), len(visuals) - 1)
+        visuals.pop(drop)
+    used = {v.get("say") for v in visuals}
+    pictures = sum(v.get("kind") in media for v in visuals)
+    missing = max(4 - len(visuals), 2 - pictures, 0)
+    for k in range(missing):
+        visuals.append(research._stand_in(product, ch["narration"], len(visuals), len(visuals) + missing - k, used))
+    return script
+
+
+def validate(script: dict, allowed_urls: set[str], images: list[dict], min_words: int = None) -> list[str]:
     if not isinstance(script, dict):
         return ["script is not a JSON object"]
     problems = []
@@ -172,8 +205,9 @@ def validate(script: dict, allowed_urls: set[str], images: list[dict]) -> list[s
     if not isinstance(narration, str):
         return problems + ["narration is missing"]
     words = len(narration.split())
-    if not WORDS[0] <= words <= WORDS[1]:
-        problems.append(f"narration is {words} words; needs {WORDS[0]}-{WORDS[1]}")
+    low = WORDS[0] if min_words is None else min(WORDS[0], min_words)
+    if not low <= words <= WORDS[1]:
+        problems.append(f"narration is {words} words; needs {low}-{WORDS[1]}")
     first = (match.sentences(narration) or [(0, "")])[0][1]
     if len(first.split()) > 16:  # the prompt asks for 12; small models overshoot
         problems.append(f"the hook (first sentence) is {len(first.split())} words; keep it to 12 or fewer")
@@ -181,7 +215,8 @@ def validate(script: dict, allowed_urls: set[str], images: list[dict]) -> list[s
         problems.append("open with the surprising fact, not a greeting or 'did you know'")
     if re.search(r"[*#\[\]]|\(pause\)|\bnarrator\b", narration, re.I):
         problems.append("narration contains markup or stage directions")
-    for c in ch.get("claims") or []:
+    claims = ch.get("claims") or []
+    for c in claims if isinstance(claims, list) else [claims]:
         if not isinstance(c, dict) or c.get("url") not in allowed_urls:
             problems.append(f"claim cites {c.get('url') if isinstance(c, dict) else c!r}, "
                             "which is not a provided article URL")
@@ -191,24 +226,24 @@ def validate(script: dict, allowed_urls: set[str], images: list[dict]) -> list[s
     if not isinstance(visuals, list) or not 3 <= len(visuals) <= 10:
         return problems + ["the chapter needs 4-8 visuals"]
     pictures = 0
-    for v in visuals:
+    for i, v in enumerate(visuals):
         kind = v.get("kind") if isinstance(v, dict) else None
-        if kind not in ("product", "concept", "stat", "stock") + SHORT_GRAPHICS:
-            problems.append(f"visual kind {kind!r} is not allowed in a Short")
+        if kind not in ("product", "concept", "stat", "stock") + SHORT_GRAPHICS + research.PHOTO_GRAPHICS:
+            problems.append(f"visual {i} kind {kind!r} is not allowed in a Short")
             continue
         if kind == "stat" and not str(v.get("value", "")).strip():
-            problems.append("stat has no value")
-        if kind in SHORT_GRAPHICS and mdata.normalize(kind, v) is None:
-            problems.append(f"{kind} graphic is missing required fields; fix it or use another visual")
+            problems.append(f"visual {i} stat has no value")
+        if kind in SHORT_GRAPHICS + research.PHOTO_GRAPHICS and research.sg.norm(kind, v) is None:
+            problems.append(f"visual {i} {kind} graphic is missing required fields: {research.sg.needs(kind)}")
             continue
         if kind == "concept" and not str(v.get("prompt", "")).strip() and v.get("image") is None:
             problems.append("concept visual needs an image id or a prompt")
-        pictures += kind in ("product", "concept")
+        pictures += kind in ("product", "concept", "stock")
         if kind in SHORT_GRAPHICS:
             continue
         problems += research._check_visual(v, narration, images, "the Short")
     if pictures < 2:
-        problems.append("a Short needs at least 2 product/concept visuals")
+        problems.append("a Short needs at least 2 product, concept or stock visuals")
     return problems
 
 
@@ -218,19 +253,45 @@ def write_script(story: dict, articles: list[dict]) -> dict:
     prompt = WRITE_PROMPT.format(product=story["product"], brand=story.get("brand", ""),
                                  angle=story.get("angle", ""), low=WORDS[0] + 10, high=WORDS[1] - 15,
                                  articles=research._article_block(articles),
-                                 images=research._image_block(images))
-    script, problems = None, []
+                                 images=research._image_block(images), short_note=research.sg.SHORT_NOTE,
+                                 graphics=research.sg.graphics_doc())
+    script, problems, notes, best = None, [], [], None
     for attempt in range(3):
-        ask = prompt if not problems else (
+        base, shown = (best[1], best[2]) if best else (script, problems)
+        ask = prompt if not shown else (
             prompt + "\n\nYour previous answer was rejected for these problems; fix ALL of them:\n- "
-            + "\n- ".join(problems[:15]) + "\n\nPrevious answer:\n" + json.dumps(script)[:8000])
+            + "\n- ".join((shown + [f"removed, write it again or use another visual: {x}" for x in notes])[:15])
+            + "\n\nPrevious answer:\n" + json.dumps(base, default=str)[:8000])
         script = research.llm.generate(ask, system=research.WRITE_SYSTEM, want_json=True, temperature=0.8)
-        problems = validate(research.repair(script, images), allowed, images)
+        notes = []
+
+        def tidy(s):
+            # A graphic nobody can draw is swapped for a picture, and a thin visual list is topped up,
+            # so neither costs the Short its attempt.
+            s = research.repair(_one_chapter(research.unwrap_script(s)), images, notes,
+                                product=story["product"], tables=False, always=True)
+            return _fill_visuals(s, story["product"])
+
+        script = tidy(script)
+        problems = validate(script, allowed, images)
+        if problems and all(research.is_length_problem(p) for p in problems) and research.lengthen(
+                script, research._article_block(articles), *WORDS):
+            print(f"[shorts] attempt {attempt + 1} was short; lengthened to {research.narration_words(script)} words")
+            script = tidy(script)
+            problems = validate(script, allowed, images)
         if not problems:
             break
+        soft = validate(script, allowed, images, min_words=FLOOR_WORDS)
+        if not soft:
+            print(f"[shorts] accepting a shorter Short ({research.narration_words(script)} words): sources are thin")
+            problems = []
+            break
         print(f"[shorts] attempt {attempt + 1} rejected: {problems[:4]}")
+        rank = (len(soft), -research.narration_words(script))
+        if best is None or rank < best[0]:
+            best = (rank, script, problems)
     if problems:
-        raise RuntimeError("Short failed validation:\n  " + "\n  ".join(problems[:10]))
+        raise RuntimeError("Short failed validation:\n  " + "\n  ".join((best[2] if best else problems)[:10]))
     script.update(product=story["product"], brand=story.get("brand", ""), images=images,
                   sources=[{"name": a.get("source", ""), "title": a.get("title", ""), "url": a["url"]}
                            for a in articles],
