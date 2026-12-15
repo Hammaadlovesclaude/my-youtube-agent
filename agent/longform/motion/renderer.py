@@ -89,8 +89,11 @@ class MotionRenderer:
         from playwright.sync_api import sync_playwright
         self._pw = sync_playwright().start()
         try:
+            # --disable-frame-rate-limit: a screenshot otherwise waits for the next 60 Hz (often 30 Hz) compositor
+            # tick; without the wait a capture takes half as long and the pixels are the same.
             self._browser = self._pw.chromium.launch(args=["--disable-lcd-text", "--font-render-hinting=none",
-                                                           "--disable-gpu-vsync", "--allow-file-access-from-files"])
+                                                           "--disable-gpu-vsync", "--disable-frame-rate-limit",
+                                                           "--allow-file-access-from-files"])
         except Exception:
             self._pw.stop()
             raise

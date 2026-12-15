@@ -33,11 +33,6 @@ on:
       standalone:
         description: "Separate Shorts about other stories"
         default: "2"
-  # Render-only check of this development branch; no upload, no research
-  # unless a GEMINI_API_KEY secret exists. Remove when merged to main.
-  push:
-    branches: [claude/stoic-dirac-pgaejo]
-    paths: ["agent/longform/**", "agent/llm.py", "assets/fonts/**", "requirements-longform.txt", ".github/workflows/longform.yml"]
 
 concurrency:
   group: longform
@@ -98,8 +93,17 @@ jobs:
       - name: Chromium for the motion graphics
         continue-on-error: true
         run: |
-          python -m playwright install-deps chromium
+          python -m playwright install-deps chromium || echo "::warning::playwright install-deps failed"
           python -m playwright install chromium
+
+      # A browser that will not launch must not cost the upload: switch the motion graphics off for the
+      # rest of the job so the video renders with the basic Pillow graphics.
+      - name: Check that Chromium launches
+        run: |
+          if ! python -c "import sys; from agent.longform.motion import renderer; sys.exit(0 if renderer.available() else 1)"; then
+            echo "::warning::Chromium does not launch here: rendering with the basic Pillow graphics instead of the motion graphics."
+            echo "LONGFORM_MOTION=0" >> "$GITHUB_ENV"
+          fi
 
       # The 350 MB Kokoro voice model, downloaded once and then restored.
       - uses: actions/cache@v4
@@ -112,7 +116,7 @@ jobs:
         continue-on-error: true
         run: |
           args=(--shorts "${{ inputs.shorts || '3' }}")
-          if [ "${{ github.event_name }}" = "push" ] || { [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.upload }}" != "true" ]; }; then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.upload }}" != "true" ]; then
             args+=(--no-upload)
           fi
           if [ -z "$GEMINI_API_KEY" ] && [ -z "$OPENROUTER_API_KEY" ]; then
@@ -128,7 +132,7 @@ jobs:
         continue-on-error: true
         run: |
           args=(--count "${{ inputs.standalone || '2' }}")
-          if [ "${{ github.event_name }}" = "push" ] || { [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.upload }}" != "true" ]; }; then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.upload }}" != "true" ]; then
             args+=(--no-upload)
           fi
           if [ -z "$GEMINI_API_KEY" ] && [ -z "$OPENROUTER_API_KEY" ]; then
@@ -160,7 +164,7 @@ jobs:
       # Usage ledger, history and the video record. Same rebase-and-retry push
       # as the Shorts workflow, so two writers never lose each other's data.
       - name: Persist records
-        if: ${{ !cancelled() && github.event_name != 'push' && github.ref == 'refs/heads/main' }}
+        if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
