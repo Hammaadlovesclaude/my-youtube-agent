@@ -301,7 +301,12 @@ def concept_render(prompt: str, path: str) -> dict | None:
 
 # ------------------------------------------------------------------ stock ---
 
+_stock_used: set = set()
+
+
 def stock_clip(query: str, path: str) -> dict | None:
+    """First landscape Pexels clip for the query that this run has not shown yet
+    (similar queries return the same top clip, which made one clip fill a video)."""
     key = config.PEXELS_API_KEY
     if not key:
         return None
@@ -312,13 +317,14 @@ def stock_clip(query: str, path: str) -> dict | None:
         return None
     try:
         r = requests.get(PEXELS_VIDEOS, headers={"Authorization": key}, timeout=30,
-                         params={"query": query, "orientation": "landscape", "per_page": 8})
+                         params={"query": query, "orientation": "landscape", "per_page": 15})
         r.raise_for_status()
         videos = r.json().get("videos", [])
     except (requests.RequestException, ValueError) as e:
         print(f"[media] Pexels failed for {query!r}: {e}")
         return None
-    for v in videos:
+    fresh = [v for v in videos if v.get("id") not in _stock_used]
+    for v in fresh or videos:        # every result already shown: a repeat beats an empty shot
         files = [f for f in v.get("video_files", []) if (f.get("width") or 0) >= 1280
                  and (f.get("height") or 0) < (f.get("width") or 0)]
         if not files:
@@ -332,6 +338,7 @@ def stock_clip(query: str, path: str) -> dict | None:
                         fh.write(chunk)
         except requests.RequestException:
             continue
+        _stock_used.add(v.get("id"))
         return {"type": "video", "path": path,
                 "credit": f"Pexels: {v.get('user', {}).get('name', 'Pexels')}"}
     return None
