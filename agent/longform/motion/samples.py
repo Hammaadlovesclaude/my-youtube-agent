@@ -69,7 +69,7 @@ def edge_cases(kind: str) -> list[tuple[str, dict]]:
         "stat": [("min", {"value": "7"}), ("big", {"value": "12,345,678,901 requests", "label": _L, "context": _L * 2}), ("money", {"value": "$1,199", "label": "Price"}),
                  ("neg", {"value": "-4.5%", "label": "Change", "context": "down on last year"})],
         "versus": [("min", {"names": ["A", "B"], "items": [{"label": "x", "a": "1", "b": "2"}]}),
-                   ("max", {"title": _L, "names": [_L, _L], "items": [{"label": _L, "a": "0.003", "b": "98,765,432", "unit": "fps"}, {"label": "x", "a": "-4", "b": "12"},
+                   ("max", {"title": _L, "names": [_L, _L], "items": [{"label": _L, "a": "0.003", "b": "98,765,432", "unit": "fps"}, {"label": "x", "a": "4", "b": "12"},
                                                                       {"label": "Price", "a": "$1,199", "b": "$999"}, {"label": "y", "a": "36 h", "b": "24 h"}, {"label": "z", "a": "5", "b": "5"}, {"label": "w", "a": "1", "b": "2"}]})],
         "ranking": [("min", {"unit": "W", "items": [{"name": "a", "value": "1"}, {"name": "b", "value": "2"}]}), ("one", {"items": [{"name": "a", "value": "1"}]}),
                     ("max", {"title": _L, "unit": "nits", "items": [{"name": _L, "value": "1,000,000"}] + [{"name": f"{_L} {i}", "value": str(100 - i * 7)} for i in range(9)]}),

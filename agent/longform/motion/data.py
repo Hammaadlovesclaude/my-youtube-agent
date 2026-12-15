@@ -68,7 +68,7 @@ def _versus(v):
             items.append({"label": s(i["label"], 40), "a": s(i["a"], 16), "b": s(i["b"], 16), "unit": s(i.get("unit"), 10),
                           "better": i.get("better") if i.get("better") in ("higher", "lower") else None})
     names = [s(n, 28) for n in v.get("names") or []][:2]
-    if not items or len(names) < 2:
+    if not items or len(names) < 2 or any(num(i["a"]) < 0 or num(i["b"]) < 0 for i in items):    # bar pairs cannot show a negative
         return None
     return {"title": s(v.get("title"), 70), "names": names, "items": items[:5]}
 
@@ -76,7 +76,7 @@ def _versus(v):
 def _ranking(v):
     items = [{"name": s(i.get("name") or i.get("label"), 36), "value": s(i.get("value"), 16)} for i in v.get("items") or []
              if isinstance(i, dict) and s(i.get("name") or i.get("label")) and num(i.get("value")) is not None]
-    if len(items) < 2:
+    if len(items) < 2 or any(num(i["value"]) < 0 for i in items):      # ranking bars start at zero
         return None
     return {"title": s(v.get("title"), 70), "unit": s(v.get("unit"), 14), "items": items[:8], "highlight": s(v.get("highlight"), 36),
             "order": "asc" if v.get("order") == "asc" else "desc"}
