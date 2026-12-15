@@ -301,7 +301,12 @@ def concept_render(prompt: str, path: str) -> dict | None:
 
 # ------------------------------------------------------------------ stock ---
 
+_stock_used: set = set()
+
+
 def stock_clip(query: str, path: str) -> dict | None:
+    """First landscape Pexels clip for the query that this run has not shown yet
+    (similar queries return the same top clip, which made one clip fill a video)."""
     key = config.PEXELS_API_KEY
     if not key:
         return None
@@ -312,13 +317,14 @@ def stock_clip(query: str, path: str) -> dict | None:
         return None
     try:
         r = requests.get(PEXELS_VIDEOS, headers={"Authorization": key}, timeout=30,
-                         params={"query": query, "orientation": "landscape", "per_page": 8})
+                         params={"query": query, "orientation": "landscape", "per_page": 15})
         r.raise_for_status()
         videos = r.json().get("videos", [])
     except (requests.RequestException, ValueError) as e:
         print(f"[media] Pexels failed for {query!r}: {e}")
         return None
-    for v in videos:
+    fresh = [v for v in videos if v.get("id") not in _stock_used]
+    for v in fresh or videos:        # every result already shown: a repeat beats an empty shot
         files = [f for f in v.get("video_files", []) if (f.get("width") or 0) >= 1280
                  and (f.get("height") or 0) < (f.get("width") or 0)]
         if not files:
@@ -332,6 +338,7 @@ def stock_clip(query: str, path: str) -> dict | None:
                         fh.write(chunk)
         except requests.RequestException:
             continue
+        _stock_used.add(v.get("id"))
         return {"type": "video", "path": path,
                 "credit": f"Pexels: {v.get('user', {}).get('name', 'Pexels')}"}
     return None
@@ -343,6 +350,8 @@ MAX_CONCEPTS = int(os.getenv("LONGFORM_MAX_CONCEPTS", "5"))
 # Different pictures kept per product; the renderer cuts between them.
 POOL_SIZE = int(os.getenv("LONGFORM_POOL", "14"))
 MAX_VIDEO_BYTES = 80 * 1024 * 1024
+# Times one picture/clip may lead a visual before the video switches to other footage.
+MAX_REPEATS = int(os.getenv("LONGFORM_MAX_REPEATS", "2"))
 BRANDS = {"samsung", "apple", "google", "sony", "nikon", "canon", "fujifilm", "fuji", "oneplus",
           "xiaomi", "nothing", "motorola", "huawei", "oppo", "vivo", "asus", "microsoft"}
 # Library uploads that carry the model name but are not the device itself.
@@ -585,21 +594,32 @@ def resolve(script: dict, workdir: str) -> list[dict]:
     wanted: dict[str, int | None] = {}
     for ch in script["chapters"]:
         for v in ch["visuals"]:
-            if v.get("kind") in ("product", "concept"):
+            if v.get("kind") in ("product", "concept", "callouts"):
                 name = _visual_name(v)
                 if wanted.get(name) is None:
                     wanted[name] = v.get("image")
     pools.gather(wanted)
     credits = []
+    shown: dict[str, int] = {}      # asset path -> times it led a visual
     for c, ch in enumerate(script["chapters"]):
         for i, v in enumerate(ch["visuals"]):
             kind = v.get("kind")
-            if kind not in ("product", "concept", "stock"):
+            if kind not in ("product", "concept", "stock", "callouts"):
                 continue
             name = _visual_name(v)
+            pool = []
+            if kind in ("product", "concept"):
+                pool = pools.pool(name)
+                if pool and min(shown.get(a["path"], 0) for a in pool) >= MAX_REPEATS:
+                    # A tiny pool (often one clip) would otherwise fill the whole video: fresh b-roll instead.
+                    kind = "stock"
+                    v["query"] = v.get("query") or name      # stock_clip skips clips already shown
             if kind == "stock":
                 clip = stock_clip(v.get("query") or "technology closeup", os.path.join(workdir, f"stock_{c}_{i}.mp4"))
                 assets = [clip] if clip else []
+                if not assets and pool:
+                    kind = v["kind"]          # no fresh b-roll: the repeat beats a hole
+                    assets = sorted(pool, key=lambda a: shown.get(a["path"], 0))
             else:
                 assets = pools.pool(name)
                 if not assets and kind == "concept":
@@ -610,21 +630,25 @@ def resolve(script: dict, workdir: str) -> list[dict]:
                     # The picture the script picked for this moment goes first.
                     url = script["images"][v["image"]]["url"]
                     assets = sorted(assets, key=lambda a: a.get("url") != url)
+                assets = sorted(assets, key=lambda a: shown.get(a["path"], 0))   # stable: least shown first
             if not assets:
-                if kind == "stock":
-                    v["asset"] = None
+                if kind in ("stock", "callouts"):
+                    v["asset"] = None      # callouts need a real photo; without one the visual is dropped
                     continue
                 print(f"[media] no picture of {name!r}; showing a name card instead")
                 v["kind"] = "card"
                 v["title"] = name or script.get("product", "")
                 v["label"] = "RUMORED" if kind == "concept" else (script.get("brand") or "").upper()
                 continue
+            if kind == "stock" and v.get("kind") != "stock":
+                v["kind"] = "stock"
             v["assets"] = assets
             v["asset"] = assets[0]
+            shown[assets[0]["path"]] = shown.get(assets[0]["path"], 0) + 1
             for a in assets:
                 if a["credit"] not in credits:
                     credits.append(a["credit"])
     for ch in script["chapters"]:
-        ch["visuals"] = [v for v in ch["visuals"] if v.get("kind") not in ("product", "concept", "stock")
+        ch["visuals"] = [v for v in ch["visuals"] if v.get("kind") not in ("product", "concept", "stock", "callouts")
                          or v.get("asset")]
     return credits

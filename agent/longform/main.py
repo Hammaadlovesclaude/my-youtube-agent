@@ -97,7 +97,7 @@ def run(args) -> dict:
     shorts = []
     for i in render.pick_short_chapters(script, count=args.shorts):
         before = len(render.MUSIC_USED)
-        s = render.render_short(script, i, WORKDIR, os.path.join(WORKDIR, f"short_{i}.mp4"))
+        s = render.render_short(script, i, WORKDIR, os.path.join(WORKDIR, f"short_{i}.mp4"), look=video.get("look"))
         shorts.append({**s, "music": render.MUSIC_USED[before:]})
     with open(os.path.join(WORKDIR, "description.txt"), "w") as f:
         f.write(desc)

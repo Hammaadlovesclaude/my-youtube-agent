@@ -16,11 +16,18 @@ import re
 
 from .. import llm
 from . import match, news, vision
+from . import script_graphics as sg
+from .motion import catalog as mcatalog
 
 STATUSES = ("confirmed", "reported", "rumor")
-VISUAL_KINDS = ("product", "concept", "table", "stat", "stock")
+# Data graphics drawn by the motion engine (agent/longform/motion): each is plain JSON the script fills in.
+# Taken from the catalog, so a kind added there is asked for, checked and repaired without touching this file.
+PHOTO_GRAPHICS = ("callouts",)   # a graphic laid over a real product photo
+DATA_KINDS = tuple(k for k in mcatalog.KINDS if k not in ("title", "table", "stat") + PHOTO_GRAPHICS)
+VISUAL_KINDS = ("product", "concept", "table", "stat", "stock") + DATA_KINDS + PHOTO_GRAPHICS
 MEDIA_KINDS = ("product", "concept", "stock")
 WORDS_PER_MINUTE = 155
+FLOOR_WORDS = 450        # a video from thin sources may be this short rather than fail
 
 
 def target_minutes() -> float:
@@ -28,6 +35,10 @@ def target_minutes() -> float:
         return max(3.0, float(os.getenv("LONGFORM_MINUTES", "5")))
     except ValueError:
         return 5.0
+
+
+def word_floor(minutes: float = None) -> int:
+    return min(FLOOR_WORDS, word_range(minutes)[0])
 
 
 def word_range(minutes: float = None) -> tuple[int, int]:
@@ -112,12 +123,15 @@ Return JSON exactly in this shape:
        "prompt": "photoreal render prompt of the rumored product, from the leaked details", "say": "..."}},
      {{"kind": "table", "title": "table title", "columns": ["Spec", "Old model", "Rumored"],
        "rows": [["Chip", "M4", "M5"], ["Price", "$599", "$399"]]}},
-     {{"kind": "stat", "value": "$399", "label": "rumored starting price"}},
+     {{"kind": "stat", "value": "$399", "label": "rumored starting price", "context": "optional short note"}},
      {{"kind": "stock", "query": "generic b-roll, e.g. 'person typing on laptop'", "say": "..."}}
    ]
   }}
  ]
 }}
+More graphics you may use instead of a table or stat, when the articles give the numbers or facts (all fields simple;
+numbers as the text you would show on screen, e.g. "3,920", "$999", "36 h"; every graphic may carry an optional "say"):
+{graphics}
 Each chapter needs 3-6 visuals in the order they should appear. The video is
 mostly real pictures of the products: every time the narration moves to a
 different product, add a product/concept visual for it (the editor then cuts
@@ -125,6 +139,10 @@ between many photos of that product every few seconds). Use one or two tables
 in the whole video (spec comparisons, price tiers) and a few stats; stats are
 small badges over the footage. Fill tables and stats ONLY with numbers from
 the articles.
+
+Graphic rules: pick the graphic that fits the fact (a price drop is "price", two chips compared is "versus", a
+release date is "countdown"). Use 2-4 different graphic kinds per video, never the same kind back to back, only
+facts from the articles, and keep every label short. Skip a graphic rather than invent a number.
 
 Visual rules (hard) - viewers must always SEE what they HEAR:
 - Every visual has "say": 3-10 words copied exactly from that chapter's
@@ -139,6 +157,9 @@ Visual rules (hard) - viewers must always SEE what they HEAR:
   never pick an image of a different model.
 - "stock" only while the narration is generic (people, offices, factories),
   never when a product is named."""
+
+
+GRAPHICS_DOC = sg.graphics_doc()   # one example line per kind; write_script rebuilds it so dates stay ahead of today
 
 
 def _headline_table(items: list[dict]) -> str:
@@ -192,11 +213,11 @@ def _check_visual(v: dict, narration: str, images: list[dict], where: str,
     problems = []
     kind = v["kind"]
     say = v.get("say")
-    if kind in MEDIA_KINDS or say:
+    if kind in MEDIA_KINDS or kind in PHOTO_GRAPHICS or say:
         if not isinstance(say, str) or match.phrase_index(say, narration) < 0:
             problems.append(f"{where} {kind} visual: \"say\" {say!r} must be words copied exactly "
                             "from this chapter's narration")
-    if kind in ("product", "concept"):
+    if kind in ("product", "concept") + PHOTO_GRAPHICS:
         name = str(v.get("product") or v.get("query") or "")
         if not match.has_model(name):
             problems.append(f"{where} {kind} visual must name one exact model with its number, "
@@ -215,30 +236,183 @@ def _check_visual(v: dict, narration: str, images: list[dict], where: str,
     return problems
 
 
-def repair(script: dict, images: list[dict]) -> dict:
-    """Fixes, in place, the picture mistakes a small model keeps repeating
-    instead of rejecting the whole script for them: a photo of the wrong
-    model is dropped (the visual falls back to a search for the right one),
-    and a product/concept visual for a model the narration never names is
-    removed when the chapter has other visuals left."""
+FALLBACK_QUERIES = ("technology closeup", "person using smartphone", "typing on laptop", "circuit board closeup")
+GRAPHIC_KINDS = DATA_KINDS + PHOTO_GRAPHICS + ("table", "stat")
+_NESTED_KEYS = ("script", "video", "result", "output", "data")
+
+
+def unwrap_script(script):
+    """Gemini sometimes wraps the script in a list or a one-key object, or sends it as a JSON string."""
+    for _ in range(3):
+        if isinstance(script, str):
+            try:
+                script = json.loads(script)
+            except ValueError:
+                return script
+        if isinstance(script, list) and len(script) == 1:
+            script = script[0]
+        elif isinstance(script, dict) and "chapters" not in script:
+            inner = next((script[k] for k in _NESTED_KEYS if isinstance(script.get(k), dict) and "chapters" in script[k]), None)
+            if inner is None:
+                return script
+            script = inner
+        else:
+            break
+    return script
+
+
+def _visual_dict(x):
+    if isinstance(x, str):
+        try:
+            x = json.loads(x)
+        except ValueError:
+            return None
+    return dict(x) if isinstance(x, dict) else None
+
+
+def _tidy_chapter(ch: dict):
+    """Wrong container types around a chapter's text, claims and visuals."""
+    nar = ch.get("narration")
+    if isinstance(nar, (list, tuple)):
+        ch["narration"] = " ".join(str(x).strip() for x in nar if isinstance(x, (str, int, float)))
+    if "claims" in ch:
+        claims = ch["claims"]
+        claims = [claims] if isinstance(claims, dict) else claims if isinstance(claims, list) else []
+        for c in claims:
+            if isinstance(c, dict):
+                status = sg.claim_status(c.get("status"))
+                if status:
+                    c["status"] = status
+        ch["claims"] = claims
+    vis = ch.get("visuals")
+    if isinstance(vis, str):
+        try:
+            vis = json.loads(vis)
+        except ValueError:
+            return
+    if isinstance(vis, dict):
+        vis = [vis]
+    if isinstance(vis, list):
+        ch["visuals"] = vis
+
+
+def _say_near(narration: str, at: int, total: int, used: set) -> str:
+    """3-6 words copied from the narration near where the n-th of `total` visuals should appear."""
+    sents = [s.strip() for _, s in match.sentences(narration) if s.strip()]
+    target = at / max(total, 1) * (len(sents) - 1)
+    for i in sorted(range(len(sents)), key=lambda i: abs(i - target)):
+        words = sents[i].split()
+        for k in (6, 5, 4, 3):
+            say = " ".join(words[:k])
+            if len(words) >= 3 and say not in used and match.phrase_index(say, narration) >= 0:
+                used.add(say)
+                return say
+    return ""
+
+
+def _snap_say(say, narration: str) -> str:
+    """The narration phrase closest to a "say" that is not an exact quote, or "" when none is close."""
+    tok = lambda w: re.sub(r"[^a-z0-9]+", "", w.lower())
+    want = {tok(w) for w in str(say or "").split()} - {""}
+    words = narration.split()
+    toks = [tok(w) for w in words]
+    n = min(max(len(str(say or "").split()), 3), 10, len(words))
+    best, at = 0.0, -1
+    for i in range(len(words) - n + 1):
+        score = len(want & set(toks[i:i + n])) / len(want) if want else 0.0
+        if score > best + 1e-9:
+            best, at = score, i
+    cand = " ".join(words[at:at + n]) if best >= 0.5 else ""
+    return cand if cand and match.phrase_index(cand, narration) >= 0 else ""
+
+
+def _fix_say(v: dict, narration: str, at: int, total: int, used: set):
+    """A "say" must be words from the narration. Snap a near miss to the closest phrase; failing that, take words
+    from where the visual falls in the chapter; a graphic just loses it (the editor places it)."""
+    say = v.get("say")
+    if isinstance(say, str) and match.phrase_index(say, narration) >= 0:
+        used.add(say)
+        return
+    if not narration.strip() or (v.get("kind") not in MEDIA_KINDS + PHOTO_GRAPHICS and "say" in v):
+        v.pop("say", None)
+        return
+    if v.get("kind") in MEDIA_KINDS + PHOTO_GRAPHICS:
+        fixed = _snap_say(say, narration) if isinstance(say, str) else ""
+        fixed = fixed or _say_near(narration, at, total, used)
+        if fixed:
+            used.add(fixed)
+            v["say"] = fixed
+        else:
+            v.pop("say", None)
+
+
+def _stand_in(product: str, narration: str, at: int, total: int, used: set) -> dict:
+    """What replaces a graphic nobody can draw: a picture of the product the narration names, else generic footage."""
+    if match.has_model(product) and match.mentioned(product, narration):
+        v = {"kind": "product", "product": product}
+    else:
+        v = {"kind": "stock", "query": FALLBACK_QUERIES[len(used) % len(FALLBACK_QUERIES)]}
+    say = _say_near(narration, at, total, used)
+    if say:
+        v["say"] = say
+    return v
+
+
+def repair(script, images: list[dict], notes: list = None, *, product: str = "", tables: bool = True,
+           always: bool = False):
+    """Fixes, in place, the mistakes a small model keeps repeating instead of rejecting the whole script for them.
+    Graphics are coerced into shape (script_graphics.coerce) and run through data.normalize; one that still cannot
+    be drawn is removed and, if the chapter would be left thin (or always=True), replaced by a picture of the
+    product or generic footage. `notes` collects what was removed, to tell Gemini if it must write again.
+    A photo of the wrong model is dropped (the visual falls back to a search for the right one), and a
+    product/concept visual for a model the narration never names is removed when the chapter has other visuals left.
+    Returns the script (unwrapped if it came inside a list)."""
+    script = unwrap_script(script)
+    notes = notes if notes is not None else []
     if not isinstance(script, dict) or not isinstance(script.get("chapters"), list):
         return script
     chapters = script["chapters"]
     for n, ch in enumerate(chapters):
-        if not isinstance(ch, dict) or not isinstance(ch.get("visuals"), list):
+        if not isinstance(ch, dict):
+            continue
+        _tidy_chapter(ch)
+        if not isinstance(ch.get("visuals"), list):
             continue
         narration = ch.get("narration") if isinstance(ch.get("narration"), str) else ""
         prev = chapters[n - 1].get("narration", "") if n and isinstance(chapters[n - 1], dict) else ""
         prev = prev if isinstance(prev, str) else ""
-        kept = []
-        for v in ch["visuals"]:
-            if isinstance(v, dict) and v.get("kind") in ("product", "concept"):
+        kept, holes, used = [], [], set()
+        for i, raw in enumerate(ch["visuals"]):
+            v = _visual_dict(raw)
+            where = f"chapter {n} visual {i}"
+            kind = sg.canonical_kind(v) if v is not None else None
+            if kind not in VISUAL_KINDS:
+                notes.append(f"{where}: kind {v.get('kind') if v else raw!r} is not one of {VISUAL_KINDS}")
+                holes.append(len(kept))
+                continue
+            if kind in GRAPHIC_KINDS:
+                fixed, clean = sg.fix(kind, v)
+                if kind == "table" and tables and clean is None:
+                    pass                        # a script needs its table: validate() reports what is wrong
+                elif clean is None or (kind == "table" and not tables):
+                    notes.append(f"{where} {kind}: {sg.needs(kind)}")
+                    holes.append(len(kept))
+                    continue
+                if clean:
+                    fixed.update({k: x for k, x in clean.items() if x is not None})
+                v = fixed
+            else:
+                v["kind"] = kind
+            if v.get("kind") in ("product", "concept") + PHOTO_GRAPHICS:
                 say = v.get("say")
                 name = str(v.get("product") or v.get("query") or "")
                 if name.strip() and not match.has_model(name):
+                    if v["kind"] in PHOTO_GRAPHICS:
+                        continue          # callouts need a photo of an exact model
                     # "ChatGPT Mac App" has no model number: search footage for it instead.
                     v.clear()
                     v.update({"kind": "stock", "query": name, **({"say": say} if say else {})})
+                    _fix_say(v, narration, i, len(ch["visuals"]), used)
                     kept.append(v)
                     continue
                 img = v.get("image")
@@ -248,22 +422,28 @@ def repair(script: dict, images: list[dict]) -> dict:
                     v.pop("image")
                     if v["kind"] == "concept" and not str(v.get("prompt", "")).strip():
                         v["prompt"] = name
+                    if v["kind"] in PHOTO_GRAPHICS:
+                        continue          # no photo of that exact model: no callouts graphic
                 if (match.has_model(name) and narration
                         and not (match.mentioned(name, narration) or match.mentioned(name, prev))):
                     continue
+            _fix_say(v, narration, i, len(ch["visuals"]), used)
             kept.append(v)
+        need = len(holes) if always else max(0, min(len(holes), 2 - len(kept)))
+        for k, at in enumerate(holes[:need]):
+            kept.insert(min(at + k, len(kept)), _stand_in(product, narration, at + k, len(kept) + 1, used))
         if kept:
             ch["visuals"] = kept
     return script
 
 
 def validate(script: dict, allowed_urls: set[str], minutes: float = None,
-             images: list[dict] = None) -> list[str]:
-    """Problems with a written script; empty means publishable."""
-    problems = []
-    images = images if images is not None else script.get("images") or []
+             images: list[dict] = None, min_words: int = None) -> list[str]:
+    """Problems with a written script; empty means publishable. min_words lowers the length floor."""
     if not isinstance(script, dict):
         return ["script is not a JSON object"]
+    problems = []
+    images = images if images is not None else script.get("images") or []
     title = script.get("title", "")
     if not isinstance(title, str) or not 10 <= len(title) <= 100:
         problems.append("title must be 10-100 characters")
@@ -287,7 +467,11 @@ def validate(script: dict, allowed_urls: set[str], minutes: float = None,
             total_words += len(narration.split())
             if re.search(r"[*#\[\]]|\(pause\)|\bnarrator\b", narration, re.I):
                 problems.append(f"{where} narration contains markup or stage directions")
-        for c in ch.get("claims") or []:
+        claims = ch.get("claims") or []
+        if not isinstance(claims, list):
+            problems.append(f"{where} claims must be a list of objects")
+            claims = []
+        for c in claims:
             if not isinstance(c, dict):
                 problems.append(f"{where} has a non-object claim")
                 continue
@@ -301,31 +485,35 @@ def validate(script: dict, allowed_urls: set[str], minutes: float = None,
         if not isinstance(visuals, list) or not visuals:
             problems.append(f"{where} has no visuals")
             continue
-        for v in visuals:
+        for i, v in enumerate(visuals):
             kind = v.get("kind") if isinstance(v, dict) else None
             if kind not in VISUAL_KINDS:
-                problems.append(f"{where} visual kind {kind!r} is not one of {VISUAL_KINDS}")
+                problems.append(f"{where} visual {i} kind {kind!r} is not one of {VISUAL_KINDS}")
             elif kind == "table":
                 cols, rows = v.get("columns"), v.get("rows")
                 if (not isinstance(cols, list) or not 2 <= len(cols) <= 4
                         or not isinstance(rows, list) or not 1 <= len(rows) <= 7
                         or any(not isinstance(r, list) or len(r) != len(cols) for r in rows)):
-                    problems.append(f"{where} table needs 2-4 columns and 1-7 rows of matching width")
+                    problems.append(f"{where} visual {i} table needs 2-4 columns and 1-7 rows of matching width")
                 else:
                     tables += 1
             elif kind == "stat":
                 if not str(v.get("value", "")).strip():
-                    problems.append(f"{where} stat has no value")
+                    problems.append(f"{where} visual {i} stat has no value")
                 else:
                     stats += 1
+            elif kind in DATA_KINDS + PHOTO_GRAPHICS:
+                if sg.norm(kind, v) is None:
+                    problems.append(f"{where} visual {i} {kind} graphic is missing required fields: {sg.needs(kind)}")
             elif kind == "stock" and not str(v.get("query", "")).strip():
-                problems.append(f"{where} stock visual has no query")
+                problems.append(f"{where} visual {i} stock visual has no query")
             elif kind == "concept" and not str(v.get("prompt", "")).strip() and v.get("image") is None:
-                problems.append(f"{where} concept visual needs an image id or a prompt")
-            if kind in VISUAL_KINDS and isinstance(narration, str):
+                problems.append(f"{where} visual {i} concept visual needs an image id or a prompt")
+            if kind in VISUAL_KINDS and isinstance(narration, str) and kind not in DATA_KINDS:
                 prev = chapters[n - 1].get("narration", "") if n and isinstance(chapters[n - 1], dict) else ""
                 problems += _check_visual(v, narration, images, where, prev if isinstance(prev, str) else "")
     low, high = word_range(minutes)
+    low = low if min_words is None else min(low, min_words)
     if not low <= total_words <= high:
         problems.append(f"narration totals {total_words} words; needs {low}-{high}")
     if tables < 1:
@@ -361,9 +549,68 @@ def vet_images(images: list[dict]) -> list[dict]:
     return kept + clips
 
 
+def is_length_problem(problem: str) -> bool:
+    """A problem more narration would fix: a script, chapter or Short that is too short."""
+    return bool(re.search(r"narration is under \d+ words", problem)) or _too_short(problem)
+
+
+def _too_short(problem: str) -> bool:
+    m = re.search(r"narration (?:totals|is) (\d+) words; needs (\d+)-", problem)
+    return bool(m and int(m.group(1)) < int(m.group(2)))
+
+
+def narration_words(script) -> int:
+    chapters = script.get("chapters") if isinstance(script, dict) else None
+    return sum(len(c["narration"].split()) for c in chapters if isinstance(c, dict) and isinstance(c.get("narration"), str)) \
+        if isinstance(chapters, list) else 0
+
+
+def lengthen(script, articles_text: str, low: int, high: int, system: str = WRITE_SYSTEM) -> bool:
+    """One targeted follow-up for a script that is fine except too short: Gemini sends back longer narration for the
+    chapters that need it, and everything else (visuals, claims, titles) stays as written. True if any chapter grew."""
+    chapters = script.get("chapters") if isinstance(script, dict) else None
+    if not isinstance(chapters, list):
+        return False
+    counts = [len(c["narration"].split()) if isinstance(c, dict) and isinstance(c.get("narration"), str) else 0 for c in chapters]
+    total = sum(counts)
+    target = min(int(low * 1.15), int(high * 0.95))
+    if not chapters or total < 20 or total >= target:
+        return False
+    scale = min(target / total, 3.5)
+    wants = {n: max(int(c * scale), 45 if c < 25 else c + 10) for n, c in enumerate(counts) if isinstance(chapters[n], dict)}
+    lines = [f"{n}: {chapters[n].get('title', '')!r} - now {counts[n]} words, write about {w}" for n, w in wants.items()]
+    current = "\n\n".join(f"[{n}] {chapters[n].get('narration', '')}" for n in wants)
+    ask = (f"A script is fine except its narration is too short: {total} words, and it needs {low}-{high}. Lengthen the "
+           "narration of the chapters below. Keep every existing sentence exactly as written and in order (the first "
+           "sentence of the first chapter most of all), and add new sentences between or after them. New sentences use ONLY "
+           "facts from the articles, attributed to their outlet in the sentence, in the same voice; no repeats, no filler, "
+           "no markup.\n\nChapters (index: title - length):\n" + "\n".join(lines)
+           + "\n\nCurrent narration:\n" + current + "\n\nSource articles:\n" + articles_text
+           + "\n\nReturn JSON exactly: {\"narration\": {\"<index>\": \"the full new narration of that chapter\", ...}}")
+    try:
+        reply = llm.generate(ask, system=system, want_json=True, temperature=0.6)
+    except Exception as e:  # noqa: BLE001 - the script is still usable as it is
+        print(f"[research] lengthening failed: {e}")
+        return False
+    new = reply.get("narration", reply.get("chapters", reply)) if isinstance(reply, dict) else reply
+    pairs = new.items() if isinstance(new, dict) else enumerate(new) if isinstance(new, list) else []
+    grew = False
+    for key, text in pairs:
+        text = text.get("narration") if isinstance(text, dict) else " ".join(text) if isinstance(text, list) else text
+        try:
+            n = int(key)
+        except (TypeError, ValueError):
+            continue
+        if n in wants and isinstance(text, str) and len(text.split()) > counts[n]:
+            chapters[n]["narration"] = text.strip()
+            grew = True
+    return grew
+
+
 def write_script(story: dict, articles: list[dict]) -> dict:
     minutes = target_minutes()
     low, high = word_range(minutes)
+    floor = word_floor(minutes)
     allowed = {a["url"] for a in articles}
     images = vet_images(collect_images(articles))
     prompt = WRITE_PROMPT.format(
@@ -371,19 +618,35 @@ def write_script(story: dict, articles: list[dict]) -> dict:
         angle=story.get("angle", ""), words=int(minutes * WORDS_PER_MINUTE),
         minutes=minutes, chapters_min=max(5, int(minutes * 0.6)),
         chapters_max=max(7, int(minutes)), articles=_article_block(articles),
-        images=_image_block(images))
-    script, problems = None, []
+        images=_image_block(images), graphics=sg.graphics_doc())
+    script, problems, notes, best = None, [], [], None
     for attempt in range(3):
-        ask = prompt if not problems else (
+        base, shown = (best[1], best[2]) if best else (script, problems)
+        ask = prompt if not shown else (
             prompt + "\n\nYour previous answer was rejected for these problems; fix ALL of them:\n- "
-            + "\n- ".join(problems[:25]) + "\n\nPrevious answer:\n" + json.dumps(script)[:20000])
+            + "\n- ".join((shown + [f"removed, write it again or use another visual: {x}" for x in notes])[:25])
+            + "\n\nPrevious answer:\n" + json.dumps(base, default=str)[:20000])
         script = llm.generate(ask, system=WRITE_SYSTEM, want_json=True, temperature=0.8)
-        problems = validate(repair(script, images), allowed, minutes, images)
+        notes = []
+        script = repair(script, images, notes, product=story["product"])
+        problems = validate(script, allowed, minutes, images)
+        if problems and all(is_length_problem(p) for p in problems) and lengthen(script, _article_block(articles), low, high):
+            print(f"[research] attempt {attempt + 1} was short; lengthened to {narration_words(script)} words")
+            script = repair(script, images, notes, product=story["product"])
+            problems = validate(script, allowed, minutes, images)
         if not problems:
             break
+        soft = validate(script, allowed, minutes, images, min_words=floor)
+        if not soft:
+            print(f"[research] accepting a shorter script ({narration_words(script)} words): sources are thin")
+            problems = []
+            break
         print(f"[research] attempt {attempt + 1} rejected: {problems[:5]}")
+        rank = (len(soft), -narration_words(script))
+        if best is None or rank < best[0]:
+            best = (rank, script, problems)
     if problems:
-        raise RuntimeError("Script failed validation after 3 attempts:\n  " + "\n  ".join(problems[:15]))
+        raise RuntimeError("Script failed validation after 3 attempts:\n  " + "\n  ".join((best[2] if best else problems)[:15]))
     script["product"] = story["product"]
     script["brand"] = story.get("brand", "")
     script["sources"] = [{"name": a.get("source", ""), "title": a.get("title", ""), "url": a["url"]}

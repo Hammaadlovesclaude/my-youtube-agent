@@ -198,7 +198,9 @@ def test_say_must_quote_the_narration(script, monkeypatch):
     assert any('"say"' in p for p in research.validate(script, _urls(script)))
 
 
-def test_visuals_appear_when_their_words_are_spoken(script):
+def test_visuals_appear_when_their_words_are_spoken(script, monkeypatch):
+    # the basic (Pillow) renderer draws stats as small badges over the footage
+    monkeypatch.setattr(render, "FULLSCREEN_KINDS", ("table", "card"))
     ch = copy.deepcopy(script["chapters"][0])
     for v in ch["visuals"]:
         if v["kind"] not in ("table", "stat"):
@@ -215,6 +217,20 @@ def test_visuals_appear_when_their_words_are_spoken(script):
     stat = next(v for v in ch["visuals"] if v["kind"] == "stat")
     badge = next(o for o in render.plan_overlays(ch) if o["spec"] is stat)
     assert abs(badge["start"] - render.time_at(ch, match.phrase_index(stat["say"], ch["narration"]))) < 0.6
+
+
+def test_motion_mode_draws_stats_full_screen_at_their_words(script, monkeypatch):
+    monkeypatch.setattr(render, "FULLSCREEN_KINDS", ("table", "card", "stat"))
+    ch = copy.deepcopy(script["chapters"][0])
+    for v in ch["visuals"]:
+        if v["kind"] not in ("table", "stat"):
+            v["asset"] = {"type": "image", "path": "x.jpg", "credit": "c"}
+    ch["duration"] = 30.0
+    shots = render.plan_chapter(ch, 0)
+    stat = next(v for v in ch["visuals"] if v["kind"] == "stat")
+    assert any(s["visual"] is stat and s["kind"] == "stat" for s in shots)
+    assert render.plan_overlays(ch) == []
+    assert sum(s["duration"] for s in shots) == pytest.approx(30.0)
 
 
 def test_sentence_marks_drive_timing():
