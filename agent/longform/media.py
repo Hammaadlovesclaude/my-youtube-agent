@@ -350,6 +350,8 @@ MAX_CONCEPTS = int(os.getenv("LONGFORM_MAX_CONCEPTS", "5"))
 # Different pictures kept per product; the renderer cuts between them.
 POOL_SIZE = int(os.getenv("LONGFORM_POOL", "14"))
 MAX_VIDEO_BYTES = 80 * 1024 * 1024
+# Times one picture/clip may lead a visual before the video switches to other footage.
+MAX_REPEATS = int(os.getenv("LONGFORM_MAX_REPEATS", "2"))
 BRANDS = {"samsung", "apple", "google", "sony", "nikon", "canon", "fujifilm", "fuji", "oneplus",
           "xiaomi", "nothing", "motorola", "huawei", "oppo", "vivo", "asus", "microsoft"}
 # Library uploads that carry the model name but are not the device itself.
@@ -598,15 +600,26 @@ def resolve(script: dict, workdir: str) -> list[dict]:
                     wanted[name] = v.get("image")
     pools.gather(wanted)
     credits = []
+    shown: dict[str, int] = {}      # asset path -> times it led a visual
     for c, ch in enumerate(script["chapters"]):
         for i, v in enumerate(ch["visuals"]):
             kind = v.get("kind")
             if kind not in ("product", "concept", "stock", "callouts"):
                 continue
             name = _visual_name(v)
+            pool = []
+            if kind in ("product", "concept"):
+                pool = pools.pool(name)
+                if pool and min(shown.get(a["path"], 0) for a in pool) >= MAX_REPEATS:
+                    # A tiny pool (often one clip) would otherwise fill the whole video: fresh b-roll instead.
+                    kind = "stock"
+                    v["query"] = v.get("query") or name      # stock_clip skips clips already shown
             if kind == "stock":
                 clip = stock_clip(v.get("query") or "technology closeup", os.path.join(workdir, f"stock_{c}_{i}.mp4"))
                 assets = [clip] if clip else []
+                if not assets and pool:
+                    kind = v["kind"]          # no fresh b-roll: the repeat beats a hole
+                    assets = sorted(pool, key=lambda a: shown.get(a["path"], 0))
             else:
                 assets = pools.pool(name)
                 if not assets and kind == "concept":
@@ -617,6 +630,7 @@ def resolve(script: dict, workdir: str) -> list[dict]:
                     # The picture the script picked for this moment goes first.
                     url = script["images"][v["image"]]["url"]
                     assets = sorted(assets, key=lambda a: a.get("url") != url)
+                assets = sorted(assets, key=lambda a: shown.get(a["path"], 0))   # stable: least shown first
             if not assets:
                 if kind in ("stock", "callouts"):
                     v["asset"] = None      # callouts need a real photo; without one the visual is dropped
@@ -626,8 +640,11 @@ def resolve(script: dict, workdir: str) -> list[dict]:
                 v["title"] = name or script.get("product", "")
                 v["label"] = "RUMORED" if kind == "concept" else (script.get("brand") or "").upper()
                 continue
+            if kind == "stock" and v.get("kind") != "stock":
+                v["kind"] = "stock"
             v["assets"] = assets
             v["asset"] = assets[0]
+            shown[assets[0]["path"]] = shown.get(assets[0]["path"], 0) + 1
             for a in assets:
                 if a["credit"] not in credits:
                     credits.append(a["credit"])
