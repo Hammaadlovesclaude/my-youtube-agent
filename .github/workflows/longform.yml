@@ -96,8 +96,8 @@ jobs:
             args+=(--no-upload)
           fi
           if [ -z "$GEMINI_API_KEY" ] && [ -z "$OPENROUTER_API_KEY" ]; then
-            echo "::warning::No GEMINI_API_KEY or OPENROUTER_API_KEY secret yet: rendering the sample script instead of researching."
-            args+=(--script tests/fixtures/longform_sample_script.json)
+            echo "::warning::No GEMINI_API_KEY or OPENROUTER_API_KEY secret yet: rendering the sample script instead of researching, and uploading nothing."
+            args+=(--script tests/fixtures/longform_sample_script.json --no-upload)
           fi
           python -m agent.longform.main "${args[@]}"
 
@@ -112,7 +112,7 @@ jobs:
             args+=(--no-upload)
           fi
           if [ -z "$GEMINI_API_KEY" ] && [ -z "$OPENROUTER_API_KEY" ]; then
-            args+=(--script tests/fixtures/standalone_short_script.json)
+            args+=(--script tests/fixtures/standalone_short_script.json --no-upload)
           fi
           python -m agent.longform.shorts "${args[@]}"
 
