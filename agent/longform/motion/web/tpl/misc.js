@@ -20,10 +20,14 @@
       const big = C.txt(C.stage, 'n', val, { size: 250, maxW: r * 1.5, min: 40 }); const m = C.measure('n', val, parseFloat(big.style.fontSize)); place(big, `left:${cx - m.w / 2}px;top:${cy - m.h / 2 - 20 * u}px`); C.num(big, val, C.base, 1.2);
       const k = C.txt(C.stage, 'm acc', lab, { size: 28, maxW: r * 1.5 }); place(k, `left:${cx - C.measure('m', lab, parseFloat(k.style.fontSize)).w / 2}px;top:${cy + m.h / 2 + 4 * u}px`); C.enter(k, 2, { dir: 'u', dist: 24 });
       if (ctx) { const c = wrapTxt(C, C.stage, 'b', ctx, 32, Math.min(b.w, 900 * u), 140 * u, { align: 'center', min: 16 }); place(c, `left:${cx - Math.min(b.w, 900 * u) / 2}px;top:${cy + r + 40 * u}px;text-align:center;color:var(--mute)`); C.enter(c, 4, { dir: 'u', dist: 20 }); }
-    } else { // accent label block + giant number
-      const lw = C.portrait ? b.w : b.w * .36, lh = C.portrait ? b.h * .34 : b.h * .8, blk = C.abs('bgA', C.stage, b.x, C.portrait ? b.y : cy - lh / 2, lw, lh); blk.style.cssText += `;padding:${34 * u}px;display:flex;flex-direction:column;justify-content:space-between`; blk.style.transformOrigin = '0 50%'; C.tw(blk, { sx: [0, 1] }, .05, .7, 'expo');
-      const k = wrapTxt(C, blk, 'h', lab, 64, lw - 68 * u, lh * .5, { min: 20 }); k.style.color = 'var(--ona)'; if (ctx) { const c = wrapTxt(C, blk, 'b', ctx, 28, lw - 68 * u, lh * .4, { min: 14 }); c.style.color = 'var(--ona)'; c.style.opacity = .85; }
-      const big = C.txt(C.stage, 'n', val, { size: C.portrait ? 280 : 380, maxW: C.portrait ? b.w : b.w - lw - 40 * u, min: 50 }); const m = C.measure('n', val, parseFloat(big.style.fontSize)); place(big, `left:${C.portrait ? b.x : b.x + lw + 40 * u}px;top:${C.portrait ? b.y + lh + 40 * u : cy - m.h / 2}px`); C.num(big, val, C.base + .2, 1.2); C.enter(big, 1, { dir: 'l', dist: 80 });
+    } else { // accent strip carrying the label, giant number under it, context behind a heavy rule
+      const bh = 92 * u, big = C.txt(C.stage, 'n', val, { size: C.portrait ? 270 : 360, maxW: b.w, min: 50 }), m = C.measure('n', val, parseFloat(big.style.fontSize));
+      let ch = 0, c = null; if (ctx) { c = wrapTxt(C, C.stage, 'b', ctx, 36, b.w * (C.portrait ? 1 : .7) - 30 * u, 150 * u, { min: 16 }); ch = C.measure('b', ctx, parseFloat(c.style.fontSize), b.w * (C.portrait ? 1 : .7) - 30 * u).h; }
+      const top = cy - (bh + 30 * u + m.h + (ctx ? 36 * u + ch : 0)) / 2;
+      const band = C.abs('bgA', C.stage, b.x, top, b.w, bh); band.style.transformOrigin = '0 50%'; C.tw(band, { sx: [0, 1] }, .05, .7, 'expo');
+      const k = C.txt(C.stage, 'h', lab, { size: 46, maxW: b.w - 56 * u, min: 18 }); k.style.color = 'var(--ona)'; place(k, `left:${b.x + 28 * u}px;top:${top + (bh - C.measure('h', lab, parseFloat(k.style.fontSize)).h) / 2}px`); C.enter(k, 0, { at: C.base, dir: 'l', dist: 40 });
+      place(big, `left:${b.x}px;top:${top + bh + 30 * u}px`); C.num(big, val, C.base + .2, 1.2); C.enter(big, 1, { dir: 'l', dist: 80 });
+      if (c) { place(c, `left:${b.x}px;top:${top + bh + 30 * u + m.h + 36 * u}px;border-left:${8 * u}px solid var(--a);padding-left:${22 * u}px;color:var(--ink)`); C.enter(c, 3, { dir: 'u', dist: 20 }); }
     }
   }
   T.stat_giant = { v: [(C, d) => stat(C, d, 0), (C, d) => stat(C, d, 1), (C, d) => stat(C, d, 2)] };

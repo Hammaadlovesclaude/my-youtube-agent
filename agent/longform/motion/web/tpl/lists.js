@@ -49,9 +49,10 @@
     const u = C.u, val = S(d.value), old = S(d.old), nv = parseNum(val), ov = parseNum(old); if (!isFinite(nv)) return;
     const R = C.head(d.title, d.kicker || d.label), has = isFinite(ov) && ov !== nv, cx = R.x + R.w / 2, cy = R.y + R.h / 2;
     const delta = has ? Math.round((nv - ov) / ov * 100) : 0;
-    if (V === 0) { // tag
-      const w = Math.min(R.w * .8, 1000 * u), h = Math.min(R.h * .72, 460 * u), tag = C.abs('', C.stage, cx - w / 2, cy - h / 2, w, h); tag.style.background = 'var(--a)'; tag.style.clipPath = 'polygon(0 0,86% 0,100% 50%,86% 100%,0 100%)'; tag.dataset.layer = 1; tag.style.borderRadius = 0; C.tw(tag, { x: [-C.W * .4, 0], o: [0, 1] }, .1, .9, 'out5');
-      const hole = C.abs('', C.stage, cx + w / 2 - w * .09, cy - 18 * u, 36 * u, 36 * u); hole.style.cssText += ';background:var(--bg);border-radius:50%'; hole.dataset.layer = 1; C.tw(hole, { x: [-C.W * .4, 0], o: [0, 1] }, .1, .9, 'out5');
+    if (V === 0) { // tag: the pointed shape is a clipped child, the wrapper is what animates
+      const w = Math.min(R.w * .8, 1000 * u), h = Math.min(R.h * .72, 460 * u), tag = C.abs('', C.stage, cx - w / 2, cy - h / 2, w, h); tag.dataset.layer = 1; C.tw(tag, { x: [-C.W * .4, 0], o: [0, 1] }, .1, .9, 'out5');
+      const face = C.abs('', tag, 0, 0, w, h); face.style.background = 'var(--a)'; face.style.clipPath = 'polygon(0 0,88% 0,100% 50%,88% 100%,0 100%)';
+      const hole = C.abs('', tag, w * .915, h / 2 - 15 * u, 30 * u, 30 * u); hole.style.cssText += ';background:var(--bg);border-radius:50%';
       const big = C.txt(C.stage, 'n', val, { size: 300, maxW: w * .76, maxH: h * .7, min: 50 }); big.style.color = 'var(--ona)'; const m = C.measure('n', val, parseFloat(big.style.fontSize)); place(big, `left:${cx - w / 2 + w * .06}px;top:${cy - m.h / 2 - 10 * u}px`); C.num(big, val, C.base + .2, 1.2); C.enter(big, 0, { at: C.base, mode: 'rise', dist: 20 });
       if (d.label) { const l = cell(C, 'm', S(d.label), 22, w * .7); l.style.color = 'var(--ona)'; place(l, `left:${cx - w / 2 + w * .06}px;top:${cy + m.h / 2 + 6 * u}px`); C.enter(l, 2); }
     } else if (V === 1 && has) { // old -> new
