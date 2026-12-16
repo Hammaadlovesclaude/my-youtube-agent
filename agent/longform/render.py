@@ -20,7 +20,7 @@ from concurrent.futures import ProcessPoolExecutor
 
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
-from . import graphics, match
+from . import graphics, hooks, match
 from .motion import catalog as mcatalog, data as mdata, planner as mplanner, renderer as mrender
 from .motion import themes as mthemes, transitions as mtrans
 
@@ -589,11 +589,13 @@ def _caption_chunks(ch: dict, words_per: int = 4) -> list[dict]:
 
 
 def pick_short_chapters(script: dict, count: int = 2, min_s: float = 20, max_s: float = 90) -> list[int]:
-    """Chapters that stand alone as Shorts: the cold open first, then the
-    chapters richest in graphics. The final verdict chapter is excluded."""
+    """Chapters that stand alone as Shorts: those that open on a real hook
+    (agent/longform/hooks.py) first, then the cold open, then the chapters richest in graphics. The final verdict chapter is excluded."""
     chapters = script["chapters"]
     candidates = [i for i, ch in enumerate(chapters[:-1]) if min_s <= ch["duration"] <= max_s]
-    score = lambda i: (i == 0, sum(v.get("kind") in ("table", "stat") for v in chapters[i]["visuals"]))
+    product = str(script.get("product") or "")
+    score = lambda i: (hooks.good_hook(chapters[i], product), i == 0,
+                       sum(v.get("kind") in ("table", "stat") for v in chapters[i]["visuals"]))
     return sorted(candidates, key=score, reverse=True)[:count]
 
 

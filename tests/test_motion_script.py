@@ -482,6 +482,12 @@ def test_short_allows_callouts_with_a_real_photo():
 
 # -------------------------------------------------------- long-form loop ---
 
+@pytest.fixture(autouse=True)
+def _hooks_off(monkeypatch):
+    # These tests pin the validate/lengthen loop; the hook retry has its own tests in test_hooks.py.
+    monkeypatch.setattr(research.hooks, "chapter_problems", lambda script: [])
+
+
 def test_long_form_write_script_drops_a_bad_graphic_without_retrying(monkeypatch):
     monkeypatch.setenv("LONGFORM_MINUTES", "3")
     s = _load(LONG)

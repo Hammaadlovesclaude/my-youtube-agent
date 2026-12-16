@@ -15,7 +15,7 @@ import os
 import re
 
 from .. import llm
-from . import match, news, vision
+from . import hooks, match, news, vision
 from . import script_graphics as sg
 from .motion import catalog as mcatalog
 
@@ -95,6 +95,23 @@ Target length: about {words} spoken words ({minutes:.0f} minutes), split into
 cold-open hook that teases the most surprising detail; the last chapter is a
 verdict ("should you wait / buy") with a question for the comments.
 
+HOOKS (checked automatically). Half of viewers leave in the first 2 seconds,
+and every chapter except the verdict is also cut into a standalone YouTube
+Short, so the FIRST SENTENCE OF EVERY CHAPTER is a hook a stranger hears cold:
+- 12 words or fewer, and it names the product or a number (price, spec, date).
+- The surprising fact comes first, context after. "The Razr Flex 2027 costs
+  1,799 euros." beats "Foldables are getting wider, and Motorola is ready...".
+- No greeting or throat-clearing ("Did you know", "Imagine", "Let's talk
+  about", "Here's"), and no word that points back at an earlier chapter ("So",
+  "Now", "Of course", "But", "Also", "Underneath that", "This", "It").
+- Prefer a flat, specific, slightly shocking statement over a question.
+- It must be true and come from the articles like every other claim.
+Before writing, put THREE genuinely different candidate opening lines for the
+video in "hook_candidates" (one on the most shocking number, one on the
+biggest change or loss, one on the open question the video answers), score
+each 1-10 for stopping power, specificity and no-context-needed, and open
+chapter 1 with the winner word for word.
+
 Source articles:
 {articles}
 
@@ -103,7 +120,9 @@ Real images from those articles (id: what the image shows):
 
 Return JSON exactly in this shape:
 {{
- "title": "YouTube title, <= 90 chars, curiosity + product name, e.g. 'iPhone 18 Pro LEAKS - Apple's Biggest Camera Change Yet?'",
+ "hook_candidates": [{{"text": "candidate opening line", "stopping_power": 0, "specificity": 0, "no_context": 0}}],
+ "hook_choice": 0,
+ "title": "YouTube title, <= 90 chars, product name + the single most surprising concrete detail (a number, a loss, a first), e.g. 'iPhone 18 Pro Drops the Camera Bump - Leak Shows It'. Do not default to 'X LEAKS - ...?'",
  "description": "2-3 sentence YouTube description (no timestamps, no links)",
  "tags": ["8-15 search tags"],
  "thumbnail_text": "2-4 WORD thumbnail text, all caps",
@@ -112,7 +131,7 @@ Return JSON exactly in this shape:
  "chapters": [
   {{
    "title": "short chapter title (<= 32 chars)",
-   "short_title": "if this chapter works alone as a YouTube Short: a hook title <= 60 chars naming the product, e.g. 'Galaxy S27 Ultra fixes Samsung's worst screen feature?'",
+   "short_title": "if this chapter works alone as a YouTube Short: a hook title <= 60 chars naming the product and its one surprising fact, e.g. 'Galaxy S27 Ultra fixes Samsung's worst screen feature'",
    "narration": "what the narrator says in this chapter",
    "claims": [{{"text": "one factual claim made in this chapter", "status": "confirmed|reported|rumor",
                "source": "outlet or person", "url": "one of the article URLs"}}],
@@ -609,7 +628,7 @@ def lengthen(script, articles_text: str, low: int, high: int, system: str = WRIT
     current = "\n\n".join(f"[{n}] {chapters[n].get('narration', '')}" for n in wants)
     ask = (f"A script is fine except its narration is too short: {total} words, and it needs {low}-{high}. Lengthen the "
            "narration of the chapters below. Keep every existing sentence exactly as written and in order (the first "
-           "sentence of the first chapter most of all), and add new sentences between or after them. New sentences use ONLY "
+           "sentence of every chapter most of all: each is a hook that must stay first), and add new sentences after them. New sentences use ONLY "
            "facts from the articles, attributed to their outlet in the sentence, in the same voice; no repeats, no filler, "
            "no markup.\n\nChapters (index: title - length):\n" + "\n".join(lines)
            + "\n\nCurrent narration:\n" + current + "\n\nSource articles:\n" + articles_text
@@ -646,7 +665,7 @@ def write_script(story: dict, articles: list[dict]) -> dict:
         minutes=minutes, chapters_min=max(5, int(minutes * 0.6)),
         chapters_max=max(7, int(minutes)), articles=_article_block(articles),
         images=_image_block(images), graphics=sg.graphics_doc())
-    script, problems, notes, best = None, [], [], None
+    script, problems, notes, best, fallback = None, [], [], None, None
     for attempt in range(3):
         base, shown = (best[1], best[2]) if best else (script, problems)
         ask = prompt if not shown else (
@@ -663,7 +682,17 @@ def write_script(story: dict, articles: list[dict]) -> dict:
             print(f"[research] attempt {attempt + 1} was short; lengthened to {narration_words(script)} words")
             script = repair(script, images, notes, product=story["product"])
             problems = validate(script, allowed, minutes, images)
+        weak = hooks.chapter_problems(script)
+        if not problems and weak and attempt < 2:
+            print(f"[research] attempt {attempt + 1} has weak hooks: {weak[:4]}")
+            if fallback is None or len(weak) < best[0][1]:
+                best = ((0, len(weak)), script, weak)
+                fallback = script                   # publishable as it is: a retry may only improve the hooks
+            problems = weak
+            continue
         if not problems:
+            if weak:
+                print(f"::warning::Shipping with weak hooks: {weak[:4]}")
             break
         soft = validate(script, allowed, minutes, images, min_words=floor)
         if not soft:
@@ -674,6 +703,9 @@ def write_script(story: dict, articles: list[dict]) -> dict:
         rank = (len(soft), -narration_words(script))
         if best is None or rank < best[0]:
             best = (rank, script, problems)
+    if problems and fallback is not None:
+        print(f"::warning::Retries did not fix the hooks; shipping the earlier script: {best[2][:4]}")
+        script, problems = fallback, []
     if problems:
         raise RuntimeError("Script failed validation after 3 attempts:\n  " + "\n  ".join((best[2] if best else problems)[:15]))
     script["product"] = story["product"]

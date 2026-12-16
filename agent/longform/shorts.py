@@ -22,7 +22,7 @@ import sys
 from datetime import datetime, timezone
 
 from .. import config
-from . import match, media, news, render, research, voice
+from . import hooks, match, media, news, render, research, voice
 from .main import ROOT, _tags, _upload, load_history
 
 HISTORY_PATH = os.path.join(ROOT, "content", "shorts_history.json")
@@ -211,8 +211,9 @@ def validate(script: dict, allowed_urls: set[str], images: list[dict], min_words
     first = (match.sentences(narration) or [(0, "")])[0][1]
     if len(first.split()) > 16:  # the prompt asks for 12; small models overshoot
         problems.append(f"the hook (first sentence) is {len(first.split())} words; keep it to 12 or fewer")
-    if re.match(r"\s*(hey|hi|hello|welcome|in this video|did you know|so,? )", narration, re.I):
-        problems.append("open with the surprising fact, not a greeting or 'did you know'")
+    low = first.lower().strip()
+    if any(low.startswith(o) for o in hooks.BANNED_OPENERS):
+        problems.append("open with the surprising fact, not a greeting, 'did you know' or a connector like 'So' or 'Now'")
     if re.search(r"[*#\[\]]|\(pause\)|\bnarrator\b", narration, re.I):
         problems.append("narration contains markup or stage directions")
     claims = ch.get("claims") or []
