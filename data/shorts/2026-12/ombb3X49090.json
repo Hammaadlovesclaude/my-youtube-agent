@@ -1,0 +1,58 @@
+{
+  "product": "Apple Home Collection",
+  "title": "Apple Home Collection Just Launched with Smart Locks",
+  "date": "2026-12-16",
+  "duration_seconds": 50.6,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/0/short.mp4",
+  "video_id": "ombb3X49090",
+  "sources": [
+    {
+      "name": "MacRumors",
+      "title": "Apple Home Collection: All LG Accessories Now Available",
+      "url": "https://www.macrumors.com/2026/12/16/apple-home-collection-all-lg-products-available/"
+    },
+    {
+      "name": "AppleInsider",
+      "title": "Apple Home Collection hardware is now on sale",
+      "url": "https://appleinsider.com/articles/26/12/16/apple-home-collection-hardware-is-now-on-sale?utm_source=rss"
+    },
+    {
+      "name": "AppleInsider",
+      "title": "Hands on: LG",
+      "url": "https://appleinsider.com/articles/26/12/15/hands-on-lgs-apple-home-collection-hardware-are-promising-starts?utm_source=rss"
+    }
+  ],
+  "narration": "Apple officially launched its first branded Home Collection in stores and online. MacRumors reports that the lineup features seven new accessories made with LG, headlined by an official LG Smart Deadbolt Lock. According to AppleInsider, that lock costs three hundred forty-nine dollars and ninety-five cents, featuring hands-free unlocking with Apple Wallet over ultra-wideband and a hidden backup USB-C port. AppleInsider testing reveals the LG Indoor Cam mechanically tilts downward for privacy whenever you walk through your door, and cameras store ten hours of footage during internet outages. Apple notes all these devices pair instantly using one-tap NFC on your iPhone. Would you let Apple and LG hardware run your entire front door?",
+  "claims": [
+    {
+      "text": "Apple officially launched LG smart home accessories in the Apple Home Collection for purchase on Apple.com and in Apple Stores.",
+      "status": "confirmed",
+      "source": "MacRumors",
+      "url": "https://www.macrumors.com/2026/12/16/apple-home-collection-all-lg-products-available/"
+    },
+    {
+      "text": "The LG Smart Deadbolt Lock costs $349.95 and supports hands-free unlock with Home Key in Apple Wallet.",
+      "status": "confirmed",
+      "source": "AppleInsider",
+      "url": "https://appleinsider.com/articles/26/12/16/apple-home-collection-hardware-is-now-on-sale?utm_source=rss"
+    },
+    {
+      "text": "The smart lock uses ultra-wideband for hands-free disengagement and has a backup USB-C port hidden under a swiveling exterior.",
+      "status": "reported",
+      "source": "AppleInsider",
+      "url": "https://appleinsider.com/articles/26/12/15/hands-on-lgs-apple-home-collection-hardware-are-promising-starts?utm_source=rss"
+    },
+    {
+      "text": "The LG Indoor Cam mechanically tilts down for privacy and holds about 10 hours of local storage during internet outages.",
+      "status": "reported",
+      "source": "AppleInsider",
+      "url": "https://appleinsider.com/articles/26/12/15/hands-on-lgs-apple-home-collection-hardware-are-promising-starts?utm_source=rss"
+    },
+    {
+      "text": "Apple Home Collection accessories feature one-tap setup on iPhones using NFC.",
+      "status": "confirmed",
+      "source": "MacRumors",
+      "url": "https://www.macrumors.com/2026/12/16/apple-home-collection-all-lg-products-available/"
+    }
+  ]
+}
