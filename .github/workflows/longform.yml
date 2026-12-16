@@ -190,6 +190,7 @@ jobs:
           path: |
             workdir/longform/longform.mp4
             workdir/longform/short_*.mp4
+            workdir/longform/clip_*/short.mp4
             workdir/longform/thumbnail.jpg
             workdir/longform/description.txt
             workdir/longform/script.json

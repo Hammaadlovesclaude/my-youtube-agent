@@ -729,4 +729,6 @@ def research(avoid: list[str]) -> dict:
     if len(articles) < 1:
         raise RuntimeError(f"No article about {story['product']!r} could be fetched.")
     print(f"[research] writing from {len(articles)} articles")
-    return write_script(story, articles)
+    script = write_script(story, articles)
+    script["_articles"] = articles      # the clip Shorts are written from the same articles (main.py)
+    return script

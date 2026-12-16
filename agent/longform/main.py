@@ -8,7 +8,9 @@ Long-form pipeline entry point:
     python -m agent.longform.main --script s.json  # skip research, use a written script
 
 Uploads go out with PRIVACY_STATUS (private unless the repo variable says
-otherwise). Shorts are cut from the same video and uploaded after it.
+otherwise). Its Shorts cover the same story but are written as Shorts of their
+own (hook, the key facts, a closing question) rather than sliced out of a
+chapter, which started mid-story; they are uploaded after it.
 """
 import argparse
 import json
@@ -67,6 +69,41 @@ def _tags(script: dict) -> list[str]:
     return tags
 
 
+def _clip_angles(script: dict, count: int) -> list[tuple[int, str]]:
+    """(chapter, angle) for each Short: the chapters with the strongest single fact, each angle written from it."""
+    out = []
+    for i in render.pick_short_chapters(script, count=count):
+        ch = script["chapters"][i]
+        lead = " ".join(s for _, s in research.match.sentences(ch["narration"])[:3]).strip()
+        angle = (ch.get("short_title") or ch.get("title") or "").strip()
+        out.append((i, f"{angle}. {lead}" if angle else lead))
+    return out
+
+
+def _clip_shorts(script: dict, articles, video: dict, args) -> list[dict]:
+    """Shorts about this video's story, each written and rendered as a complete Short of its own."""
+    from . import shorts as shortsmod   # shorts.py imports this module
+    made = []
+    story = {"product": script.get("product", ""), "brand": script.get("brand", "")}
+    for i, angle in _clip_angles(script, args.shorts):
+        work = os.path.join(WORKDIR, f"clip_{i}")
+        try:
+            if not articles:
+                raise RuntimeError("no fetched articles to write from")
+            s = shortsmod.write_script({**story, "angle": angle}, articles)
+            out = shortsmod.produce(s, work, slot=len(made) + 1)
+            made.append({**out, "chapter": i, "script": s})
+            print(f"      Short {i}: {s['title']!r} ({out['duration']:.0f}s)")
+        except Exception as e:  # noqa: BLE001 - one Short must not cost the video or the others
+            if args.no_upload:   # sample/offline runs: show the old chapter cut so the render still gets checked
+                before = len(render.MUSIC_USED)
+                out = render.render_short(script, i, WORKDIR, os.path.join(WORKDIR, f"short_{i}.mp4"),
+                                          look=video.get("look"))
+                made.append({**out, "music": render.MUSIC_USED[before:]})
+            print(f"::warning::Short from chapter {i} not made as its own Short: {e}")
+    return made
+
+
 def run(args) -> dict:
     shutil.rmtree(WORKDIR, ignore_errors=True)
     os.makedirs(WORKDIR, exist_ok=True)
@@ -78,6 +115,7 @@ def run(args) -> dict:
     else:
         print("[1/5] Researching today's story...")
         script = research.research([h["product"] for h in history])
+    articles = script.pop("_articles", None) if isinstance(script, dict) else None
     with open(os.path.join(WORKDIR, "script.json"), "w") as f:
         json.dump(script, f, indent=2)
     print(f"      {script['title']}")
@@ -94,11 +132,7 @@ def run(args) -> dict:
     video = render.render_longform(script, WORKDIR, os.path.join(WORKDIR, "longform.mp4"))
     thumb = render.thumbnail(script, os.path.join(WORKDIR, "thumbnail.jpg"))
     desc = render.description(script, video["chapters"], credits)
-    shorts = []
-    for i in render.pick_short_chapters(script, count=args.shorts):
-        before = len(render.MUSIC_USED)
-        s = render.render_short(script, i, WORKDIR, os.path.join(WORKDIR, f"short_{i}.mp4"), look=video.get("look"))
-        shorts.append({**s, "music": render.MUSIC_USED[before:]})
+    shorts = _clip_shorts(script, articles, video, args)
     with open(os.path.join(WORKDIR, "description.txt"), "w") as f:
         f.write(desc)
     print(f"      long-form {video['duration'] / 60:.1f} min, {len(shorts)} Shorts, thumbnail ready")
@@ -121,14 +155,22 @@ def run(args) -> dict:
     record["video_id"] = _upload(video["path"], script["title"][:100], desc, tags, thumb)
     print(f"      https://youtube.com/watch?v={record['video_id']}")
     for s in shorts:
-        ch = script["chapters"][s["chapter"]]
-        hook = (ch.get("short_title") or "").strip() or f"{ch['title']} | {script.get('product', '')}"
-        title = f"{hook[:88]} #shorts"
-        sdesc = (f"{ch['narration'][:300]}...\n\nFull video: https://youtube.com/watch?v="
-                 f"{record['video_id']}\n\n" + (render.music_credit(s["music"]) or "") +
-                 f"\n\n#{script.get('brand', 'tech').replace(' ', '')} #tech #shorts")
+        if s.get("script"):
+            title = f"{s['script']['title'].strip()[:88]} #shorts"
+            from .shorts import short_description
+            sdesc = (f"Full video: https://youtube.com/watch?v={record['video_id']}\n\n"
+                     + short_description(s["script"], s["credits"], s["music"]))
+            stags = _tags(s["script"])
+        else:
+            ch = script["chapters"][s["chapter"]]
+            hook = (ch.get("short_title") or "").strip() or f"{ch['title']} | {script.get('product', '')}"
+            title = f"{hook[:88]} #shorts"
+            sdesc = (f"{ch['narration'][:300]}...\n\nFull video: https://youtube.com/watch?v="
+                     f"{record['video_id']}\n\n" + (render.music_credit(s["music"]) or "") +
+                     f"\n\n#{script.get('brand', 'tech').replace(' ', '')} #tech #shorts")
+            stags = tags
         try:
-            sid = _upload(s["path"], title, sdesc, tags)
+            sid = _upload(s["path"], title, sdesc, stags)
             record["shorts"].append({"video_id": sid, "chapter": s["chapter"], "title": title})
             print(f"      Short: https://youtube.com/shorts/{sid}")
         except Exception as e:  # noqa: BLE001 - the long-form is already live
