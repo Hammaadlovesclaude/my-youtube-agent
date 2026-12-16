@@ -157,15 +157,28 @@ jobs:
           fi
           python -m agent.longform.main "${args[@]}"
 
+      # Automatic runs: 2 standalone Shorts with the first video, 1 with the second (scripts/longform_slot.py),
+      # plus one more for every clip Short that did not go up (no file = the long-form never got that far).
+      - name: Count the standalone Shorts
+        id: count
+        if: ${{ !cancelled() }}
+        run: |
+          base="${{ needs.slot.outputs.standalone || '0' }}"
+          missing=0
+          if [ "${{ github.event_name }}" != "workflow_dispatch" ] || [ "${{ inputs.upload }}" = "true" ]; then
+            missing=$(cat workdir/longform/clips_missing 2>/dev/null || echo "${{ needs.slot.outputs.shorts || '0' }}")
+          fi
+          [ "$missing" -gt 0 ] && echo "::warning::$missing clip Short(s) did not go up: making $missing extra standalone Short(s) instead"
+          echo "count=$((base + missing))" | tee -a "$GITHUB_OUTPUT"
+
       # Runs even if the long-form failed: a bad day for one story should
       # not take the whole channel dark.
-      # Automatic runs: 2 standalone Shorts with the first video, 1 with the second (scripts/longform_slot.py).
       - name: Standalone Shorts (other stories)
         id: standalone
-        if: ${{ (needs.slot.outputs.standalone || '0') != '0' }}
+        if: ${{ !cancelled() && (steps.count.outputs.count || '0') != '0' }}
         continue-on-error: true
         run: |
-          args=(--count "${{ needs.slot.outputs.standalone || '0' }}")
+          args=(--count "${{ steps.count.outputs.count }}")
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.upload }}" != "true" ]; then
             args+=(--no-upload)
           fi

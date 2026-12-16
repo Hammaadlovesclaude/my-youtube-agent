@@ -183,6 +183,9 @@ def run(args) -> dict:
     history.append({"product": script.get("product"), "title": script["title"],
                     "video_id": record["video_id"], "date": record["rendered_at"][:10]})
     save_history(history)
+    # The workflow makes one extra standalone Short (a new story) for every clip Short that did not go up.
+    with open(os.path.join(WORKDIR, "clips_missing"), "w") as f:
+        f.write(str(max(0, args.shorts - len(record["shorts"]))))
     return record
 
 
