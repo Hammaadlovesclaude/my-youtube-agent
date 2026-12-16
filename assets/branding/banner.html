@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><head><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=JetBrains+Mono:wght@400;700&display=block" rel="stylesheet">
+<style>body{margin:0;width:2560px;height:1440px;background:#0b0b0b;overflow:hidden;font-family:'JetBrains Mono';color:#f4f5f2;position:relative}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(200,255,46,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(200,255,46,.12) 1px,transparent 1px);background-size:64px 64px;background-position:-1px 28px}
+.row{position:absolute;left:0;right:0;bottom:0;height:420px;display:flex;align-items:flex-end;gap:12px}.row i{flex:1;background:#c8ff2e;display:block}
+.top{top:0;bottom:auto;align-items:flex-start;height:420px}
+.safe{position:absolute;left:527px;top:518px;width:1506px;height:403px;display:flex;align-items:center;gap:60px}
+.logo{display:flex;flex-direction:column;gap:30px;width:240px}.logo div{display:flex;gap:16px}.logo i{height:30px;background:#c8ff2e;display:block}.bars{display:flex;align-items:flex-end;gap:16px;height:300px}.bars i{width:44px;background:#c8ff2e;display:block}
+h1{font-family:'Barlow Condensed';font-weight:800;font-size:220px;line-height:.82;margin:0;text-transform:uppercase}
+table{border-collapse:collapse;font-size:30px;margin-top:24px}td{border-top:1px solid #444;padding:9px 30px 9px 0}td:first-child{color:#c8ff2e;font-weight:700}
+.m{letter-spacing:4px;color:#c8ff2e}.m b{color:#3a3a3a;font-weight:400}
+</style></head><body><div class="grid"></div><div class="row" id="r"></div><div class="row top" id="t"></div>
+<div class="safe"><div class="logo"><div><i style="width:150px"></i><i style="width:95px"></i></div><div><i style="width:105px"></i><i style="width:80px"></i></div><div><i style="width:130px"></i><i style="width:85px"></i></div></div>
+<div><h1>Spec Sheet</h1><table>
+<tr><td>COVERS</td><td>leaks · launches · real numbers</td></tr>
+<tr><td>RUMOR&nbsp;METER</td><td class="m">▮▮▮▮<b>▮</b> mostly true</td></tr>
+<tr><td>NEW</td><td>2 videos + 5 Shorts every day</td></tr></table></div></div>
+<script>for(const[id,seed]of[['r',7],['t',3]]){let r=document.getElementById(id),s=seed;for(let i=0;i<52;i++){s=(s*9301+49297)%233280;let v=s/233280;let e=document.createElement('i');e.style.height=(20+v*80)+'%';e.style.opacity=.15+.55*v;r.appendChild(e)}}</script></body></html>
