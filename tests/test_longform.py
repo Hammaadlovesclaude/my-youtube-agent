@@ -247,7 +247,7 @@ def test_no_picture_means_name_card_not_another_device(script, tmp_path, monkeyp
     monkeypatch.setattr(media, "concept_render", lambda *a, **k: None)
     monkeypatch.setattr(media, "stock_clip", lambda *a, **k: None)
     monkeypatch.setattr(media.PressPool, "matching", lambda self, name: [])
-    monkeypatch.setattr(media, "library", lambda name: [])
+    monkeypatch.setattr(media, "library", lambda name, leak=False: [])
     media.resolve(script, str(tmp_path))
     first = script["chapters"][0]["visuals"][0]
     assert first["kind"] == "card" and first["title"] == "Samsung Galaxy S26 Ultra"

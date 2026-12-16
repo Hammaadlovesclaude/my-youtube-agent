@@ -1,0 +1,376 @@
+{
+  "title": "iPhone 20 Pro LEAKS: Titanium Camera Plateau & NO SIM Tray Worldwide?",
+  "description": "Apple is reportedly preparing a massive 20th anniversary overhaul for the iPhone 20 Pro. Leaks reveal a quad-curved display, 3D-printed titanium camera plateau, and a worldwide switch to eSIM.",
+  "tags": [
+    "iPhone 20 Pro",
+    "iPhone 20 Pro leaks",
+    "Apple iPhone 20",
+    "Titanium iPhone",
+    "eSIM",
+    "Apple leaks",
+    "iPhone 2027",
+    "MacRumors",
+    "Mark Gurman",
+    "smartphone leaks"
+  ],
+  "thumbnail_text": "TITANIUM PLATEAU LEAK",
+  "hero_query": "iPhone 15 Pro",
+  "concept_prompt": "photorealistic studio product shot of a sleek futuristic smartphone with a seamless quad-curved glass front, rounded titanium mid-frame, and a distinct brushed titanium camera plateau on the glass rear, clean studio lighting, 8k resolution, no logos",
+  "chapters": [
+    {
+      "title": "The Anniversary Hook",
+      "short_title": "iPhone 20 Pro leaks: titanium plateau and no SIM tray?",
+      "narration": "Apple is planning something radical for the twentieth anniversary of the iPhone. Imagine a device with zero bezels wrapping around every single edge, an aerospace-grade titanium camera plateau, and the complete worldwide death of the physical SIM card tray. Leaks out of Asia suggest this could be Apple's biggest hardware overhaul since the iPhone ten, but it might not be the only phone launching.",
+      "claims": [
+        {
+          "text": "Apple is considering a titanium camera plateau for a special-edition version of the iPhone 20 Pro",
+          "status": "rumor",
+          "source": "Fixed Focus Digital",
+          "url": "https://www.macrumors.com/2026/12/15/iphone-20-pro-titanium-camera-plateau/"
+        },
+        {
+          "text": "Apple has long been rumored to be planning a major redesign of the iPhone to mark the device's 20th anniversary in 2027",
+          "status": "reported",
+          "source": "MacRumors",
+          "url": "https://www.macrumors.com/2026/12/15/iphone-20-pro-titanium-camera-plateau/"
+        },
+        {
+          "text": "all versions of the device could be eSIM-only for the first time",
+          "status": "rumor",
+          "source": "Fixed Focus Digital",
+          "url": "https://www.macrumors.com/2026/12/15/apple-could-ditch-physical-sim-on-iphone-20-pro/"
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "keyword",
+          "say": "twentieth anniversary of the iPhone",
+          "text": "20th Anniversary",
+          "sub": "Major iPhone redesign planned for 2027"
+        },
+        {
+          "kind": "stock",
+          "query": "person holding modern sleek smartphone outdoors",
+          "say": "biggest hardware overhaul since the iPhone ten"
+        }
+      ]
+    },
+    {
+      "title": "Titanium Camera Plateau",
+      "short_title": "iPhone 20 Pro gets 3D printed titanium camera plateau",
+      "narration": "Let us start with that rear camera design. According to leaker Fixed Focus Digital on Weibo, Apple is leaning toward combining a glass back panel with a titanium camera plateau for a special-edition iPhone twenty Pro. Earlier prototypes apparently tested contoured glass across the entire back, but Apple is now pivoting. This new look would actually feel familiar to anyone tracking recent hardware, echoing the iPhone seventeen Pro and iPhone eighteen Pro, where a camera bump merges into the unibody with glass below it to keep wireless charging alive. But here is the crazy twist: MacRumors reports that Apple is looking at a laser-based three-D printing process for the titanium mid-frame. Supply chain whispers note a massive surge in titanium powder orders for twenty twenty-seven. The leaker claims this new manufacturing method boosts rigidity by over thirty percent and spikes impact resistance by eighty percent. That gives Apple the structural strength needed to push glass to the absolute limit.",
+      "claims": [
+        {
+          "text": "Apple is leaning toward combining a glass back panel with a titanium camera plateau",
+          "status": "rumor",
+          "source": "Fixed Focus Digital",
+          "url": "https://www.macrumors.com/2026/12/15/iphone-20-pro-titanium-camera-plateau/"
+        },
+        {
+          "text": "Such a design would more closely resemble the rear of the iPhone 17 Pro and iPhone 18 Pro",
+          "status": "reported",
+          "source": "MacRumors",
+          "url": "https://www.macrumors.com/2026/12/15/iphone-20-pro-titanium-camera-plateau/"
+        },
+        {
+          "text": "Apple plans to use a laser-based 3D printing process to manufacture titanium components for the device's mid-frame",
+          "status": "rumor",
+          "source": "Fixed Focus Digital",
+          "url": "https://www.macrumors.com/2026/12/15/iphone-20-pro-titanium-camera-plateau/"
+        },
+        {
+          "text": "the new manufacturing process could increase rigidity by over 30% and improve the impact resistance of key components by 80%",
+          "status": "rumor",
+          "source": "Fixed Focus Digital",
+          "url": "https://www.macrumors.com/2026/12/15/iphone-20-pro-titanium-camera-plateau/"
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "product",
+          "product": "Titanium iPhone 15 Pro",
+          "image": 0,
+          "say": "combining a glass back panel with a titanium camera plateau"
+        },
+        {
+          "kind": "stock",
+          "query": "industrial 3D metal printing machine in factory",
+          "say": "three-D printing process for the titanium mid-frame"
+        },
+        {
+          "kind": "bars",
+          "title": "3D Printed Titanium Gains",
+          "unit": "%",
+          "say": "rigidity by over thirty percent",
+          "points": [
+            {
+              "label": "Rigidity Incre",
+              "value": "30"
+            },
+            {
+              "label": "Impact Resista",
+              "value": "80"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Quad-Curved Display",
+      "short_title": "iPhone 20 Pro leaks: quad-curved zero-bezel screen",
+      "narration": "And pushing glass is exactly what Bloomberg's Mark Gurman has been teasing. Gurman reported that Apple has been developing a glass-centric redesign with curved edges and zero cutouts in the display. According to MacRumors, the iPhone twenty Pro is widely rumored to feature a quad-curved display. That means the front cover glass wraps around all four borders, making bezels practically disappear. Fixed Focus Digital claims Apple is taking design cues from the iPhone Air, but giving this anniversary phone a substantially more rounded profile. We have seen Apple bounce between materials before. Apple switched from stainless steel to titanium on the iPhone fifteen Pro, kept it on the sixteen Pro, the iPhone Air, and the iPhone Duo, before going back to aluminum on the seventeen Pro. Now, AppleInsider notes that titanium is set to return for this flagship anniversary release, framing a seamless glass curve.",
+      "claims": [
+        {
+          "text": "Bloomberg's Mark Gurman described a mostly glass iPhone with curved edges and no cutouts in the display",
+          "status": "reported",
+          "source": "Mark Gurman",
+          "url": "https://www.macrumors.com/2026/12/15/iphone-20-pro-titanium-camera-plateau/"
+        },
+        {
+          "text": "The iPhone 20 Pro is widely rumored to feature a quad-curved display",
+          "status": "reported",
+          "source": "MacRumors",
+          "url": "https://www.macrumors.com/2026/12/15/iphone-20-pro-titanium-camera-plateau/"
+        },
+        {
+          "text": "Fixed Focus Digital claimed last month that Apple was testing prototypes of the iPhone 20 Pro with a titanium frame, describing the device as similar in appearance to the iPhone Air but with a substantially more rounded profile",
+          "status": "rumor",
+          "source": "Fixed Focus Digital",
+          "url": "https://www.macrumors.com/2026/12/15/iphone-20-pro-titanium-camera-plateau/"
+        },
+        {
+          "text": "Apple replaced stainless steel with titanium on the iPhone 15 Pro, retained it for iPhone 16 Pro, iPhone Air, and iPhone Duo, while iPhone 17 Pro switched to aluminum",
+          "status": "reported",
+          "source": "AppleInsider",
+          "url": "https://appleinsider.com/articles/26/12/15/curved-iphone-20-will-have-titanium-and-two-flat-screen-companions?utm_source=rss"
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "quote",
+          "say": "developing a glass-centric redesign",
+          "text": "glass-centric",
+          "source": "Mark Gurman",
+          "role": "Bloomberg"
+        },
+        {
+          "kind": "product",
+          "product": "Titanium iPhone 15 Pro",
+          "image": 1,
+          "say": "switched from stainless steel to titanium"
+        }
+      ]
+    },
+    {
+      "title": "Four Models or Three?",
+      "short_title": "Apple planning flat screen companion iPhones?",
+      "narration": "Here is where the leaks get really interesting: you might have choices. According to leaker Fixed Focus Digital, Apple plans to sell two flat-screen companions right alongside that top-tier curved model, complete with fresh colors. But other credible sources paint a slightly different picture. Korean publication ETNews corroborated claims from leaker Ice Universe, reporting that Apple is developing four new models: two flat-screen versions and two quad-curved versions covering both regular Pro and Pro Max sizes. Leaker Digital Chat Station also claimed Apple has been actively testing both styles. Why offer flat screens at all? ETNews reports that soaring component and memory costs are making curved glass extremely expensive, so flat models would let buyers upgrade without paying a massive premium. Research firm Omdia even suggested Apple might skip the nineteen moniker entirely, or sell an iPhone nineteen Pro alongside the iPhone twenty Pro, echoing twenty seventeen when the iPhone ten launched alongside the iPhone eight.",
+      "claims": [
+        {
+          "text": "there will be two flat-screen versions going alongside the top-tier curved glass edition",
+          "status": "rumor",
+          "source": "Fixed Focus Digital",
+          "url": "https://appleinsider.com/articles/26/12/15/curved-iphone-20-will-have-titanium-and-two-flat-screen-companions?utm_source=rss"
+        },
+        {
+          "text": "ETNews corroborated the rumor, claiming Apple plans to offer both next year's Pro and Pro Max models in each of the two designs",
+          "status": "reported",
+          "source": "ETNews",
+          "url": "https://www.macrumors.com/2026/12/15/apple-could-ditch-physical-sim-on-iphone-20-pro/"
+        },
+        {
+          "text": "Digital Chat Station claimed Apple has been testing two models with quad-curved OLED displays alongside two flat-screen versions",
+          "status": "rumor",
+          "source": "Digital Chat Station",
+          "url": "https://www.macrumors.com/2026/12/15/apple-could-ditch-physical-sim-on-iphone-20-pro/"
+        },
+        {
+          "text": "Omdia suggested Apple would skip the iPhone 19 name altogether, or launch both iPhone 19 Pro and iPhone 20 Pro",
+          "status": "reported",
+          "source": "Omdia",
+          "url": "https://www.macrumors.com/2026/12/15/apple-could-ditch-physical-sim-on-iphone-20-pro/"
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "table",
+          "title": "Rumored Display Configurations",
+          "say": "two flat-screen companions right alongside",
+          "columns": [
+            "Model Tier",
+            "Display Glass",
+            "Reported Reason"
+          ],
+          "rows": [
+            [
+              "Top-tier / 20 Pro",
+              "Quad-curved glass",
+              "20th anniversary flagship"
+            ],
+            [
+              "Companion Pro",
+              "Flat cover glass",
+              "Lower component cost option"
+            ]
+          ]
+        },
+        {
+          "kind": "meter",
+          "say": "corroborated claims from leaker Ice Universe",
+          "claim": "Apple tests quad-curved alongside flat screens",
+          "source": "ETNews",
+          "status": "reported"
+        },
+        {
+          "kind": "stock",
+          "query": "electronics assembly line semiconductor manufacturing",
+          "say": "soaring component and memory costs"
+        }
+      ]
+    },
+    {
+      "title": "Killing the SIM Card",
+      "short_title": "Apple to ditch physical SIM cards globally?",
+      "narration": "The other monumental change is lurking where your SIM card tray used to be. Fixed Focus Digital reports that Apple could ditch physical SIM cards across the entire lineup, making all versions eSIM-only worldwide. Apple already eliminated the tray in the United States back on the iPhone fourteen, expanding that to Canada, Japan, and Mexico with the iPhone seventeen. While the iPhone eighteen Pro retained trays in Europe, Australia, and Asia, devices like the iPhone Air and iPhone Duo proved Apple is ready to go global. Ditching physical SIMs is not just about forcing digital carriers. MacRumors points out two massive engineering advantages. First, internal space: ever since the iPhone seventeen, Apple has taken advantage of the missing tray to install larger physical batteries. Second, production simplicity. Apple currently builds multiple tray and tray-free variations for different regions. Going all-in on eSIM worldwide lets Apple build four unique Pro models without multiplying regional manufacturing lines.",
+      "claims": [
+        {
+          "text": "Apple plans to offer multiple versions of the iPhone 20 Pro and could dispense with physical SIM cards across the entire lineup",
+          "status": "rumor",
+          "source": "Fixed Focus Digital",
+          "url": "https://www.macrumors.com/2026/12/15/apple-could-ditch-physical-sim-on-iphone-20-pro/"
+        },
+        {
+          "text": "Apple removed the SIM card tray in the US with iPhone 14, and expanded to Canada, Japan, and Mexico with iPhone 17",
+          "status": "confirmed",
+          "source": "MacRumors",
+          "url": "https://www.macrumors.com/2026/12/15/apple-could-ditch-physical-sim-on-iphone-20-pro/"
+        },
+        {
+          "text": "iPhone 18 Pro is eSIM-only in 12 countries while iPhone Air and iPhone Duo are sold exclusively with eSIM worldwide",
+          "status": "reported",
+          "source": "MacRumors",
+          "url": "https://www.macrumors.com/2026/12/15/apple-could-ditch-physical-sim-on-iphone-20-pro/"
+        },
+        {
+          "text": "Starting with iPhone 17, Apple has used eliminated SIM space to fit larger batteries in eSIM-only versions",
+          "status": "reported",
+          "source": "MacRumors",
+          "url": "https://www.macrumors.com/2026/12/15/apple-could-ditch-physical-sim-on-iphone-20-pro/"
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "stat",
+          "say": "all versions eSIM-only worldwide",
+          "value": "Global",
+          "label": "Worldwide eSIM shift",
+          "context": "Zero physical SIM trays"
+        },
+        {
+          "kind": "stock",
+          "query": "smartphone battery teardown inspection",
+          "say": "install larger physical batteries"
+        },
+        {
+          "kind": "list",
+          "title": "SIM Removal Roadmap",
+          "say": "eliminated the tray in the United States",
+          "items": [
+            "iPhone 14: US goes eSIM-only",
+            "iPhone 17: Canada, Japan, Mexico",
+            "iPhone 20 Pro: Worldwide eSIM"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The Verdict",
+      "short_title": "Should you wait for the iPhone 20 Pro?",
+      "narration": "So what is the final verdict, and should you hold out? MacRumors notes Apple is expected to launch this lineup in the fall of twenty twenty-seven. If you are holding onto an older device, this anniversary overhaul could be the single biggest leap in years. Between a laser-printed titanium camera plateau, quad-curved displays with non-existent bezels, and the extra battery space gained by dropping physical SIM cards globally, Apple is clearly pulling out all the stops. But keep in mind, cutting-edge curved glass will definitely come with a serious price tag if rumors of companion flat-screen models pan out. So here is my question for you: if Apple gives you the choice, would you pay a premium for that futuristic quad-curved titanium iPhone twenty Pro, or are you sticking with flat glass? Drop your thoughts in the comments below.",
+      "claims": [
+        {
+          "text": "Apple is expected to introduce the iPhone 20 Pro in the fall of 2027",
+          "status": "reported",
+          "source": "MacRumors",
+          "url": "https://www.macrumors.com/2026/12/15/iphone-20-pro-titanium-camera-plateau/"
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "timeline",
+          "title": "Anniversary Release Path",
+          "say": "launch this lineup in the fall",
+          "events": [
+            {
+              "when": "2017",
+              "what": "iPhone X 10th anniversary"
+            },
+            {
+              "when": "Fall 2027",
+              "what": "iPhone 20 Pro 20th anniversary"
+            }
+          ]
+        },
+        {
+          "kind": "stock",
+          "query": "hands typing comment on smartphone screen",
+          "say": "Drop your thoughts in the comments below"
+        }
+      ]
+    }
+  ],
+  "product": "iPhone 20 Pro",
+  "brand": "Apple",
+  "sources": [
+    {
+      "name": "MacRumors",
+      "title": "iPhone 20 Pro Could Feature Titanium Camera Plateau",
+      "url": "https://www.macrumors.com/2026/12/15/iphone-20-pro-titanium-camera-plateau/"
+    },
+    {
+      "name": "AppleInsider",
+      "title": "Curved iPhone 20 will have titanium and two flat-screen companions",
+      "url": "https://appleinsider.com/articles/26/12/15/curved-iphone-20-will-have-titanium-and-two-flat-screen-companions?utm_source=rss"
+    },
+    {
+      "name": "MacRumors",
+      "title": "Apple Could Ditch Physical SIM to Offer More iPhone 20 Pro Designs",
+      "url": "https://www.macrumors.com/2026/12/15/apple-could-ditch-physical-sim-on-iphone-20-pro/"
+    }
+  ],
+  "official_links": [],
+  "images": [
+    {
+      "url": "https://images.macrumors.com/t/FywzQnaWyiH-guHncrSr6CrQ1XE=/2000x/article-new/2026/11/Titanium-iPhone-15-Pro.jpg",
+      "alt": "Titanium iPhone 15 Pro",
+      "page": "https://www.macrumors.com/2026/12/15/iphone-20-pro-titanium-camera-plateau/",
+      "context": "iPhone 20 Pro Could Feature Titanium Camera Plateau",
+      "credit": "Image: macrumors.com",
+      "seen": "render: iPhone side profile with Titanium text in background"
+    },
+    {
+      "url": "https://images.macrumors.com/t/C08RvNzQ58LgZra_TNumLdCRm9o=/400x0/article-new/2026/11/Titanium-iPhone-15-Pro.jpg?lossy",
+      "alt": "Titanium iPhone 15 Pro",
+      "page": "https://www.macrumors.com/2026/12/15/iphone-20-pro-titanium-camera-plateau/",
+      "context": "iPhone 20 Pro Could Feature Titanium Camera Plateau",
+      "credit": "Image: macrumors.com",
+      "seen": "render: iPhone side profile with Titanium text in background"
+    },
+    {
+      "url": "https://images.macrumors.com/t/tmrvvR28gvbRXum6SxmipMJWjrw=/2500x/article-new/2026/12/iPhone-20-Pro-Nearly-Edge-to-Edge-Feature.jpg",
+      "alt": "iPhone 20 Pro Nearly Edge to Edge Feature",
+      "page": "https://www.macrumors.com/2026/12/15/apple-could-ditch-physical-sim-on-iphone-20-pro/",
+      "context": "Apple Could Ditch Physical SIM to Offer More iPhone 20 Pro Designs",
+      "credit": "Image: macrumors.com",
+      "seen": "render: iPhone front view displaying colorful abstract wallpaper"
+    },
+    {
+      "url": "https://images.macrumors.com/t/p14PYZXvyj6UkJ6Rxe_rfILCLmE=/400x0/article-new/2026/12/iPhone-20-Pro-Nearly-Edge-to-Edge-Feature.jpg?lossy",
+      "alt": "iPhone 20 Pro Nearly Edge to Edge Feature",
+      "page": "https://www.macrumors.com/2026/12/15/apple-could-ditch-physical-sim-on-iphone-20-pro/",
+      "context": "Apple Could Ditch Physical SIM to Offer More iPhone 20 Pro Designs",
+      "credit": "Image: macrumors.com",
+      "seen": "render: iPhone front view displaying colorful abstract wallpaper"
+    }
+  ]
+}

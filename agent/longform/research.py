@@ -124,7 +124,7 @@ Return JSON exactly in this shape:
      {{"kind": "table", "title": "table title", "columns": ["Spec", "Old model", "Rumored"],
        "rows": [["Chip", "M4", "M5"], ["Price", "$599", "$399"]]}},
      {{"kind": "stat", "value": "$399", "label": "rumored starting price", "context": "optional short note"}},
-     {{"kind": "stock", "query": "generic b-roll, e.g. 'person typing on laptop'", "say": "..."}}
+     {{"kind": "stock", "query": "generic b-roll with no phone, laptop or screen in it, e.g. 'busy factory floor'", "say": "..."}}
    ]
   }}
  ]
@@ -155,8 +155,15 @@ Visual rules (hard) - viewers must always SEE what they HEAR:
 - "image": the id of a real image (or VIDEO CLIP) above that shows THAT exact model. Prefer
   these real images over everything else. Leave "image" out if none fits;
   never pick an image of a different model.
+- In a rumor or leak video the rumored model's LEAKED images (leak renders, CAD drawings, dummy units, case
+  leaks, leaker photos from the articles above) are the main visuals. Give nearly every chapter a "concept" visual
+  of the rumored model (it may appear in a chapter that does not name it) and set "image" to the id of the best
+  leak picture for that moment. A rumored model is never shown by a phone that merely looks similar.
 - "stock" only while the narration is generic (people, offices, factories),
-  never when a product is named."""
+  never when a product is named. Stock footage NEVER shows a phone, tablet, laptop, watch, screen or any other
+  device (so no "smartphone", "phone", "iphone", "android", "laptop", "screen", "device" or "gadget" in its query):
+  stock devices are random other products. When the words are about a device, show that product (product or
+  concept visual) or draw a graphic (stat, list, keyword, table) instead."""
 
 
 GRAPHICS_DOC = sg.graphics_doc()   # one example line per kind; write_script rebuilds it so dates stay ahead of today
@@ -207,9 +214,10 @@ def _image_block(images: list[dict]) -> str:
 
 
 def _check_visual(v: dict, narration: str, images: list[dict], where: str,
-                  previous: str = "") -> list[str]:
+                  previous: str = "", main: str = "") -> list[str]:
     """What's on screen must be what's being said (in this chapter, or the
-    one before it when this chapter carries on with the same subject)."""
+    one before it when this chapter carries on with the same subject). The
+    video's own product may be shown in any chapter."""
     problems = []
     kind = v["kind"]
     say = v.get("say")
@@ -222,7 +230,7 @@ def _check_visual(v: dict, narration: str, images: list[dict], where: str,
         if not match.has_model(name):
             problems.append(f"{where} {kind} visual must name one exact model with its number, "
                             f"not {name!r}")
-        elif not (match.mentioned(name, narration) or match.mentioned(name, previous)):
+        elif not (match.mentioned(name, narration) or match.mentioned(name, previous) or match.same_model(name, main)):
             problems.append(f"{where} {kind} visual shows {name!r}, which this chapter's narration "
                             "never names; show what is being talked about")
         img = v.get("image")
@@ -236,7 +244,9 @@ def _check_visual(v: dict, narration: str, images: list[dict], where: str,
     return problems
 
 
-FALLBACK_QUERIES = ("technology closeup", "person using smartphone", "typing on laptop", "circuit board closeup")
+# Generic footage with no consumer device in it: a phone in a stock clip is never the phone being discussed.
+FALLBACK_QUERIES = ("modern office team meeting", "factory assembly line workers", "city street at night",
+                    "abstract light streaks")
 GRAPHIC_KINDS = DATA_KINDS + PHOTO_GRAPHICS + ("table", "stat")
 _NESTED_KEYS = ("script", "video", "result", "output", "data")
 
@@ -346,10 +356,11 @@ def _fix_say(v: dict, narration: str, at: int, total: int, used: set):
             v.pop("say", None)
 
 
-def _stand_in(product: str, narration: str, at: int, total: int, used: set) -> dict:
-    """What replaces a graphic nobody can draw: a picture of the product the narration names, else generic footage."""
-    if match.has_model(product) and match.mentioned(product, narration):
-        v = {"kind": "product", "product": product}
+def _stand_in(product: str, narration: str, at: int, total: int, used: set, rumor: bool = False) -> dict:
+    """What replaces a graphic nobody can draw: a picture of the product the narration names (any rumored
+    product, in a rumor video), else generic footage without devices."""
+    if match.has_model(product) and (rumor or match.mentioned(product, narration)):
+        v = {"kind": "concept", "product": product, "prompt": product} if rumor else {"kind": "product", "product": product}
     else:
         v = {"kind": "stock", "query": FALLBACK_QUERIES[len(used) % len(FALLBACK_QUERIES)]}
     say = _say_near(narration, at, total, used)
@@ -372,6 +383,7 @@ def repair(script, images: list[dict], notes: list = None, *, product: str = "",
     if not isinstance(script, dict) or not isinstance(script.get("chapters"), list):
         return script
     chapters = script["chapters"]
+    rumor = match.rumored(script)
     for n, ch in enumerate(chapters):
         if not isinstance(ch, dict):
             continue
@@ -403,6 +415,12 @@ def repair(script, images: list[dict], notes: list = None, *, product: str = "",
                 v = fixed
             else:
                 v["kind"] = kind
+            if v["kind"] == "stock" and match.is_device_query(str(v.get("query", ""))):
+                v = match.swap_device_stock(v, product, rumor, narration, prev)
+                if v is None:
+                    notes.append(f"{where} stock: footage of devices is never used; show the product or a graphic")
+                    holes.append(len(kept))
+                    continue
             if v.get("kind") in ("product", "concept") + PHOTO_GRAPHICS:
                 say = v.get("say")
                 name = str(v.get("product") or v.get("query") or "")
@@ -412,6 +430,11 @@ def repair(script, images: list[dict], notes: list = None, *, product: str = "",
                     # "ChatGPT Mac App" has no model number: search footage for it instead.
                     v.clear()
                     v.update({"kind": "stock", "query": name, **({"say": say} if say else {})})
+                    if match.is_device_query(name):
+                        v = match.swap_device_stock(v, product, rumor, narration, prev)
+                        if v is None:
+                            holes.append(len(kept))
+                            continue
                     _fix_say(v, narration, i, len(ch["visuals"]), used)
                     kept.append(v)
                     continue
@@ -424,14 +447,14 @@ def repair(script, images: list[dict], notes: list = None, *, product: str = "",
                         v["prompt"] = name
                     if v["kind"] in PHOTO_GRAPHICS:
                         continue          # no photo of that exact model: no callouts graphic
-                if (match.has_model(name) and narration
+                if (match.has_model(name) and narration and not match.same_model(name, product)
                         and not (match.mentioned(name, narration) or match.mentioned(name, prev))):
                     continue
             _fix_say(v, narration, i, len(ch["visuals"]), used)
             kept.append(v)
         need = len(holes) if always else max(0, min(len(holes), 2 - len(kept)))
         for k, at in enumerate(holes[:need]):
-            kept.insert(min(at + k, len(kept)), _stand_in(product, narration, at + k, len(kept) + 1, used))
+            kept.insert(min(at + k, len(kept)), _stand_in(product, narration, at + k, len(kept) + 1, used, rumor))
         if kept:
             ch["visuals"] = kept
     return script
@@ -507,11 +530,15 @@ def validate(script: dict, allowed_urls: set[str], minutes: float = None,
                     problems.append(f"{where} visual {i} {kind} graphic is missing required fields: {sg.needs(kind)}")
             elif kind == "stock" and not str(v.get("query", "")).strip():
                 problems.append(f"{where} visual {i} stock visual has no query")
+            elif kind == "stock" and match.is_device_query(str(v.get("query"))):
+                problems.append(f"{where} visual {i} stock query {v.get('query')!r} would show devices; "
+                                "show the product or a graphic instead")
             elif kind == "concept" and not str(v.get("prompt", "")).strip() and v.get("image") is None:
                 problems.append(f"{where} visual {i} concept visual needs an image id or a prompt")
             if kind in VISUAL_KINDS and isinstance(narration, str) and kind not in DATA_KINDS:
                 prev = chapters[n - 1].get("narration", "") if n and isinstance(chapters[n - 1], dict) else ""
-                problems += _check_visual(v, narration, images, where, prev if isinstance(prev, str) else "")
+                problems += _check_visual(v, narration, images, where, prev if isinstance(prev, str) else "",
+                                         str(script.get("product") or ""))
     low, high = word_range(minutes)
     low = low if min_words is None else min(low, min_words)
     if not low <= total_words <= high:
@@ -629,6 +656,8 @@ def write_script(story: dict, articles: list[dict]) -> dict:
         script = llm.generate(ask, system=WRITE_SYSTEM, want_json=True, temperature=0.8)
         notes = []
         script = repair(script, images, notes, product=story["product"])
+        if isinstance(script, dict):
+            script["product"] = story["product"]      # the video's own product may be shown in any chapter
         problems = validate(script, allowed, minutes, images)
         if problems and all(is_length_problem(p) for p in problems) and lengthen(script, _article_block(articles), low, high):
             print(f"[research] attempt {attempt + 1} was short; lengthened to {narration_words(script)} words")

@@ -310,6 +310,9 @@ def stock_clip(query: str, path: str) -> dict | None:
     key = config.PEXELS_API_KEY
     if not key:
         return None
+    if match.is_device_query(query):
+        print(f"[media] not searching stock footage for {query!r}: it would show someone else's device")
+        return None
     try:
         usage.take("pexels")
     except usage.CapReached as e:
@@ -352,6 +355,7 @@ POOL_SIZE = int(os.getenv("LONGFORM_POOL", "14"))
 MAX_VIDEO_BYTES = 80 * 1024 * 1024
 # Times one picture/clip may lead a visual before the video switches to other footage.
 MAX_REPEATS = int(os.getenv("LONGFORM_MAX_REPEATS", "2"))
+GENERIC_STOCK = "abstract light streaks"      # b-roll for a stock visual without a query; no device in it
 BRANDS = {"samsung", "apple", "google", "sony", "nikon", "canon", "fujifilm", "fuji", "oneplus",
           "xiaomi", "nothing", "motorola", "huawei", "oppo", "vivo", "asus", "microsoft"}
 # Library uploads that carry the model name but are not the device itself.
@@ -363,6 +367,12 @@ NOT_THE_DEVICE = ("case", "cases", "cover", "wallpaper", "wallpapers", "screensh
                   "teardown", "internals", "vapor", "battery", "comparison", "infographic", "table",
                   "spec sheet", "specs", "survey", "poll", "render vs", "mount")
 
+# On a leaked picture these are not signs of a wrong upload: leakers post dummies next to last year's phone, case
+# leaks show the cut-outs, and a leak is often a Weibo post.
+LEAK_SOFT = ("case", "cases", "cover", "weibo", "tweet", "post", "vs", "render vs", "comparison", "mount")
+# Searches added for a rumored model: uploads titled "<model> leak" rarely say anything else.
+LEAK_TERMS = ("leak", "render", "dummy", "CAD")
+
 _library_cache: dict[str, list[dict]] = {}
 
 
@@ -373,35 +383,50 @@ def _search_text(name: str) -> str:
     return " ".join(words)
 
 
-def _is_device_shot(name: str, alt: str) -> bool:
+def _is_device_shot(name: str, alt: str, leak: bool = False) -> bool:
     low, own = alt.lower(), name.lower()
-    return not any(re.search(rf"\b{re.escape(w)}\b", low) and w not in own for w in NOT_THE_DEVICE)
+    soft = LEAK_SOFT if leak and match.has_leak_words(alt) else ()
+    return not any(re.search(rf"\b{re.escape(w)}\b", low) and w not in own and w not in soft
+                   for w in NOT_THE_DEVICE)
 
 
-def library(name: str) -> list[dict]:
+def library(name: str, leak: bool = False) -> list[dict]:
     """Photos (and the odd clip) of exactly `name` from tech sites' media
-    libraries, alternating between sites so consecutive cuts look different."""
+    libraries, alternating between sites so consecutive cuts look different.
+    For a rumored model (`leak`) the sites are also searched for "<model>
+    leak / render / dummy / CAD", leak pictures come first, and the caption
+    filter lets case leaks and dummy comparisons through."""
     if not match.has_model(name):
         return []
-    key = " ".join(sorted(match.model_tokens(name)))
+    key = " ".join(sorted(match.model_tokens(name))) + (":leak" if leak else "")
     if key in _library_cache:
         return _library_cache[key]
-    per_site = []
-    for site in news.MEDIA_LIBRARIES:
-        try:
-            usage.take("media_library")
-        except usage.CapReached as e:
-            print(f"[media] {e}")
+    base = _search_text(name)
+    terms = [base] + ([f"{base} {w}" for w in LEAK_TERMS] if leak else [])
+    per_site: dict[str, list[dict]] = {}
+    seen: set[str] = set()
+    capped = False
+    for term in terms:
+        for site in news.MEDIA_LIBRARIES:
+            try:
+                usage.take("media_library")
+            except usage.CapReached as e:
+                print(f"[media] {e}")
+                capped = True
+                break
+            rows = [r for r in news.wp_media(site, term)
+                    if r["url"] not in seen and match.matches(name, r["alt"]) and _is_device_shot(name, r["alt"], leak)]
+            seen.update(r["url"] for r in rows)
+            per_site.setdefault(site, []).extend(rows)
+        if capped or sum(len(r) for r in per_site.values()) >= POOL_SIZE + 4:
             break
-        rows = [r for r in news.wp_media(site, _search_text(name))
-                if match.matches(name, r["alt"]) and _is_device_shot(name, r["alt"])]
-        if rows:
-            per_site.append(rows)
-    out, seen = [], set()
-    for i in range(max((len(r) for r in per_site), default=0)):
-        for rows in per_site:
-            if i < len(rows) and rows[i]["url"] not in seen:
-                seen.add(rows[i]["url"])
+    sites = list(per_site.values())
+    if leak:
+        sites = [sorted(rows, key=lambda r: not match.has_leak_words(r["alt"])) for rows in sites]
+    out = []
+    for i in range(max((len(r) for r in sites), default=0)):
+        for rows in sites:
+            if i < len(rows):
                 out.append(rows[i])
     _library_cache[key] = out
     return out
@@ -437,6 +462,10 @@ def _video_thumb(path: str) -> str | None:
         return None
 
 
+def _model_key(name: str) -> str:
+    return " ".join(sorted(match.model_tokens(name)))
+
+
 class _Pools:
     """Per product: many different pictures of exactly that model, checked by
     one Gemini vision call for the whole video."""
@@ -449,9 +478,7 @@ class _Pools:
         self.n = 0
         self.renders = 0
 
-    @staticmethod
-    def key(name: str) -> str:
-        return " ".join(sorted(match.model_tokens(name)))
+    key = staticmethod(_model_key)
 
     def _fetch(self, hit: dict) -> dict | None:
         self.n += 1
@@ -470,29 +497,41 @@ class _Pools:
         return {"type": "image", "path": path, "credit": hit["credit"], "source_page": hit.get("page", ""),
                 "alt": hit.get("alt", ""), "url": hit["url"], "whole": bool(diagram)}
 
-    def gather(self, names: dict[str, int | None]) -> None:
-        """names: product name -> the article image the script chose for it."""
+    def candidates(self, name: str, chosen: int | None = None, leak: bool = False) -> list[dict]:
+        """Pictures to try for `name`, best first: the one the script chose, every article picture of that
+        model (for a rumored one also leak renders whose caption lacks the model number), press images, then
+        the media libraries (searched for leak pictures too when `leak`) and the open-licence archives."""
+        cands = []
+        if isinstance(chosen, int) and 0 <= chosen < len(self.images):
+            cands.append(self.images[chosen])
+        cands += [im for im in self.images
+                  if match.matches(name, im["alt"] + " " + im["url"], im.get("context", ""))
+                  or (leak and match.leak_shot(name, im["alt"], im["url"], im.get("context", "")))]
+        cands += self.press.matching(name)
+        cands += library(name, leak)
+        if len(cands) < 4:
+            cands += [h for h in openverse_search(name) + commons_search(name)
+                      if match.matches(name, h.get("title", "") + " " + h["url"])]
+        return cands
+
+    def gather(self, names: dict[str, int | None], rumored: frozenset = frozenset()) -> None:
+        """names: product name -> the article image the script chose for it.
+        rumored: model keys (see key()) whose leak pictures are searched for."""
         fetched: dict[str, list[dict]] = {}
         for name, chosen in names.items():
             k = self.key(name)
             if k in fetched or not match.has_model(name):
                 continue
-            cands = []
-            if isinstance(chosen, int) and 0 <= chosen < len(self.images):
-                cands.append(self.images[chosen])
-            cands += [im for im in self.images if match.matches(name, im["alt"] + " " + im["url"], im.get("context", ""))]
-            cands += self.press.matching(name)
-            cands += library(name)
-            if len(cands) < 4:
-                cands += [h for h in openverse_search(name) + commons_search(name)
-                          if match.matches(name, h.get("title", "") + " " + h["url"])]
+            cands = self.candidates(name, chosen, k in rumored)
             got, urls = [], set()
             for hit in cands:
                 if len(got) >= POOL_SIZE + 4:
                     break
-                if hit["url"] in urls:
+                # The same upload at several sizes (a 400 px thumbnail of the 2500 px render) is one picture.
+                ident = _upload_id(hit["url"])
+                if hit["url"] in urls or ident in urls:
                     continue
-                urls.add(hit["url"])
+                urls.update((hit["url"], ident))
                 asset = self._fetch(hit)
                 if asset:
                     got.append(asset)
@@ -539,6 +578,11 @@ class _Pools:
         return asset
 
 
+def _upload_id(url: str) -> str:
+    name = url.split("?")[0].rsplit("/", 1)[-1].lower()
+    return name if len(name) >= 15 else url
+
+
 def _visual_name(v: dict) -> str:
     return str(v.get("product") or (v.get("query") if v.get("kind") != "stock" else "") or "")
 
@@ -579,7 +623,36 @@ def auto_cut(script: dict) -> int:
         order = {id(v): n for n, (_, v) in enumerate(anchored)}
         anchored.sort(key=lambda p: (p[0] if p[0] >= 0 else 10 ** 9, order[id(p[1])]))
         ch["visuals"] = [v for _, v in anchored]
+    main = script.get("product")
+    if (main and match.has_model(main) and script["chapters"]
+            and not any(match.same_model(_visual_name(v), main) for ch in script["chapters"] for v in ch["visuals"])):
+        # The video's own product is on screen at least once even if the narration never names it.
+        first = script["chapters"][0]
+        say = " ".join((first.get("narration") or "").split()[:6])
+        first["visuals"].insert(0, {"kind": kinds[main], "product": main, "say": say, "auto": True})
+        added += 1
     return added
+
+
+def drop_device_stock(script: dict) -> int:
+    """Stock footage of phones, tablets, laptops and the like is some other product: each such visual
+    becomes a visual of the video's own product when the chapter talks about it (always, in a rumor video) or
+    is removed. Returns how many were changed."""
+    main, rumor, changed = str(script.get("product") or ""), match.rumored(script), 0
+    chapters = script["chapters"]
+    for n, ch in enumerate(chapters):
+        text = ch.get("narration") or ""
+        prev = chapters[n - 1].get("narration") or "" if n else ""
+        kept = []
+        for v in ch["visuals"]:
+            if v.get("kind") == "stock" and match.is_device_query(str(v.get("query", ""))):
+                changed += 1
+                v = match.swap_device_stock(v, main, rumor, text, prev)
+                if v is None:
+                    continue
+            kept.append(v)
+        ch["visuals"] = kept
+    return changed
 
 
 def resolve(script: dict, workdir: str) -> list[dict]:
@@ -587,18 +660,29 @@ def resolve(script: dict, workdir: str) -> list[dict]:
     named) and v['asset'] (the first) on every product/concept/stock visual,
     and returns the credits list. Nothing is ever shown in place of a
     different product: a model with no picture gets a name card."""
+    swapped = drop_device_stock(script)
+    if swapped:
+        print(f"[media] {swapped} stock visuals would have shown someone else's device; replaced or removed")
     added = auto_cut(script)
     if added:
         print(f"[media] added {added} cuts where the narration names a product")
     pools = _Pools(script, workdir)
     wanted: dict[str, int | None] = {}
+    rumored = set()
+    main = script.get("product") or ""
+    if main and match.has_model(main):
+        wanted[main] = None          # its pool is gathered even if no visual names it
+        if match.rumored(script):
+            rumored.add(_model_key(main))
     for ch in script["chapters"]:
         for v in ch["visuals"]:
             if v.get("kind") in ("product", "concept", "callouts"):
                 name = _visual_name(v)
                 if wanted.get(name) is None:
                     wanted[name] = v.get("image")
-    pools.gather(wanted)
+                if v["kind"] == "concept":
+                    rumored.add(_model_key(name))
+    pools.gather(wanted, frozenset(rumored))
     credits = []
     shown: dict[str, int] = {}      # asset path -> times it led a visual
     for c, ch in enumerate(script["chapters"]):
@@ -607,19 +691,11 @@ def resolve(script: dict, workdir: str) -> list[dict]:
             if kind not in ("product", "concept", "stock", "callouts"):
                 continue
             name = _visual_name(v)
-            pool = []
-            if kind in ("product", "concept"):
-                pool = pools.pool(name)
-                if pool and min(shown.get(a["path"], 0) for a in pool) >= MAX_REPEATS:
-                    # A tiny pool (often one clip) would otherwise fill the whole video: fresh b-roll instead.
-                    kind = "stock"
-                    v["query"] = v.get("query") or name      # stock_clip skips clips already shown
+            exhausted = False
             if kind == "stock":
-                clip = stock_clip(v.get("query") or "technology closeup", os.path.join(workdir, f"stock_{c}_{i}.mp4"))
+                query = str(v.get("query") or GENERIC_STOCK)
+                clip = None if match.is_device_query(query) else stock_clip(query, os.path.join(workdir, f"stock_{c}_{i}.mp4"))
                 assets = [clip] if clip else []
-                if not assets and pool:
-                    kind = v["kind"]          # no fresh b-roll: the repeat beats a hole
-                    assets = sorted(pool, key=lambda a: shown.get(a["path"], 0))
             else:
                 assets = pools.pool(name)
                 if not assets and kind == "concept":
@@ -631,6 +707,14 @@ def resolve(script: dict, workdir: str) -> list[dict]:
                     url = script["images"][v["image"]]["url"]
                     assets = sorted(assets, key=lambda a: a.get("url") != url)
                 assets = sorted(assets, key=lambda a: shown.get(a["path"], 0))   # stable: least shown first
+                if kind in ("product", "concept") and assets and shown.get(assets[0]["path"], 0) >= MAX_REPEATS:
+                    # Every picture of the product has led enough cuts: never b-roll (a stock search for a product
+                    # name finds other products); a cut added automatically goes, a chosen one becomes a name card.
+                    exhausted = True
+                    assets = []
+            if exhausted and v.get("auto"):
+                v["asset"] = None
+                continue
             if not assets:
                 if kind in ("stock", "callouts"):
                     v["asset"] = None      # callouts need a real photo; without one the visual is dropped
@@ -640,8 +724,6 @@ def resolve(script: dict, workdir: str) -> list[dict]:
                 v["title"] = name or script.get("product", "")
                 v["label"] = "RUMORED" if kind == "concept" else (script.get("brand") or "").upper()
                 continue
-            if kind == "stock" and v.get("kind") != "stock":
-                v["kind"] = "stock"
             v["assets"] = assets
             v["asset"] = assets[0]
             shown[assets[0]["path"]] = shown.get(assets[0]["path"], 0) + 1

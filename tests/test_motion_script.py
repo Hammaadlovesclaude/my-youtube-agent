@@ -274,7 +274,7 @@ def test_unfixable_graphic_is_replaced_not_left_empty(monkeypatch):
     notes = []
     research.repair(s, [], notes, product="Samsung Galaxy S27 Ultra")
     vis = s["chapters"][1]["visuals"]
-    assert len(vis) == 1 and vis[0]["kind"] in ("product", "stock")
+    assert len(vis) == 1 and vis[0]["kind"] in ("product", "concept", "stock")
     assert research.match.phrase_index(vis[0]["say"], s["chapters"][1]["narration"]) >= 0
     assert notes and "versus" in notes[0] and "chapter 1 visual 0" in notes[0] and "2-5 entries" in notes[0]
     assert research.validate(s, _urls(s)) == [] or all("graphic" not in p for p in research.validate(s, _urls(s)))

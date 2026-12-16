@@ -13,14 +13,16 @@ from PIL import Image
 from .. import llm
 from . import news
 
-KEEP_KINDS = {"photo", "render", "cad"}
+KEEP_KINDS = {"photo", "render", "cad", "dummy"}
 PROMPT = """These are {n} pictures, in order (picture 0 first){about}.
 For EACH picture return JSON: a list of
-{{"id": 0, "kind": "photo|render|cad|screenshot|document|chart|logo|person|accessory|other",
+{{"id": 0, "kind": "photo|render|cad|dummy|screenshot|document|chart|logo|person|accessory|other",
   "device": true, "shows": "what is visible, under 12 words"}}
 photo = a real photo of a device; render = an official or leaked product render;
-cad = a technical drawing of a device; accessory = a case, cable or other add-on
-on its own; device = true when the {thing} itself is clearly visible and large."""
+cad = a technical drawing of a device; dummy = a dummy unit, mock-up or leaked case
+that shows the shape of an unreleased device; accessory = a case, cable or other
+add-on on its own that is not a leak; device = true when the {thing} itself (or its
+leaked render, CAD or dummy) is clearly visible and large."""
 
 
 def thumb(source) -> bytes | None:
@@ -71,12 +73,14 @@ MANY_PROMPT = """These are {n} pictures, in order (picture 0 first). Each was fo
 a picture of a specific product:
 {expected}
 For EACH picture return JSON: a list of
-{{"id": 0, "kind": "photo|render|cad|screenshot|document|chart|logo|person|accessory|other",
+{{"id": 0, "kind": "photo|render|cad|dummy|screenshot|document|chart|logo|person|accessory|other",
   "device": true, "shows": "what is visible, under 12 words"}}
 photo = a real photo of a device; render = an official or leaked product render;
-cad = a technical drawing of a device; accessory = a case, cable or add-on on its
-own; device = true only when a device that could be the expected product is
-clearly visible and large (not a different kind of product, not a tiny corner)."""
+cad = a technical drawing of a device; dummy = a dummy unit, mock-up or leaked case
+that shows the shape of an unreleased device; accessory = a case, cable or add-on on
+its own that is not a leak; device = true only when a device (or its leaked render,
+CAD or dummy) that could be the expected product is clearly visible and large (not a
+different kind of product, not a tiny corner)."""
 
 
 def check_many(thumbs: list[bytes], expected: list[str]) -> list[dict] | None:

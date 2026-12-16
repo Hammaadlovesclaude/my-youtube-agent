@@ -282,10 +282,13 @@ def fetch_sources(urls: list[str], pause: float = 0.5) -> list[dict]:
 # ----------------------------------------------------- site photo libraries ---
 
 # WordPress tech sites whose media libraries answer /wp-json/wp/v2/media?search=
-# (checked 2026-12; others refuse or are not WordPress). Each holds hundreds of
+# (checked 2026-12; others refuse or are not WordPress: gizmochina, sammobile, notebookcheck and
+# digitaltrends answer 403, xda-developers, androidpolice, macrumors and slashgear 404). Each holds hundreds of
 # hands-on photos, official renders and leaks, titled with the model name.
 MEDIA_LIBRARIES = ("9to5google.com", "www.androidheadlines.com", "wccftech.com", "9to5mac.com",
                    "www.macworld.com", "www.yankodesign.com",
+                   # case leaks and dummy-unit photos of unreleased iPhones (checked live 2026-12-16)
+                   "www.idownloadblog.com",
                    # cameras
                    "www.fujirumors.com", "nikonrumors.com", "www.sonyalpharumors.com", "www.canonrumors.com")
 
