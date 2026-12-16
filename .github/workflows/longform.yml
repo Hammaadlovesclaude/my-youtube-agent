@@ -54,6 +54,7 @@ jobs:
     outputs:
       go: ${{ steps.slot.outputs.go }}
       shorts: ${{ steps.slot.outputs.shorts }}
+      standalone: ${{ steps.slot.outputs.standalone }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -61,7 +62,7 @@ jobs:
       - id: slot
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            printf 'go=true\nshorts=%s\n' "${{ inputs.shorts }}" | tee -a "$GITHUB_OUTPUT"
+            printf 'go=true\nshorts=%s\nstandalone=%s\n' "${{ inputs.shorts }}" "${{ inputs.standalone }}" | tee -a "$GITHUB_OUTPUT"
           else
             python3 scripts/longform_slot.py | tee -a "$GITHUB_OUTPUT"
           fi
@@ -158,13 +159,13 @@ jobs:
 
       # Runs even if the long-form failed: a bad day for one story should
       # not take the whole channel dark.
-      # Off on the automatic runs: the five daily Shorts are cut from the two videos.
+      # Automatic runs: 2 standalone Shorts with the first video, 1 with the second (scripts/longform_slot.py).
       - name: Standalone Shorts (other stories)
         id: standalone
-        if: ${{ (inputs.standalone || '0') != '0' }}
+        if: ${{ (needs.slot.outputs.standalone || '0') != '0' }}
         continue-on-error: true
         run: |
-          args=(--count "${{ inputs.standalone || '0' }}")
+          args=(--count "${{ needs.slot.outputs.standalone || '0' }}")
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.upload }}" != "true" ]; then
             args+=(--no-upload)
           fi
