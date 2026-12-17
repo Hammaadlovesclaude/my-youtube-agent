@@ -1,0 +1,47 @@
+{
+  "product": "TikTok App",
+  "title": "TikTok Just Got Hit With A Record Two Billion Dollar Fine",
+  "date": "2026-12-17",
+  "duration_seconds": 41.7,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/0/short.mp4",
+  "video_id": "nlvNQaVKRAg",
+  "sources": [
+    {
+      "name": "The Verge",
+      "title": "TikTok hit with record $1.6 billion EU fine over \u2018addictive\u2019 design",
+      "url": "https://www.theverge.com/tech/1058002/tiktok-eu-dsa-fine-addictive-design-features"
+    },
+    {
+      "name": "Engadget",
+      "title": "TikTok fined $2 billion by the EU over its 'addictive design' - Engadget",
+      "url": "https://www.engadget.com/2349011/tiktok-fined-2-billion-by-the-eu-for-its-addictive-design/"
+    }
+  ],
+  "narration": "TikTok just got hit with a record two billion dollar EU fine over addictive design. The European Commission says features like infinite scroll and autoplay cause compulsive use. Data shows twenty nine percent of teens spend more time than intended on the app. TikTok must now change its design by May twenty twenty seven. Will disabling infinite scroll actually stop the addiction? The Verge reports that this penalty is the largest ever handed out under the European Union\u2019s Digital Services Act. Engadget reports that the European Union believes the platform was designed to be addictive and failed to properly act to mitigate the issue.",
+  "claims": [
+    {
+      "text": "TikTok has been fined \u20ac1.91 billion about $1.6 billion to $2 billion under EU online protection laws",
+      "status": "confirmed",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/tech/1058002/tiktok-eu-dsa-fine-addictive-design-features"
+    },
+    {
+      "text": "The European Commission says infinite scroll and autoplay lead to excessive and compulsive use",
+      "status": "confirmed",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/tech/1058002/tiktok-eu-dsa-fine-addictive-design-features"
+    },
+    {
+      "text": "29 percent of teens between 13 and 17 spend more time than intended on TikTok",
+      "status": "confirmed",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/tech/1058002/tiktok-eu-dsa-fine-addictive-design-features"
+    },
+    {
+      "text": "TikTok has until the end of May 2027 to respond with measures to remedy the DSA infringements",
+      "status": "confirmed",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/tech/1058002/tiktok-eu-dsa-fine-addictive-design-features"
+    }
+  ]
+}
