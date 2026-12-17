@@ -1,0 +1,36 @@
+{
+  "product": "Core Ultra 7 4850K",
+  "title": "Intel Core Ultra 7 4850K Leaks Beat Last-Gen Flagship",
+  "date": "2026-12-17",
+  "duration_seconds": 52.4,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/1/short.mp4",
+  "video_id": "Cscp6CLVsP8",
+  "sources": [
+    {
+      "name": "Tom's Hardware",
+      "title": "Intel",
+      "url": "https://www.tomshardware.com/pc-components/cpus/core-ultra-7-4850k-tops-270k-plus-by-10-percent-in-leaked-multi-core-test-yet-core-ultra-5-4650kf-sample-stumbles"
+    }
+  ],
+  "narration": "Intel's next-gen Core Ultra 7 4850K just beat last gen's flagship. According to leaked Geekbench seven benchmarks spotted by hardware sleuth HXL and reported by Tom's Hardware, the unreleased Nova Lake processor scored nearly thirty thousand points in multi-core. That is a solid ten percent faster than the Core Ultra 7 270K Plus, even with a lower 5.2 gigahertz boost clock. Tom's Hardware notes Nova Lake seemingly drops clock speeds and L2 cache in exchange for brand new Coyote Cove P-cores, Arctic Wolf E-cores, and native DDR5-8000 support. But single-core gains were modest at just three percent. Are architectural upgrades enough to justify lower clock speeds?",
+  "claims": [
+    {
+      "text": "Leaked Geekbench 7 benchmarks show the Core Ultra 7 4850K scored an average multi-core result of 29,977 points.",
+      "status": "rumor",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/cpus/core-ultra-7-4850k-tops-270k-plus-by-10-percent-in-leaked-multi-core-test-yet-core-ultra-5-4650kf-sample-stumbles"
+    },
+    {
+      "text": "The Core Ultra 7 4850K outperforms the Core Ultra 7 270K Plus by 10 percent in multi-core and 3 percent in single-core.",
+      "status": "rumor",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/cpus/core-ultra-7-4850k-tops-270k-plus-by-10-percent-in-leaked-multi-core-test-yet-core-ultra-5-4650kf-sample-stumbles"
+    },
+    {
+      "text": "Nova Lake features Coyote Cove P-cores, Arctic Wolf E-cores, and native DDR5-8000 support.",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/cpus/core-ultra-7-4850k-tops-270k-plus-by-10-percent-in-leaked-multi-core-test-yet-core-ultra-5-4650kf-sample-stumbles"
+    }
+  ]
+}

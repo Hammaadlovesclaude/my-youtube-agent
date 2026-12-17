@@ -1,0 +1,186 @@
+{
+  "rendered_at": "2026-12-17T12:02:24+00:00",
+  "product": "Apple Vision Pro",
+  "title": "Apple Vision Pro Stock Vanishes From Nearly All US Stores",
+  "duration_seconds": 310.3,
+  "voice": {
+    "engine": "kokoro",
+    "voice": "am_michael"
+  },
+  "sources": [
+    {
+      "name": "The Verge",
+      "title": "Apple Vision Pro availability has reportedly dried up at most of Apple\u2019s stores",
+      "url": "https://www.theverge.com/tech/1057759/apple-vision-pro-low-supply"
+    },
+    {
+      "name": "MacRumors",
+      "title": "Apple Store Employees Say Vision Pro 'Feels Like a Dead Product'",
+      "url": "https://www.macrumors.com/2026/12/16/vision-pro-in-store-sales-dead/"
+    },
+    {
+      "name": "AppleInsider",
+      "title": "Apple Vision Pro in very short supply at retail and online",
+      "url": "https://appleinsider.com/articles/26/12/16/apple-vision-pro-in-very-short-supply-at-retail-and-online?utm_source=rss"
+    },
+    {
+      "name": "AppleInsider",
+      "title": "Experience the effects of climate change in the Arctic on Apple Vision Pro",
+      "url": "https://appleinsider.com/articles/26/12/17/experience-the-effects-of-climate-change-in-the-arctic-on-apple-vision-pro?utm_source=rss"
+    },
+    {
+      "name": "AppleInsider",
+      "title": "Apple Vision Pro gets another tiny update with visionOS 27.3",
+      "url": "https://appleinsider.com/articles/26/12/14/apple-vision-pro-gets-another-tiny-update-with-visionos-273?utm_source=rss"
+    }
+  ],
+  "credits": [
+    "Pexels: Pixabay",
+    "Pexels: TREEDEO.ST",
+    "Pexels: cottonbro studio",
+    "Pexels: Florian Del\u00e9e",
+    "Pexels: Ron Lach",
+    "Pexels: Kampus Production",
+    "Pexels: Mikhail Nilov",
+    "Pexels: Anh Nguyen",
+    "Pexels: Efrem  Efre",
+    "Pexels: Airam Dato-on",
+    "Pexels: Amar  Preciado"
+  ],
+  "chapters": [
+    {
+      "title": "Vision Pro Stock Vanishes",
+      "narration": "Only three US Apple Stores still offer Vision Pro pickup. Across two hundred sixty nine retail locations in America, inventory for Apple's flagship headset has practically vanished. According to Bloomberg, even those final three stores are pushing pickup dates all the way to February, leaving employees wondering if the end is already here.",
+      "claims": [
+        {
+          "text": "Only three out of Apple's 269 total US locations are still offering pickup for online Vision Pro orders with estimated pickup dates in February",
+          "status": "reported",
+          "source": "Bloomberg / The Verge",
+          "url": "https://www.theverge.com/tech/1057759/apple-vision-pro-low-supply"
+        }
+      ]
+    },
+    {
+      "title": "Retail Stores Pull Back",
+      "narration": "Apple Store workers say the Vision Pro feels completely dead. According to Bloomberg and MacRumors, walk-in supplies are dwindling fast with zero restocks in sight. One anonymous retail employee admitted that practically nobody talks about the headset anymore, and customers only rarely ask for a try-on. In fact, AppleInsider reports that dedicated demo stations have already been stripped out of most retail stores, though trials are still available if you ask. Even checking online stock forces buyers through a virtual fit test, only to find delivery dates stalled in January and February across every light seal, headband, and storage tier. Bloomberg points out that this shrinking inventory and stretching wait time looks eerily similar to how Apple quietly starved out the Mac Pro before discontinuing it back in March twenty twenty-six.",
+      "claims": [
+        {
+          "text": "Retail employees say diminished inventory and a lack of planned restocking suggest Apple could stop sales when supplies run out",
+          "status": "reported",
+          "source": "Bloomberg / MacRumors",
+          "url": "https://www.macrumors.com/2026/12/16/vision-pro-in-store-sales-dead/"
+        },
+        {
+          "text": "Dedicated demo stations have been removed from most Apple Stores, and online orders are constrained through January across all configurations",
+          "status": "reported",
+          "source": "AppleInsider",
+          "url": "https://appleinsider.com/articles/26/12/16/apple-vision-pro-in-very-short-supply-at-retail-and-online?utm_source=rss"
+        },
+        {
+          "text": "Checking stock online requires a virtual fit test, and Apple discontinued the Mac Pro in March 2026",
+          "status": "reported",
+          "source": "Bloomberg / MacRumors",
+          "url": "https://www.macrumors.com/2026/12/16/vision-pro-in-store-sales-dead/"
+        }
+      ]
+    },
+    {
+      "title": "Hardware And Software Cuts",
+      "narration": "Apple has pulled back on Vision Pro hardware and software. While stock-outs used to hint at an imminent product refresh, AppleInsider notes that rising RAM and flash memory prices have changed that pattern over the past two years. Instead of gearing up for a sequel, Bloomberg reports Apple actually scrapped software projects built for the headset, including an Apple-created video game and a native AI app designed to generate 3D objects. Look at visionOS twenty-seven point three, which just rolled out with little more than routine bug fixes and performance tweaks. While other Apple devices received major Apple Intelligence and Siri AI upgrades alongside higher token limits, the Vision Pro was left out again. According to MacRumors, visionOS engineers are now focused on fixing bugs rather than building brand-new capabilities.",
+      "claims": [
+        {
+          "text": "Apple has largely pulled back on Vision Pro hardware development and scrapped an Apple-created video game and native 3D AI generator app",
+          "status": "reported",
+          "source": "Bloomberg / AppleInsider",
+          "url": "https://appleinsider.com/articles/26/12/16/apple-vision-pro-in-very-short-supply-at-retail-and-online?utm_source=rss"
+        },
+        {
+          "text": "visionOS 27.3 brings only bug fixes and performance improvements while skipping Apple Intelligence and Siri AI upgrades",
+          "status": "confirmed",
+          "source": "AppleInsider",
+          "url": "https://appleinsider.com/articles/26/12/14/apple-vision-pro-gets-another-tiny-update-with-visionos-273?utm_source=rss"
+        },
+        {
+          "text": "visionOS software engineers are focused on fixing bugs rather than developing new capabilities for the headset",
+          "status": "reported",
+          "source": "Bloomberg / MacRumors",
+          "url": "https://www.macrumors.com/2026/12/16/vision-pro-in-store-sales-dead/"
+        }
+      ]
+    },
+    {
+      "title": "The Pivot To Glasses",
+      "narration": "Apple reassigned Vision Pro engineers to build smart glasses. According to Bloomberg, Apple laid off some headset staff earlier in twenty twenty-six and moved remaining engineers onto higher priorities like Siri AI and upcoming eyewear. Bloomberg reporter Mark Gurman even called the Vision Pro a failure on the Decoder podcast, noting that John Ternus taking over as CEO was timed to launch a new era led by the iPhone Duo. Meanwhile, the rumored cheaper Vision headset isn't launching anytime soon, and a lighter next-generation Vision Pro isn't rumored until twenty twenty-eight or early twenty twenty-nine. Instead, MacRumors reports that visionOS work is shifting toward AI smart glasses expected as soon as twenty twenty-seven, alongside AirPods with cameras that benefit from spatial computing without needing a bulky visor.",
+      "claims": [
+        {
+          "text": "Apple laid off staff working on Vision Pro earlier in 2026 and reassigned engineers to Siri AI and rumored smart glasses",
+          "status": "reported",
+          "source": "Bloomberg / The Verge",
+          "url": "https://www.theverge.com/tech/1057759/apple-vision-pro-low-supply"
+        },
+        {
+          "text": "Mark Gurman called Vision Pro a failure on the Decoder podcast and said John Ternus becoming CEO was timed for an era led by iPhone Duo",
+          "status": "reported",
+          "source": "Mark Gurman / The Verge",
+          "url": "https://www.theverge.com/tech/1057759/apple-vision-pro-low-supply"
+        },
+        {
+          "text": "AI smart glasses powered by visionOS work are expected as soon as 2027",
+          "status": "rumor",
+          "source": "Bloomberg / MacRumors",
+          "url": "https://www.macrumors.com/2026/12/16/vision-pro-in-store-sales-dead/"
+        },
+        {
+          "text": "A lighter next-generation Apple Vision Pro was previously rumored for 2028 or early 2029",
+          "status": "rumor",
+          "source": "AppleInsider",
+          "url": "https://appleinsider.com/articles/26/12/16/apple-vision-pro-in-very-short-supply-at-retail-and-online?utm_source=rss"
+        }
+      ]
+    },
+    {
+      "title": "Immersive Video Lives On",
+      "narration": "A twenty-five-minute Vision Pro documentary still launches this Friday. Despite the doom and gloom surrounding Apple's retail shelves, AppleInsider reports that some creators haven't received the memo that spatial video is over. According to Variety, CNN's chief climate correspondent Bill Weir filmed an immersive one-hundred-eighty-degree documentary called The Vanishing Edge for the headset. It takes viewers across warming Arctic waters on boats, right up close to a walrus colony, to show how climate change erodes thick ice sheets firsthand. Weir explained that unlike flat charts or satellite maps, the Vision Pro brings the story right up close with a real narrative. Even though the M5 refresh arrived back in fall twenty twenty-five with limited developer support since, immersive filmmakers are still squeezing value out of the hardware.",
+      "claims": [
+        {
+          "text": "CNN's Bill Weir filmed a 25-minute 180-degree immersive documentary titled The Vanishing Edge coming Friday to Apple Vision Pro",
+          "status": "reported",
+          "source": "Variety / AppleInsider",
+          "url": "https://appleinsider.com/articles/26/12/17/experience-the-effects-of-climate-change-in-the-arctic-on-apple-vision-pro?utm_source=rss"
+        },
+        {
+          "text": "Apple Vision Pro was last updated with the M5 chip in the fall of 2025",
+          "status": "confirmed",
+          "source": "AppleInsider",
+          "url": "https://appleinsider.com/articles/26/12/16/apple-vision-pro-in-very-short-supply-at-retail-and-online?utm_source=rss"
+        }
+      ]
+    },
+    {
+      "title": "Buy Or Wait Verdict",
+      "narration": "Paying thirty-four ninety-nine for a Vision Pro right now is risky. When retail pickup disappears from nearly all two hundred sixty-nine US stores, and employees call it a dead product, that is a massive red flag. Add in halted software projects, minimal visionOS updates, and Apple reassigning staff toward twenty twenty-seven smart glasses, and the long-term support picture looks bleak. MacRumors even lists the headset at thirty-six ninety-nine, making a brand-new purchase even tougher to swallow. My guess is Apple is quietly winding down this first-generation form factor until supplies run out. If you desperately want to experience spatial cinema or that new Arctic documentary, The Verge points out you can snag a used Vision Pro at a steep discount instead of paying full retail. Otherwise, waiting for Apple's lighter eyewear is the smarter move. Would you buy a discounted Vision Pro or wait for smart glasses? Drop your take in the comments.",
+      "claims": [
+        {
+          "text": "The Verge notes the headset costs $3,499 and cheaper access is available via discounted used models",
+          "status": "reported",
+          "source": "The Verge",
+          "url": "https://www.theverge.com/tech/1057759/apple-vision-pro-low-supply"
+        },
+        {
+          "text": "MacRumors refers to the Vision Pro as a $3,699 headset whose future is in jeopardy",
+          "status": "reported",
+          "source": "MacRumors",
+          "url": "https://www.macrumors.com/2026/12/16/vision-pro-in-store-sales-dead/"
+        }
+      ]
+    }
+  ],
+  "shorts": [
+    {
+      "video_id": "b41pASp8TSs",
+      "chapter": 0,
+      "title": "Apple Vision Pro Is Disappearing from Apple Stores #shorts"
+    }
+  ],
+  "video_id": "MsrW6gnUP50"
+}

@@ -1,0 +1,53 @@
+{
+  "product": "Galaxy Z TriFold 2",
+  "title": "Why Samsung Killed the Z-Design TriFold",
+  "date": "2026-12-17",
+  "duration_seconds": 49.0,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/0/short.mp4",
+  "video_id": "GljLGqETs-M",
+  "sources": [
+    {
+      "name": "Android Authority",
+      "title": "Survey says readers want the Galaxy Z TriFold 2 far more than Samsung expects",
+      "url": "https://www.androidauthority.com/samsung-2027-foldables-galaxy-z-fold-9-poll-results-3747140/"
+    },
+    {
+      "name": "Android Authority",
+      "title": "Samsung reportedly rejected a Z-shaped design for the Galaxy Z TriFold 2, but plans a wider screen",
+      "url": "https://www.androidauthority.com/samsung-galaxy-z-trifold-2-inward-folding-wider-screen-leak-3747548/"
+    }
+  ],
+  "narration": "Samsung just killed the Z-fold design on its next tri-fold phone. According to a report from The Elec, Samsung tested a Z-shaped fold for the upcoming Galaxy Z TriFold 2, but rejected it over durability concerns. Bending ultra-thin glass in opposite directions was simply too risky. Instead, Samsung is sticking with an inward-folding display, but making the main screen wider and shorter than the original ten-inch panel. They are even considering titanium and carbon fiber reinforced plastic back plates to keep the bulk down. Android Authority reports Samsung is targeting a late twenty twenty-seven launch, but plans to produce only about forty thousand units. Would you buy an inward tri-fold or wait for a true Z-shape?",
+  "claims": [
+    {
+      "text": "Samsung evaluated a Z-shaped design for the Galaxy Z TriFold 2 but rejected it due to durability concerns",
+      "status": "reported",
+      "source": "The Elec",
+      "url": "https://www.androidauthority.com/samsung-galaxy-z-trifold-2-inward-folding-wider-screen-leak-3747548/"
+    },
+    {
+      "text": "Bending the ultra-thin glass in opposite directions raised durability concerns",
+      "status": "reported",
+      "source": "The Elec",
+      "url": "https://www.androidauthority.com/samsung-galaxy-z-trifold-2-inward-folding-wider-screen-leak-3747548/"
+    },
+    {
+      "text": "Galaxy Z TriFold 2 will keep an inward-folding design with a wider and shorter screen than the original 10-inch display",
+      "status": "reported",
+      "source": "The Elec",
+      "url": "https://www.androidauthority.com/samsung-galaxy-z-trifold-2-inward-folding-wider-screen-leak-3747548/"
+    },
+    {
+      "text": "Samsung is considering titanium and carbon fiber reinforced plastic for the back plate",
+      "status": "reported",
+      "source": "The Elec",
+      "url": "https://www.androidauthority.com/samsung-galaxy-z-trifold-2-inward-folding-wider-screen-leak-3747548/"
+    },
+    {
+      "text": "Samsung is targeting a second-half 2027 launch with only about 40,000 units planned",
+      "status": "reported",
+      "source": "Android Authority",
+      "url": "https://www.androidauthority.com/samsung-galaxy-z-trifold-2-inward-folding-wider-screen-leak-3747548/"
+    }
+  ]
+}
