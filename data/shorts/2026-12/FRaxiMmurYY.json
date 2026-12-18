@@ -1,0 +1,68 @@
+{
+  "product": "Nvidia AI Chips",
+  "title": "Senate Summons Nvidia Board Over China AI Chip Smuggling",
+  "date": "2026-12-18",
+  "duration_seconds": 53.4,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/0/short.mp4",
+  "video_id": "FRaxiMmurYY",
+  "sources": [
+    {
+      "name": "Tom's Hardware",
+      "title": "Senate calls on Nvidia board members and general counsel to testify in China AI chip smuggling probe \u2014 sets Dec. 31 response deadline, Christmas Eve for Lutnick",
+      "url": "https://www.tomshardware.com/tech-industry/policy/senate-summons-nvidia-board-members-and-general-counsel-in-chip-smuggling-probe-bis-boss-jeffrey-kessler-also-called-to-give-testimony"
+    },
+    {
+      "name": "The Verge",
+      "title": "Congress found a guy they\u2019re madder at than Jensen Huang",
+      "url": "https://www.theverge.com/policy/1058656/commerce-secretary-howard-lutnick-senate-hearing"
+    },
+    {
+      "name": "TechCrunch AI",
+      "title": "Lutnick stands by embattled Nvidia CEO Jensen Huang | TechCrunch",
+      "url": "https://techcrunch.com/2026/12/17/lutnick-stands-by-embattled-nvidia-ceo-jensen-huang/"
+    },
+    {
+      "name": "Engadget",
+      "title": "What we learned from Howard Lutnick's Senate testimony on NVIDIA - Engadget",
+      "url": "https://www.engadget.com/2349877/what-we-learned-from-howard-lutnicks-senate-testimony-on-nvidia/"
+    },
+    {
+      "name": "Tom's Hardware",
+      "title": "Lutnick says smuggled Nvidia chips went from Dell and Supermicro to China \u2014 Commerce Secretary tells senators that chips likely did not go directly from Nvidia to Megaspeed",
+      "url": "https://www.tomshardware.com/tech-industry/policy/lutnick-says-smuggled-nvidia-chips-went-from-dell-and-supermicro-to-china-commerce-secretary-tells-senators-that-chips-likely-did-not-go-directly-from-nvidia-to-megaspeed"
+    }
+  ],
+  "narration": "The Senate just summoned Nvidia\u2019s board to testify over chip smuggling. Tom\u2019s Hardware reports that lawmakers have called Nvidia chairperson Harvey Jones, three key board members, and general counsel Tim Teter to face a public hearing. According to The New York Times, even Nvidia\u2019s advanced Blackwell AI chips were discovered inside Chinese companies that legally cannot access them. Tom\u2019s Hardware highlights a State Department memo warning of systemic, industrial-scale chip smuggling in Taiwan. Meanwhile, TechCrunch reports Commerce Secretary Howard Lutnick defended CEO Jensen Huang under oath, insisting he did not intentionally risk national security. Yet lawmakers gave Nvidia until December thirty-first to respond to the summons. Do you think chipmakers can actually stop global smuggling?",
+  "claims": [
+    {
+      "text": "The Senate Banking Committee invited Nvidia chairperson Harvey Jones, three board members, and general counsel Tim Teter to testify publicly in a chip smuggling probe.",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/policy/senate-summons-nvidia-board-members-and-general-counsel-in-chip-smuggling-probe-bis-boss-jeffrey-kessler-also-called-to-give-testimony"
+    },
+    {
+      "text": "Nvidia's advanced Blackwell AI chips were found in the hands of Chinese companies that legally should not have had access.",
+      "status": "reported",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/policy/1058656/commerce-secretary-howard-lutnick-senate-hearing"
+    },
+    {
+      "text": "A State Department memo warned of systemic, industrial-scale smuggling of AI chips in Taiwan.",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/policy/lutnick-says-smuggled-nvidia-chips-went-from-dell-and-supermicro-to-china-commerce-secretary-tells-senators-that-chips-likely-did-not-go-directly-from-nvidia-to-megaspeed"
+    },
+    {
+      "text": "Commerce Secretary Howard Lutnick testified he knows of no way in which Jensen Huang put national security at risk.",
+      "status": "reported",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/17/lutnick-stands-by-embattled-nvidia-ceo-jensen-huang/"
+    },
+    {
+      "text": "Senate Banking Committee leaders gave invitees until December 31 to respond.",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/policy/senate-summons-nvidia-board-members-and-general-counsel-in-chip-smuggling-probe-bis-boss-jeffrey-kessler-also-called-to-give-testimony"
+    }
+  ]
+}

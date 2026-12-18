@@ -1,0 +1,62 @@
+{
+  "product": "GPT-6.3 Astra",
+  "title": "GPT-6.3 Astra Can Guess Your Passcode",
+  "date": "2026-12-18",
+  "duration_seconds": 54.1,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/1/short.mp4",
+  "video_id": "w2vCkX9F_zg",
+  "sources": [
+    {
+      "name": "The Verge AI",
+      "title": "People are going viral turning GPT-6.3 Astra into a surveillance machine",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine"
+    },
+    {
+      "name": "Tom's Hardware",
+      "title": "Retro enthusiast vibe codes prototype 3D engine for NES with GPT-6.3 Astra \u2014 BX3D brings Mario64-style action to the 43-year-old 8-bit console",
+      "url": "https://www.tomshardware.com/video-games/nintendo/retro-enthusiast-vibe-codes-prototype-3d-engine-for-nes-with-gpt-6-3-astra-bx3d-brings-mario64-style-action-to-the-43-year-old-8-bit-console"
+    },
+    {
+      "name": "Android Authority",
+      "title": "We got new details about GPT-6.3 Astra's viral phone PIN-guessing trick",
+      "url": "https://www.androidauthority.com/gpt-6-3-astra-phone-pin-guessing-intelligence-interview-3747449/"
+    },
+    {
+      "name": "AppleInsider",
+      "title": "Entering your passcode in public may be less safe thanks to AI",
+      "url": "https://appleinsider.com/articles/26/12/17/entering-your-passcode-in-public-may-be-less-safe-thanks-to-ai?utm_source=rss"
+    },
+    {
+      "name": "Tom's Hardware",
+      "title": "OpenAI\u2019s GPT-6.3 Astra model can guess a smartphone password by watching secret video input \u2014 successful guess achieved in four out of five tests filmed from a MacBook webcam",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/openais-gpt-6-3-astra-model-can-guess-a-smartphone-password-by-watching-secret-video-input-successful-guess-achieved-in-four-out-of-five-tests-filmed-from-a-macbook-webcam"
+    }
+  ],
+  "narration": "OpenAI's new GPT-6.3 Astra can guess your phone passcode. According to startup Intelligence, researcher John Fish filmed five tests on a MacBook webcam with the phone screen completely hidden. In four out of five videos, Astra guessed the random four-digit PIN in under ten tries just by watching thumb movement. Anthropic's Claude Opus five point five refused the test, while Google's Gemini four Neon got only one, as reported by Android Authority. Meanwhile, a viral video from former OpenAI intern Thijs Simonian shows Astra reconstructing cross-cut shredded documents in just twenty minutes. The Verge even confirmed Astra could decipher handwritten sentences verbatim purely from pen motion. Is this incredible computer vision, or a massive privacy nightmare?",
+  "claims": [
+    {
+      "text": "GPT-6.3 Astra guessed random 4-digit PINs within 10 tries in 4 out of 5 tests filmed from a webcam with the phone screen obscured",
+      "status": "reported",
+      "source": "Android Authority",
+      "url": "https://www.androidauthority.com/gpt-6-3-astra-phone-pin-guessing-intelligence-interview-3747449/"
+    },
+    {
+      "text": "Gemini 4 Neon guessed 1 of 5 PINs while Claude Opus 5.5 refused to attempt the test",
+      "status": "reported",
+      "source": "Android Authority",
+      "url": "https://www.androidauthority.com/gpt-6-3-astra-phone-pin-guessing-intelligence-interview-3747449/"
+    },
+    {
+      "text": "Thijs Simonian demonstrated GPT-6.3 Astra reassembling four cross-cut shredded documents in 20 minutes",
+      "status": "reported",
+      "source": "The Verge AI",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine"
+    },
+    {
+      "text": "The Verge confirmed GPT-6.3 Astra deciphered handwritten sentences verbatim based only on pen movements",
+      "status": "reported",
+      "source": "The Verge AI",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine"
+    }
+  ]
+}

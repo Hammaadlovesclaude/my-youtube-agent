@@ -1,0 +1,214 @@
+{
+  "rendered_at": "2026-12-18T12:12:44+00:00",
+  "product": "Nvidia B200",
+  "title": "Nvidia B200 Scandal: $200M Cargo Heist and $7.5B China Smuggling Hearings",
+  "duration_seconds": 358.9,
+  "voice": {
+    "engine": "kokoro",
+    "voice": "am_michael"
+  },
+  "sources": [
+    {
+      "name": "The Verge",
+      "title": "Congress found a guy they\u2019re madder at than Jensen Huang",
+      "url": "https://www.theverge.com/policy/1058656/commerce-secretary-howard-lutnick-senate-hearing"
+    },
+    {
+      "name": "TechCrunch AI",
+      "title": "Lutnick stands by embattled Nvidia CEO Jensen Huang | TechCrunch",
+      "url": "https://techcrunch.com/2026/12/17/lutnick-stands-by-embattled-nvidia-ceo-jensen-huang/"
+    },
+    {
+      "name": "Engadget",
+      "title": "What we learned from Howard Lutnick's Senate testimony on NVIDIA - Engadget",
+      "url": "https://www.engadget.com/2349877/what-we-learned-from-howard-lutnicks-senate-testimony-on-nvidia/"
+    },
+    {
+      "name": "Tom's Hardware",
+      "title": "Lutnick says smuggled Nvidia chips went from Dell and Supermicro to China \u2014 Commerce Secretary tells senators that chips likely did not go directly from Nvidia to Megaspeed",
+      "url": "https://www.tomshardware.com/tech-industry/policy/lutnick-says-smuggled-nvidia-chips-went-from-dell-and-supermicro-to-china-commerce-secretary-tells-senators-that-chips-likely-did-not-go-directly-from-nvidia-to-megaspeed"
+    },
+    {
+      "name": "TechCrunch AI",
+      "title": "Nvidia's board told to testify publicly about chip smuggling next year | TechCrunch",
+      "url": "https://techcrunch.com/2026/12/17/nvidias-board-told-to-testify-publicly-about-chip-smuggling-next-year/"
+    },
+    {
+      "name": "Engadget",
+      "title": "Police found $200 million worth of NVIDIA chips in stolen tractor-trailers - Engadget",
+      "url": "https://www.engadget.com/2349346/police-found-200-million-worth-of-nvidia-chips-in-stolen-tractor-trailers/"
+    },
+    {
+      "name": "Tom's Hardware",
+      "title": "Foxconn fires subsidiary employees for stealing Nvidia B200 GPUs \u2014 Ingrasys workers accused of lifting hundreds of chips and selling them in China",
+      "url": "https://www.tomshardware.com/tech-industry/semiconductors/foxconn-fires-subsidiary-employees-for-stealing-nvidia-b200-gpus-ingrasys-workers-accused-of-lifting-hundreds-of-chips-and-selling-them-in-china"
+    },
+    {
+      "name": "TechCrunch AI",
+      "title": "Lutnick testifies on Megaspeed delay as senators ask, 'Who knew what and when?' | TechCrunch",
+      "url": "https://techcrunch.com/2026/12/17/lutnick-testifies-on-megaspeed-delay-as-senators-ask-who-knew-what-and-when/"
+    }
+  ],
+  "credits": [
+    "Pexels: EJ Merl",
+    "Image: wccftech.com",
+    "Pexels: Usman AbdulrasheedGambo",
+    "Pexels: K",
+    "Pexels: Carlos Ewing",
+    "Pexels: Hirsh Philippe"
+  ],
+  "chapters": [
+    {
+      "title": "The $200M Highway Heist",
+      "narration": "Police seized $200 million of stolen Nvidia chips from California trucks. Authorities pulled over a fleeing tractor-trailer east of Los Angeles and uncovered a massive haul of enterprise silicon. According to CNBC via Engadget, arresting driver Amrinder Singh led investigators directly to a second trailer packed with more hardware while also foiling a third planned heist. Fontana Police Sergeant Nathan Weiske said the thefts appeared to be the work of a sophisticated criminal syndicate. High-end AI accelerators have become prime targets because a single rack of Nvidia Vera Rubin NVL72 chips costs between five million and eight million dollars. With hardware carrying that kind of street value, criminals are targeting Nvidia's supply chain right on American highways.",
+      "claims": [
+        {
+          "text": "California police recovered more than $200 million worth of Nvidia chips from two tractor-trailers and foiled a third heist",
+          "status": "reported",
+          "source": "CNBC via Engadget",
+          "url": "https://www.engadget.com/2349346/police-found-200-million-worth-of-nvidia-chips-in-stolen-tractor-trailers/"
+        },
+        {
+          "text": "Fontana Police Sergeant Nathan Weiske said the incidents appeared to be the work of a sophisticated criminal syndicate",
+          "status": "reported",
+          "source": "Engadget",
+          "url": "https://www.engadget.com/2349346/police-found-200-million-worth-of-nvidia-chips-in-stolen-tractor-trailers/"
+        },
+        {
+          "text": "A single rack of Nvidia Vera Rubin NVL72 chips costs $5 million to $8 million",
+          "status": "reported",
+          "source": "Engadget",
+          "url": "https://www.engadget.com/2349346/police-found-200-million-worth-of-nvidia-chips-in-stolen-tractor-trailers/"
+        }
+      ]
+    },
+    {
+      "title": "Foxconn B200 Factory Theft",
+      "narration": "Foxconn caught workers stealing hundreds of Nvidia B200 chips in Taiwan. According to Nikkei Asia as reported by Tom's Hardware, Foxconn server subsidiary Ingrasys Technology fired several employees after spotting inconsistent shipment data at its assembly plant in Hsinchu. Investigators believe production line workers lifted those Nvidia B200 GPUs straight off the floor and smuggled them into China. Foxconn told Nikkei Asia it maintains a zero-tolerance policy for illegal activity and is tightening internal security controls. Taiwanese prosecutors are already cracking down hard across the island's chip sector. Authorities previously indicted a former TSMC manager under the National Security Act, and nine individuals, including workers from Taiwanese subsidiaries of Supermicro and Nvidia, have been indicted over separate Nvidia B300 smuggling.",
+      "claims": [
+        {
+          "text": "Foxconn subsidiary Ingrasys Technology fired employees after hundreds of Nvidia B200 chips were stolen from its Hsinchu plant and believed smuggled to China",
+          "status": "reported",
+          "source": "Nikkei Asia via Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/semiconductors/foxconn-fires-subsidiary-employees-for-stealing-nvidia-b200-gpus-ingrasys-workers-accused-of-lifting-hundreds-of-chips-and-selling-them-in-china"
+        },
+        {
+          "text": "Nine individuals including workers from Taiwanese subsidiaries of Supermicro and Nvidia have been indicted over Nvidia B300 smuggling",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/semiconductors/foxconn-fires-subsidiary-employees-for-stealing-nvidia-b200-gpus-ingrasys-workers-accused-of-lifting-hundreds-of-chips-and-selling-them-in-china"
+        }
+      ]
+    },
+    {
+      "title": "The $7.5B Smuggling Pipeline",
+      "narration": "Smugglers channeled $7.5 billion of banned Nvidia hardware into China. Tom's Hardware reports that former Megaspeed executive Alice Huang allegedly reported to China's Ministry of State Security and helped secure more than seven point five billion dollars in restricted chips. The scandal erupted in Washington after Nvidia CEO Jensen Huang admitted to a personal affair with Alice Huang, though he testified under oath that he never shared embargoed hardware or compromised national security. Even so, reporting from The New York Times revealed that Nvidia's advanced Blackwell AI chips still reached Chinese companies barred from buying them. In response, Nvidia suspended AI GPU shipments to data centers across Singapore, Malaysia, Thailand, and Indonesia to choke off suspected smuggling routes.",
+      "claims": [
+        {
+          "text": "Alice Huang allegedly reported to China's Ministry of State Security and secured over $7.5 billion of banned Nvidia chips for China",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/semiconductors/foxconn-fires-subsidiary-employees-for-stealing-nvidia-b200-gpus-ingrasys-workers-accused-of-lifting-hundreds-of-chips-and-selling-them-in-china"
+        },
+        {
+          "text": "Jensen Huang testified he did not defy U.S. export controls or share embargoed chips with Alice Huang",
+          "status": "confirmed",
+          "source": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/17/lutnick-stands-by-embattled-nvidia-ceo-jensen-huang/"
+        },
+        {
+          "text": "The New York Times reported Nvidia's most advanced Blackwell AI chips ended up with Chinese companies barred from accessing them",
+          "status": "reported",
+          "source": "The New York Times via The Verge",
+          "url": "https://www.theverge.com/policy/1058656/commerce-secretary-howard-lutnick-senate-hearing"
+        },
+        {
+          "text": "Nvidia halted AI GPU shipments to data centers in Singapore, Malaysia, Thailand, and Indonesia",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/semiconductors/foxconn-fires-subsidiary-employees-for-stealing-nvidia-b200-gpus-ingrasys-workers-accused-of-lifting-hundreds-of-chips-and-selling-them-in-china"
+        }
+      ]
+    },
+    {
+      "title": "Server Makers Under Fire",
+      "narration": "Supermicro's co-founder was arrested over $2.5 billion in smuggled Nvidia hardware. Tom's Hardware reports that federal authorities arrested Wally Liaw in March 2026 on suspicion of moving billions in Nvidia gear to China. During a heated Senate Banking Committee hearing, Commerce Secretary Howard Lutnick argued that illicit chips likely did not go straight from Nvidia to Megaspeed. Instead, Lutnick testified that hardware goes to server assemblers like Dell or Supermicro, which build refrigerator-sized systems before shell companies or data center buyers divert units away. Separately, Tom's Hardware notes the CEO of California-based Earthmade Computer was arrested for smuggling three hundred million dollars of restricted Nvidia chips, underscoring a June State Department memo warning of systemic, industrial-scale smuggling.",
+      "claims": [
+        {
+          "text": "Supermicro co-founder Yih-Shyan Wally Liaw was arrested in March 2026 on suspicion of smuggling $2.5 billion in Nvidia hardware to China",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/semiconductors/foxconn-fires-subsidiary-employees-for-stealing-nvidia-b200-gpus-ingrasys-workers-accused-of-lifting-hundreds-of-chips-and-selling-them-in-china"
+        },
+        {
+          "text": "Howard Lutnick testified smuggled chips likely went through assemblers like Dell or Supermicro before being diverted by shell or data center companies",
+          "status": "confirmed",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/policy/lutnick-says-smuggled-nvidia-chips-went-from-dell-and-supermicro-to-china-commerce-secretary-tells-senators-that-chips-likely-did-not-go-directly-from-nvidia-to-megaspeed"
+        },
+        {
+          "text": "The CEO of Earthmade Computer was arrested for smuggling $300 million worth of restricted Nvidia chips",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/policy/lutnick-says-smuggled-nvidia-chips-went-from-dell-and-supermicro-to-china-commerce-secretary-tells-senators-that-chips-likely-did-not-go-directly-from-nvidia-to-megaspeed"
+        },
+        {
+          "text": "A June State Department memo warned of systemic, industrial-scale AI chip smuggling in Taiwan",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/policy/lutnick-says-smuggled-nvidia-chips-went-from-dell-and-supermicro-to-china-commerce-secretary-tells-senators-that-chips-likely-did-not-go-directly-from-nvidia-to-megaspeed"
+        }
+      ]
+    },
+    {
+      "title": "The 17-Month Blacklist Delay",
+      "narration": "Commerce waited 17 months to blacklist Megaspeed after Nvidia's own ban. Engadget reports Nvidia placed Megaspeed on an internal no-sell list in June 2025, yet the federal government did not publish Megaspeed on its official Entity List until November 25, 2026. During three hours of sharp questioning, bipartisan senators hammered Secretary Lutnick over that delay. Senator Elizabeth Warren asked if he was simply sitting at the kiddie table while the trade team stalled restrictions. Lutnick argued Nvidia's private blacklist worked just like a federal ban, though he conceded other chipmakers had no way to see Nvidia's internal list. Lutnick also surprised lawmakers by predicting imminent Justice Department indictments against Alice Huang and associate Kang Wei, even though Attorney General Todd Blanche later told The New York Times he had not authorized cabinet officials to discuss criminal cases.",
+      "claims": [
+        {
+          "text": "There was a roughly 17-month gap between Nvidia placing Megaspeed on its internal no-sell list in June 2025 and BIS adding it to the Entity List on November 25, 2026",
+          "status": "reported",
+          "source": "Engadget",
+          "url": "https://www.engadget.com/2349877/what-we-learned-from-howard-lutnicks-senate-testimony-on-nvidia/"
+        },
+        {
+          "text": "Senator Elizabeth Warren asked Secretary Lutnick if he just sits at the kiddie table",
+          "status": "confirmed",
+          "source": "The Verge",
+          "url": "https://www.theverge.com/policy/1058656/commerce-secretary-howard-lutnick-senate-hearing"
+        },
+        {
+          "text": "Attorney General Todd Blanche told The New York Times he did not authorize cabinet secretaries to discuss criminal cases",
+          "status": "reported",
+          "source": "The New York Times via Engadget",
+          "url": "https://www.engadget.com/2349877/what-we-learned-from-howard-lutnicks-senate-testimony-on-nvidia/"
+        }
+      ]
+    },
+    {
+      "title": "Subpoenas and Chip Leasing",
+      "narration": "Nvidia's board faces Senate subpoenas in 2027 over chip smuggling. TechCrunch reports that Senate Banking Committee leaders Tim Scott and Elizabeth Warren summoned Nvidia Chairman Harvey Jones and three national security oversight directors to testify publicly in January, threatening legal subpoenas if they refuse. Meanwhile, Nvidia is already reshaping how it ships hardware. Tom's Hardware reports the company suspended Chinese deliveries of Nvidia L20 and RTX Pro servers, and plans to lease advanced AI chips to regional cloud providers instead of selling them outright so Nvidia keeps control. For enterprise buyers and investors, expect tighter supply audits and slower overseas deliveries as Washington closes loopholes. Do you think leasing AI GPUs instead of selling them will actually stop smuggling, or will bad actors find another way around? Let us know in the comments.",
+      "claims": [
+        {
+          "text": "Senators Tim Scott and Elizabeth Warren requested Nvidia Chairman Harvey Jones and three board members testify publicly in January 2027 under threat of subpoena",
+          "status": "reported",
+          "source": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/17/nvidias-board-told-to-testify-publicly-about-chip-smuggling-next-year/"
+        },
+        {
+          "text": "Nvidia suspended deliveries of Nvidia L20 and RTX Pro servers to China and plans to lease advanced AI chips to regional cloud providers instead of selling them outright",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/semiconductors/foxconn-fires-subsidiary-employees-for-stealing-nvidia-b200-gpus-ingrasys-workers-accused-of-lifting-hundreds-of-chips-and-selling-them-in-china"
+        }
+      ]
+    }
+  ],
+  "shorts": [
+    {
+      "video_id": "gRDJ3IIAbzo",
+      "chapter": 0,
+      "title": "$200M Nvidia Chip Bust & Stolen B200s #shorts"
+    }
+  ],
+  "video_id": "1Sg4g65P2Ms"
+}
