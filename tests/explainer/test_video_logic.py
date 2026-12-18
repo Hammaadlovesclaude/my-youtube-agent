@@ -1,3 +1,4 @@
+import shutil
 import subprocess
 
 import numpy as np
@@ -57,6 +58,7 @@ def clip(tmp_path_factory):
     return Clip(p, 320, 180, d / "cache")
 
 
+@pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="needs ffmpeg")
 def test_clip_frames_are_cover_cropped_and_blend_when_slowed(clip):
     f = clip.frame_at(0.5)
     assert f.shape == (180, 320, 3)

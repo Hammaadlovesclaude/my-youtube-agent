@@ -16,8 +16,8 @@ command -v gh >/dev/null || { echo "gh not found in ~/bin"; exit 1; }
 
 echo "== Python 3.12 venv"
 uv venv --python 3.12 "$VENV"
-# Pillow<10 is the repo's pin (moviepy); the explainer renderer works with it. torch is the Apple-silicon (MPS) build.
-uv pip install --python "$VENV/bin/python" "Pillow<10" numpy soundfile requests "kokoro-onnx==0.4.7" \
+# The Air venv has no moviepy, so it takes a current Pillow (the repo pins <10 for moviepy, which has no 3.12 wheel). torch is the Apple-silicon (MPS) build.
+uv pip install --python "$VENV/bin/python" "Pillow>=10" numpy soundfile requests "kokoro-onnx==0.4.7" \
     torch qwen-tts
 uv pip install --python "$VENV/bin/python" pytest
 
