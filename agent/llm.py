@@ -126,10 +126,17 @@ def parse_json(text: str):
         return json.loads(text[start:end + 1])
 
 
+class _OutOfAttempts(Exception):
+    pass
+
+
 def generate(prompt: str, system: str = "", want_json: bool = False,
-             temperature: float = 0.7, timeout: int = 240, images: list[bytes] = None):
+             temperature: float = 0.7, timeout: int = 240, images: list[bytes] = None,
+             meter: dict = None):
     """Returns the first successful answer (parsed when want_json). `images`
-    (JPEG bytes) go only to Gemini models that can see."""
+    (JPEG bytes) go only to Gemini models that can see. `meter` ({"left": n}) caps
+    how many ledger-counted attempts this call may make, across every model and
+    retry; the caller reads what is left afterwards."""
     chain = []
     models = (_models("GEMINI_VISION_MODELS", DEFAULT_GEMINI_VISION_MODELS) if images
               else _models("GEMINI_MODELS", DEFAULT_GEMINI_MODELS))
@@ -148,7 +155,11 @@ def generate(prompt: str, system: str = "", want_json: bool = False,
             # Busy models (503) usually recover within minutes; a daily cap (429) does not.
             print(f"[llm] every model was busy; trying again in {wait} s")
             time.sleep(wait)
-        result, busy = _try_chain(chain, prompt, system, want_json, temperature, timeout, images, errors)
+        try:
+            result, busy = _try_chain(chain, prompt, system, want_json, temperature, timeout, images, errors, meter)
+        except _OutOfAttempts:
+            errors.append("attempt budget for this call used up")
+            break
         if result is not _NONE:
             return result
         if not busy:
@@ -159,17 +170,21 @@ def generate(prompt: str, system: str = "", want_json: bool = False,
 _NONE = object()
 
 
-def _try_chain(chain, prompt, system, want_json, temperature, timeout, images, errors):
+def _try_chain(chain, prompt, system, want_json, temperature, timeout, images, errors, meter=None):
     """(answer, False) on success; (_NONE, busy) otherwise, busy = some model failed in a way that can heal."""
     busy = False
     for provider, model, call in chain:
         cap = "gemini_text" if provider.startswith("gemini") else "openrouter"
         for attempt in range(2):
+            if meter is not None and meter["left"] <= 0:
+                raise _OutOfAttempts
             try:
                 usage.take(cap)
             except usage.CapReached as e:
                 errors.append(str(e))
                 break
+            if meter is not None:
+                meter["left"] -= 1
             try:
                 text = (call(model, prompt, system, want_json, temperature, timeout, images=images)
                         if images else call(model, prompt, system, want_json, temperature, timeout))

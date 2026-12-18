@@ -1,0 +1,541 @@
+{
+ "title": "How Nvidia Ended Up Running the AI World",
+ "chapters": [
+  {
+   "title": "Cold open",
+   "beats": [
+    {
+     "say": "In 2025, Nvidia became the first company in history to be worth five trillion dollars.",
+     "visual": {
+      "type": "mg",
+      "kind": "big_number",
+      "value": "$5,000,000,000,000",
+      "label": "first company ever, 2025"
+     }
+    },
+    {
+     "say": "Not Apple. Not Microsoft.",
+     "visual": {
+      "type": "mg",
+      "kind": "strike_list",
+      "items": [
+       "Apple",
+       "Microsoft"
+      ]
+     }
+    },
+    {
+     "say": "A company that, for most of its life, made graphics cards for video games.",
+     "visual": {
+      "type": "photo",
+      "asset": "geforce_card"
+     }
+    },
+    {
+     "say": "So how did a gaming chip company end up running the entire AI world?",
+     "visual": {
+      "type": "blender",
+      "asset": "gpu_hero"
+     }
+    },
+    {
+     "say": "The answer starts in a diner, nearly dies in its first three years, and hinges on one bet that took fifteen years to pay off.",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "How Nvidia Ended Up Running the AI World"
+     }
+    }
+   ]
+  },
+  {
+   "title": "A Booth at Denny's",
+   "beats": [
+    {
+     "say": "Late 1992. Three engineers meet at a Denny's on Berryessa Road in East San Jose.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "LATE 1992",
+      "sub": "Denny's, Berryessa Road, East San Jose"
+     }
+    },
+    {
+     "say": "Jensen Huang runs a division at chip maker LSI Logic.",
+     "visual": {
+      "type": "photo",
+      "asset": "jensen",
+      "lower_third": "Jensen Huang, co-founder"
+     }
+    },
+    {
+     "say": "Chris Malachowsky and Curtis Priem are engineers at Sun Microsystems, and they are frustrated.",
+     "visual": {
+      "type": "mg",
+      "kind": "name_cards",
+      "items": [
+       "Chris Malachowsky",
+       "Curtis Priem"
+      ],
+      "sub": "Sun Microsystems"
+     }
+    },
+    {
+     "say": "Their idea: 3D graphics would be the next big computing problem, and video games would pay for it.",
+     "visual": {
+      "type": "blender",
+      "asset": "wireframe"
+     }
+    },
+    {
+     "say": "As Huang later put it, games were one of the hardest computing problems around, and they also sold in huge volume. Those two things almost never happen together.",
+     "visual": {
+      "type": "mg",
+      "kind": "quote",
+      "text": "Video games was our killer app.",
+      "by": "Jensen Huang"
+     }
+    },
+    {
+     "say": "On April fifth, 1993, Nvidia was founded, with forty thousand dollars in the bank.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "APRIL 5, 1993",
+      "sub": "$40,000 in the bank"
+     }
+    },
+    {
+     "say": "The name came from invidia, the Latin word for envy. Their first choice, NVision, was already taken, by a toilet paper brand.",
+     "visual": {
+      "type": "mg",
+      "kind": "word_morph",
+      "from": "invidia",
+      "to": "NVIDIA",
+      "sub": "Latin: envy"
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Wrong Shape",
+   "beats": [
+    {
+     "say": "Their first chip, the NV1, built 3D shapes out of four-sided pieces called quadrilaterals. Almost everyone else used triangles.",
+     "visual": {
+      "type": "blender",
+      "asset": "quads_vs_tris"
+     }
+    },
+    {
+     "say": "Then Microsoft introduced DirectX, and announced that its 3D system would only support triangles.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "Direct3D: triangles only"
+     }
+    },
+    {
+     "say": "Nvidia had bet on the wrong shape, and the NV1 failed to catch on.",
+     "visual": {
+      "type": "photo",
+      "asset": "nv1"
+     }
+    },
+    {
+     "say": "In 1996, Huang laid off more than half the company, cutting from about a hundred people to forty.",
+     "visual": {
+      "type": "mg",
+      "kind": "people_grid",
+      "from": 100,
+      "to": 40
+     }
+    },
+    {
+     "say": "Everything left went into one triangle-based chip: the RIVA 128.",
+     "visual": {
+      "type": "photo",
+      "asset": "riva128"
+     }
+    },
+    {
+     "say": "It came out in August 1997, and Nvidia sold about a million of them in four months.",
+     "visual": {
+      "type": "mg",
+      "kind": "counter",
+      "to": 1000000,
+      "label": "RIVA 128s sold in 4 months"
+     }
+    },
+    {
+     "say": "In the late nineties, around seventy startups were chasing 3D graphics. Only two survived: Nvidia, and ATI, which later became part of AMD.",
+     "visual": {
+      "type": "mg",
+      "kind": "dot_survivors",
+      "total": 70,
+      "survivors": [
+       "Nvidia",
+       "ATI"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Inventing the GPU",
+   "beats": [
+    {
+     "say": "Nvidia went public in January 1999.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "JAN 22, 1999",
+      "sub": "Nvidia goes public"
+     }
+    },
+    {
+     "say": "Later that year it released the GeForce 256, and gave it a new label: the world's first GPU, a graphics processing unit.",
+     "visual": {
+      "type": "photo",
+      "asset": "geforce256"
+     }
+    },
+    {
+     "say": "The idea was to take graphics work off the main processor, the CPU.",
+     "visual": {
+      "type": "blender",
+      "asset": "gpu_hero_alt"
+     }
+    },
+    {
+     "say": "A CPU has a few powerful cores that race through tasks one after another. A GPU has many simpler cores that all work at the same time.",
+     "visual": {
+      "type": "mg",
+      "kind": "cpu_vs_gpu"
+     }
+    },
+    {
+     "say": "To draw one frame of a game, you have to colour millions of pixels, and each one can be worked out at once. That is parallel work, and it is the idea that would later change everything.",
+     "visual": {
+      "type": "mg",
+      "kind": "pixel_fill"
+     }
+    },
+    {
+     "say": "Microsoft then picked Nvidia to make the graphics for the original Xbox, with a two hundred million dollar advance.",
+     "visual": {
+      "type": "photo",
+      "asset": "xbox"
+     }
+    },
+    {
+     "say": "And in 2001, Nvidia joined the S and P 500, replacing Enron.",
+     "visual": {
+      "type": "mg",
+      "kind": "swap",
+      "out": "Enron",
+      "in": "Nvidia",
+      "label": "S&P 500, 2001"
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Billion-Dollar Bet",
+   "beats": [
+    {
+     "say": "Here is the move that matters.",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "The Billion-Dollar Bet"
+     }
+    },
+    {
+     "say": "In the early-to-mid 2000s, Nvidia spent more than a billion dollars building CUDA, software that let programmers use a graphics card for any heavy maths, not just games.",
+     "visual": {
+      "type": "mg",
+      "kind": "code_typing",
+      "lines": [
+       "__global__ void add(float *a, float *b) {",
+       "  int i = threadIdx.x;",
+       "  a[i] += b[i];   // thousands at once",
+       "}"
+      ]
+     }
+    },
+    {
+     "say": "CUDA was released in 2007. For years, it mostly served scientists and researchers.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "2007",
+      "sub": "CUDA released: mostly scientists and researchers"
+     }
+    },
+    {
+     "say": "But it set up a loop. More developers meant more research on Nvidia chips, which brought in more developers, which sold more Nvidia hardware.",
+     "visual": {
+      "type": "mg",
+      "kind": "flywheel",
+      "items": [
+       "Developers",
+       "Research",
+       "More developers",
+       "GPU sales"
+      ]
+     }
+    },
+    {
+     "say": "CUDA developers went from one million in 2018, to two million in 2021, to five million by 2024.",
+     "visual": {
+      "type": "mg",
+      "kind": "bars",
+      "data": [
+       [
+        "2018",
+        1
+       ],
+       [
+        "2021",
+        2
+       ],
+       [
+        "2024",
+        5
+       ]
+      ],
+      "unit": "M developers"
+     }
+    },
+    {
+     "say": "That is the real moat. A rival can build a fast chip. It is much harder to copy nearly twenty years of software that everyone already knows.",
+     "visual": {
+      "type": "blender",
+      "asset": "moat"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Two Cards in a Bedroom",
+   "beats": [
+    {
+     "say": "In 2012, Alex Krizhevsky, working with Ilya Sutskever and Geoffrey Hinton at the University of Toronto, entered an image recognition contest called ImageNet.",
+     "visual": {
+      "type": "mg",
+      "kind": "name_cards",
+      "items": [
+       "Alex Krizhevsky",
+       "Ilya Sutskever",
+       "Geoffrey Hinton"
+      ],
+      "sub": "University of Toronto"
+     }
+    },
+    {
+     "say": "Their neural network, AlexNet, was trained over five to six days on two Nvidia GTX 580 gaming cards, in Krizhevsky's bedroom at his parents' house.",
+     "visual": {
+      "type": "photo",
+      "asset": "gtx580"
+     }
+    },
+    {
+     "say": "It won with a top-five error rate of 15.3 percent, more than ten points better than the runner-up.",
+     "visual": {
+      "type": "mg",
+      "kind": "bars",
+      "data": [
+       [
+        "AlexNet",
+        15.3
+       ],
+       [
+        "Runner-up",
+        26.1
+       ]
+      ],
+      "unit": "% error",
+      "lower_is_better": true
+     }
+    },
+    {
+     "say": "The message to AI researchers was clear. Neural networks work, if you have GPUs.",
+     "visual": {
+      "type": "blender",
+      "asset": "gpu_hero"
+     }
+    },
+    {
+     "say": "In 2016, Nvidia built the DGX-1, eight GPUs in one box made for deep learning, and it gave the first one to a small lab called OpenAI.",
+     "visual": {
+      "type": "mg",
+      "kind": "big_number",
+      "value": "8 GPUs",
+      "label": "DGX-1, 2016: the first one went to OpenAI"
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Boom",
+   "beats": [
+    {
+     "say": "Then, in late 2022, ChatGPT launched, and suddenly every big tech company needed enormous amounts of AI computing.",
+     "visual": {
+      "type": "blender",
+      "asset": "racks"
+     }
+    },
+    {
+     "say": "Nvidia's H100, from its Hopper line announced that year, became the chip everyone wanted.",
+     "visual": {
+      "type": "photo",
+      "asset": "h100"
+     }
+    },
+    {
+     "say": "Analysts estimated it sold for twenty-five to thirty thousand dollars each.",
+     "visual": {
+      "type": "mg",
+      "kind": "big_number",
+      "value": "$25,000 - $30,000",
+      "label": "per H100 (Raymond James estimate)"
+     }
+    },
+    {
+     "say": "Larry Ellison said that he and Elon Musk were, in his words, begging Huang for them over dinner. And Cisco's IT chief said the GPUs arrived by armoured car.",
+     "visual": {
+      "type": "mg",
+      "kind": "quote",
+      "text": "Those GPUs arrive by armored car.",
+      "by": "Fletcher Previn, Cisco CIO"
+     }
+    },
+    {
+     "say": "The value went almost straight up. One trillion dollars in 2023. Two trillion in March 2024, just 180 days later. In June 2024, it became the world's most valuable company.",
+     "visual": {
+      "type": "mg",
+      "kind": "milestones",
+      "points": [
+       [
+        "2023",
+        1
+       ],
+       [
+        "Mar 2024",
+        2
+       ],
+       [
+        "Jun 2024",
+        3.3
+       ],
+       [
+        "Jul 2025",
+        4
+       ],
+       [
+        "2025",
+        5
+       ]
+      ],
+      "unit": "$T"
+     }
+    },
+    {
+     "say": "Then four trillion in July 2025, the first company ever, and five trillion later that year.",
+     "visual": {
+      "type": "mg",
+      "kind": "big_number",
+      "value": "$4T  >  $5T",
+      "label": "2025: the first company ever"
+     }
+    },
+    {
+     "say": "In its 2026 fiscal year, Nvidia brought in 215.9 billion dollars in revenue, up 65 percent.",
+     "visual": {
+      "type": "mg",
+      "kind": "big_number",
+      "value": "$215.9B",
+      "label": "FY2026 revenue, +65%"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Not a Straight Line",
+   "beats": [
+    {
+     "say": "It has not been a straight line. In January 2025, a cheaper AI model from Chinese startup DeepSeek wiped six hundred billion dollars off Nvidia in one day, the biggest one-day loss for any U.S. company.",
+     "visual": {
+      "type": "mg",
+      "kind": "big_number",
+      "value": "-$600B",
+      "label": "one day, January 2025",
+      "negative": true
+     }
+    },
+    {
+     "say": "And this autumn, Nvidia lost about 2.7 trillion dollars in value between early October and late November, as worries about AI spending grew. In the middle of that, Huang resigned as CEO, and eleven days later the board reinstated him.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "NOV 11 - NOV 22, 2026",
+      "sub": "resigned, then reinstated"
+     }
+    },
+    {
+     "say": "When that was announced, the shares jumped 31.5 percent.",
+     "visual": {
+      "type": "mg",
+      "kind": "big_number",
+      "value": "+31.5%",
+      "label": "in one day"
+     }
+    },
+    {
+     "say": "Still, by 2025, Nvidia controlled more than 80 percent of the market for chips used to train and run AI. And next up is Vera Rubin, the successor to Blackwell.",
+     "visual": {
+      "type": "mg",
+      "kind": "donut",
+      "value": 80,
+      "label": "AI chip market, 2025"
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Answer",
+   "beats": [
+    {
+     "say": "So how did a gaming company end up running the AI world?",
+     "visual": {
+      "type": "blender",
+      "asset": "gpu_hero_alt"
+     }
+    },
+    {
+     "say": "It picked the hardest problem in computing, nearly died betting on the wrong shape, spent a billion dollars on software that almost nobody needed yet, and then waited fifteen years for the world to need it.",
+     "visual": {
+      "type": "mg",
+      "kind": "recap",
+      "items": [
+       "1993  the diner",
+       "1996  the wrong shape",
+       "2007  CUDA",
+       "2012  AlexNet",
+       "2022  the boom"
+      ]
+     }
+    },
+    {
+     "say": "If you liked this, subscribe for more stories about the tech that runs your life.",
+     "visual": {
+      "type": "mg",
+      "kind": "end_card"
+     }
+    }
+   ]
+  }
+ ]
+}

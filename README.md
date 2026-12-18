@@ -57,6 +57,18 @@ python -m agent.longform.main --no-upload --script tests/fixtures/longform_sampl
 ```
 
 
+## Explainer videos (A/B test against the long-form)
+
+One explainer a day next to the one normal long-form (`scripts/compare_formats.py`, run in the weekly workflow,
+compares them). `explainer-script.yml` (GitHub, Gemini, about 5-8 calls a day, hard cap 15 in
+`agent/explainer/budget.py`) writes `content/explainer/<date>.json`: a Wikipedia-sourced, fact-checked script with
+real photos picked and licence-checked. The MacBook Air renders it overnight (`scripts/explainer_nightly.sh`, set
+up once with `scripts/setup_explainer_air.sh`): Qwen3-TTS voice, 3D shots from `agent/explainer/blender/`, the
+renderer in `agent/explainer/render/`, then a release plus `manual-upload.yml` (`kind=explainer`) uploads it and
+records it in `content/explainer_history.json` and `data/explainer/`. A failed night shows as a red
+`explainer-failed.yml` run. Tests: `tests/explainer/` (the 3D template tests need Blender and skip without it).
+
+
 <details><summary>Retired: history Shorts pipeline</summary>
 
 ## Retired history pipeline

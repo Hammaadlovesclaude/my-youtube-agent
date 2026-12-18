@@ -194,7 +194,7 @@ def check_orphan_records(report: Report) -> None:
     known = {str(record.get("video_id") or "") for record in records}
     # The owner's own hand uploads are not lost agent records; see
     # data/manual_uploads.json.
-    known |= store.manual_upload_ids()
+    known |= store.manual_upload_ids() | store.explainer_upload_ids()
     earliest = min((str(record.get("uploaded_at") or "") for record in records
                     if record.get("uploaded_at")), default="")
     try:

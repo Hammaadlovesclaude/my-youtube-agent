@@ -3,6 +3,8 @@ name: Long-form Tech Video
 # The whole channel, once a day, with no Claude involved: Gemini picks the
 # day's tech news, then this makes one 16:9 video, Shorts cut from it, and
 # separate standalone Shorts about OTHER stories (agent/longform/shorts.py).
+# One long video a day (the 11:41 slot); the 15:41 slot makes standalone Shorts only. The day's other long video is
+# the nightly explainer (explainer-script.yml + the Air), an A/B test of the two formats.
 #
 # GitHub cost: this repository is PUBLIC, so its Actions minutes are free and
 # do not come out of the 2,000-minute pool your private repos (Rewind,
@@ -17,7 +19,7 @@ name: Long-form Tech Video
 # going public is one variable change, not a code change.
 
 on:
-  # Two videos a day: 11:41 and 15:41 UTC (6:41 and 10:41 AM New York).
+  # Two runs a day: 11:41 and 15:41 UTC (6:41 and 10:41 AM New York); only the first makes the long video.
   # GitHub's timer runs late or skips, so the Mac sends a longform-slot
   # dispatch on time (~/.local/bin/yt-longform-slot.sh) and these crons are
   # the backup; scripts/longform_slot.py skips a slot that is already filled.
@@ -53,6 +55,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       go: ${{ steps.slot.outputs.go }}
+      longform: ${{ steps.slot.outputs.longform }}
       shorts: ${{ steps.slot.outputs.shorts }}
       standalone: ${{ steps.slot.outputs.standalone }}
     steps:
@@ -62,7 +65,7 @@ jobs:
       - id: slot
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            printf 'go=true\nshorts=%s\nstandalone=%s\n' "${{ inputs.shorts }}" "${{ inputs.standalone }}" | tee -a "$GITHUB_OUTPUT"
+            printf 'go=true\nlongform=true\nshorts=%s\nstandalone=%s\n' "${{ inputs.shorts }}" "${{ inputs.standalone }}" | tee -a "$GITHUB_OUTPUT"
           else
             python3 scripts/longform_slot.py | tee -a "$GITHUB_OUTPUT"
           fi
@@ -145,6 +148,7 @@ jobs:
 
       - name: Long-form video and the Shorts cut from it
         id: longform
+        if: needs.slot.outputs.longform == 'true'
         continue-on-error: true
         run: |
           args=(--shorts "${{ needs.slot.outputs.shorts }}")
@@ -157,7 +161,7 @@ jobs:
           fi
           python -m agent.longform.main "${args[@]}"
 
-      # Automatic runs: 2 standalone Shorts with the first video, 1 with the second (scripts/longform_slot.py),
+      # Automatic runs: 2 standalone Shorts with the long video and 2 more in the Shorts-only second slot (scripts/longform_slot.py),
       # plus one more for every clip Short that did not go up (no file = the long-form never got that far).
       - name: Count the standalone Shorts
         id: count

@@ -6,12 +6,27 @@ name: Upload a hand-made video
 # tags.txt (comma separated). The video id goes into data/manual_uploads.json
 # so the orphan check skips it, and nothing touches longform_history.json, so
 # the day's automatic long-form slots are not affected.
+#
+# kind=explainer is the nightly explainer from the MacBook Air (scripts/explainer_nightly.sh): the release also holds
+# meta.json, and instead of data/manual_uploads.json the upload goes into content/explainer_history.json and
+# data/explainer/<video id>.json (agent/explainer/history.py). A day that already has an upload is skipped, so a
+# re-dispatch never posts twice.
+run-name: Upload ${{ inputs.release_tag }}
+
 on:
   workflow_dispatch:
     inputs:
       release_tag:
         description: "Release tag holding the files"
         required: true
+      kind:
+        description: "manual (a hand-made video) or explainer (the nightly explainer)"
+        required: false
+        default: "manual"
+      date:
+        description: "Explainer date, YYYY-MM-DD (kind=explainer)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -31,6 +46,8 @@ jobs:
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
       GH_TOKEN: ${{ github.token }}
+      UPLOAD_KIND: ${{ inputs.kind }}
+      VIDEO_DATE: ${{ inputs.date }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -44,8 +61,16 @@ jobs:
           mkdir -p manual
           gh release download "${{ inputs.release_tag }}" -D manual
           ls -la manual
+      - name: Already uploaded?
+        id: seen
+        if: ${{ inputs.kind == 'explainer' }}
+        run: |
+          if python -m agent.explainer.history check --date "$VIDEO_DATE"; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Upload
         id: up
+        if: ${{ steps.seen.outputs.skip != 'true' }}
         run: |
           python - <<'EOF'
           import json, os
@@ -66,17 +91,34 @@ jobs:
                   quota.record_units(50)
               except Exception as e:  # a missing thumbnail must not lose the video
                   print(f"::warning::thumbnail not set: {e}")
-          p = "data/manual_uploads.json"
-          m = json.load(open(p))
-          m[vid] = f"hand-made long-form '{title}' (release ${{ inputs.release_tag }}), uploaded by manual-upload.yml"
-          json.dump(m, open(p, "w"), indent=2)
+          if os.environ["UPLOAD_KIND"] == "explainer":
+              from agent.explainer import history
+              meta = json.load(open(f"{d}/meta.json"))
+              meta["date"] = os.environ["VIDEO_DATE"] or meta["date"]
+              history.record_upload(meta, vid)
+          else:
+              p = "data/manual_uploads.json"
+              m = json.load(open(p))
+              m[vid] = f"hand-made long-form '{title}' (release ${{ inputs.release_tag }}), uploaded by manual-upload.yml"
+              json.dump(m, open(p, "w"), indent=2)
           open(os.environ["GITHUB_OUTPUT"], "a").write(f"video_id={vid}\n")
           EOF
       - name: Record it
+        if: ${{ steps.seen.outputs.skip != 'true' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data content
-          git commit -m "Record hand-made upload ${{ steps.up.outputs.video_id }}" || exit 0
-          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+          git commit -m "Record ${{ inputs.kind }} upload ${{ steps.up.outputs.video_id }}" || exit 0
           echo "https://youtu.be/${{ steps.up.outputs.video_id }}"
+          # The upload is already live: if the record never lands the run must go red, not green.
+          for attempt in 1 2 3 4 5; do
+            if ! git pull --rebase --autostash origin main; then
+              python scripts/resolve_data_conflicts.py
+              GIT_EDITOR=true git rebase --continue || git rebase --abort
+            fi
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $(( attempt * 5 + RANDOM % 5 ))
+          done
+          echo "::error::video ${{ steps.up.outputs.video_id }} is live but its record could not be pushed after 5 attempts"
+          exit 1
