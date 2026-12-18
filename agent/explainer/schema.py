@@ -123,8 +123,30 @@ GENERIC_QUERIES = {"technology", "tech", "computer", "computers", "chip", "chips
                    "ai", "robot", "future", "money", "logo", "screen", "device", "gadget", "network"}
 
 
+def cap_blender(edl: dict) -> int:
+    """Turns 3D beats past the per-video and per-template limits into motion graphics, so a model that overshoots
+    them does not fail the night. Keeps the earliest ones. Returns how many were replaced."""
+    bs = beats(edl) if isinstance(edl.get("chapters"), list) else []
+    total, per, replaced = 0, {}, 0
+    for i, b in enumerate(bs):
+        v = b.get("visual")
+        if not (isinstance(v, dict) and v.get("type") == "blender"):
+            continue
+        t = v.get("template")
+        if total < BLENDER_MAX_BEATS and per.get(t, 0) < registry.MAX_USES:
+            total += 1
+            per[t] = per.get(t, 0) + 1
+            continue
+        before = bs[i - 1].get("visual") if i else None
+        after = bs[i + 1].get("visual") if i + 1 < len(bs) else None
+        b["visual"] = fallback_visual(str(b.get("say", "")), before, after)
+        replaced += 1
+    return replaced
+
+
 def normalize(edl: dict) -> dict:
-    """Trims strings and gives every 3D beat its asset name ({template}_{n}). Returns the same dict."""
+    """Trims strings, caps the 3D beats and gives every 3D beat its asset name ({template}_{n}). Returns the same dict."""
+    cap_blender(edl)
     n = {}
     for b in beats(edl) if isinstance(edl.get("chapters"), list) else []:
         if isinstance(b.get("say"), str):
