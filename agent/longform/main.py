@@ -20,7 +20,7 @@ import sys
 from datetime import datetime, timezone
 
 from .. import config, quota
-from . import media, render, research, voice
+from . import focus, media, render, research, voice
 
 ROOT = os.path.join(os.path.dirname(__file__), "..", "..")
 HISTORY_PATH = os.path.join(ROOT, "content", "longform_history.json")
@@ -114,7 +114,8 @@ def run(args) -> dict:
             script = json.load(f)
     else:
         print("[1/5] Researching today's story...")
-        script = research.research([h["product"] for h in history])
+        script = research.research([h["product"] for h in history],
+                                   focus_on=focus.longform_wants_focus(history))
     articles = script.pop("_articles", None) if isinstance(script, dict) else None
     with open(os.path.join(WORKDIR, "script.json"), "w") as f:
         json.dump(script, f, indent=2)

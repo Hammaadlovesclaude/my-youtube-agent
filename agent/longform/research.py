@@ -196,14 +196,14 @@ def _headline_table(items: list[dict]) -> str:
     return "\n".join(rows)
 
 
-def pick_story(headlines: list[dict], avoid: list[str]) -> dict:
+def pick_story(headlines: list[dict], avoid: list[str], focus_on: bool = False) -> dict:
     if not headlines:
         raise RuntimeError("No tech headlines could be fetched from any feed.")
-    pool = focus.first(headlines)[:150]
+    pool = (focus.first(headlines) if focus_on else headlines)[:150]
     choice = llm.generate(
         PICK_PROMPT.format(headlines=_headline_table(pool),
                            avoid=", ".join(avoid[-40:]) or "none",
-                           minutes=target_minutes()) + focus.note(),
+                           minutes=target_minutes()) + focus.pick_note(focus_on),
         system=PICK_SYSTEM, want_json=True, temperature=0.4)
     if not isinstance(choice, dict) or not choice.get("product"):
         raise RuntimeError(f"Story pick returned no product: {str(choice)[:300]}")
@@ -717,10 +717,10 @@ def write_script(story: dict, articles: list[dict]) -> dict:
     return script
 
 
-def research(avoid: list[str]) -> dict:
+def research(avoid: list[str], focus_on: bool = False) -> dict:
     headlines = news.recent_headlines()
     print(f"[research] {len(headlines)} fresh headlines")
-    story = pick_story(headlines, avoid)
+    story = pick_story(headlines, avoid, focus_on)
     print(f"[research] picked {story['product']!r}: {story.get('angle', '')}")
     articles = news.fetch_sources([a["url"] for a in story["articles"]])
     by_url = {a["url"]: a for a in story["articles"]}

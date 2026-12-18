@@ -132,7 +132,7 @@ def pick_stories(headlines: list[dict], avoid: list[str], count: int) -> list[di
     pool = focus.first(headlines)[:150]
     reply = research.llm.generate(
         PICK_PROMPT.format(headlines=research._headline_table(pool),
-                           avoid=", ".join(avoid[-60:]) or "none", count=count + 1) + focus.note(),
+                           avoid=", ".join(avoid[-60:]) or "none", count=count + 1) + focus.shorts_note(),
         system=research.PICK_SYSTEM, want_json=True, temperature=0.5)
     stories = reply.get("stories") if isinstance(reply, dict) else reply
     picked, seen = [], list(avoid)

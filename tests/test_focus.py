@@ -24,3 +24,16 @@ def test_focus_headlines_move_first_only_while_on():
 
 def test_ordinary_words_do_not_match():
     assert not focus.matches({"title": "Fujifilm X-T6 review", "summary": "a camera with great AF"})
+
+
+def test_one_long_video_a_day_is_nvidia_ai_the_other_a_product():
+    day = ON.isoformat()
+    assert focus.longform_wants_focus([], ON)
+    nvidia = [{"date": day, "video_id": "a", "product": "Nvidia Shield 2", "title": "Shield 2 is back"}]
+    phone = [{"date": day, "video_id": "b", "product": "iPhone Duo", "title": "iPhone Duo review"}]
+    assert not focus.longform_wants_focus(nvidia, ON)
+    assert focus.longform_wants_focus(phone, ON)
+    assert not focus.longform_wants_focus([], OFF)
+    assert "PRODUCT" in focus.pick_note(False, ON) and "Nvidia" in focus.pick_note(True, ON)
+    assert focus.pick_note(True, OFF) == "" and focus.shorts_note(OFF) == ""
+    assert "half" in focus.shorts_note(ON)

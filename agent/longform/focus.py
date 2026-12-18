@@ -5,7 +5,10 @@ shorts.py Shorts).
 Asked for on 2026-12-18: Nvidia videos get far more views than the rest, so
 until FOCUS_UNTIL the pickers prefer Nvidia (products, news, its cloud, its
 free models and offers) and AI model / AI software releases ("model X just
-dropped, how it compares, what people say"). On FOCUS_UNTIL it switches itself
+dropped, how it compares, what people say"). It is a mix, not Nvidia only
+(their follow-up the same day): of the two long videos a day, one is
+Nvidia/AI and the other a normal tech product; the Shorts are split about
+half and half. On FOCUS_UNTIL it switches itself
 off and picking goes back to normal, with nothing to remember to undo.
 
 The fact rules do not change: a story still has to come from the fetched
@@ -46,12 +49,44 @@ these, pick a normal story. Never call something released unless the
 headlines say it was."""
 
 
+PRODUCT_NOTE = """
+TODAY'S MIX: this video must be a normal consumer tech PRODUCT (phone, Mac or
+PC, tablet, camera, wearable, console, accessory). Do NOT pick an Nvidia or
+AI-model story for this one; the channel's other video today covers that."""
+
+SHORTS_NOTE = """
+MIX: make about half of the stories fit the focus below and the rest normal
+consumer tech products (phones, Macs, PCs, cameras, wearables, consoles).
+""" + NOTE
+
+
 def active(today: date = None) -> bool:
     return (today or datetime.now(timezone.utc).date()) < FOCUS_UNTIL
 
 
 def note(today: date = None) -> str:
     return NOTE.format(until=FOCUS_UNTIL.isoformat()) if active(today) else ""
+
+
+def shorts_note(today: date = None) -> str:
+    return SHORTS_NOTE.format(until=FOCUS_UNTIL.isoformat()) if active(today) else ""
+
+
+def longform_wants_focus(history: list[dict], today: date = None) -> bool:
+    """The day's first Nvidia/AI long video is made by whichever slot runs
+    first; once one is up today, the next long video is a normal product."""
+    day = today or datetime.now(timezone.utc).date()
+    if not active(day):
+        return False
+    return not any(h.get("date") == day.isoformat() and h.get("video_id")
+                   and matches({"title": f"{h.get('product', '')} {h.get('title', '')}"})
+                   for h in history)
+
+
+def pick_note(focus_on: bool, today: date = None) -> str:
+    if not active(today):
+        return ""
+    return note(today) if focus_on else PRODUCT_NOTE
 
 
 def feeds(today: date = None) -> dict:
