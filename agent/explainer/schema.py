@@ -19,7 +19,7 @@ PHOTO_MIN_BEATS = 5           # fewer photo beats than this fails the EDL
 PHOTO_WARN_SHARE = 0.20
 PHOTO_TARGET_SHARE = 1 / 3
 BLENDER_SHARE = (0.08, 0.22)  # warning band around ~15%
-BLENDER_MAX_SHARE = 0.25
+BLENDER_MAX_BEATS = 8         # 3D shots are the slow part on the 8 GB Air
 MAX_BEAT_SENTENCES = 3        # 1-2 asked for; 3 is a warning, more is an error
 
 # kind -> {param: type name}. Every key listed is required. Types: str, int, num, strs, pairs.
@@ -235,10 +235,10 @@ def validate(edl: dict) -> tuple[list[str], list[str]]:
     elif counts["photo"] / n < PHOTO_WARN_SHARE:
         warnings.append(f"photos are {counts['photo'] / n:.0%} of beats (aim for about a third)")
     share = counts["blender"] / n
-    if share > BLENDER_MAX_SHARE:
-        errors.append(f"3D beats are {share:.0%} of the video; at most {BLENDER_MAX_SHARE:.0%}")
+    if counts["blender"] > BLENDER_MAX_BEATS:
+        errors.append(f"{counts['blender']} 3D beats; at most {BLENDER_MAX_BEATS}")
     elif not BLENDER_SHARE[0] <= share <= BLENDER_SHARE[1]:
-        warnings.append(f"3D beats are {share:.0%} of beats (aim for about 15%)")
+        warnings.append(f"3D beats are {share:.0%} of beats (aim for about 15%, at most 8)")
 
     last = flat[-1]["visual"]
     if not (last.get("type") == "mg" and last.get("kind") == "end_card"):

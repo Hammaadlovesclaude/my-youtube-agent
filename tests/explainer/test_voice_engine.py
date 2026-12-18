@@ -83,3 +83,24 @@ def test_worker_detects_broken_half_precision_output():
     assert w.broken(np.zeros(24000, np.float32), "x y z") == "silent audio"
     assert w.broken(np.full(100, np.nan, np.float32), "x") == "empty or NaN audio"
     assert "too short" in w.broken(ok[:2400], "a long sentence with many many words in it")
+
+
+def test_cached_mode_never_runs_the_worker_and_a_gap_falls_back_to_kokoro(tmp_path, monkeypatch):
+    monkeypatch.setenv("EXPLAINER_VOICE", "cached")
+    monkeypatch.setattr(voice.subprocess, "run", lambda *a, **k: pytest.fail("the Air must never synthesise"))
+    with pytest.raises(RuntimeError, match="not synthesising on this machine"):
+        voice._synth_qwen(CHAPTERS, tmp_path)
+    called = []
+    monkeypatch.setattr(voice, "_synth_kokoro", lambda c, d: called.append(1) or "KOKORO")
+    assert voice.synth_beats(CHAPTERS, tmp_path) == "KOKORO" and voice.ENGINE == "kokoro" and called
+
+
+def test_cached_mode_uses_the_runners_files(tmp_path, monkeypatch):
+    for ci, ch in enumerate(CHAPTERS):
+        for bi, b in enumerate(ch["beats"]):
+            voice.write_wav(tmp_path / voice.qwen_cache_name(ci, bi, b["say"]), np.zeros(2400, np.float32))
+    monkeypatch.setenv("EXPLAINER_VOICE", "cached")
+    monkeypatch.setattr(voice.subprocess, "run", lambda *a, **k: pytest.fail("no worker"))
+    monkeypatch.setattr(voice, "_synth_kokoro", lambda c, d: pytest.fail("no mixing"))
+    paths = voice.synth_beats(CHAPTERS, tmp_path)
+    assert voice.ENGINE == "qwen" and [len(r) for r in paths] == [2, 1]

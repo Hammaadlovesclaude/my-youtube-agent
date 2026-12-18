@@ -15,13 +15,23 @@ from . import schema, timing
 from .blender import driver
 
 
+MAX_SHOTS = schema.BLENDER_MAX_BEATS
+
+
 def render_all(edl: dict, assets_dir: str, draft: bool = False, render=None) -> list[str]:
     render = render or driver.render_shot
     flat = schema.beats(edl)
-    log = []
+    log, shots = [], 0
     for i, b in enumerate(flat):
         v = b["visual"]
         if v.get("type") != "blender":
+            continue
+        shots += 1
+        if shots > MAX_SHOTS:     # a script written before the cap: the extra 3D beats become motion graphics
+            before = flat[i - 1]["visual"] if i else None
+            after = flat[i + 1]["visual"] if i + 1 < len(flat) else None
+            b["visual"] = schema.fallback_visual(b["say"], before, after)
+            log.append(f"beat {i}: more than {MAX_SHOTS} 3D shots in the video; used {b['visual']['kind']}")
             continue
         out = os.path.join(assets_dir, f"{v['asset']}.mp4")
         t0 = time.time()

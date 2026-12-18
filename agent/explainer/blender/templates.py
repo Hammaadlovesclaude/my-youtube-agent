@@ -9,13 +9,18 @@ import bpy
 from mathutils import Matrix, Vector
 
 try:
-    from .registry import ACCENTS, FRAMES
+    from .registry import ACCENTS, FRAMES, RENDER_SIZE, SAMPLES
 except ImportError:  # loaded by path inside Blender
-    from registry import ACCENTS, FRAMES
+    from registry import ACCENTS, FRAMES, RENDER_SIZE, SAMPLES
 
 INK = (0.012, 0.014, 0.017, 1)
 WHITE = (0.85, 0.83, 0.79, 1)
 S = {}   # per-render state: accent colour, variant, seed, preview flag
+
+
+def F(n):
+    """A frame number written for 150 frames, moved to the shot length in use."""
+    return max(2, round(n * FRAMES / 150))
 
 
 def rgba(c, a=1.0):
@@ -36,14 +41,14 @@ def reset(preview, frames, frame):
             break
         except TypeError:
             pass
-    sc.render.resolution_x, sc.render.resolution_y = (960, 540) if preview else (1920, 1080)
+    sc.render.resolution_x, sc.render.resolution_y = (960, 540) if preview else RENDER_SIZE
     sc.render.fps = 30
     sc.frame_start, sc.frame_end = 1, frames
     if frame is not None:
         sc.frame_start = sc.frame_end = frame
     sc.render.image_settings.file_format = "PNG"
     try:
-        sc.eevee.taa_render_samples = 16 if preview else 32
+        sc.eevee.taa_render_samples = 16 if preview else SAMPLES
     except AttributeError:
         pass
     sc.view_settings.view_transform = "Standard"
@@ -281,7 +286,7 @@ def chip_moat():
         bpy.ops.mesh.primitive_torus_add(major_radius=r, minor_radius=0.03, location=(0, 0, -0.08))
         o = bpy.context.object
         o.data.materials.append(water)
-        key(o, "scale", [(1, (0.2, 0.2, 1)), (20 + i * 12, (1, 1, 1)), (FRAMES, (1.03, 1.03, 1))])
+        key(o, "scale", [(1, (0.2, 0.2, 1)), (F(20 + i * 12), (1, 1, 1)), (FRAMES, (1.03, 1.03, 1))])
     area_light((5, -4, 6), 700, 5)
     cam, _ = camera(swing((0, -12, 7)), (0, 0, 0), lens=40)
     key(cam, "location", [(1, swing((0, -12, 7))), (FRAMES, swing((5, -9, 5)))])
@@ -445,13 +450,13 @@ def laptop_open():
     bpy.ops.object.transform_apply(scale=True)
     lid.parent = hinge
     scr.parent = hinge
-    key(hinge, "rotation_euler", [(1, (math.radians(89), 0, 0)), (75, (math.radians(-14), 0, 0)),
+    key(hinge, "rotation_euler", [(1, (math.radians(89), 0, 0)), (F(75), (math.radians(-14), 0, 0)),
                                   (FRAMES, (math.radians(-18), 0, 0))])
     b = scr_m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
     b.default_value = 0.0
-    b.keyframe_insert("default_value", frame=40)
+    b.keyframe_insert("default_value", frame=F(40))
     b.default_value = 2.2
-    b.keyframe_insert("default_value", frame=80)
+    b.keyframe_insert("default_value", frame=F(80))
     floor(0.0)
     area_light((3, -5, 5), 800, 5)
     area_light((-5, 2, 3), 300, 5, (0.8, 0.9, 1))
@@ -501,11 +506,11 @@ def globe_network():
         o = bpy.data.objects.new(f"arc{i}", cu)
         bpy.context.collection.objects.link(o)
         o.parent = root
-        t0 = 8 + i * 6
+        t0 = F(8 + i * 6)
         cu.bevel_factor_end = 0.0
         cu.keyframe_insert("bevel_factor_end", frame=t0)
         cu.bevel_factor_end = 1.0
-        cu.keyframe_insert("bevel_factor_end", frame=t0 + 35)
+        cu.keyframe_insert("bevel_factor_end", frame=t0 + F(35))
     key(root, "rotation_euler", [(1, (math.radians(-12), 0, math.radians(-30))),
                                  (FRAMES, (math.radians(-12), 0, math.radians(30 + 20 * S["variant"])))])
     area_light((6, -5, 4), 600, 6)
@@ -638,8 +643,8 @@ def bar_towers():
         o = box(f"tower{i}", (x0 + i * gap, 0, 0), (1.0, 1.0, h), m, bevel=0.04)
         o.data.transform(Matrix.Translation((0, 0, h / 2)))
         o.location = (x0 + i * gap, 0, 0)
-        t0 = 6 + i * 9
-        key(o, "scale", [(1, (1, 1, 0.02)), (t0, (1, 1, 0.02)), (t0 + 45, (1, 1, 1))])
+        t0 = F(6 + i * 9)
+        key(o, "scale", [(1, (1, 1, 0.02)), (t0, (1, 1, 0.02)), (t0 + F(45), (1, 1, 1))])
     floor(0.0, rough=0.12)
     bpy.ops.mesh.primitive_grid_add(x_subdivisions=30, y_subdivisions=30, size=30, location=(0, 0, 0.002))
     g = bpy.context.object
@@ -698,10 +703,10 @@ def circuit_traces():
         c.use_fixed_location = True
         c.use_curve_follow = False
         c.offset_factor = 0.0
-        t0 = rnd.randint(-40, 60)
+        t0 = round(rnd.randint(-40, 60) * FRAMES / 150)
         c.keyframe_insert("offset_factor", frame=t0)
         c.offset_factor = 1.0
-        c.keyframe_insert("offset_factor", frame=t0 + rnd.randint(50, 90))
+        c.keyframe_insert("offset_factor", frame=t0 + round(rnd.randint(50, 90) * FRAMES / 150))
     area_light((4, -5, 7), 500, 6)
     cam, tgt = camera(swing((5.5, -8.5, 7.5)), (0, 0, 0), lens=40, dof=6)
     key(cam, "location", [(1, swing((5.5, -8.5, 7.5))), (FRAMES, swing((1.0, -7.5, 5.8)))])
@@ -734,8 +739,8 @@ def neural_net():
     for li, col in enumerate(pos):
         m = mat(f"layer{li}", (0.02, 0.02, 0.024, 1), emit=acc(), strength=0.4)
         em = m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
-        t = 10 + li * 24
-        for f, v in ((1, 0.4), (t - 8, 0.4), (t, 7.0), (t + 18, 1.2), (FRAMES, 1.2)):
+        t = F(10 + li * 24)
+        for f, v in ((1, 0.4), (t - F(8), 0.4), (t, 7.0), (t + F(18), 1.2), (FRAMES, 1.2)):
             em.default_value = v
             em.keyframe_insert("default_value", frame=f)
         for p in col:
@@ -776,17 +781,17 @@ def robot_arm():
     for sx in (-1, 1):
         g = box("grip", (sx * 0.2, 0, 1.0), (0.07, 0.12, 0.45), dark)
         g.parent = wrist
-        key(g, "location", [(1, (sx * 0.34, 0, 1.0)), (70, (sx * 0.12, 0, 1.0)), (110, (sx * 0.12, 0, 1.0)),
+        key(g, "location", [(1, (sx * 0.34, 0, 1.0)), (F(70), (sx * 0.12, 0, 1.0)), (F(110), (sx * 0.12, 0, 1.0)),
                             (FRAMES, (sx * 0.34, 0, 1.0))])
     box("payload", (3.0, 0.0, 0.18), (0.36, 0.36, 0.36), glow_mat("payload", 3, 0.7), bevel=0.02)
     s0, e0 = rnd.uniform(35, 55), rnd.uniform(60, 75)
-    key(turret, "rotation_euler", [(1, (0, 0, math.radians(-70))), (70, (0, 0, math.radians(-8))),
-                                   (110, (0, 0, math.radians(-8))), (FRAMES, (0, 0, math.radians(55)))])
-    key(shoulder, "rotation_euler", [(1, (math.radians(-s0), 0, 0)), (70, (math.radians(s0 + 20), 0, 0)),
-                                     (110, (math.radians(s0 + 20), 0, 0)), (FRAMES, (math.radians(10), 0, 0))])
-    key(elbow, "rotation_euler", [(1, (math.radians(e0), 0, 0)), (70, (math.radians(-e0 - 10), 0, 0)),
-                                  (110, (math.radians(-e0 - 10), 0, 0)), (FRAMES, (math.radians(30), 0, 0))])
-    key(wrist, "rotation_euler", [(1, (math.radians(-20), 0, 0)), (70, (math.radians(35), 0, 0)),
+    key(turret, "rotation_euler", [(1, (0, 0, math.radians(-70))), (F(70), (0, 0, math.radians(-8))),
+                                   (F(110), (0, 0, math.radians(-8))), (FRAMES, (0, 0, math.radians(55)))])
+    key(shoulder, "rotation_euler", [(1, (math.radians(-s0), 0, 0)), (F(70), (math.radians(s0 + 20), 0, 0)),
+                                     (F(110), (math.radians(s0 + 20), 0, 0)), (FRAMES, (math.radians(10), 0, 0))])
+    key(elbow, "rotation_euler", [(1, (math.radians(e0), 0, 0)), (F(70), (math.radians(-e0 - 10), 0, 0)),
+                                  (F(110), (math.radians(-e0 - 10), 0, 0)), (FRAMES, (math.radians(30), 0, 0))])
+    key(wrist, "rotation_euler", [(1, (math.radians(-20), 0, 0)), (F(70), (math.radians(35), 0, 0)),
                                   (FRAMES, (math.radians(-10), 0, 0))])
     floor(0.0, rough=0.2)
     area_light((5, -6, 7), 900, 6)

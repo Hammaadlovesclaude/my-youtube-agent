@@ -57,3 +57,30 @@ def test_render_shot_encodes_an_mp4_and_skips_an_existing_one(tmp_path):
     mtime = os.path.getmtime(out)
     driver.render_shot("wireframe", {}, out, draft=True, frames=6)
     assert os.path.getmtime(out) == mtime
+
+
+def test_shots_are_full_quality():
+    assert registry.FRAMES == 150 and registry.SAMPLES == 32 and registry.RENDER_SIZE == (1920, 1080)
+
+
+def test_render_shot_encodes_the_frames_without_rescaling(tmp_path, monkeypatch):
+    calls = []
+
+    class Done:
+        returncode = 0
+        stdout = stderr = ""
+
+    def fake_run(cmd, **kw):
+        calls.append(cmd)
+        if cmd[0] != driver.FFMPEG:                                  # the Blender call: leave frames behind
+            tmpdir = cmd[cmd.index("--") + 2]
+            for i in range(1, 4):
+                open(os.path.join(tmpdir, f"f_{i:04d}.png"), "wb").write(b"x")
+        else:
+            open(cmd[-1], "wb").write(b"mp4")
+        return Done()
+    monkeypatch.setattr(driver.subprocess, "run", fake_run)
+    monkeypatch.setattr(driver, "blender_bin", lambda: "blender")
+    driver.render_shot("wireframe", {}, str(tmp_path / "a.mp4"), draft=False, frames=3)
+    enc = [c for c in calls if c[0] == driver.FFMPEG][0]
+    assert "-vf" not in enc and "--preview" not in calls[0]

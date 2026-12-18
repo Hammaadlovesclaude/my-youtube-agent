@@ -9,6 +9,7 @@ if the half-precision output is broken (silence, NaN or far too short).
 import argparse
 import gc
 import json
+import os
 import resource
 import sys
 import time
@@ -23,7 +24,7 @@ BATCH = int(__import__("os").getenv("QWEN_BATCH", "1"))   # beats per call: a fe
 def _load(model_id, dtype):
     import torch
     from qwen_tts import Qwen3TTSModel
-    device = "mps" if torch.backends.mps.is_available() else "cpu"
+    device = "mps" if torch.backends.mps.is_available() and os.getenv("QWEN_DEVICE", "auto") != "cpu" else "cpu"
     if device == "cpu" and dtype != "float32":
         dtype = "float32"   # half precision on CPU is slower and often wrong
     return Qwen3TTSModel.from_pretrained(model_id, device_map=device, dtype=getattr(torch, dtype)), dtype
@@ -66,6 +67,9 @@ def main(argv=None) -> int:
     ap.add_argument("--dtype", default="float16", choices=["float16", "bfloat16", "float32"])
     args = ap.parse_args(argv)
     job = json.load(open(args.jobs))
+    if os.getenv("QWEN_THREADS"):
+        import torch
+        torch.set_num_threads(int(os.environ["QWEN_THREADS"]))
     items = job["items"]
     t0 = time.time()
     model, dtype = _load(job["model"], args.dtype)

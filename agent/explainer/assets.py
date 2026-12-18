@@ -16,7 +16,7 @@ from ..longform import media
 from . import schema
 
 
-RETRY_WAITS = (30, 90, 180)
+RETRY_WAITS = tuple(int(x) for x in os.getenv("EXPLAINER_PHOTO_RETRY", "30,90,180").split(",") if x)
 
 
 def fetch(url: str, path: str) -> str | None:

@@ -3,7 +3,11 @@
 #
 #   explainer_nightly.sh                      the real run: pull, write the script on GitHub, render, upload
 #   explainer_nightly.sh --local --edl F.json render only: no git, no GitHub, no upload (tests on any Mac)
-#   options: --draft (960x540 and 16-sample 3D), --date YYYY-MM-DD, --workdir DIR, --force-voice kokoro
+#   options: --draft (960x540 and 16-sample 3D), --date YYYY-MM-DD, --workdir DIR, --force-voice kokoro,
+#            --voice-dir DIR (with --local: narration WAVs + manifest.json from agent.explainer.voice_job)
+#
+# The narration is made on GitHub (explainer-script.yml, voice job) because the 8 GB Air cannot hold the 1.7B
+# voice model; this job downloads it. A real run also quits the foreground apps for memory and reopens Chrome at the end.
 #
 # Idempotent: every finished step leaves a marker in <workdir>/.done, so a re-run the same day resumes, and
 # nothing is uploaded when content/explainer_history.json already has the day. A failure dispatches
@@ -11,7 +15,7 @@
 set -uo pipefail
 
 ARGS=("$@")
-LOCAL=0; DRAFT=0; EDL_ARG=""; DATE_ARG=""; WORKDIR_ARG=""
+LOCAL=0; DRAFT=0; EDL_ARG=""; DATE_ARG=""; WORKDIR_ARG=""; VOICE_SRC=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --local) LOCAL=1 ;;
@@ -20,6 +24,7 @@ while [ $# -gt 0 ]; do
     --date) DATE_ARG="$2"; shift ;;
     --workdir) WORKDIR_ARG="$2"; shift ;;
     --force-voice) export EXPLAINER_VOICE="$2"; shift ;;
+    --voice-dir) VOICE_SRC="$2"; shift ;;    # --local: use narration a runner (or voice_job.py) already made
     *) echo "unknown option $1" >&2; exit 2 ;;
   esac
   shift
@@ -61,8 +66,29 @@ if [ -f "$LOCK" ] && kill -0 "$(sed -n 's/^pid //p' "$LOCK" 2>/dev/null)" 2>/dev
 fi
 START_ISO="$(date '+%F %T')"
 lock() { STEP="$1"; printf 'pid %s\nstarted %s\nstep %s\nupdated %s\n' "$$" "$START_ISO" "$STEP" "$(date '+%F %T')" > "$LOCK"; }
-trap 'rm -f "$LOCK"' EXIT
+QUIT_DONE=0
+cleanup() {
+  rm -f "$LOCK"
+  [ "$QUIT_DONE" = 1 ] && open -a "Google Chrome" >/dev/null 2>&1   # WhatsApp Web and Pilot need it later
+}
+trap cleanup EXIT
 JOB_T0=$SECONDS
+
+# Frees memory on the 8 GB Air (same method as ~/bin/air-heavy quit_apps): quits every foreground app except these.
+KEEP_APPS='Finder|Fluent|StillOnMac|AlDente|Tailscale'
+quit_apps() {
+  QUIT_DONE=1
+  local ancestors=" " p=$$
+  while [ -n "$p" ] && [ "$p" -gt 1 ] 2>/dev/null; do ancestors="$ancestors$p "; p="$(ps -o ppid= -p "$p" | tr -d ' ')"; done
+  while read -r app; do
+    [[ -z "$app" || "$app" =~ ^($KEEP_APPS)$ ]] && continue
+    pid="$(lsappinfo info -only pid "$app" | grep -o '[0-9]*' | head -1)"
+    [ -z "$pid" ] && continue
+    case "$ancestors" in *" $pid "*) continue ;; esac     # never quit the terminal this job runs in
+    kill -TERM "$pid" 2>/dev/null && log "quit: $app"
+  done < <(lsappinfo list | awk -F'"' '/^ *[0-9]+\) "/{name=$2} /type="Foreground"/{print name}')
+  sleep 10
+}
 
 fail() {   # fail <step> <reason>
   log "FAILED at $1: $2"
@@ -122,11 +148,40 @@ if [ "$LOCAL" = 0 ]; then
 fi
 [ -f "$EDL" ] || fail script "no EDL at $EDL"
 
+# Narration: made on the GitHub runner, downloaded here. Missing or incomplete means Kokoro for the whole video on
+# this machine (the small fallback voice); the two voices are never mixed.
+VOICE_LOCAL="$WORK/render/voice"
+fetch_voice() {
+  mkdir -p "$VOICE_LOCAL"
+  if [ "$LOCAL" = 1 ]; then
+    [ -n "$VOICE_SRC" ] && cp "$VOICE_SRC"/* "$VOICE_LOCAL"/
+    return 0
+  fi
+  local id
+  id="$(gh run list --workflow explainer-script.yml --limit 30 --json databaseId,displayTitle,conclusion \
+      --jq "[.[] | select(.displayTitle | startswith(\"explainer $DATE \")) | select(.conclusion == \"success\")] | .[0].databaseId // empty")"
+  [ -n "$id" ] || { log "no finished script run for $DATE"; return 0; }
+  gh run download "$id" -n "explainer-voice-$DATE" -D "$VOICE_LOCAL" || log "voice artifact could not be downloaded"
+  return 0
+}
+run voice-fetch - fetch_voice
+if [ "$LOCAL" = 0 ] || [ -n "$VOICE_SRC" ]; then
+  if ENGINE_RUNNER="$("$PY" -m agent.explainer.voice_job --date "$DATE" --edl "$EDL" --check "$VOICE_LOCAL" 2>>"$LOG")"; then
+    [ -f "$WORK/.done/voice-timed" ] || { "$PY" -m agent.explainer.voice_job --date "$DATE" --edl "$EDL" --check "$VOICE_LOCAL" --record-timing >/dev/null 2>&1; touch "$WORK/.done/voice-timed"; }
+    if [ "$ENGINE_RUNNER" = kokoro ]; then export EXPLAINER_VOICE=kokoro; else export EXPLAINER_VOICE=cached; fi
+    log "voice: $ENGINE_RUNNER narration from the runner"
+  else
+    export EXPLAINER_VOICE=kokoro
+    log "voice: the runner's narration is missing or incomplete; using Kokoro on this machine"
+  fi
+fi
+[ "$LOCAL" = 0 ] && quit_apps
+
 DRAFT_FLAG=(); [ "$DRAFT" = 1 ] && DRAFT_FLAG=(--draft)
 run assets assets "$PY" -m agent.explainer.assets --edl "$EDL" --work "$WORK"
 run shots - "$PY" -m agent.explainer.shots --work "$WORK" ${DRAFT_FLAG[@]+"${DRAFT_FLAG[@]}"}
 run render - "$PY" -m agent.explainer.render.build --edl "$WORK/edl_resolved.json" --assets "$WORK/assets" \
-    --out "$OUT" --work "$WORK/render" --workers "${EXPLAINER_WORKERS:-3}" ${DRAFT_FLAG[@]+"${DRAFT_FLAG[@]}"}
+    --out "$OUT" --work "$WORK/render" --workers "${EXPLAINER_WORKERS:-2}" ${DRAFT_FLAG[@]+"${DRAFT_FLAG[@]}"}
 run package package "$PY" -m agent.explainer.package --work "$WORK" --out "$OUT"
 
 if [ "$LOCAL" = 1 ]; then

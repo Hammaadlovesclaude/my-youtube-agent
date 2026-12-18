@@ -4,6 +4,11 @@ name: Explainer script
 # Started by the MacBook Air's nightly job (scripts/explainer_nightly.sh) with the date and a token; the token is in
 # the run name so the Air can find its own run. Needs Gemini (agent/explainer/budget.py keeps it to ~15 calls a day)
 # and the Wikimedia/Openverse photo search. The Air renders from the committed file, so it needs no API keys.
+#
+# Two jobs: "write" (script + photos, commits the EDL) and "voice" (narration of every beat with Qwen3-TTS 1.7B on the
+# runner's CPU, published as the artifact explainer-voice-<date>: the WAVs plus manifest.json). The 8 GB Air cannot hold
+# the voice model, so it only downloads the files. Voice is slow on a CPU runner (estimated 35-60 min for 7 minutes of
+# speech), hence the long timeout; it holds no data-writer lock, so other workflows are not blocked while it runs.
 run-name: explainer ${{ inputs.date }} ${{ inputs.token }}
 
 on:
@@ -20,14 +25,13 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: repo-data-writers
-  cancel-in-progress: false
-
 jobs:
   write:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    concurrency:
+      group: repo-data-writers
+      cancel-in-progress: false
     env:
       PYTHONUNBUFFERED: "1"
       VIDEO_DATE: ${{ inputs.date }}
@@ -81,3 +85,54 @@ jobs:
           done
           echo "::error::could not push the explainer script after 5 attempts"
           exit 1
+
+  voice:
+    needs: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      PYTHONUNBUFFERED: "1"
+      VIDEO_DATE: ${{ inputs.date }}
+      KOKORO_DIR: ${{ github.workspace }}/.kokoro
+      EXPLAINER_VOICE: qwen
+      QWEN_DEVICE: cpu
+      QWEN_THREADS: "4"
+      QWEN_BATCH: "2"
+    steps:
+      # The script the write job just committed.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # The 4 GB Qwen3-TTS model and the 350 MB Kokoro fallback, downloaded once and restored.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: qwen3-tts-1.7b-customvoice-v1
+      - uses: actions/cache@v4
+        with:
+          path: .kokoro
+          key: kokoro-v1.0
+
+      - name: Install the voice packages
+        run: |
+          pip install numpy requests soundfile "kokoro-onnx==0.6.1"
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install qwen-tts
+
+      # Qwen first; if it fails, the whole video is voiced by Kokoro (never a mix). Red only if both fail.
+      - name: Narrate every beat
+        run: python -m agent.explainer.voice_job --date "$VIDEO_DATE" --out voice-out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: explainer-voice-${{ inputs.date }}
+          retention-days: 3
+          if-no-files-found: error
+          path: |
+            voice-out/*.wav
+            voice-out/manifest.json

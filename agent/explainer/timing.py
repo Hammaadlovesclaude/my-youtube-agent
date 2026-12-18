@@ -60,12 +60,16 @@ def human(seconds: float) -> str:
 
 
 def summary(data: dict) -> str:
+    """Steps starting with "info_" happened elsewhere (the voice on the GitHub runner, inside script-wait):
+    shown after the total, never added to it."""
+    own = {k: v for k, v in data.items() if not k.startswith("info_")}
     groups = {}
-    for k, v in data.items():
-        groups["blender" if k.startswith("blender") else k] = groups.get("blender" if k.startswith("blender") else k, 0) + v
-    total = sum(data.values())
+    for k, v in own.items():
+        g = "blender" if k.startswith("blender") else k
+        groups[g] = groups.get(g, 0) + v
     parts = ", ".join(f"{k} {human(v)}" for k, v in sorted(groups.items(), key=lambda kv: -kv[1]))
-    return f"TOTAL {human(total)} ({parts})"
+    extra = "".join(f"; {k[5:].replace('_', ' ')} {human(v)} (not in total)" for k, v in data.items() if k.startswith("info_"))
+    return f"TOTAL {human(sum(own.values()))} ({parts}){extra}"
 
 
 def main(argv=None) -> int:

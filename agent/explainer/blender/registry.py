@@ -9,7 +9,10 @@ ACCENTS = {
     "white": (0.80, 0.80, 0.78),
 }
 VARIANTS = 3
+# Full quality: 5 s shots, 32 Eevee samples, 1920x1080. The Air has hours overnight; one Blender process per shot.
 FRAMES = 150
+SAMPLES = 32
+RENDER_SIZE = (1920, 1080)
 
 # name -> what the shot shows (the writer picks by meaning) and which extra parameter it takes.
 TEMPLATES = {
