@@ -1,7 +1,8 @@
 #!/bin/bash
 # One-time setup of the nightly explainer job on the MacBook Air (run it ON the Air, as the user that owns the clone).
 #   bash scripts/setup_explainer_air.sh
-# Creates the Python 3.12 venv, downloads the voice models, and installs the LaunchAgent (daily 05:00 local time).
+# Creates the Python 3.12 venv, downloads the Kokoro fallback voice, and installs the LaunchAgent (daily 05:00 local time).
+# The main narration (Qwen3-TTS) is made on GitHub's runner, so the Air needs no torch and no 4 GB model.
 set -euo pipefail
 
 REPO="${EXPLAINER_REPO:-$HOME/Developer/my-youtube-agent}"
@@ -16,9 +17,8 @@ command -v gh >/dev/null || { echo "gh not found in ~/bin"; exit 1; }
 
 echo "== Python 3.12 venv"
 [ -x "$VENV/bin/python" ] || uv venv --python 3.12 "$VENV"
-# The Air venv has no moviepy, so it takes a current Pillow (the repo pins <10 for moviepy, which has no 3.12 wheel). torch is the Apple-silicon (MPS) build.
-uv pip install --python "$VENV/bin/python" "Pillow>=10" numpy soundfile requests "kokoro-onnx==0.4.7" \
-    torch qwen-tts
+# The Air venv has no moviepy, so it takes a current Pillow (the repo pins <10 for moviepy, which has no 3.12 wheel).
+uv pip install --python "$VENV/bin/python" "Pillow>=10" numpy soundfile requests "kokoro-onnx==0.4.7"
 uv pip install --python "$VENV/bin/python" pytest
 
 echo "== Kokoro (fallback voice) model files"
@@ -29,14 +29,8 @@ for f in kokoro-v1.0.onnx voices-v1.0.bin; do
     "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f"
 done
 
-echo "== Qwen3-TTS model (about 4 GB, downloaded once)"
-"$VENV/bin/python" - <<'PY'
-from huggingface_hub import snapshot_download
-print(snapshot_download("Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice"))
-PY
-
 echo "== Checks"
-"$VENV/bin/python" -c "import PIL, numpy, soundfile, kokoro_onnx, torch, qwen_tts; print('python packages ok, MPS:', torch.backends.mps.is_available())"
+"$VENV/bin/python" -c "import PIL, numpy, soundfile, kokoro_onnx; print('python packages ok')"
 "$HOME/bin/ffmpeg" -version | head -1
 "$HOME/Applications/Blender.app/Contents/MacOS/Blender" --version | head -1
 gh auth status

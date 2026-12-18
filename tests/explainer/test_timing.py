@@ -32,3 +32,8 @@ def test_timed_context_manager_and_silence_without_a_work_dir(tmp_path, monkeypa
     with timing.timed("x"):
         pass
     assert "x" in timing.load(str(tmp_path))
+
+
+def test_runner_voice_time_is_shown_but_not_added_to_the_total():
+    s = timing.summary({"script-wait": 4000, "info_voice_on_runner": 2400, "render": 600})
+    assert s.startswith("TOTAL 1h16m") and s.endswith("; voice on runner 40m (not in total)")

@@ -115,7 +115,7 @@ def test_too_many_3d_beats(edl):
     for i, b in enumerate(flat[:-2]):
         if i % 2 == 0:
             b["visual"] = {"type": "blender", "template": list(schema.registry.TEMPLATES)[i % 14], "params": {}}
-    assert any("3D beats are" in e and "at most" in e for e in errors_of(edl))
+    assert any("3D beats; at most 8" in e for e in errors_of(edl))
 
 
 def test_missing_ending_and_metadata(edl):

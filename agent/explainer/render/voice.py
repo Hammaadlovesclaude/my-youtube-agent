@@ -116,6 +116,8 @@ def read_wav(path):
 
 
 ENGINE = None   # "qwen" or "kokoro": the voice of the last synth_beats() call
+# EXPLAINER_VOICE: "qwen" (cached files, else synthesise), "cached" (only files a runner already made; the Air's
+# mode: never load the 1.7B model on 8 GB), "kokoro" (the small fallback voice, everywhere).
 
 QWEN_MODEL = "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice"
 QWEN_SPEAKER = "Aiden"
@@ -162,6 +164,8 @@ def _synth_qwen(chapters, voice_dir):
     paths = _paths(chapters, voice_dir, qwen_cache_name)
     jobs = [{"path": str(paths[ci][bi]), "text": qwen_text(b["say"]), "chapter": ci}
             for ci, ch in enumerate(chapters) for bi, b in enumerate(ch["beats"]) if not paths[ci][bi].exists()]
+    if jobs and os.getenv("EXPLAINER_VOICE") == "cached":
+        raise RuntimeError(f"{len(jobs)} narration file(s) missing; not synthesising on this machine")
     if jobs:
         print(f"[voice] synthesising {len(jobs)} beat(s) with Qwen3-TTS {QWEN_SPEAKER}")
         jf = voice_dir / "qwen_jobs.json"
@@ -191,7 +195,7 @@ def synth_beats(chapters, voice_dir):
     global ENGINE
     voice_dir = Path(voice_dir)
     voice_dir.mkdir(parents=True, exist_ok=True)
-    if os.getenv("EXPLAINER_VOICE", "qwen") == "qwen":
+    if os.getenv("EXPLAINER_VOICE", "qwen") in ("qwen", "cached"):
         try:
             paths = _synth_qwen(chapters, voice_dir)
             ENGINE = "qwen"

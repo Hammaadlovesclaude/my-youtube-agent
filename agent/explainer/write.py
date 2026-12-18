@@ -76,7 +76,7 @@ VISUALS (every beat has one)
   titled, 2-6 words: "Jensen Huang 2024", "Intel 4004 processor", "Apple Park Cupertino". Never generic ("chip",
   "technology", "office"). Only things that exist and were photographed.
 - {"type": "blender", "template": "<name>", "params": {"accent": "lime|cyan|amber|magenta|white", "variant": 0-2,
-  "seed": 1-99}}: a 3D animated shot. About 15% of the beats (4-7). Pick by meaning; vary accent/variant; one
+  "seed": 1-99}}: a 3D animated shot. About 15% of the beats (5-8 in the whole video, never more than 8). Pick by meaning; vary accent/variant; one
   template at most twice in the video. Templates:
 <<templates>>
 - {"type": "mg", "kind": "...", ...}: a motion graphic for everything else (numbers, dates, names, comparisons).
