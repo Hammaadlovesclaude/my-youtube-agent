@@ -1,0 +1,82 @@
+name: Upload a hand-made video
+
+# Uploads a finished video that was made outside the pipeline (e.g. the
+# hybrid Air+Mac test videos). The files come from a GitHub release on this
+# repo: video.mp4, description.txt, title.txt, optional thumbnail.jpg and
+# tags.txt (comma separated). The video id goes into data/manual_uploads.json
+# so the orphan check skips it, and nothing touches longform_history.json, so
+# the day's automatic long-form slots are not affected.
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag holding the files"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-data-writers
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    timeout-minutes: 45
+    runs-on: ubuntu-latest
+    env:
+      PYTHONUNBUFFERED: "1"
+      PRIVACY_STATUS: ${{ vars.LONGFORM_PRIVACY || 'private' }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Download the release files
+        run: |
+          mkdir -p manual
+          gh release download "${{ inputs.release_tag }}" -D manual
+          ls -la manual
+      - name: Upload
+        id: up
+        run: |
+          python - <<'EOF'
+          import json, os
+          from googleapiclient.http import MediaFileUpload
+          from agent import upload, quota
+          d = "manual"
+          title = open(f"{d}/title.txt").read().strip()[:100]
+          desc = open(f"{d}/description.txt").read()
+          tags = [t.strip() for t in open(f"{d}/tags.txt").read().split(",")] if os.path.exists(f"{d}/tags.txt") else []
+          vid = upload.upload_video(f"{d}/video.mp4", title, desc, tags=tags,
+                                    script={"metadata": {"category": "Science & Technology"}},
+                                    park_on_failure=False)
+          print("VIDEO_ID", vid)
+          if os.path.exists(f"{d}/thumbnail.jpg"):
+              try:
+                  upload._get_service().thumbnails().set(
+                      videoId=vid, media_body=MediaFileUpload(f"{d}/thumbnail.jpg", mimetype="image/jpeg")).execute()
+                  quota.record_units(50)
+              except Exception as e:  # a missing thumbnail must not lose the video
+                  print(f"::warning::thumbnail not set: {e}")
+          p = "data/manual_uploads.json"
+          m = json.load(open(p))
+          m[vid] = f"hand-made long-form '{title}' (release ${{ inputs.release_tag }}), uploaded by manual-upload.yml"
+          json.dump(m, open(p, "w"), indent=2)
+          open(os.environ["GITHUB_OUTPUT"], "a").write(f"video_id={vid}\n")
+          EOF
+      - name: Record it
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data content
+          git commit -m "Record hand-made upload ${{ steps.up.outputs.video_id }}" || exit 0
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+          echo "https://youtu.be/${{ steps.up.outputs.video_id }}"
