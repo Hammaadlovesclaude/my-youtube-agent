@@ -49,6 +49,8 @@ jobs:
       OPENVERSE_CLIENT_SECRET: ${{ secrets.OPENVERSE_CLIENT_SECRET }}
       # A URL or e-mail Wikimedia can reach you at (their bot policy).
       MEDIA_CONTACT: ${{ vars.MEDIA_CONTACT }}
+      # gemini-4-hydrogen first meant 503s and 400 s timeouts that spent the whole attempt budget (2026-12-18).
+      GEMINI_MODELS: ${{ vars.EXPLAINER_GEMINI_MODELS || 'gemini-3.8-flash,gemini-3.5-flash-lite,gemini-4-hydrogen' }}
     steps:
       - uses: actions/checkout@v4
         with:
