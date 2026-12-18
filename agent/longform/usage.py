@@ -31,6 +31,8 @@ CAPS = {
     "pexels": int(os.getenv("CAP_PEXELS", "40")),
     "openverse": int(os.getenv("CAP_OPENVERSE", "80")),
     "gemini_tts": int(os.getenv("CAP_GEMINI_TTS", "0")),
+    # The explainer's own share of gemini_text (agent/explainer/budget.py); its calls are counted in both.
+    "explainer_gemini": int(os.getenv("CAP_EXPLAINER_GEMINI", "15")),
     # News sites' photo-library searches (not an API with a quota; kept polite).
     "media_library": int(os.getenv("CAP_MEDIA_LIBRARY", "300")),
 }

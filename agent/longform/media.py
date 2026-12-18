@@ -164,6 +164,8 @@ def openverse_search(query: str, limit: int = 6) -> list[dict]:
             "page": row.get("foreign_landing_url", ""),
             "credit": f"{creator} / {row.get('source', 'Openverse')} "
                       f"(CC {str(row.get('license', '')).upper()} {row.get('license_version', '')})".strip(),
+            "title": (row.get("title") or "").strip(), "author": creator, "width": row.get("width") or 0,
+            "license": f"{str(row.get('license', '')).upper()} {row.get('license_version', '')}".strip(),
         })
         if len(results) >= limit:
             break
@@ -204,6 +206,8 @@ def commons_search(query: str, limit: int = 6) -> list[dict]:
             "url": info.get("thumburl") or info.get("url"),
             "page": info.get("descriptionurl", ""),
             "credit": f"{artist[:60]} / Wikimedia Commons ({license_name})".strip(),
+            "title": re.sub(r"^File:", "", page.get("title", "")), "author": artist[:60],
+            "width": info.get("width") or 0, "license": license_name,
         })
         if len(results) >= limit:
             break

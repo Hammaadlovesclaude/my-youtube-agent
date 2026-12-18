@@ -1,0 +1,148 @@
+#!/bin/bash
+# The nightly explainer video, run on the MacBook Air by the LaunchAgent (scripts/setup_explainer_air.sh).
+#
+#   explainer_nightly.sh                      the real run: pull, write the script on GitHub, render, upload
+#   explainer_nightly.sh --local --edl F.json render only: no git, no GitHub, no upload (tests on any Mac)
+#   options: --draft (960x540 and 16-sample 3D), --date YYYY-MM-DD, --workdir DIR, --force-voice kokoro
+#
+# Idempotent: every finished step leaves a marker in <workdir>/.done, so a re-run the same day resumes, and
+# nothing is uploaded when content/explainer_history.json already has the day. A failure dispatches
+# explainer-failed.yml (a red run on GitHub) and stops.
+set -uo pipefail
+
+ARGS=("$@")
+LOCAL=0; DRAFT=0; EDL_ARG=""; DATE_ARG=""; WORKDIR_ARG=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --local) LOCAL=1 ;;
+    --draft) DRAFT=1 ;;
+    --edl) EDL_ARG="$2"; shift ;;
+    --date) DATE_ARG="$2"; shift ;;
+    --workdir) WORKDIR_ARG="$2"; shift ;;
+    --force-voice) export EXPLAINER_VOICE="$2"; shift ;;
+    *) echo "unknown option $1" >&2; exit 2 ;;
+  esac
+  shift
+done
+
+# Keep the Air awake for the whole job.
+if [ -z "${EXPLAINER_CAFFEINATED:-}" ] && command -v caffeinate >/dev/null 2>&1; then
+  export EXPLAINER_CAFFEINATED=1
+  exec caffeinate -i "$0" ${ARGS[@]+"${ARGS[@]}"}
+fi
+
+REPO="${EXPLAINER_REPO:-$HOME/Developer/my-youtube-agent}"
+PY="${EXPLAINER_PY:-$REPO/.venv-explainer/bin/python}"
+DATE="${DATE_ARG:-$(date +%F)}"
+WORK="${WORKDIR_ARG:-$REPO/workdir/explainer/$DATE}"
+LOG="${EXPLAINER_LOG:-$HOME/Library/Logs/explainer-nightly.log}"
+LOCK="${EXPLAINER_LOCK:-$HOME/explainer-running}"
+EDL="$REPO/content/explainer/$DATE.json"
+[ -n "$EDL_ARG" ] && EDL="$EDL_ARG"
+OUT="$WORK/out"
+export EXPLAINER_WORK="$WORK" EXPLAINER_DATE="$DATE" QWEN_BATCH="${QWEN_BATCH:-1}"
+export PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+[ -x "$HOME/bin/ffmpeg" ] && export FFMPEG_BIN="${FFMPEG_BIN:-$HOME/bin/ffmpeg}" FFPROBE_BIN="${FFPROBE_BIN:-$HOME/bin/ffprobe}"
+[ -x "$HOME/Applications/Blender.app/Contents/MacOS/Blender" ] && export BLENDER_BIN="${BLENDER_BIN:-$HOME/Applications/Blender.app/Contents/MacOS/Blender}"
+export QWEN_PYTHON="${QWEN_PYTHON:-$PY}"
+export PATH="$HOME/bin:$HOME/.local/bin:$PATH"
+
+mkdir -p "$(dirname "$LOG")" "$WORK/.done"
+exec >>"$LOG" 2>&1
+cd "$REPO" || exit 1
+
+log() { echo "[$(date '+%F %T')] $*"; }
+STEP="start"
+
+# A lock file so other sessions can see the Air is busy; removed however the job ends.
+if [ -f "$LOCK" ] && kill -0 "$(sed -n 's/^pid //p' "$LOCK" 2>/dev/null)" 2>/dev/null; then
+  log "another explainer job is running (pid in $LOCK); leaving it alone"
+  exit 0
+fi
+START_ISO="$(date '+%F %T')"
+lock() { STEP="$1"; printf 'pid %s\nstarted %s\nstep %s\nupdated %s\n' "$$" "$START_ISO" "$STEP" "$(date '+%F %T')" > "$LOCK"; }
+trap 'rm -f "$LOCK"' EXIT
+JOB_T0=$SECONDS
+
+fail() {   # fail <step> <reason>
+  log "FAILED at $1: $2"
+  if [ "$LOCAL" = 0 ]; then
+    gh workflow run explainer-failed.yml --ref main -f step="$1" -f reason="$(echo "$2" | cut -c1-200)" -f date="$DATE" \
+      || log "could not dispatch explainer-failed.yml"
+  fi
+  "$PY" -m agent.explainer.timing summary | sed "s/^/[timings so far] /"
+  exit 1
+}
+
+# run <step> <timing-name> <command...>: skips a finished step, times it, fails the job if it fails.
+run() {
+  local step="$1" tname="$2"; shift 2
+  if [ -f "$WORK/.done/$step" ]; then log "$step: already done"; return 0; fi
+  lock "$step"; log "$step: start"
+  local t0=$SECONDS
+  if ! "$@"; then fail "$step" "command failed: $*"; fi
+  [ "$tname" != "-" ] && "$PY" -m agent.explainer.timing record --step "$tname" --seconds $((SECONDS - t0))
+  touch "$WORK/.done/$step"; log "$step: done in $((SECONDS - t0))s"
+}
+
+# dispatch <workflow> <grep-token> [gh workflow run args...]: starts a workflow and waits for its run to succeed.
+dispatch_and_wait() {
+  local wf="$1" token="$2"; shift 2
+  local since; since="$(date -u +%FT%TZ)"
+  gh workflow run "$wf" --ref main "$@" || return 1
+  local id=""
+  for _ in $(seq 1 18); do
+    sleep 10
+    id="$(gh run list --workflow "$wf" --limit 15 --json databaseId,displayTitle,createdAt \
+        --jq "[.[] | select(.displayTitle | contains(\"$token\")) | select(.createdAt >= \"$since\")] | .[0].databaseId // empty")"
+    [ -n "$id" ] && break
+  done
+  [ -z "$id" ] && { log "could not find the $wf run"; return 1; }
+  log "$wf run $id: waiting"
+  gh run watch "$id" --interval 30 --exit-status >/dev/null || { log "$wf run $id failed: $(gh run view "$id" --json url -q .url)"; return 1; }
+}
+
+log "=== explainer $DATE (local=$LOCAL draft=$DRAFT) ==="
+
+if [ "$LOCAL" = 0 ]; then
+  run pull git-pull git pull --ff-only origin main
+  if "$PY" -m agent.explainer.history check --date "$DATE" >/dev/null; then
+    log "today's explainer is already uploaded; nothing to do"; exit 0
+  fi
+  write_script() {
+    [ -f "$EDL" ] && { log "script for $DATE already in the repo"; return 0; }
+    local token="$DATE-$RANDOM"
+    dispatch_and_wait explainer-script.yml "$token" -f date="$DATE" -f token="$token" || return 1
+    git pull --ff-only origin main && [ -f "$EDL" ]
+  }
+  run script script-wait write_script
+fi
+[ -f "$EDL" ] || fail script "no EDL at $EDL"
+
+DRAFT_FLAG=(); [ "$DRAFT" = 1 ] && DRAFT_FLAG=(--draft)
+run assets assets "$PY" -m agent.explainer.assets --edl "$EDL" --work "$WORK"
+run shots - "$PY" -m agent.explainer.shots --work "$WORK" ${DRAFT_FLAG[@]+"${DRAFT_FLAG[@]}"}
+run render - "$PY" -m agent.explainer.render.build --edl "$WORK/edl_resolved.json" --assets "$WORK/assets" \
+    --out "$OUT" --work "$WORK/render" --workers "${EXPLAINER_WORKERS:-3}" ${DRAFT_FLAG[@]+"${DRAFT_FLAG[@]}"}
+run package package "$PY" -m agent.explainer.package --work "$WORK" --out "$OUT"
+
+if [ "$LOCAL" = 1 ]; then
+  log "local run: nothing uploaded. Files are in $OUT"
+else
+  upload() {
+    local tag="explainer-$DATE"
+    gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --target main --title "Explainer $DATE" \
+        --notes "Files for the nightly explainer upload; deleted after the upload." || return 1
+    gh release upload "$tag" "$OUT/video.mp4" "$OUT/title.txt" "$OUT/description.txt" "$OUT/tags.txt" \
+        "$OUT/thumbnail.jpg" "$OUT/meta.json" --clobber || return 1
+    dispatch_and_wait manual-upload.yml "$tag" -f release_tag="$tag" -f kind=explainer -f date="$DATE" || return 1
+    git pull --ff-only origin main
+    "$PY" -m agent.explainer.history check --date "$DATE" >/dev/null || { log "upload workflow passed but the history has no row"; return 1; }
+    gh release delete "$tag" --cleanup-tag --yes
+  }
+  run upload upload-wait upload
+fi
+
+lock "finished"
+log "$("$PY" -m agent.explainer.timing summary)  (job wall time $(( (SECONDS - JOB_T0) / 60 ))m)"
+log "=== done ==="

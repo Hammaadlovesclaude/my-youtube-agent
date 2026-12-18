@@ -180,6 +180,27 @@ def fetch_recent_uploads(limit: int = 100) -> list[dict]:
     return result[:limit]
 
 
+def fetch_daily(video_id: str, start: str, end: str) -> dict:
+    """Per-day views, minutes watched and average view duration for one video from the YouTube Analytics API.
+
+    {"available": True, "days": [{"day", "views", "minutes", "avg_duration"}]} or {"available": False, "reason"}.
+    Day-level rows are what lets a comparison read "views in the first 24h / 3 days / 7 days" after the fact;
+    the Data API only knows today's running total."""
+    try:
+        analytics = build("youtubeAnalytics", "v2", credentials=_credentials(SCOPES + [ANALYTICS_SCOPE]))
+        response = analytics.reports().query(
+            ids="channel==MINE", startDate=start, endDate=end,
+            metrics="views,estimatedMinutesWatched,averageViewDuration", dimensions="day",
+            filters=f"video=={video_id}", sort="day").execute()
+    except Exception as e:  # noqa: BLE001 - reported, never fatal
+        return {"available": False, "reason": f"{type(e).__name__}: {e}"[:300]}
+    rows = response.get("rows") or []
+    if not rows:
+        return {"available": False, "reason": "Analytics returned no rows yet (usually 24-48 h behind)"}
+    return {"available": True, "days": [{"day": r[0], "views": int(r[1]), "minutes": float(r[2]),
+                                         "avg_duration": float(r[3])} for r in rows]}
+
+
 def _drop_off_analysis(curve: list[dict]) -> dict:
     """Finds where viewers actually leave: the steepest single fall between
     consecutive retention samples, plus the point retention first passes

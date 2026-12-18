@@ -120,7 +120,7 @@ def main() -> int:
     earliest = min((r.get("uploaded_at", "") for r in records if r.get("uploaded_at")),
                    default="")
 
-    manual = store.manual_upload_ids()
+    manual = store.manual_upload_ids() | store.explainer_upload_ids()
     orphans = []
     for video in live_videos():
         if video["id"] in known:

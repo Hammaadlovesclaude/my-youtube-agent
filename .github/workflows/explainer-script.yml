@@ -1,0 +1,83 @@
+name: Explainer script
+
+# Writes the day's explainer video script (content/explainer/<date>.json) and picks its photos, then commits it.
+# Started by the MacBook Air's nightly job (scripts/explainer_nightly.sh) with the date and a token; the token is in
+# the run name so the Air can find its own run. Needs Gemini (agent/explainer/budget.py keeps it to ~15 calls a day)
+# and the Wikimedia/Openverse photo search. The Air renders from the committed file, so it needs no API keys.
+run-name: explainer ${{ inputs.date }} ${{ inputs.token }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Video date, YYYY-MM-DD (the Air's local date)"
+        required: true
+      token:
+        description: "Marker the Air puts in the run name to find this run"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-data-writers
+  cancel-in-progress: false
+
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      PYTHONUNBUFFERED: "1"
+      VIDEO_DATE: ${{ inputs.date }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      OPENVERSE_CLIENT_ID: ${{ secrets.OPENVERSE_CLIENT_ID }}
+      OPENVERSE_CLIENT_SECRET: ${{ secrets.OPENVERSE_CLIENT_SECRET }}
+      # A URL or e-mail Wikimedia can reach you at (their bot policy).
+      MEDIA_CONTACT: ${{ vars.MEDIA_CONTACT }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Check the date
+        run: |
+          if ! [[ "$VIDEO_DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+            echo "::error::date must look like 2026-12-19, got '$VIDEO_DATE'"
+            exit 1
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+
+      # Exits red, before any model call, when today's Gemini allowance is too low to leave the normal videos theirs.
+      - name: Write the script and pick the photos
+        run: python -m agent.explainer.write --date "$VIDEO_DATE"
+
+      # Same rebase-and-retry push as the other data writers. Runs after a failure too: the Gemini ledger must book
+      # the calls that were made.
+      - name: Persist the script and the usage ledger
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add content/explainer data/longform_usage.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Explainer script for $VIDEO_DATE"
+          for attempt in 1 2 3 4 5; do
+            if ! git pull --rebase --autostash origin main; then
+              python scripts/resolve_data_conflicts.py
+              GIT_EDITOR=true git rebase --continue || git rebase --abort
+            fi
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $(( attempt * 5 + RANDOM % 5 ))
+          done
+          echo "::error::could not push the explainer script after 5 attempts"
+          exit 1

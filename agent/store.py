@@ -204,6 +204,15 @@ def manual_upload_ids() -> set[str]:
     return {str(k) for k in entries if not str(k).startswith("_")}
 
 
+EXPLAINER_DIR = os.path.join(os.path.dirname(__file__), "..", "data", "explainer")
+
+
+def explainer_upload_ids() -> set[str]:
+    """Videos the nightly explainer uploaded (data/explainer/<id>.json): known uploads, not lost agent records."""
+    return {os.path.splitext(os.path.basename(p))[0]
+            for p in glob.glob(os.path.join(EXPLAINER_DIR, "*.json"))}
+
+
 def all_records() -> list[dict]:
     """Every record on disk, oldest first."""
     records = []

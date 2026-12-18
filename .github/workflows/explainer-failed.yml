@@ -1,0 +1,34 @@
+name: Explainer failed
+
+# The MacBook Air's nightly explainer job dispatches this when a step fails. It only exits 1, so the failure shows
+# as a red run in the Actions tab (no e-mail or other notification service is used in this repo).
+run-name: explainer failed at ${{ inputs.step }} (${{ inputs.date }})
+
+on:
+  workflow_dispatch:
+    inputs:
+      step:
+        description: "Step that failed (script, assets, shots, render, package, upload)"
+        required: true
+      reason:
+        description: "Short reason"
+        required: true
+      date:
+        description: "Video date"
+        required: false
+        default: ""
+
+permissions: {}
+
+jobs:
+  failed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    env:
+      STEP: ${{ inputs.step }}
+      REASON: ${{ inputs.reason }}
+      VIDEO_DATE: ${{ inputs.date }}
+    steps:
+      - run: |
+          echo "::error::Explainer $VIDEO_DATE failed at step '$STEP': $REASON (details in ~/Library/Logs/explainer-nightly.log on the Air)"
+          exit 1

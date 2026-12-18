@@ -100,6 +100,17 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: python -m agent.youtube_stats --probe-capabilities
 
+      # Prints long-form vs explainer (views at 1 day / 3 days / 7 days, average view duration) into the run log
+      # and keeps the per-day numbers in data/format_stats.json for the commit below. Diagnostic only.
+      - name: Compare video formats
+        id: formats
+        continue-on-error: true
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python scripts/compare_formats.py --refresh | tee -a "$GITHUB_STEP_SUMMARY"
+
       # Committed only when a repair actually changed something. The health
       # check reconciles the quota ledger and rebuilds the dashboard; on a
       # quiet week both come out byte-identical and this commits nothing.
