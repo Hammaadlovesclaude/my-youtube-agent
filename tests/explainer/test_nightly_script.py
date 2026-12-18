@@ -80,7 +80,7 @@ def test_air_downloads_the_runners_narration_and_never_loads_the_voice_model():
 def test_voice_runs_in_its_own_long_job_that_holds_no_data_lock():
     wf = open(os.path.join(ROOT, ".github", "workflows", "explainer-script.yml")).read()
     top, voice = wf.split("\n  voice:\n")
-    assert "timeout-minutes: 150" in voice and "needs: write" in voice and "explainer-voice-${{ inputs.date }}" in voice
+    assert "timeout-minutes: 150" in voice and "needs: write" in voice and "explainer-voice-${{ needs.write.outputs.date }}" in voice
     assert "QWEN_DEVICE: cpu" in voice and "download.pytorch.org/whl/cpu" in voice and "kokoro-onnx" in voice
     assert "repo-data-writers" in top and "repo-data-writers" not in voice
     assert "\nconcurrency:" not in wf                                    # the lock is on the write job only

@@ -158,8 +158,9 @@ fetch_voice() {
     return 0
   fi
   local id
-  id="$(gh run list --workflow explainer-script.yml --limit 30 --json databaseId,displayTitle,conclusion \
-      --jq "[.[] | select(.displayTitle | startswith(\"explainer $DATE \")) | select(.conclusion == \"success\")] | .[0].databaseId // empty")"
+  # The newest unexpired voice artifact for this date, whichever run made it (the 08:45 UTC schedule or a dispatch).
+  id="$(gh api "repos/{owner}/{repo}/actions/artifacts?name=explainer-voice-$DATE&per_page=10" \
+      --jq '[.artifacts[] | select(.expired | not)] | sort_by(.created_at) | last | .workflow_run.id // empty')"
   [ -n "$id" ] || { log "no finished script run for $DATE"; return 0; }
   gh run download "$id" -n "explainer-voice-$DATE" -D "$VOICE_LOCAL" || log "voice artifact could not be downloaded"
   return 0

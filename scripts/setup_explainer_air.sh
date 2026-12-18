@@ -47,7 +47,10 @@ cat > "$PLIST" <<PLISTEOF
   <key>ProgramArguments</key>
   <array><string>/bin/bash</string><string>$REPO/scripts/explainer_nightly.sh</string></array>
   <key>StartCalendarInterval</key>
-  <dict><key>Hour</key><integer>5</integer><key>Minute</key><integer>0</integer></dict>
+  <array>
+    <dict><key>Hour</key><integer>5</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>15</integer><key>Minute</key><integer>0</integer></dict>
+  </array>
   <key>EnvironmentVariables</key>
   <dict>
     <key>PATH</key><string>$HOME/bin:$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
@@ -60,5 +63,5 @@ cat > "$PLIST" <<PLISTEOF
 PLISTEOF
 launchctl bootout "gui/$(id -u)/com.hammaad.explainer-nightly" 2>/dev/null || true
 launchctl bootstrap "gui/$(id -u)" "$PLIST"
-echo "Installed. It runs every day at 05:00. Run it now with: launchctl kickstart -k gui/$(id -u)/com.hammaad.explainer-nightly"
+echo "Installed. It runs every day at 05:00, and again at 15:00 only if the day's video did not go up. Run it now with: launchctl kickstart -k gui/$(id -u)/com.hammaad.explainer-nightly"
 echo "Log: ~/Library/Logs/explainer-nightly.log   Timings: ~/Library/Logs/explainer-timings.csv"
