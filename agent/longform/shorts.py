@@ -22,7 +22,7 @@ import sys
 from datetime import datetime, timezone
 
 from .. import config
-from . import hooks, match, media, news, render, research, voice
+from . import focus, hooks, match, media, news, render, research, voice
 from .main import ROOT, _tags, _upload, load_history
 
 HISTORY_PATH = os.path.join(ROOT, "content", "shorts_history.json")
@@ -129,10 +129,10 @@ def _covered(product: str, avoid: list[str]) -> bool:
 def pick_stories(headlines: list[dict], avoid: list[str], count: int) -> list[dict]:
     if not headlines:
         raise RuntimeError("No tech headlines could be fetched from any feed.")
-    pool = headlines[:150]
+    pool = focus.first(headlines)[:150]
     reply = research.llm.generate(
         PICK_PROMPT.format(headlines=research._headline_table(pool),
-                           avoid=", ".join(avoid[-60:]) or "none", count=count + 1),
+                           avoid=", ".join(avoid[-60:]) or "none", count=count + 1) + focus.note(),
         system=research.PICK_SYSTEM, want_json=True, temperature=0.5)
     stories = reply.get("stories") if isinstance(reply, dict) else reply
     picked, seen = [], list(avoid)

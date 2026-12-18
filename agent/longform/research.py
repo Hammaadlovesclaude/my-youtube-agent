@@ -15,7 +15,7 @@ import os
 import re
 
 from .. import llm
-from . import hooks, match, news, vision
+from . import focus, hooks, match, news, vision
 from . import script_graphics as sg
 from .motion import catalog as mcatalog
 
@@ -199,11 +199,11 @@ def _headline_table(items: list[dict]) -> str:
 def pick_story(headlines: list[dict], avoid: list[str]) -> dict:
     if not headlines:
         raise RuntimeError("No tech headlines could be fetched from any feed.")
-    pool = headlines[:150]
+    pool = focus.first(headlines)[:150]
     choice = llm.generate(
         PICK_PROMPT.format(headlines=_headline_table(pool),
                            avoid=", ".join(avoid[-40:]) or "none",
-                           minutes=target_minutes()),
+                           minutes=target_minutes()) + focus.note(),
         system=PICK_SYSTEM, want_json=True, temperature=0.4)
     if not isinstance(choice, dict) or not choice.get("product"):
         raise RuntimeError(f"Story pick returned no product: {str(choice)[:300]}")

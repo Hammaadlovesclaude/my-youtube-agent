@@ -16,6 +16,8 @@ from urllib.parse import urljoin, urlparse
 
 import requests
 
+from . import focus
+
 USER_AGENT = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
               "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
 
@@ -123,7 +125,7 @@ def recent_headlines(days: int = 4, feeds: dict = None) -> list[dict]:
     skipped, not fatal: one site down must not cost the day's video."""
     cutoff = datetime.now(timezone.utc) - timedelta(days=days)
     items = []
-    for source, url in (feeds or FEEDS).items():
+    for source, url in (feeds or {**FEEDS, **focus.feeds()}).items():
         try:
             items += parse_feed(_get(url).text, source)
         except Exception as e:  # noqa: BLE001
