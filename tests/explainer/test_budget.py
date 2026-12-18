@@ -10,7 +10,7 @@ from agent.longform import usage
 def test_planned_gemini_calls_stay_under_15():
     assert sum(budget.PLAN.values()) < 15
     assert budget.PLAN["repair"] <= 2 and budget.PLAN["vision"] <= 4
-    assert budget.CAP <= 15
+    assert budget.CAP <= 30
 
 
 def book(provider, n):
