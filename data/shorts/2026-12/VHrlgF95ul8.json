@@ -1,0 +1,42 @@
+{
+  "product": "RTX 3070 Ti",
+  "title": "The RTX 3070 Ti Is Back From the Dead",
+  "date": "2026-12-18",
+  "duration_seconds": 59.2,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/0/short.mp4",
+  "video_id": "VHrlgF95ul8",
+  "sources": [
+    {
+      "name": "Tom's Hardware",
+      "title": "Nvidia",
+      "url": "https://www.tomshardware.com/pc-components/gpus/nvidias-rtx-3070-ti-is-officially-back-from-the-dead-in-a-limited-run-and-it-costs-more-than-the-rtx-5060"
+    }
+  ],
+  "narration": "Nvidia's RTX 3070 Ti is officially back from the dead. Tom's Hardware reports the new Gainward RTX 3070 Ti just went on sale in China for a limited run. As spotted by leaker Uniko's Hardware, retail listings reveal a wild twist under the hood. Instead of its original GA104 die, this card packs leftover GA102 chips originally made for the RTX 3080 Ti back in 2022. Modder DIY-APE says Nvidia funneled remaining silicon stock to regional partners rather than restarting full production. Uniko's Hardware reports it costs around 544 dollars, putting it right next to the RTX 5060, though Tom's Hardware notes it misses out on Multi-Frame Generation. Would you buy this revived card over an RTX 5060?",
+  "claims": [
+    {
+      "text": "The Gainward RTX 3070 Ti is now on sale in China in a limited run",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/gpus/nvidias-rtx-3070-ti-is-officially-back-from-the-dead-in-a-limited-run-and-it-costs-more-than-the-rtx-5060"
+    },
+    {
+      "text": "The new RTX 3070 Ti uses leftover GA102 chips originally manufactured in 2022 for the RTX 3080 Ti",
+      "status": "reported",
+      "source": "Uniko's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/gpus/nvidias-rtx-3070-ti-is-officially-back-from-the-dead-in-a-limited-run-and-it-costs-more-than-the-rtx-5060"
+    },
+    {
+      "text": "Nvidia funneled leftover GA102 silicon stock to regional partners rather than restarting full production",
+      "status": "rumor",
+      "source": "DIY-APE",
+      "url": "https://www.tomshardware.com/pc-components/gpus/nvidias-rtx-3070-ti-is-officially-back-from-the-dead-in-a-limited-run-and-it-costs-more-than-the-rtx-5060"
+    },
+    {
+      "text": "The card sells for around $544, putting it near the RTX 5060 without Multi-Frame Generation support",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/gpus/nvidias-rtx-3070-ti-is-officially-back-from-the-dead-in-a-limited-run-and-it-costs-more-than-the-rtx-5060"
+    }
+  ]
+}

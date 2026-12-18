@@ -1,0 +1,64 @@
+{
+  "product": "GPT-Live-1.2",
+  "title": "OpenAI Gives ChatGPT Live Eyes: GPT-Live-1.2",
+  "date": "2026-12-18",
+  "duration_seconds": 51.7,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/1/short.mp4",
+  "video_id": "zQVNqmUGx_4",
+  "sources": [
+    {
+      "name": "Engadget",
+      "title": "ChatGPT's voice mode can see now too - Engadget",
+      "url": "https://www.engadget.com/2350512/chatgpts-voice-mode-can-see-now-too/"
+    },
+    {
+      "name": "TechCrunch AI",
+      "title": "OpenAI adds live video chat to ChatGPT | TechCrunch",
+      "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/"
+    },
+    {
+      "name": "OpenAI News",
+      "title": "Introducing GPT-Live-1.2 with full-duplex video",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2"
+    }
+  ],
+  "narration": "OpenAI just gave ChatGPT real-time eyes on your phone. The company announced GPT-Live-1.2, a full-duplex model that can listen, speak, and see all at the exact same time. According to OpenAI, it brings live video and screen sharing directly to iOS and Android for paid subscribers. You can point your camera to translate menus, fix appliances, or assemble furniture step-by-step while it talks back in real time. Engadget notes your camera will not turn on automatically, keeping you in total control. OpenAI also added fifteen new voices, bringing the total to forty-one across eleven languages. TechCrunch reports that free users get a lighter model called Quip. Would you let ChatGPT watch and guide your daily tasks?",
+  "claims": [
+    {
+      "text": "OpenAI announced GPT-Live-1.2, a full-duplex model that can listen, speak, and see all at the exact same time.",
+      "status": "confirmed",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2"
+    },
+    {
+      "text": "GPT-Live-1.2 brings live video and screen sharing to iOS and Android for paid subscribers.",
+      "status": "confirmed",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2"
+    },
+    {
+      "text": "Live video can translate menus, troubleshoot appliances, or assemble furniture step-by-step.",
+      "status": "confirmed",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2"
+    },
+    {
+      "text": "The camera will not automatically turn on when launching voice mode.",
+      "status": "reported",
+      "source": "Engadget",
+      "url": "https://www.engadget.com/2350512/chatgpts-voice-mode-can-see-now-too/"
+    },
+    {
+      "text": "OpenAI added 15 new voices, reaching 41 voices across 11 languages.",
+      "status": "confirmed",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2"
+    },
+    {
+      "text": "Free users get the GPT-Live-1.2 Quip model.",
+      "status": "reported",
+      "source": "TechCrunch AI",
+      "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/"
+    }
+  ]
+}
