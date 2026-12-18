@@ -22,3 +22,4 @@ public/data.json
 # Atomic-write temp files (store.write_json_atomic and friends). One only
 # survives a run killed mid-write, and it must never be committed as data.
 *.tmp
+.venv-explainer/

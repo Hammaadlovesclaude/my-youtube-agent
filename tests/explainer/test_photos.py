@@ -103,3 +103,33 @@ def test_the_same_image_is_not_used_twice(edl, monkeypatch, tmp_path):
     photos.resolve(edl, None, str(tmp_path))
     urls = [b["visual"].get("url") for b in schema.beats(edl) if b["visual"].get("url")]
     assert urls == ["only-one"]
+
+
+def test_beats_whose_thumbnails_could_not_be_fetched_keep_their_first_licensed_photo(edl, monkeypatch, tmp_path):
+    """One Wikimedia 429 mid-run must not turn the remaining photo beats into motion graphics."""
+    refused = {"RIVA 128 GPU", "Xbox original console", "Nvidia H100"}
+    monkeypatch.setattr(media, "_download", lambda url, path: None if any(q in url for q in refused) else path)
+    monkeypatch.setattr(photos.vision, "thumb", lambda path: b"jpeg")
+    table = {b["visual"]["query"]: [cand(b["visual"]["query"] + "-1")] for b in schema.beats(edl)
+             if b["visual"]["type"] == "photo"}
+    stub_search(monkeypatch, table)
+    log = photos.resolve(edl, FakeBudget(lambda n: {"match": True, "quality": 3}), str(tmp_path))
+    ph = [b["visual"] for b in schema.beats(edl) if b["visual"]["type"] == "photo"]
+    assert len(ph) == 8 and all(v.get("url") for v in ph)
+    assert sum("could not be checked" in line for line in log) == 3
+
+
+def test_a_vision_call_that_fails_part_way_keeps_the_earlier_verdicts(edl, monkeypatch, tmp_path):
+    fake_thumbs(monkeypatch)
+    monkeypatch.setattr(photos, "BATCH", 4)
+    stub_search(monkeypatch, {b["visual"]["query"]: [cand(b["visual"]["query"] + "-1"), cand(b["visual"]["query"] + "-2")]
+                              for b in schema.beats(edl) if b["visual"]["type"] == "photo"})
+
+    class Flaky(FakeBudget):
+        def generate(self, label, prompt, **kw):
+            if self.calls:
+                raise RuntimeError("quota")
+            return super().generate(label, prompt, **kw)
+    photos.resolve(edl, Flaky(lambda n: {"match": False}), str(tmp_path))
+    # first batch judged 2 beats (both candidates rejected -> motion graphic); the other 6 kept unchecked photos
+    assert sum(1 for b in schema.beats(edl) if b["visual"]["type"] == "photo") == 6

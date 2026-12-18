@@ -42,3 +42,20 @@ def test_explainer_uploads_are_known_to_the_orphan_check(tmp_path, monkeypatch):
     (tmp_path / "abc123.json").write_text("{}")
     monkeypatch.setattr(store, "EXPLAINER_DIR", str(tmp_path))
     assert store.explainer_upload_ids() == {"abc123"}
+
+
+def test_upload_is_never_dispatched_twice_by_the_script_itself():
+    s = open(SCRIPT).read()
+    assert "upload-dispatched" in s and s.index("upload-dispatched") < s.index("dispatch_and_wait manual-upload.yml")
+    assert "check YouTube" in s
+
+
+def test_the_record_step_goes_red_when_the_record_cannot_be_pushed():
+    s = open(os.path.join(ROOT, ".github", "workflows", "manual-upload.yml")).read()
+    record = s.split("- name: Record it")[1]
+    assert "for attempt in 1 2 3 4 5" in record and "resolve_data_conflicts.py" in record and record.rstrip().endswith("exit 1")
+
+
+def test_the_pull_runs_on_every_run_not_behind_a_done_marker():
+    s = open(SCRIPT).read()
+    assert "run pull" not in s and "git pull --ff-only origin main || fail pull" in s

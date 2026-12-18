@@ -83,8 +83,8 @@ def _vision_check(budget, picks: list[tuple[int, dict]], workdir: str, queries: 
             out = budget.generate("vision", VISION_PROMPT.format(n=len(chunk), subjects=subjects), want_json=True,
                                   temperature=0.1, images=chunk, timeout=300)
         except Exception as e:  # noqa: BLE001 - no check is better than no video
-            print(f"[photos] vision check skipped: {str(e)[:160]}")
-            return {}
+            print(f"[photos] vision check stopped: {str(e)[:160]}")
+            break
         if isinstance(out, dict):
             out = next((v for v in out.values() if isinstance(v, list)), [])
         by_id = {v.get("id"): v for v in out if isinstance(v, dict)}
@@ -113,10 +113,12 @@ def resolve(edl: dict, budget, workdir: str) -> list[str]:
     for i in photo_idx:
         v = flat[i]["visual"]
         pool = cands[i]
-        if verdicts:
-            ok = [(c, j) for c, j in verdicts.get(i, []) if j.get("match") is True]
+        if verdicts and i in verdicts:
+            ok = [(c, j) for c, j in verdicts[i] if j.get("match") is True]
             ok.sort(key=lambda cj: -int(cj[1].get("quality") or 0))
             pool = [c for c, _ in ok]
+        elif verdicts and pool:
+            log.append(f"beat {i}: {v['query']!r} could not be checked (thumbnails refused); first licensed candidate used")
         pick = next((c for c in pool if c["url"] not in taken), None)
         if pick is None:
             before = flat[i - 1]["visual"] if i else None

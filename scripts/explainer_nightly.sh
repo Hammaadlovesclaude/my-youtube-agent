@@ -105,7 +105,10 @@ dispatch_and_wait() {
 log "=== explainer $DATE (local=$LOCAL draft=$DRAFT) ==="
 
 if [ "$LOCAL" = 0 ]; then
-  run pull git-pull git pull --ff-only origin main
+  # Every run, not once: the history check below must see what the upload workflow has pushed.
+  t0=$SECONDS; lock pull; log "pull: start"
+  git pull --ff-only origin main || fail pull "git pull failed"
+  "$PY" -m agent.explainer.timing record --step git-pull --seconds $((SECONDS - t0))
   if "$PY" -m agent.explainer.history check --date "$DATE" >/dev/null; then
     log "today's explainer is already uploaded; nothing to do"; exit 0
   fi
@@ -131,10 +134,20 @@ if [ "$LOCAL" = 1 ]; then
 else
   upload() {
     local tag="explainer-$DATE"
+    # A dispatch may have uploaded even though this job lost track of it: never dispatch twice on its own.
+    if [ -f "$WORK/.done/upload-dispatched" ]; then
+      git pull --ff-only origin main
+      if "$PY" -m agent.explainer.history check --date "$DATE" >/dev/null; then
+        gh release delete "$tag" --cleanup-tag --yes; return 0
+      fi
+      log "an earlier run already dispatched the upload and the history has no row: check YouTube and the manual-upload run, then delete $WORK/.done/upload-dispatched to try again"
+      return 1
+    fi
     gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --target main --title "Explainer $DATE" \
         --notes "Files for the nightly explainer upload; deleted after the upload." || return 1
     gh release upload "$tag" "$OUT/video.mp4" "$OUT/title.txt" "$OUT/description.txt" "$OUT/tags.txt" \
         "$OUT/thumbnail.jpg" "$OUT/meta.json" --clobber || return 1
+    touch "$WORK/.done/upload-dispatched"
     dispatch_and_wait manual-upload.yml "$tag" -f release_tag="$tag" -f kind=explainer -f date="$DATE" || return 1
     git pull --ff-only origin main
     "$PY" -m agent.explainer.history check --date "$DATE" >/dev/null || { log "upload workflow passed but the history has no row"; return 1; }

@@ -125,6 +125,10 @@ ERRORS
 
 RULES RECAP: <<recap>>
 
+THE ONLY FACTS YOU MAY USE ARE IN THIS SOURCE TEXT (hedge vague dates; add nothing from memory):
+<<sources>>
+END OF SOURCE TEXT
+
 SCRIPT
 <<script>>"""
 
@@ -218,7 +222,8 @@ def validated(edl: dict, budget, sources_text: str, log: list) -> tuple[dict, li
             raise ValueError("the script failed validation:\n  " + "\n  ".join(errors))
         keep = {k: edl[k] for k in ("topic", "wiki_title", "sources") if k in edl}
         edl = budget.generate("repair", fill(REPAIR_PROMPT, errors="\n".join(f"- {e}" for e in errors),
-                                             recap=RULES_RECAP, script=json.dumps(edl, ensure_ascii=False)),
+                                             recap=RULES_RECAP, sources=sources_text,
+                                             script=json.dumps(edl, ensure_ascii=False)),
                               want_json=True, temperature=0.3, timeout=300)
         edl.update(keep)     # the fetched sources are ours, not the model's to rewrite
     raise AssertionError("unreachable")

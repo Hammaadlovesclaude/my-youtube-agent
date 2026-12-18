@@ -131,3 +131,19 @@ def test_save_is_atomic_and_main_skips_an_existing_day(tmp_path, capsys):
     assert json.load(open(path)) == {"a": 1} and not list(tmp_path.glob("*.tmp"))
     assert write.main(["--date", "2026-12-19", "--out-dir", str(tmp_path)]) == 0
     assert "already exists" in capsys.readouterr().out
+
+
+def test_the_repair_prompt_carries_the_source_text(offline, edl):
+    prompts = []
+
+    class Spy(ScriptedBudget):
+        def generate(self, label, prompt, **kw):
+            prompts.append((label, prompt))
+            return super().generate(label, prompt, **kw)
+    bad = draft(edl)
+    for beat in schema.beats(bad):
+        beat["say"] = "Short."
+    b = Spy({"topic": [topics()], "write": [bad], "factcheck": [{"issues": []}], "repair": [draft(edl)], "vision": []})
+    write.write("2026-12-19", b)
+    repair = next(p for label, p in prompts if label == "repair")
+    assert "x" * 100 in repair and "=== SOURCE: Wikipedia article \"Nvidia\"" in repair

@@ -36,7 +36,11 @@ SUBSTITUTIONS = [
 ]
 
 
+MONEY_UNIT = re.compile(r"\$(\d[\d,]*(?:\.\d+)?)\s?(trillion|billion|million|thousand)\b", re.I)
+
+
 def speakable(text):
+    text = MONEY_UNIT.sub(r"\1 \2 dollars", text)
     text = re.sub(r"\$(\d[\d,]*(?:\.\d+)?)", r"\1 dollars", text)
     text = re.sub(r"(\d)\s?%", r"\1 percent", text)
     text = text.replace("&", " and ")
@@ -123,6 +127,7 @@ QWEN_TIMEOUT = 3 * 3600
 
 def qwen_text(text):
     """Qwen reads digits and dates well; only symbols need help."""
+    text = MONEY_UNIT.sub(r"\1 \2 dollars", text)
     text = re.sub(r"\$(\d[\d,]*(?:\.\d+)?)", r"\1 dollars", text)
     text = re.sub(r"(\d)\s?%", r"\1 percent", text)
     return text.replace("&", " and ")

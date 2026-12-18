@@ -17,9 +17,14 @@ def test_qwen_cache_names_depend_on_text_and_voice_settings(monkeypatch):
     assert not voice.cache_name(0, 0, "Hello there.").startswith("q_")
 
 
-def test_qwen_text_only_fixes_symbols():
-    assert voice.qwen_text("It sold 40% more, or $5 trillion & more in 1993.") == \
-        "It sold 40 percent more, or 5 dollars trillion  and  more in 1993."
+def test_qwen_text_only_fixes_symbols_and_says_money_in_the_right_order():
+    assert voice.qwen_text("It sold 40% more, or $5 trillion & $1,200 in 1993.") == \
+        "It sold 40 percent more, or 5 trillion dollars  and  1,200 dollars in 1993."
+    assert voice.qwen_text("Worth $4.2 Billion.") == "Worth 4.2 Billion dollars."
+
+
+def test_kokoro_says_money_in_the_right_order_too():
+    assert "5 trillion dollars" in voice.speakable("Worth $5 trillion.")
 
 
 def test_level_match_pulls_beats_towards_one_level_within_limits():

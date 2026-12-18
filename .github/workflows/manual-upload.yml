@@ -110,5 +110,15 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data content
           git commit -m "Record ${{ inputs.kind }} upload ${{ steps.up.outputs.video_id }}" || exit 0
-          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
           echo "https://youtu.be/${{ steps.up.outputs.video_id }}"
+          # The upload is already live: if the record never lands the run must go red, not green.
+          for attempt in 1 2 3 4 5; do
+            if ! git pull --rebase --autostash origin main; then
+              python scripts/resolve_data_conflicts.py
+              GIT_EDITOR=true git rebase --continue || git rebase --abort
+            fi
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $(( attempt * 5 + RANDOM % 5 ))
+          done
+          echo "::error::video ${{ steps.up.outputs.video_id }} is live but its record could not be pushed after 5 attempts"
+          exit 1

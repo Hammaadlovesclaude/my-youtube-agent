@@ -24,6 +24,7 @@ def test_preflight_passes_on_a_fresh_day(monkeypatch):
 
 def test_preflight_fails_early_when_the_normal_videos_would_be_starved(monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY", "k")
+    monkeypatch.setattr(budget, "normal_video_done", lambda: False)
     book("gemini_text", usage.CAPS["gemini_text"] - budget.CAP - budget.RESERVE + 1)
     with pytest.raises(budget.BudgetError, match="kept for the normal videos"):
         budget.Budget().preflight()
@@ -91,3 +92,24 @@ def test_a_second_run_the_same_day_gets_only_what_is_left(monkeypatch):
     for _ in range(6):
         budget.Budget().generate("x", "p", want_json=True)
     assert budget.Budget().cap == usage.CAPS["explainer_gemini"] - 6
+
+
+def test_no_reserve_once_the_days_normal_long_form_is_up(monkeypatch, tmp_path):
+    """The Air starts at 05:00 IST = 23:30 UTC, after both normal slots of that UTC day: a heavy day must not block it."""
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    book("gemini_text", usage.CAPS["gemini_text"] - budget.CAP - 5)        # only 5 more than the explainer's own cap
+    monkeypatch.setattr(budget, "normal_video_done", lambda: False)
+    with pytest.raises(budget.BudgetError):
+        budget.Budget().preflight()
+    monkeypatch.setattr(budget, "normal_video_done", lambda: True)
+    budget.Budget().preflight()
+
+
+def test_normal_video_done_reads_todays_utc_row(monkeypatch, tmp_path):
+    path = tmp_path / "h.json"
+    path.write_text(json.dumps([{"date": "2026-12-17", "video_id": "a"}, {"date": "2026-12-18", "video_id": ""}]))
+    monkeypatch.setattr(budget, "LONGFORM_HISTORY", str(path))
+    assert budget.normal_video_done("2026-12-17") and not budget.normal_video_done("2026-12-18")
+    assert not budget.normal_video_done("2026-12-19")
+    monkeypatch.setattr(budget, "LONGFORM_HISTORY", str(tmp_path / "missing.json"))
+    assert not budget.normal_video_done("2026-12-17")
