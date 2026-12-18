@@ -20,3 +20,13 @@ def test_extra_3d_beats_become_motion_graphics():
 def test_within_limits_untouched():
     edl = _edl(3)
     assert schema.cap_blender(edl) == 0
+
+
+def test_repeated_graphic_kind_is_broken_up():
+    edl = {"chapters": [{"title": "c", "beats": [
+        {"say": "Google changed everything.", "visual": {"type": "mg", "kind": "headline", "text": "Google changed everything"}},
+        {"say": "In 2017 eight researchers wrote one paper.", "visual": {"type": "mg", "kind": "headline", "text": "One paper"}},
+    ]}]}
+    assert schema.break_repeats(edl) == 1
+    a, b = [x["visual"] for x in schema.beats(edl)]
+    assert schema.visual_key(a) != schema.visual_key(b)

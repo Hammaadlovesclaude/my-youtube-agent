@@ -77,7 +77,9 @@ def test_generic_photo_query_is_rejected(edl):
 def test_same_visual_kind_twice_in_a_row_is_an_error(edl):
     flat = beats(edl)
     flat[1]["visual"] = copy.deepcopy(flat[0]["visual"])
-    assert any("twice in a row" in e for e in errors_of(edl))
+    assert any("twice in a row" in e for e in schema.validate(edl)[0])   # the validator still flags it
+    if flat[0]["visual"]["type"] == "mg":
+        assert not any("twice in a row" in e for e in errors_of(edl))      # normalize fixes graphics itself
 
 
 def test_two_photos_in_a_row_count_as_a_repeat(edl):

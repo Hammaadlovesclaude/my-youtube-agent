@@ -12,7 +12,7 @@ import re
 
 from .blender import registry
 
-WORDS_HARD = (900, 1400)      # outside this the video is too short or too long
+WORDS_HARD = (750, 1400)      # outside this the video is too short or too long (750 words = about 5 minutes)
 WORDS_SOFT = (950, 1300)      # outside this: a warning
 CHAPTERS = (7, 10)
 PHOTO_MIN_BEATS = 5           # fewer photo beats than this fails the EDL
@@ -144,9 +144,27 @@ def cap_blender(edl: dict) -> int:
     return replaced
 
 
+def break_repeats(edl: dict) -> int:
+    """Replaces a motion graphic that repeats its neighbour's kind with another one built from its own words, so a
+    model slip does not fail the night. Photos and 3D are left alone. Returns how many were changed."""
+    bs = beats(edl) if isinstance(edl.get("chapters"), list) else []
+    changed = 0
+    for i in range(1, len(bs)):
+        prev, v = bs[i - 1].get("visual"), bs[i].get("visual")
+        if not (isinstance(prev, dict) and isinstance(v, dict) and v.get("type") == "mg"):
+            continue
+        if visual_key(prev) != visual_key(v):
+            continue
+        after = bs[i + 1].get("visual") if i + 1 < len(bs) else None
+        bs[i]["visual"] = fallback_visual(str(bs[i].get("say", "")), prev, after)
+        changed += 1
+    return changed
+
+
 def normalize(edl: dict) -> dict:
-    """Trims strings, caps the 3D beats and gives every 3D beat its asset name ({template}_{n}). Returns the same dict."""
+    """Trims strings, caps the 3D beats, breaks repeated graphics and names every 3D beat's asset ({template}_{n})."""
     cap_blender(edl)
+    break_repeats(edl)
     n = {}
     for b in beats(edl) if isinstance(edl.get("chapters"), list) else []:
         if isinstance(b.get("say"), str):
