@@ -25,9 +25,10 @@
     "pexels": 7
   },
   "2026-12-19": {
-    "gemini_text": 47,
+    "explainer_gemini": 11,
+    "gemini_text": 58,
     "media_library": 22,
-    "openverse": 1,
+    "openverse": 20,
     "pexels": 10
   }
 }

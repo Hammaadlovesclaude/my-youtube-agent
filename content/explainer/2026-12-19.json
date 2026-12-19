@@ -1,0 +1,766 @@
+{
+ "title": "How ASML Cornered the World's Advanced Chip Machines",
+ "topic": "How a leaky-shed Dutch spinoff cornered the world's most advanced chip machines",
+ "wiki_title": "ASML",
+ "description_hook": "Spun off from Philips with a leaking prototype, ASML spent decades near bankruptcy before mastering extreme ultraviolet physics. Today, it is the world's sole supplier of the lithography machines required to make advanced microchips.",
+ "tags": [
+  "asml",
+  "semiconductors",
+  "euv lithography",
+  "microchips",
+  "intel",
+  "tsmc",
+  "tech history",
+  "hardware",
+  "optics"
+ ],
+ "thumbnail_text": {
+  "lines": [
+   "THE LEAKY TOOL",
+   "THAT CORNERED",
+   "ALL ADVANCED CHIPS"
+  ],
+  "number": "$515,000,000,000"
+ },
+ "chapters": [
+  {
+   "title": "The Sole Gatekeeper",
+   "beats": [
+    {
+     "say": "Every cutting-edge microchip powering the world's most advanced computers, smartphones, and artificial intelligence systems depends entirely on a single European manufacturer.",
+     "visual": {
+      "type": "blender",
+      "template": "chip_hero",
+      "params": {
+       "accent": "cyan",
+       "variant": 0,
+       "seed": 12
+      },
+      "asset": "chip_hero_1"
+     }
+    },
+    {
+     "say": "As of 2026, Dutch tech giant ASML is the world's only commercial manufacturer of extreme ultraviolet lithography machines.",
+     "visual": {
+      "type": "photo",
+      "query": "ASML Veldhoven headquarters",
+      "asset": "photo_01",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/ASML_headquarters_Veldhoven.jpg/1280px-ASML_headquarters_Veldhoven.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "ASML headquarters Veldhoven.jpg",
+       "author": "A ansems",
+       "license": "Public domain",
+       "page": "https://commons.wikimedia.org/wiki/File:ASML_headquarters_Veldhoven.jpg"
+      }
+     }
+    },
+    {
+     "say": "That exclusive monopoly drove ASML's market capitalization to roughly 515 billion dollars by November 2026, making it Europe's largest technology company.",
+     "visual": {
+      "type": "mg",
+      "kind": "big_number",
+      "value": "$515,000,000,000",
+      "label": "market capitalization, Nov 2026"
+     }
+    },
+    {
+     "say": "Yet back in 1984, the company was an unwanted spinoff trying to market a stepper that literally leaked hydraulic oil.",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "How ASML Cornered the Chip World"
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Leaking Stepper",
+   "beats": [
+    {
+     "say": "In the 1970s, Dutch electronics giant Philips realized chipmakers were struggling to shrink microscopic circuit features without introducing flaws or contamination.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "In the 1970s"
+     }
+    },
+    {
+     "say": "Philips built early prototypes using its optics and precision mechanics expertise, but finishing development required massive investments the company wanted to cut.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "1984",
+      "sub": "Eindhoven, Netherlands"
+     }
+    },
+    {
+     "say": "In 1984, Philips spun off the project into a joint venture with ASM International, a Dutch semiconductor equipment supplier.",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "In 1984, Philips spun off the project into a"
+     }
+    },
+    {
+     "say": "Starting with zero market share, no brand recognition, and no market-ready products, their first commercial release, the PAS 2000, failed completely.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "The PAS 2000 was a commercial failure"
+     }
+    },
+    {
+     "say": "Instead of electric motors, the PAS 2000 relied on hydraulic oil pressure to move wafers during exposure, which routinely leaked inside the machine.",
+     "visual": {
+      "type": "blender",
+      "template": "robot_arm",
+      "params": {
+       "accent": "amber",
+       "variant": 0,
+       "seed": 4
+      },
+      "asset": "robot_arm_1"
+     }
+    },
+    {
+     "say": "To rescue the design, newly hired engineer Martin van den Brink replaced the hydraulics with electric motors and introduced an alignment grid profile.",
+     "visual": {
+      "type": "mg",
+      "kind": "name_cards",
+      "items": [
+       "Martin van den Brink"
+      ],
+      "sub": "ASML Engineer"
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Outsider Strategy",
+   "beats": [
+    {
+     "say": "The improved PAS 2400 exposed 90 wafers an hour, winning an initial 1985 contract with AMD to deliver 25 machines by 1987.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "1985",
+      "sub": "The improved PAS 2400 exposed 90 wafers"
+     }
+    },
+    {
+     "say": "Between 1985 and 1986, ASML expanded from 17 employees to over 200, delivering its first competitive wafer stepper, the PAS 2500, to Philips.",
+     "visual": {
+      "type": "mg",
+      "kind": "people_grid",
+      "from": 17,
+      "to": 200
+     }
+    },
+    {
+     "say": "Established Japanese rivals like Nikon and Canon relied on vertical integration, building virtually every precision component inside their own corporate factories.",
+     "visual": {
+      "type": "blender",
+      "template": "quads_vs_tris",
+      "params": {
+       "accent": "white",
+       "variant": 1,
+       "seed": 7,
+       "left": "VERTICAL",
+       "right": "MODULAR"
+      },
+      "asset": "quads_vs_tris_1"
+     }
+    },
+    {
+     "say": "Lacking time, capital, and expertise, ASML chose the opposite path: outsourcing critical subsystems like optics to Carl Zeiss and focusing purely on assembly.",
+     "visual": {
+      "type": "photo",
+      "query": "Carl Zeiss Oberkochen",
+      "asset": "photo_13",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/20081011_Carl_Zeiss_HQ.jpg/1280px-20081011_Carl_Zeiss_HQ.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "20081011 Carl Zeiss HQ.jpg",
+       "author": "Dwi Secundus",
+       "license": "Public domain",
+       "page": "https://commons.wikimedia.org/wiki/File:20081011_Carl_Zeiss_HQ.jpg"
+      }
+     }
+    },
+    {
+     "say": "This decision led to a modular architecture, letting engineers service, upgrade, and repair specific subsystems without dismantling the entire tool.",
+     "visual": {
+      "type": "mg",
+      "kind": "flywheel",
+      "items": [
+       "Outsource Components",
+       "Modular Assembly",
+       "Rapid Field Repair",
+       "Subsystem Upgrades"
+      ]
+     }
+    },
+    {
+     "say": "Yet by early 1988, ASM International pulled out of the joint venture, leaving Philips executives seriously considering shutting ASML down entirely.",
+     "visual": {
+      "type": "mg",
+      "kind": "swap",
+      "out": "ASM International",
+      "in": "Independent ASML",
+      "label": "1988 Joint Venture Exit"
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Modular Breakout",
+   "beats": [
+    {
+     "say": "Key board members at Philips pushed to keep the venture alive, allowing ASML to become an independent, publicly traded company in 1988.",
+     "visual": {
+      "type": "mg",
+      "kind": "word_morph",
+      "from": "ASM Lithography",
+      "to": "ASML",
+      "sub": "Official Company Name, 1988"
+     }
+    },
+    {
+     "say": "In 1991, ASML launched the PAS 5500 stepper, which proved to be the young company's breakout commercial triumph.",
+     "visual": {
+      "type": "mg",
+      "kind": "dot_survivors",
+      "total": 6,
+      "survivors": [
+       "ASML",
+       "Nikon",
+       "Canon"
+      ]
+     }
+    },
+    {
+     "say": "While contemporary machines from Nikon offered higher precision, ASML's modular layout meant technicians could repair broken tools rapidly right on site.",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "While contemporary machines from Nikon offered higher precision"
+     }
+    },
+    {
+     "say": "That massive reduction in operating downtime convinced IBM to select the PAS 5500 over established Japanese competitors.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "IBM orders PAS 5500 over Japanese rivals"
+     }
+    },
+    {
+     "say": "Memory maker Micron Technology operated the PAS 5500 first, quickly growing into ASML's largest commercial customer during that era.",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "Memory maker Micron Technology operated the PAS 5500 first"
+     }
+    },
+    {
+     "say": "By 2002, ASML surpassed Canon and Nikon to become the world's largest supplier of photolithography equipment to chipmakers.",
+     "visual": {
+      "type": "mg",
+      "kind": "milestones",
+      "unit": "Market Milestones",
+      "points": [
+       [
+        "1984",
+        1984
+       ],
+       [
+        "1991",
+        1991
+       ],
+       [
+        "2002",
+        2002
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Extreme UV Gamble",
+   "beats": [
+    {
+     "say": "Photolithography functions like high-tech photography, using light to project integrated circuit patterns onto silicon wafers coated in light-sensitive photoresist.",
+     "visual": {
+      "type": "blender",
+      "template": "circuit_traces",
+      "params": {
+       "accent": "lime",
+       "variant": 0,
+       "seed": 5
+      },
+      "asset": "circuit_traces_1"
+     }
+    },
+    {
+     "say": "To print smaller transistors, manufacturers needed shorter wavelengths of light, progressing from visible light down to 193-nanometer deep ultraviolet lasers.",
+     "visual": {
+      "type": "mg",
+      "kind": "big_number",
+      "value": "193 nm",
+      "label": "Deep UV light wavelength"
+     }
+    },
+    {
+     "say": "ASML teamed up with TSMC to pioneer immersion lithography, using water between lens and wafer to print 90-nanometer chips in 2004.",
+     "visual": {
+      "type": "photo",
+      "query": "TSMC fab building Hsinchu",
+      "asset": "photo_24",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/TSMC_Fab5.JPG/1280px-TSMC_Fab5.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "TSMC Fab5.JPG",
+       "author": "Peellden",
+       "license": "CC BY-SA 3.0",
+       "page": "https://commons.wikimedia.org/wiki/File:TSMC_Fab5.JPG"
+      }
+     }
+    },
+    {
+     "say": "By 2011, ASML's immersion systems cost 27 million euros each, printing features down to 32 nanometers at 200 wafers per hour.",
+     "visual": {
+      "type": "mg",
+      "kind": "counter",
+      "to": 200,
+      "label": "wafers per hour, TWINSCAN NXT:1950i"
+     }
+    },
+    {
+     "say": "Going smaller required extreme ultraviolet light at 13.5 nanometers, a wavelength so challenging that competitors Nikon and Canon abandoned research entirely.",
+     "visual": {
+      "type": "mg",
+      "kind": "strike_list",
+      "items": [
+       "Canon halts EUV",
+       "Nikon halts EUV"
+      ]
+     }
+    },
+    {
+     "say": "Because air and optical glass completely absorb EUV light, systems had to operate entirely in high vacuums using specialized reflective mirrors.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "Because air and optical glass completely absorb EUV light"
+     }
+    },
+    {
+     "say": "ASML joined a US consortium in 1999 to license Department of Energy research, agreeing to buy 55 percent of American parts.",
+     "visual": {
+      "type": "mg",
+      "kind": "donut",
+      "value": 55,
+      "label": "minimum US components required"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Blasting Molten Tin",
+   "beats": [
+    {
+     "say": "Generating extreme ultraviolet light required an engineering setup that sounds closer to science fiction than factory manufacturing.",
+     "visual": {
+      "type": "blender",
+      "template": "wireframe",
+      "params": {
+       "accent": "magenta",
+       "variant": 1,
+       "seed": 9
+      },
+      "asset": "wireframe_1"
+     }
+    },
+    {
+     "say": "Inside a vacuum chamber, a generator nozzle fires 25-micrometer droplets of molten tin at roughly 70 meters per second.",
+     "visual": {
+      "type": "mg",
+      "kind": "big_number",
+      "value": "70 m/s",
+      "label": "molten tin droplet speed"
+     }
+    },
+    {
+     "say": "A laser pulses three times against each falling droplet: flattening it, rarefying it, and finally ionizing the tin into scorching plasma.",
+     "visual": {
+      "type": "mg",
+      "kind": "flywheel",
+      "items": [
+       "Laser pulse flattens",
+       "Second pulse rarefies",
+       "Main pulse ionizes",
+       "EUV light emitted"
+      ]
+     }
+    },
+    {
+     "say": "That dense tin plasma radiates light at 13.5 nanometers, which is captured and directed through the machine's vacuum chamber.",
+     "visual": {
+      "type": "mg",
+      "kind": "code_typing",
+      "lines": [
+       "Sn(s) + 4H(g) -> SnH4(g)",
+       "stannane gas evacuated",
+       "collector mirror protected"
+      ]
+     }
+    },
+    {
+     "say": "To keep debris from destroying optics, trace hydrogen reacts with stray tin to produce stannane gas, which pumps away continuously.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "To keep debris from destroying optics"
+     }
+    },
+    {
+     "say": "German partner Carl Zeiss created mirrors by locating imperfections and knocking off individual molecules with ion beam figuring.",
+     "visual": {
+      "type": "mg",
+      "kind": "quote",
+      "text": "the machine that saved Moore's law",
+      "by": "MIT Technology Review"
+     }
+    },
+    {
+     "say": "In 2006, ASML's first EUV prototype required 23 hours to process one wafer; today, production scanners handle 200 wafers hourly.",
+     "visual": {
+      "type": "mg",
+      "kind": "counter",
+      "to": 23,
+      "label": "hours per wafer, 2006 prototype"
+     }
+    },
+    {
+     "say": "To control the critical plasma light source, ASML bought American laser specialist Cymer in 2013 for 2.55 billion dollars.",
+     "visual": {
+      "type": "photo",
+      "query": "Cymer San Diego headquarters",
+      "asset": "photo_36",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Cymer_Headquarters.jpg/1280px-Cymer_Headquarters.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "Cymer Headquarters.jpg",
+       "author": "Blakedmiller",
+       "license": "Public domain",
+       "page": "https://commons.wikimedia.org/wiki/File:Cymer_Headquarters.jpg"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "title": "Customers Fund the Moat",
+   "beats": [
+    {
+     "say": "Developing commercial EUV pushed ASML's annual research budget from under 500 million dollars in 2010 to one billion by 2015.",
+     "visual": {
+      "type": "mg",
+      "kind": "bars",
+      "unit": "$M R&D",
+      "data": [
+       [
+        "2010",
+        490
+       ],
+       [
+        "2015",
+        1000
+       ]
+      ]
+     }
+    },
+    {
+     "say": "To fund this colossal expense, ASML launched a co-investment program in 2012, selling a 23 percent equity stake to its three biggest customers.",
+     "visual": {
+      "type": "mg",
+      "kind": "donut",
+      "value": 23,
+      "label": "stake sold to chipmakers, 2012"
+     }
+    },
+    {
+     "say": "Intel paid 4.1 billion dollars for a 15 percent stake, while Samsung and TSMC purchased remaining shares to co-fund technical development.",
+     "visual": {
+      "type": "photo",
+      "query": "Intel Ronler Acres Oregon",
+      "asset": "photo_39",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Intel_Ronler_Acres_offices.JPG/1280px-Intel_Ronler_Acres_offices.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "Intel Ronler Acres offices.JPG",
+       "author": "M.O. Stevens",
+       "license": "CC BY 3.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Intel_Ronler_Acres_offices.JPG"
+      }
+     }
+    },
+    {
+     "say": "TSMC worked closely alongside ASML engineers on factory floors, actively troubleshooting early EUV hardware to prepare it for high-volume commercial production.",
+     "visual": {
+      "type": "blender",
+      "template": "chip_hero_alt",
+      "params": {
+       "accent": "white",
+       "variant": 1,
+       "seed": 42
+      },
+      "asset": "chip_hero_alt_1"
+     }
+    },
+    {
+     "say": "ASML shipped its first production EUV scanners in 2018, and Samsung delivered the first commercial EUV-fabricated chip product in 2019.",
+     "visual": {
+      "type": "mg",
+      "kind": "milestones",
+      "unit": "EUV Commercialization",
+      "points": [
+       [
+        "1997",
+        1997
+       ],
+       [
+        "2013",
+        2013
+       ],
+       [
+        "2018",
+        2018
+       ],
+       [
+        "2019",
+        2019
+       ]
+      ]
+     }
+    },
+    {
+     "say": "These flagship systems pattern circuits down to 8 nanometers wide, roughly one ten-thousandth the width of a human hair.",
+     "visual": {
+      "type": "photo",
+      "query": "Boeing 747 cargo freighter",
+      "asset": "photo_42",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Boeing_747-400LCF_Dreamlifter.jpg/1280px-Boeing_747-400LCF_Dreamlifter.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "Boeing 747-400LCF Dreamlifter.jpg",
+       "author": "Boeing_747-409LCF_Dreamlifter.jpg : scott wright \n derivativ",
+       "license": "CC BY 2.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Boeing_747-400LCF_Dreamlifter.jpg"
+      }
+     }
+    },
+    {
+     "say": "The best-selling NXE:3600D costs up to 200 million dollars, weighs 180 tons, and requires three Boeing 747s to transport.",
+     "visual": {
+      "type": "mg",
+      "kind": "donut",
+      "value": 83,
+      "label": "global lithography share, 2025"
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Indispensable Monopoly",
+   "beats": [
+    {
+     "say": "By 2022, ASML had shipped around 140 EUV systems, capturing an overwhelming 83 percent share of global lithography sales by 2025.",
+     "visual": {
+      "type": "mg",
+      "kind": "bars",
+      "unit": "$B Revenue",
+      "data": [
+       [
+        "2018",
+        13
+       ],
+       [
+        "2024",
+        35
+       ]
+      ]
+     }
+    },
+    {
+     "say": "The company's annual revenue rose from 13 billion dollars in 2018 to 35 billion dollars in 2024 as demand surged worldwide.",
+     "visual": {
+      "type": "mg",
+      "kind": "quote",
+      "text": "the most vital company that you've never heard of",
+      "by": "The Wall Street Journal, 2024"
+     }
+    },
+    {
+     "say": "In 2024, The Wall Street Journal summarized ASML's unique status, calling it 'the most vital company that you've never heard of.'",
+     "visual": {
+      "type": "photo",
+      "query": "TSMC Fab 18 Tainan",
+      "asset": "photo_46",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/TSMC_Fab_18_May_2025.jpg/1280px-TSMC_Fab_18_May_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "TSMC Fab 18 May 2025.jpg",
+       "author": "4300streetcar",
+       "license": "CC BY 4.0",
+       "page": "https://commons.wikimedia.org/wiki/File:TSMC_Fab_18_May_2025.jpg"
+      }
+     }
+    },
+    {
+     "say": "Next-generation High-NA systems, costing 370 million dollars each, shipped for testing to Intel in late 2023 and TSMC in late 2024.",
+     "visual": {
+      "type": "blender",
+      "template": "globe_network",
+      "params": {
+       "accent": "cyan",
+       "variant": 0,
+       "seed": 18
+      },
+      "asset": "globe_network_1"
+     }
+    },
+    {
+     "say": "Citing national security, the United States and the Netherlands instituted strict export controls, blocking ASML from shipping advanced EUV tools to China.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "China builds prototype EUV in Shenzhen, 2025"
+     }
+    },
+    {
+     "say": "In December 2025, Reuters reported China had secretly assembled an EUV prototype in Shenzhen using former ASML engineers.",
+     "visual": {
+      "type": "photo",
+      "query": "Eindhoven Airport terminal",
+      "asset": "photo_49",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Eindhoven_AIrport_Terminal.jpg/1280px-Eindhoven_AIrport_Terminal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "Eindhoven AIrport Terminal.jpg",
+       "author": "Eindhoven Airport",
+       "license": "CC BY-SA 3.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Eindhoven_AIrport_Terminal.jpg"
+      }
+     }
+    },
+    {
+     "say": "Meanwhile, ASML broke ground in September 2026 on a 35-hectare expansion near Eindhoven Airport, designed to accommodate up to 20,000 workers.",
+     "visual": {
+      "type": "mg",
+      "kind": "big_number",
+      "value": "20,000",
+      "label": "planned workers, BIC North expansion"
+     }
+    },
+    {
+     "say": "Four decades after fixing oil leaks in an unwanted corporate spinoff, ASML sits alone atop the global microchip supply chain.",
+     "visual": {
+      "type": "blender",
+      "template": "chip_moat",
+      "params": {
+       "accent": "lime",
+       "variant": 0,
+       "seed": 77
+      },
+      "asset": "chip_moat_1"
+     }
+    },
+    {
+     "say": "By betting billions on physics everyone else abandoned, a modest Dutch assembler became the single indispensable gateway to modern computing.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "The sole commercial supplier of EUV machines"
+     }
+    },
+    {
+     "say": "A leaky prototype, an outsourced modular design, and twenty years of extreme ultraviolet physics built the world's most critical tech monopoly.",
+     "visual": {
+      "type": "mg",
+      "kind": "recap",
+      "items": [
+       "1984: Philips joint venture founded",
+       "1991: PAS 5500 modular breakout",
+       "2012: Customers invest billions",
+       "2018: First commercial EUV scanners",
+       "2026: Europe's $515B tech leader"
+      ]
+     }
+    },
+    {
+     "say": "Thanks for watching.",
+     "visual": {
+      "type": "mg",
+      "kind": "end_card"
+     }
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "ASML",
+   "url": "https://en.wikipedia.org/wiki/ASML"
+  },
+  {
+   "title": "EUV lithography",
+   "url": "https://en.wikipedia.org/wiki/EUV_lithography"
+  },
+  {
+   "title": "Photolithography",
+   "url": "https://en.wikipedia.org/wiki/Photolithography"
+  }
+ ],
+ "photo_log": [
+  "beat 4: no usable photo for 'Philips company logo'; used headline",
+  "beat 6: no usable photo for 'ASM International Almere'; used title_card",
+  "beat 10: no usable photo for 'Advanced Micro Devices logo'; used date_stamp",
+  "beat 18: no usable photo for 'Nikon optical equipment'; used title_card",
+  "beat 20: no usable photo for 'Micron Technology Boise headquarters'; used title_card",
+  "beat 27: no usable photo for 'Carl Zeiss industrial mirror'; used headline",
+  "beat 33: no usable photo for 'Zeiss cleanroom Oberkochen'; used headline"
+ ],
+ "date": "2026-12-19",
+ "warnings": [
+  "photos are 15% of beats (aim for about a third)"
+ ],
+ "factcheck_log": [
+  "validation (attempt 0): beat 21: milestones.points entries must look like [\"label\", number]; beat 41: milestones.points entries must look like [\"label\", number]",
+  "factcheck: beat 34 rewritten (The source text states that Zeiss optics are called 'the most precise mirrors in the world' by that company, and that imperfections are located to knock off ind): German partner Carl Zeiss created mirrors by locating molecular imperfections and knocking off individual atoms with ion beam figuring.  ->  German partner Carl Zeiss created mirrors by locating imperfections and knocking off individual molecules with ion beam figuring.",
+  "factcheck: beat 43 rewritten (The donut visual in beat 43 displays '83% global lithography share, 2025' which belongs to beat 44's statistics, creating a mismatch between the audio and visua): The best-selling NXE:3600D costs up to 200 million dollars, weighs 180 metric tons, and requires three Boeing 747s to transport.  ->  The best-selling NXE:3600D costs up to 200 million dollars, weighs 180 tons, and requires three Boeing 747s to transport."
+ ],
+ "gemini": {
+  "calls": [
+   [
+    "topic",
+    1
+   ],
+   [
+    "write",
+    1
+   ],
+   [
+    "repair",
+    3
+   ],
+   [
+    "factcheck",
+    3
+   ],
+   [
+    "vision",
+    1
+   ],
+   [
+    "vision",
+    2
+   ]
+  ],
+  "ledger_entries": 11
+ }
+}
