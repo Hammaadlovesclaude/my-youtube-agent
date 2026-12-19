@@ -1,9 +1,17 @@
 [
- {
-  "date": "2026-12-18",
-  "video_id": "oSmCf7RauBU",
-  "topic": "How Nvidia ended up running the AI world",
-  "wiki_title": "Nvidia",
-  "title": "How Nvidia Ended Up Running the AI World"
- }
+  {
+    "date": "2026-12-18",
+    "video_id": "oSmCf7RauBU",
+    "topic": "How Nvidia ended up running the AI world",
+    "wiki_title": "Nvidia",
+    "title": "How Nvidia Ended Up Running the AI World"
+  },
+  {
+    "date": "2026-12-19",
+    "video_id": "Cj6vy9oKalI",
+    "topic": "How a leaky-shed Dutch spinoff cornered the world's most advanced chip machines",
+    "wiki_title": "ASML",
+    "title": "How ASML Cornered the World's Advanced Chip Machines",
+    "format": "explainer"
+  }
 ]

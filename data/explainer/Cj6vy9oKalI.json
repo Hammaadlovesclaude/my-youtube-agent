@@ -1,0 +1,43 @@
+{
+  "format": "explainer",
+  "video_id": "Cj6vy9oKalI",
+  "date": "2026-12-19",
+  "topic": "How a leaky-shed Dutch spinoff cornered the world's most advanced chip machines",
+  "wiki_title": "ASML",
+  "title": "How ASML Cornered the World's Advanced Chip Machines",
+  "duration_seconds": 579.4,
+  "uploaded_at": "2026-12-19T15:28:13+00:00",
+  "photos": 8,
+  "blender_beats": 8,
+  "sources": [
+    {
+      "title": "ASML",
+      "url": "https://en.wikipedia.org/wiki/ASML"
+    },
+    {
+      "title": "EUV lithography",
+      "url": "https://en.wikipedia.org/wiki/EUV_lithography"
+    },
+    {
+      "title": "Photolithography",
+      "url": "https://en.wikipedia.org/wiki/Photolithography"
+    }
+  ],
+  "timings": {
+    "git-pull": 2.0,
+    "script-wait": 1132.0,
+    "info_voice_on_runner": 231.1,
+    "assets": 13.0,
+    "blender_chip_hero_1": 568.7,
+    "blender_robot_arm_1": 381.7,
+    "blender_quads_vs_tris_1": 298.1,
+    "blender_circuit_traces_1": 493.7,
+    "blender_wireframe_1": 429.9,
+    "blender_chip_hero_alt_1": 1743.7,
+    "blender_globe_network_1": 1032.7,
+    "blender_chip_moat_1": 815.7,
+    "voice": 0.0,
+    "render": 1723.6
+  },
+  "voice": "kokoro"
+}
