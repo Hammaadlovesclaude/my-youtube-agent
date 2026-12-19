@@ -1,0 +1,719 @@
+{
+ "title": "How TSMC Convinced the World That 'Real Men' Don't Need Fabs",
+ "topic": "How TSMC convinced the world that 'real men' don't need fabs",
+ "wiki_title": "TSMC",
+ "description_hook": "When Morris Chang proposed a chip company that designed no products and only manufactured for others, the semiconductor industry turned him down. Decades later, soaring cleanroom costs turned TSMC into the ultimate chokepoint of global technology.",
+ "tags": [
+  "tsmc",
+  "morris chang",
+  "semiconductors",
+  "chips",
+  "foundry model",
+  "intel",
+  "nvidia",
+  "apple silicon",
+  "asml",
+  "hardware"
+ ],
+ "thumbnail_text": {
+  "lines": [
+   "NO CHIP DESIGNS",
+   "ONLY FACTORIES",
+   "70% OF THE WORLD"
+  ],
+  "number": "70% MARKET SHARE"
+ },
+ "chapters": [
+  {
+   "title": "The Choke Point",
+   "beats": [
+    {
+     "say": "Today, a single company in Taiwan manufactures roughly seventy percent of the world's outsourced computer chips, controlling the heart of modern hardware.",
+     "visual": {
+      "type": "mg",
+      "kind": "donut",
+      "value": 70,
+      "label": "share of global foundry market"
+     }
+    },
+    {
+     "say": "It designs no products of its own, yet it serves as the main supplier for major tech companies like Nvidia, Apple, Qualcomm, and Broadcom.",
+     "visual": {
+      "type": "photo",
+      "query": "Apple A14 Bionic processor",
+      "asset": "photo_01",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Apple_A14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "credit": {
+       "title": "Apple A14.jpg",
+       "author": "Henriok",
+       "license": "CC0",
+       "page": "https://commons.wikimedia.org/wiki/File:Apple_A14.jpg"
+      }
+     }
+    },
+    {
+     "say": "Taiwan Semiconductor Manufacturing Company has become a major supply chain bottleneck, where a disruption could trigger a worldwide chip shortage.",
+     "visual": {
+      "type": "blender",
+      "template": "chip_moat",
+      "params": {
+       "accent": "cyan",
+       "variant": 0,
+       "seed": 12
+      },
+      "asset": "chip_moat_1"
+     }
+    },
+    {
+     "say": "In 1987, Morris Chang founded TSMC to purely manufacture chips for others, establishing the world's first dedicated semiconductor foundry.",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "How TSMC Convinced the World"
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Pitch Nobody Wanted",
+   "beats": [
+    {
+     "say": "In 1986, Li Kwoh-ting, representing Taiwan's Executive Yuan, invited Morris Chang to serve as president of the Industrial Technology Research Institute.",
+     "visual": {
+      "type": "photo",
+      "query": "Li Kwoh-ting",
+      "asset": "photo_04",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/19690410%E6%9D%8E%E5%9C%8B%E9%BC%8E.jpg/1280px-19690410%E6%9D%8E%E5%9C%8B%E9%BC%8E.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "19690410李國鼎.jpg",
+       "author": "中央通訊社",
+       "license": "Public domain",
+       "page": "https://commons.wikimedia.org/wiki/File:19690410%E6%9D%8E%E5%9C%8B%E9%BC%8E.jpg"
+      }
+     }
+    },
+    {
+     "say": "The Taiwanese government wanted to build a domestic semiconductor industry, offering Chang an open blank cheque to turn research into reality.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "A BLANK CHEQUE FOR CHIPS"
+     }
+    },
+    {
+     "say": "But semiconductor fabrication was known for staggering capital costs and extreme financial risk, making commercial investors virtually impossible to find.",
+     "visual": {
+      "type": "blender",
+      "template": "circuit_traces",
+      "params": {
+       "accent": "amber",
+       "variant": 1,
+       "seed": 23
+      },
+      "asset": "circuit_traces_1"
+     }
+    },
+    {
+     "say": "Chang travelled across the Pacific to pitch American giants, but both Texas Instruments and Intel flatly turned him down.",
+     "visual": {
+      "type": "mg",
+      "kind": "strike_list",
+      "items": [
+       "Texas Instruments",
+       "Intel"
+      ]
+     }
+    },
+    {
+     "say": "In the United States, computing pioneer Carver Mead had advocated separating chip design from fabrication, but the model had been deemed too costly to pursue.",
+     "visual": {
+      "type": "photo",
+      "query": "Carver Mead",
+      "asset": "photo_08",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Robert_Moore_and_Carver_Mead.jpg/1280px-Robert_Moore_and_Carver_Mead.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "Robert Moore and Carver Mead.jpg",
+       "author": "Paul Downey from Berkhamsted, UK",
+       "license": "CC BY 2.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Robert_Moore_and_Carver_Mead.jpg"
+      }
+     }
+    },
+    {
+     "say": "Only Dutch electronics firm Philips agreed to sign, putting up fifty-eight million dollars for a twenty-seven point six percent stake in TSMC.",
+     "visual": {
+      "type": "mg",
+      "kind": "big_number",
+      "value": "$58,000,000",
+      "label": "Philips investment for 27.6% stake"
+     }
+    },
+    {
+     "say": "Philips also transferred crucial semiconductor production technology, while providing TSMC with its very first chief executive, James E. Dykes.",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "Philips also transferred crucial semiconductor production technology"
+     }
+    },
+    {
+     "say": "Taiwan's National Development Fund provided 48.3 percent of the startup capital, private domestic companies funded twenty percent, and the ruling party's investment arm covered the rest.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "48.3% GOVERNMENT CAPITAL"
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Pure-Play Promise",
+   "beats": [
+    {
+     "say": "Taiwan Semiconductor Manufacturing Company opened its doors in 1987 in Hsinchu Science Park, becoming the world's first dedicated semiconductor foundry.",
+     "visual": {
+      "type": "photo",
+      "query": "Formosa Plastics building Taipei",
+      "asset": "photo_12",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Formosa_Plastics_Building_20110928_%282%29.jpg/1280px-Formosa_Plastics_Building_20110928_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "Formosa Plastics Building 20110928 (2).jpg",
+       "author": "Lucychu",
+       "license": "CC BY-SA 3.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Formosa_Plastics_Building_20110928_(2).jpg"
+      }
+     }
+    },
+    {
+     "say": "At the time, nearly all microchips were produced by integrated device manufacturers who handled both circuit design and cleanroom fabrication in-house.",
+     "visual": {
+      "type": "blender",
+      "template": "chip_hero",
+      "params": {
+       "accent": "white",
+       "variant": 0,
+       "seed": 44
+      },
+      "asset": "chip_hero_1"
+     }
+    },
+    {
+     "say": "Small startups with limited budgets could only access fabrication plants through MOSIS, buying leftover scraps of wafer capacity during slow periods.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "1987",
+      "sub": "The MOSIS Era"
+     }
+    },
+    {
+     "say": "But commercial manufacturers treated those startup orders as a secondary sideline, offering minimal customer support and requiring non-portable development tools.",
+     "visual": {
+      "type": "photo",
+      "query": "Silicon wafer cleanroom",
+      "asset": "photo_15",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Precision_Wafer_Processing_in_a_Cleanroom.png/1280px-Precision_Wafer_Processing_in_a_Cleanroom.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "Precision Wafer Processing in a Cleanroom.png",
+       "author": "ResearchFrontier",
+       "license": "CC BY 4.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Precision_Wafer_Processing_in_a_Cleanroom.png"
+      }
+     }
+    },
+    {
+     "say": "Worse still, fabless designers feared that handing over their schematics to an integrated manufacturer would let the fab copy their designs.",
+     "visual": {
+      "type": "mg",
+      "kind": "quote",
+      "text": "a dedicated foundry will never compete directly with its fabless customers",
+      "by": "Foundry Model Principle"
+     }
+    },
+    {
+     "say": "Chang solved that conflict by promising that TSMC would never design its own chips, operating strictly as a neutral contract manufacturer.",
+     "visual": {
+      "type": "blender",
+      "template": "wireframe",
+      "params": {
+       "accent": "lime",
+       "variant": 2,
+       "seed": 31
+      },
+      "asset": "wireframe_1"
+     }
+    },
+    {
+     "say": "TSMC also adopted industry-standard design tools and provided low-quantity shuttle runs, letting small design teams test new prototypes at affordable prices.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "TSMC also adopted industry-standard design tools and provided low-quantity"
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Yield Advantage",
+   "beats": [
+    {
+     "say": "Morris Chang understood factory economics intimately after spending twenty-five years at Texas Instruments, eventually rising to group vice president.",
+     "visual": {
+      "type": "mg",
+      "kind": "bars",
+      "data": [
+       [
+        "Texas Fab",
+        1
+       ],
+       [
+        "Japan Fab",
+        2
+       ]
+      ],
+      "unit": "chip yield ratio"
+     }
+    },
+    {
+     "say": "In the early 1980s, Chang noticed TI's factory in Japan achieved twice the chip production yield of its factory in Texas.",
+     "visual": {
+      "type": "photo",
+      "query": "Texas Instruments Dallas",
+      "asset": "photo_20",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/TI_signboard_Dallas.png/1280px-TI_signboard_Dallas.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "TI signboard Dallas.png",
+       "author": "Texas Instruments",
+       "license": "CC BY 3.0",
+       "page": "https://commons.wikimedia.org/wiki/File:TI_signboard_Dallas.png"
+      }
+     }
+    },
+    {
+     "say": "Japanese technicians were better qualified and had lower turnover, convincing Chang that the future of advanced semiconductor manufacturing lay in Asia.",
+     "visual": {
+      "type": "mg",
+      "kind": "flywheel",
+      "items": [
+       "Lower Early Price",
+       "Higher Volume",
+       "Better Yields",
+       "Long-Term Profits"
+      ]
+     }
+    },
+    {
+     "say": "At TI, Chang had pioneered pricing ahead of the cost curve, deliberately cutting early prices to capture market share and drive yields.",
+     "visual": {
+      "type": "blender",
+      "template": "bar_towers",
+      "params": {
+       "accent": "cyan",
+       "variant": 1,
+       "seed": 77,
+       "values": [
+        20,
+        50,
+        95
+       ]
+      },
+      "asset": "bar_towers_1"
+     }
+    },
+    {
+     "say": "At TSMC, high factory utilization was everything, because under-using a massive cleanroom could quickly push a foundry into financial ruin.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "FULL UTILIZATION OR RUIN"
+     }
+    },
+    {
+     "say": "By pooling orders from dozens of fabless companies across the globe, Chang kept his capital-intensive plants running at near-constant capacity.",
+     "visual": {
+      "type": "photo",
+      "query": "FOUP wafer carrier",
+      "asset": "photo_24",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/FOUP_Load_Port_Wafer_Transfer_Process_in_Semiconductor_Fabrication.png/1280px-FOUP_Load_Port_Wafer_Transfer_Process_in_Semiconductor_Fabrication.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "FOUP Load Port Wafer Transfer Process in Semiconductor Fabrication.png",
+       "author": "Yashtiwari663",
+       "license": "CC BY-SA 4.0",
+       "page": "https://commons.wikimedia.org/wiki/File:FOUP_Load_Port_Wafer_Transfer_Process_in_Semiconductor_Fabrication.png"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Cleanroom Trap",
+   "beats": [
+    {
+     "say": "Over the next two decades, the cost to build and maintain leading-edge semiconductor fabrication facilities soared well past one billion dollars.",
+     "visual": {
+      "type": "mg",
+      "kind": "big_number",
+      "value": ">$1,000,000,000",
+      "label": "cost to build a new fab"
+     }
+    },
+    {
+     "say": "Inside modern cleanrooms, silicon wafers were sealed inside nitrogen FOUP containers to prevent delicate copper wiring from oxidizing in the air.",
+     "visual": {
+      "type": "mg",
+      "kind": "counter",
+      "to": 15,
+      "label": "weeks of cleanroom processing"
+     }
+    },
+    {
+     "say": "At advanced nodes, the automated physico-chemical fabrication process stretched out to fifteen weeks, demanding continuous investments in cleanroom equipment.",
+     "visual": {
+      "type": "photo",
+      "query": "Apple iPhone 6s",
+      "asset": "photo_27",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Apple-iPhone-6S-Plus-Inside.jpg/1280px-Apple-iPhone-6S-Plus-Inside.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "Apple-iPhone-6S-Plus-Inside.jpg",
+       "author": "Evan-Amos",
+       "license": "Public domain",
+       "page": "https://commons.wikimedia.org/wiki/File:Apple-iPhone-6S-Plus-Inside.jpg"
+      }
+     }
+    },
+    {
+     "say": "Competitors like GlobalFoundries and United Microelectronics Corporation ran into severe difficulties ramping up leading-edge twenty-eight nanometre capacity.",
+     "visual": {
+      "type": "mg",
+      "kind": "name_cards",
+      "items": [
+       "GlobalFoundries",
+       "UMC"
+      ],
+      "sub": "Foundry Competitors"
+     }
+    },
+    {
+     "say": "In 2011, Apple began trial chip production with TSMC, and by 2014, Apple had become TSMC's single most important customer.",
+     "visual": {
+      "type": "photo",
+      "query": "Intel Santa Clara headquarters",
+      "asset": "photo_29",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Intel_HQ.jpg/1280px-Intel_HQ.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "Intel HQ.jpg",
+       "author": "Sixflashphoto",
+       "license": "CC BY-SA 4.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Intel_HQ.jpg"
+      }
+     }
+    },
+    {
+     "say": "Even integrated device manufacturers with their own fabs, including Intel, NXP, and Texas Instruments, began outsourcing production runs to TSMC.",
+     "visual": {
+      "type": "mg",
+      "kind": "swap",
+      "out": "Intel: $165.7B",
+      "in": "TSMC: $168.4B",
+      "label": "Market Capitalisation, March 2017"
+     }
+    },
+    {
+     "say": "In March 2017, TSMC's market capitalisation hit one hundred sixty-eight billion dollars, officially surpassing American semiconductor giant Intel for the first time.",
+     "visual": {
+      "type": "photo",
+      "query": "ASML EUV lithography machine",
+      "asset": "photo_31",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/ASML_2014_EUV_tool_roadmap.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "credit": {
+       "title": "ASML 2014 EUV tool roadmap.png",
+       "author": "Guiding light",
+       "license": "CC BY-SA 4.0",
+       "page": "https://commons.wikimedia.org/wiki/File:ASML_2014_EUV_tool_roadmap.png"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Nanometre Frontier",
+   "beats": [
+    {
+     "say": "TSMC extended its lead by becoming the first foundry to commercialise ASML's extreme ultraviolet lithography technology in high volume.",
+     "visual": {
+      "type": "blender",
+      "template": "chip_hero_alt",
+      "params": {
+       "accent": "magenta",
+       "variant": 0,
+       "seed": 55
+      },
+      "asset": "chip_hero_alt_1"
+     }
+    },
+    {
+     "say": "TSMC was the first foundry to market seven-nanometre and five-nanometre capabilities, with five-nanometre powering chips like Apple's A14 and M1 and AMD's Ryzen 7000 series.",
+     "visual": {
+      "type": "mg",
+      "kind": "milestones",
+      "points": [
+       [
+        "2018",
+        7
+       ],
+       [
+        "2020",
+        5
+       ],
+       [
+        "2022",
+        3
+       ],
+       [
+        "2025",
+        2
+       ]
+      ],
+      "unit": "nm node"
+     }
+    },
+    {
+     "say": "By late 2022, TSMC began volume production on three-nanometre chips, transitioning to two-nanometre gate-all-around nanosheets in late 2025.",
+     "visual": {
+      "type": "blender",
+      "template": "neural_net",
+      "params": {
+       "accent": "cyan",
+       "variant": 0,
+       "seed": 88
+      },
+      "asset": "neural_net_1"
+     }
+    },
+    {
+     "say": "Amid the artificial intelligence boom, TSMC became essential for manufacturing advanced AI hardware, serving as the main supplier for designers like Nvidia.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "CRITICAL AI HARDWARE"
+     }
+    },
+    {
+     "say": "In July 2026, TSMC posted a record second-quarter profit of twenty-two billion dollars, lifting its annual capital spending past sixty billion.",
+     "visual": {
+      "type": "mg",
+      "kind": "big_number",
+      "value": "$22,000,000,000",
+      "label": "Q2 2026 record profit"
+     }
+    },
+    {
+     "say": "By June 30, 2026, Morris Chang's contract foundry stood as the world's largest non-US company by market capitalisation.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "2026",
+      "sub": "By June 30, 2026, Morris Chang's contract"
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Island Risk",
+   "beats": [
+    {
+     "say": "That incredible manufacturing concentration turned TSMC into the economic bedrock of Taiwan, while creating a massive supply chain bottleneck.",
+     "visual": {
+      "type": "blender",
+      "template": "globe_network",
+      "params": {
+       "accent": "white",
+       "variant": 1,
+       "seed": 19
+      },
+      "asset": "globe_network_1"
+     }
+    },
+    {
+     "say": "Taiwan's integrated circuit exports reached one hundred eighty-four billion dollars in 2022, representing nearly twenty-five percent of the island's gross domestic product.",
+     "visual": {
+      "type": "mg",
+      "kind": "big_number",
+      "value": "$184,000,000,000",
+      "label": "2022 IC exports (~25% GDP)"
+     }
+    },
+    {
+     "say": "TSMC alone accounts for roughly five percent of Taiwan's total energy consumption, exceeding that of the capital city Taipei.",
+     "visual": {
+      "type": "photo",
+      "query": "Taipei skyline night",
+      "asset": "photo_40",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Taipei_Night_Skyline_20230402.jpg/1280px-Taipei_Night_Skyline_20230402.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "Taipei Night Skyline 20230402.jpg",
+       "author": "xiangyang17",
+       "license": "CC BY-SA 2.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Taipei_Night_Skyline_20230402.jpg"
+      }
+     }
+    },
+    {
+     "say": "During the 2021 vaccine shortage, TSMC and Foxconn used their corporate standing to negotiate ten million BioNTech vaccine doses for Taiwan.",
+     "visual": {
+      "type": "mg",
+      "kind": "counter",
+      "to": 10000000,
+      "label": "BioNTech vaccine doses donated"
+     }
+    },
+    {
+     "say": "To mitigate business risks in the event of war, TSMC expanded overseas, opening new fabs in Japan and the United States, with further plans for expansion into Germany.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "To mitigate business risks in the event of war"
+     }
+    },
+    {
+     "say": "In Dresden, TSMC partnered with Bosch, Infineon, and NXP for a ten-billion-euro fab, backed by five billion euros in German subsidies.",
+     "visual": {
+      "type": "mg",
+      "kind": "name_cards",
+      "items": [
+       "Robert Bosch",
+       "Infineon",
+       "NXP"
+      ],
+      "sub": "ESMC Joint Venture Partners"
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Contract Factory",
+   "beats": [
+    {
+     "say": "When Morris Chang retired as chairman in 2018 after thirty-one years of leadership, C. C. Wei and Mark Liu took the helm.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "2018",
+      "sub": "When Morris Chang retired as chairman in"
+     }
+    },
+    {
+     "say": "Chang had built an empire by proving that owning a multi-billion-dollar cleanroom was no longer a prerequisite for semiconductor brilliance.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "THE FOUNDRY MODEL WINS"
+     }
+    },
+    {
+     "say": "Although separating chip design and manufacturing was once deemed too costly to pursue, TSMC's foundry model has become central to the global tech industry.",
+     "visual": {
+      "type": "photo",
+      "query": "Hsinchu Science Park",
+      "asset": "photo_46",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Hsinchu_Science_and_Industrial_Park_Administration_20101017.jpg/1280px-Hsinchu_Science_and_Industrial_Park_Administration_20101017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "Hsinchu Science and Industrial Park Administration 20101017.jpg",
+       "author": "Peellden",
+       "license": "CC BY-SA 4.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Hsinchu_Science_and_Industrial_Park_Administration_20101017.jpg"
+      }
+     }
+    },
+    {
+     "say": "By keeping its fabs running near full capacity, TSMC turned a risky state-backed venture into the indispensable backbone of global computing.",
+     "visual": {
+      "type": "mg",
+      "kind": "recap",
+      "items": [
+       "1987  First dedicated foundry",
+       "2014  Apple becomes top customer",
+       "2017  Surpasses Intel market cap",
+       "2026  $22B quarterly profit record"
+      ]
+     }
+    },
+    {
+     "say": "That is how Taiwan Semiconductor convinced the world that the smartest chip companies do not need to build their own fabs.",
+     "visual": {
+      "type": "mg",
+      "kind": "end_card"
+     }
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "TSMC",
+   "url": "https://en.wikipedia.org/wiki/TSMC"
+  },
+  {
+   "title": "Morris Chang",
+   "url": "https://en.wikipedia.org/wiki/Morris_Chang"
+  },
+  {
+   "title": "Foundry model",
+   "url": "https://en.wikipedia.org/wiki/Foundry_model"
+  },
+  {
+   "title": "Semiconductor device fabrication",
+   "url": "https://en.wikipedia.org/wiki/Semiconductor_device_fabrication"
+  }
+ ],
+ "photo_log": [
+  "beat 10: no usable photo for 'Philips headquarters Eindhoven'; used title_card",
+  "beat 18: no usable photo for 'Morris Chang 2018'; used headline",
+  "beat 31: 'ASML EUV lithography machine' could not be checked (thumbnails refused); first licensed candidate used",
+  "beat 37: no usable photo for 'Morris Chang 2024'; used date_stamp",
+  "beat 42: no usable photo for 'Dresden Germany aerial'; used headline",
+  "beat 44: no usable photo for 'Mark Liu TSMC'; used date_stamp"
+ ],
+ "date": "2026-12-20",
+ "warnings": [
+  "beat 44: 3 sentences",
+  "beat 44: 3 sentences"
+ ],
+ "factcheck_log": [
+  "factcheck: beat 1 rewritten (The source states TSMC is the main supplier for Nvidia, Apple, Broadcom, and Qualcomm, but does not state that they cannot produce their advanced processors wit): It designs no products of its own. Yet Nvidia, Apple, Qualcomm, and Broadcom cannot produce their most advanced processors without it.  ->  It designs no products of its own, yet it serves as the main supplier for major tech companies like Nvidia, Apple, Qualcomm, and Broadcom.",
+  "factcheck: beat 2 rewritten (The source notes TSMC's role as a supply chain bottleneck that could cause another shortage, but does not claim it is the single most critical bottleneck in glo): Taiwan Semiconductor Manufacturing Company has quietly become the single most critical supply chain bottleneck in global technology.  ->  Taiwan Semiconductor Manufacturing Company has become a major supply chain bottleneck, where a disruption could trigger a worldwide chip shortage.",
+  "factcheck: beat 3 rewritten (The source does not state that Silicon Valley scoffed at Chang's proposal.): Back in 1987, when Morris Chang proposed building a company that only made chips for others, Silicon Valley scoffed at the idea.  ->  In 1987, Morris Chang founded TSMC to purely manufacture chips for others, establishing the world's first dedicated semiconductor foundry.",
+  "factcheck: beat 8 rewritten (The source does not mention California or that industry leaders dismissed the concept; it states Carver Mead advocated for it in the U.S. and that it was deemed): In California, computing pioneer Carver Mead had already advocated separating chip design from fabrication, but industry leaders dismissed it as too costly.  ->  In the United States, computing pioneer Carver Mead had advocated separating chip design from fabrication, but the model had been deemed too costly to pursue.",
+  "factcheck: beat 11 rewritten (Taiwan's National Development Fund provided 48.3% (not 48%), private companies provided 20%, and the ruling party's investment arm provided 4.1% (with Philips p): Taiwan's National Development Fund provided forty-eight percent of the capital, while wealthy local families in plastics and textiles funded the rest.  ->  Taiwan's National Development Fund provided 48.3 percent of the startup capital, private domestic companies funded twenty percent, and the ruling party's investment arm covered the rest.",
+  "factcheck: beat 33 rewritten (The source lists the Apple A14, M1, and AMD Ryzen 7000 specifically under the 5nm process, not 7nm. Additionally, the source does not mention 2018 for the 7nm n): Its seven-nanometre and five-nanometre processes powered flagship silicon like Apple's A14 and M1 chips, alongside AMD's Ryzen 7000 processors.  ->  TSMC was the first foundry to market seven-nanometre and five-nanometre capabilities, with five-nanometre powering chips like Apple's A14 and M1 and AMD's Ryzen 7000 series.",
+  "factcheck: beat 35 rewritten (The source notes that TSMC is the main supplier for Nvidia and vital for AI chips, but does not state that Nvidia had virtually no other foundry capable of prod): When the artificial intelligence boom exploded, designers like Nvidia had virtually no other foundry capable of manufacturing their advanced AI accelerators.  ->  Amid the artificial intelligence boom, TSMC became essential for manufacturing advanced AI hardware, serving as the main supplier for designers like Nvidia.",
+  "factcheck: beat 40 rewritten (The source states TSMC accounts for 5 percent of Taiwan's energy consumption, not electricity or power.): TSMC alone consumes roughly five percent of Taiwan's total electricity, using more power than the entire capital city of Taipei.  ->  TSMC alone accounts for roughly five percent of Taiwan's total energy consumption, exceeding that of the capital city Taipei.",
+  "factcheck: beat 42 rewritten (TSMC has opened fabs in Japan and the United States, but the facility in Germany is only planned for 2029 and has not yet opened.): To mitigate geopolitical friction and supply risks, TSMC began expanding overseas, opening new fabrication facilities in Arizona, Japan, and Germany.  ->  To mitigate business risks in the event of war, TSMC expanded overseas, opening new fabs in Japan and the United States, with further plans for expansion into Germany.",
+  "factcheck: beat 46 rewritten (The claim that Silicon Valley once scoffed at a chip company that designed nothing is unsupported by the source text.): Silicon Valley once scoffed at a chip company that designed nothing, but today the entire tech industry depends on TSMC's manufacturing lines.  ->  Although separating chip design and manufacturing was once deemed too costly to pursue, TSMC's foundry model has become central to the global tech industry."
+ ],
+ "gemini": {
+  "calls": [
+   [
+    "topic",
+    1
+   ],
+   [
+    "write",
+    1
+   ],
+   [
+    "factcheck",
+    1
+   ],
+   [
+    "vision",
+    2
+   ],
+   [
+    "vision",
+    2
+   ]
+  ],
+  "ledger_entries": 7
+ }
+}
