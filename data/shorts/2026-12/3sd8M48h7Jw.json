@@ -1,0 +1,41 @@
+{
+  "product": "Mistral 5 Flash",
+  "title": "Mistral 5 Flash Challenges China's AI Dominance",
+  "date": "2026-12-19",
+  "duration_seconds": 51.0,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/1/short.mp4",
+  "video_id": "3sd8M48h7Jw",
+  "sources": [
+    {
+      "name": "Tom's Hardware",
+      "title": "Mistral 5 Flash vies for the crown as top open AI model outside China with Nvidia\u2019s help",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/mistral-5-flash-vies-for-the-crown-as-top-open-ai-model-outside-china-with-nvidias-help-smaller-95b-nano-fits-on-a-single-h100-and-beats-mistrals-own-1t-flagship"
+    },
+    {
+      "name": "TechCrunch AI",
+      "title": "Mistral takes aim at China\u2019s open AI dominance with 2 new models | TechCrunch",
+      "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/"
+    }
+  ],
+  "narration": "Mistral just dropped Mistral five Flash, and its Nano sibling can run on a single H100. French lab Mistral pretrained both models alongside Nvidia to challenge China's AI dominance. According to Tom's Hardware, Mistral five Flash scores forty point four on the Artificial Analysis Intelligence Index, putting it right up against DeepSeek. TechCrunch reports that Mistral executive Pierre Stock says Nano beats Thinking Machines Inkling two Small with six times fewer parameters. Would you run these open models on premises? TechCrunch reports that Stock says Flash five requires eight H100s, four H200s, or two newer generation B200s or B300s so data and IP stay within their ecosystem.",
+  "claims": [
+    {
+      "text": "Mistral 5 Flash and Mistral 5 Nano were pretrained jointly alongside Nvidia's Nemotron coalition",
+      "status": "confirmed",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/mistral-5-flash-vies-for-the-crown-as-top-open-ai-model-outside-china-with-nvidias-help-smaller-95b-nano-fits-on-a-single-h100-and-beats-mistrals-own-1t-flagship"
+    },
+    {
+      "text": "Mistral 5 Flash scores 40.4 on the Artificial Analysis Intelligence Index",
+      "status": "confirmed",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/mistral-5-flash-vies-for-the-crown-as-top-open-ai-model-outside-china-with-nvidias-help-smaller-95b-nano-fits-on-a-single-h100-and-beats-mistrals-own-1t-flagship"
+    },
+    {
+      "text": "Mistral Nano outperforms Thinking Machines Inkling two Small with six times fewer parameters",
+      "status": "reported",
+      "source": "Pierre Stock",
+      "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/"
+    }
+  ]
+}
