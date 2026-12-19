@@ -1,0 +1,36 @@
+{
+  "product": "Gemini Helium",
+  "title": "Google Just Killed Its Own AI Model",
+  "date": "2026-12-19",
+  "duration_seconds": 40.3,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/1/short.mp4",
+  "video_id": "h8nU6AAVjZQ",
+  "sources": [
+    {
+      "name": "Android Authority",
+      "title": "Google introduces Gemini Helium, the faster and more efficient model replacing Hydrogen",
+      "url": "https://www.androidauthority.com/google-introduces-gemini-helium-3748410/"
+    }
+  ],
+  "narration": "Google just killed Gemini Hydrogen, replacing it with the brand-new Gemini Helium model. Android Authority reports it costs one dollar fifty per million input tokens. Google states it matches top intelligence while using forty percent fewer output tokens. Are you upgrading your workflow? Android Authority reports that output tokens cost seven dollars fifty cents per million. Android Authority also reports the model features a one million-token context window. According to Android Authority, the new model is rolling out globally starting today. Are you ready for faster coding turns and lower latency?",
+  "claims": [
+    {
+      "text": "Google introduced Gemini Helium, replacing Hydrogen",
+      "status": "confirmed",
+      "source": "Android Authority",
+      "url": "https://www.androidauthority.com/google-introduces-gemini-helium-3748410/"
+    },
+    {
+      "text": "Gemini Helium costs $1.50 per million input tokens and $7.50 per million output tokens",
+      "status": "confirmed",
+      "source": "Android Authority",
+      "url": "https://www.androidauthority.com/google-introduces-gemini-helium-3748410/"
+    },
+    {
+      "text": "Google states the model matched Hydrogen's top intelligence score while using 40% fewer output tokens",
+      "status": "confirmed",
+      "source": "Android Authority",
+      "url": "https://www.androidauthority.com/google-introduces-gemini-helium-3748410/"
+    }
+  ]
+}

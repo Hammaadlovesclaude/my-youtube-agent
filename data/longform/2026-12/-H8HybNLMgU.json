@@ -1,0 +1,188 @@
+{
+  "rendered_at": "2026-12-19T12:02:54+00:00",
+  "product": "GPT-Live-1.2",
+  "title": "GPT-Live-1.2 Adds Full-Duplex Video - ChatGPT Can Finally See You",
+  "duration_seconds": 331.0,
+  "voice": {
+    "engine": "kokoro",
+    "voice": "am_michael"
+  },
+  "sources": [
+    {
+      "name": "MacRumors",
+      "title": "ChatGPT Voice Gets Live Video With New GPT-Live-1.2 Model",
+      "url": "https://www.macrumors.com/2026/12/18/chatgpt-voice-live-video/"
+    },
+    {
+      "name": "Android Authority",
+      "title": "ChatGPT\u2019s new voice model can see, listen, and talk to you at the same time",
+      "url": "https://www.androidauthority.com/chatgpt-gpt-live-1-2-full-duplex-video-3748446/"
+    },
+    {
+      "name": "Engadget",
+      "title": "ChatGPT's voice mode can see now too - Engadget",
+      "url": "https://www.engadget.com/2350512/chatgpts-voice-mode-can-see-now-too/"
+    },
+    {
+      "name": "TechCrunch AI",
+      "title": "OpenAI adds live video chat to ChatGPT | TechCrunch",
+      "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/"
+    },
+    {
+      "name": "OpenAI News",
+      "title": "Introducing GPT-Live-1.2 with full-duplex video",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2"
+    }
+  ],
+  "credits": [
+    "Pexels: Huu Huynh",
+    "Pexels: Yusuf \u00c7elik",
+    "Pexels: Martina Tom\u0161i\u010d",
+    "Pexels: Vlada Karpovich",
+    "Pexels: PNW Production",
+    "Pexels: Tima Miroshnichenko",
+    "Pexels: Stepan SK"
+  ],
+  "chapters": [
+    {
+      "title": "The Full-Duplex Leap",
+      "narration": "GPT-Live-1.2 lets ChatGPT see, hear, and talk back simultaneously. OpenAI has officially unveiled its next-generation voice architecture, and it marks a massive shift in how we interact with AI. Earlier voice models worked like a walkie-talkie, forcing you to speak, pause, and wait for the system to reply. OpenAI changed that dynamic in July when it launched full-duplex audio, allowing ChatGPT to listen and respond at the exact same moment. GPT-Live-1.2 takes that foundation and adds your camera and screen sharing directly into the pipeline. When you launch a voice session, your phone continuously streams video frames alongside your audio. It does not wait for you to take a photo. The model monitors the visual feed in real time, deciding exactly when to speak up and when to stay quiet.",
+      "claims": [
+        {
+          "text": "GPT-Live-1.2 enables ChatGPT to listen, speak, and see all at once with native full-duplex video",
+          "status": "confirmed",
+          "source": "OpenAI",
+          "url": "https://openai.com/index/introducing-gpt-live-1-2"
+        },
+        {
+          "text": "OpenAI moved voice mode to full-duplex audio architecture in July",
+          "status": "confirmed",
+          "source": "Android Authority",
+          "url": "https://www.androidauthority.com/chatgpt-gpt-live-1-2-full-duplex-video-3748446/"
+        }
+      ]
+    },
+    {
+      "title": "Benchmarks and Multitasking",
+      "narration": "OpenAI tested GPT-Live-1.2 against rivals across five separate video benchmarks. According to the company's official evaluation data, GPT-Live-1.2 beat or tied every competing model on four out of those five tests. It scored that exact same four out of five record on voice evaluations as well. But benchmark numbers are only part of the story. OpenAI says the model features major upgrades to instruction following and reasoning. When you present an intricate problem, GPT-Live-1.2 can provide immediate visual feedback while delegating heavier reasoning tasks to frontier models. It also tackles speaker confusion in busy spaces. OpenAI claims the model can track who is speaking in a noisy room, remember distinct voices, and recognize when it is being addressed directly.",
+      "claims": [
+        {
+          "text": "GPT-Live-1.2 scored higher than or tied every evaluated model on 4 out of 5 video benchmarks and 4 out of 5 voice benchmarks",
+          "status": "confirmed",
+          "source": "OpenAI",
+          "url": "https://openai.com/index/introducing-gpt-live-1-2"
+        },
+        {
+          "text": "GPT-Live-1.2 delegates more complex reasoning tasks to frontier models while processing speech and video frames",
+          "status": "confirmed",
+          "source": "MacRumors",
+          "url": "https://www.macrumors.com/2026/12/18/chatgpt-voice-live-video/"
+        },
+        {
+          "text": "The model can distinguish between speakers, track who said what, and recognize when addressed in noisy environments",
+          "status": "confirmed",
+          "source": "Android Authority",
+          "url": "https://www.androidauthority.com/chatgpt-gpt-live-1-2-full-duplex-video-3748446/"
+        }
+      ]
+    },
+    {
+      "title": "Real-World Vision Scenarios",
+      "narration": "GPT-Live-1.2 guides users through changing a flat tire in real time. OpenAI highlights several practical demonstrations showing why continuous visual feedback matters. If you are stuck with a flat tire, you can prop your phone up, and ChatGPT will watch your progress and guide you through each step. The company also suggests pointing your camera at flat-pack furniture during assembly, troubleshooting a broken dishwasher, or checking your posture during a yoga session. When traveling, it can read street signs or translate restaurant menus on the fly. And with screen sharing toggled through the plus menu, the assistant can see your display directly, helping you navigate unfamiliar phone settings or fill out an online insurance form.",
+      "claims": [
+        {
+          "text": "OpenAI highlights live video use cases including flat tire replacement, furniture assembly, and dishwasher troubleshooting",
+          "status": "confirmed",
+          "source": "OpenAI",
+          "url": "https://openai.com/index/introducing-gpt-live-1-2"
+        },
+        {
+          "text": "The model can chime in proactively during yoga sessions or translate street signs and menus while traveling",
+          "status": "confirmed",
+          "source": "OpenAI",
+          "url": "https://openai.com/index/introducing-gpt-live-1-2"
+        },
+        {
+          "text": "Screen sharing is activated from the plus menu during voice conversations to help with app navigation and forms",
+          "status": "confirmed",
+          "source": "Android Authority",
+          "url": "https://www.androidauthority.com/chatgpt-gpt-live-1-2-full-duplex-video-3748446/"
+        }
+      ]
+    },
+    {
+      "title": "The Quip Tier and Voices",
+      "narration": "GPT-Live-1.2 full-duplex video is locked behind a paid subscription tier. OpenAI confirmed that the full model with camera and screen sharing is the new default for Plus, Pro, Business, and Enterprise subscribers on iOS and Android. It also powers voice inside Codex and calls with Dots. If you are on the Free or Go plans, you are getting an alternate model called GPT-Live-1.2 Quip. Quip delivers upgraded audio perception, sharper intelligence, and better instruction following than GPT-Live-1.1, but it completely lacks native full-duplex video. OpenAI is also rolling out fifteen new voices across English, Egyptian Arabic, Mandarin Chinese, Spanish, and Turkish, bringing ChatGPT to forty-one distinct voices across eleven languages.",
+      "claims": [
+        {
+          "text": "GPT-Live-1.2 with live video is the default voice model for Plus, Pro, Business, and Enterprise users and powers Codex and Dots",
+          "status": "confirmed",
+          "source": "Engadget",
+          "url": "https://www.engadget.com/2350512/chatgpts-voice-mode-can-see-now-too/"
+        },
+        {
+          "text": "Free and Go users get GPT-Live-1.2 Quip, which improves audio perception and intelligence but lacks native full-duplex video",
+          "status": "confirmed",
+          "source": "Android Authority",
+          "url": "https://www.androidauthority.com/chatgpt-gpt-live-1-2-full-duplex-video-3748446/"
+        },
+        {
+          "text": "OpenAI added 15 new voices, expanding ChatGPT Voice to 41 options across 11 languages",
+          "status": "confirmed",
+          "source": "MacRumors",
+          "url": "https://www.macrumors.com/2026/12/18/chatgpt-voice-live-video/"
+        }
+      ]
+    },
+    {
+      "title": "The Multimodal AI Race",
+      "narration": "Google launched Gemini Live Duplex two days before GPT-Live-1.2 officially arrived. Android Authority points out that Google rolled out Gemini Live Duplex one earlier in the week, kicking off an aggressive multimodal showdown. Engadget notes that this visual leap puts OpenAI in direct competition with Google Lens and Apple's Visual Intelligence. Anthropic also rolled out an update to Claude's voice feature just yesterday, and OpenAI launched its Skydive computer use tool days ago. TechCrunch reports that visual models like GPT-Live-1.2 could prove foundational for OpenAI's upcoming hardware devices. If future OpenAI hardware includes cameras, a full-duplex model would allow dedicated consumer devices to observe your surroundings and guide you without needing a phone screen.",
+      "claims": [
+        {
+          "text": "Google launched Gemini Live Duplex 1 two days prior to OpenAI rolling out GPT-Live-1.2",
+          "status": "reported",
+          "source": "Android Authority",
+          "url": "https://www.androidauthority.com/chatgpt-gpt-live-1-2-full-duplex-video-3748446/"
+        },
+        {
+          "text": "The update puts ChatGPT in direct competition with Google Lens and Apple's Visual Intelligence",
+          "status": "reported",
+          "source": "Engadget",
+          "url": "https://www.engadget.com/2350512/chatgpts-voice-mode-can-see-now-too/"
+        },
+        {
+          "text": "Anthropic updated Claude's voice feature the day prior, while OpenAI released its Skydive tool days earlier",
+          "status": "reported",
+          "source": "Engadget",
+          "url": "https://www.engadget.com/2350512/chatgpts-voice-mode-can-see-now-too/"
+        },
+        {
+          "text": "Models like GPT-Live-1.2 could benefit OpenAI's upcoming hardware if it features cameras to feed visual context",
+          "status": "reported",
+          "source": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/"
+        }
+      ]
+    },
+    {
+      "title": "The Verdict",
+      "narration": "Upgrading to GPT-Live-1.2 requires an active paid ChatGPT subscription tier. If you already pay for ChatGPT Plus or Pro, this update gives you a massive functional upgrade at no extra cost. Having an assistant that can see what you are doing without making you take photos and wait makes physical troubleshooting genuinely practical. For free users, GPT-Live-1.2 Quip provides solid conversational upgrades, but you miss out on live video entirely. My verdict is simple. If you frequently assemble hardware, troubleshoot appliances, or want real-time screen navigation, the paid tier is suddenly worth a look. But if you only use ChatGPT for casual voice chats, the free Quip update should serve you well. Would you trust ChatGPT with live camera access to talk you through a home repair? Let me know in the comments.",
+      "claims": [
+        {
+          "text": "Native full-duplex video is available exclusively for paid tiers, while free users receive GPT-Live-1.2 Quip",
+          "status": "confirmed",
+          "source": "Android Authority",
+          "url": "https://www.androidauthority.com/chatgpt-gpt-live-1-2-full-duplex-video-3748446/"
+        }
+      ]
+    }
+  ],
+  "shorts": [
+    {
+      "video_id": "Pdh_Dxkbw2A",
+      "chapter": 0,
+      "title": "ChatGPT Can Now See and Speak at the Same Time #shorts"
+    }
+  ],
+  "video_id": "-H8HybNLMgU"
+}

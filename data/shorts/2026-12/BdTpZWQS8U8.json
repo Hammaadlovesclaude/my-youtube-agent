@@ -1,0 +1,42 @@
+{
+  "product": "RTX Spark",
+  "title": "Nvidia RTX Spark Gaming Laptop Leaked",
+  "date": "2026-12-19",
+  "duration_seconds": 50.7,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/0/short.mp4",
+  "video_id": "BdTpZWQS8U8",
+  "sources": [
+    {
+      "name": "Tom's Hardware",
+      "title": "Lenovo could bring Nvidia",
+      "url": "https://www.tomshardware.com/laptops/gaming-laptops/lenovo-could-bring-nvidias-rtx-spark-to-its-legion-gaming-lineup-legion-7n-to-make-ces-2027-debut"
+    }
+  ],
+  "narration": "Lenovo is bringing Nvidia's RTX Spark to gaming laptops. Windows Latest reports the Legion 7n features an Arm-based chip and Blackwell GPU. Tom's Hardware notes it could debut at CES 2027. Nvidia claims it handles AAA titles at 1440p. Would you buy an Arm gaming laptop? Tom's Hardware reports the design shares an identical white chassis with the Legion 7a, complete with full-sized arrow keys and an SD card slot. Inside, Tom's Hardware says the top-tier chip packs twenty CPU cores, over six thousand CUDA cores, and up to one hundred twenty-eight gigabytes of unified memory. Tom's Hardware expects Lenovo to reveal the full details on January sixth at CES.",
+  "claims": [
+    {
+      "text": "Lenovo is preparing to launch what could be the first proper gaming laptop powered by Nvidia\u2019s RTX Spark Superchip",
+      "status": "rumor",
+      "source": "Windows Latest",
+      "url": "https://www.tomshardware.com/laptops/gaming-laptops/lenovo-could-bring-nvidias-rtx-spark-to-its-legion-gaming-lineup-legion-7n-to-make-ces-2027-debut"
+    },
+    {
+      "text": "the Legion 7n is expected to launch with Nvidia\u2019s Arm-based chip",
+      "status": "rumor",
+      "source": "Windows Latest",
+      "url": "https://www.tomshardware.com/laptops/gaming-laptops/lenovo-could-bring-nvidias-rtx-spark-to-its-legion-gaming-lineup-legion-7n-to-make-ces-2027-debut"
+    },
+    {
+      "text": "it could possibly make an announcement next month at CES 2027",
+      "status": "rumor",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/laptops/gaming-laptops/lenovo-could-bring-nvidias-rtx-spark-to-its-legion-gaming-lineup-legion-7n-to-make-ces-2027-debut"
+    },
+    {
+      "text": "it is capable of running AAA titles at 1440p with over 100 FPS using DLSS technologies",
+      "status": "confirmed",
+      "source": "Nvidia",
+      "url": "https://www.tomshardware.com/laptops/gaming-laptops/lenovo-could-bring-nvidias-rtx-spark-to-its-legion-gaming-lineup-legion-7n-to-make-ces-2027-debut"
+    }
+  ]
+}
