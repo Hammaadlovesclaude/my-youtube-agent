@@ -1,0 +1,42 @@
+{
+  "product": "Nvidia AI server rentals",
+  "title": "Nvidia Stops Selling AI Servers",
+  "date": "2026-12-20",
+  "duration_seconds": 45.0,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/0/short.mp4",
+  "video_id": "Az8kZwiV3SY",
+  "sources": [
+    {
+      "name": "Tom's Hardware",
+      "title": "Nvidia will charge $5 per GPU-hour to rent AI servers to its customers instead of selling them to curb smuggling to China \u2014 cloud providers will get a cut of $3 per hour and profit sharing above $8, but Nvidia reportedly retains hardware ownership",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-will-charge-usd5-per-gpu-hour-to-rent-ai-servers-to-its-customers-instead-of-selling-them-to-curb-smuggling-to-china-cloud-providers-will-get-a-cut-of-usd3-per-hour-and-profit-sharing-above-usd8-but-nvidia-reportedly-retains-hardware-ownership"
+    }
+  ],
+  "narration": "Nvidia is renting out AI servers instead of selling them. Bloomberg reports this radical move is designed to stop hardware smuggling to China. Nvidia will retain total hardware ownership of Vera Rubin systems deployed at cloud partners. Cloud providers get a cut of three dollars per hour, with profit sharing above eight dollars. Would you trust Nvidia as your direct cloud landlord? Tom's Hardware reports that Nvidia proposed multiyear agreements to retain ownership of Vera Rubin two hundred servers overseas. Chief executive Jensen Huang told United States lawmakers that continued ownership would make hardware diversion much more difficult, according to Tom's Hardware.",
+  "claims": [
+    {
+      "text": "Nvidia will charge $5 per GPU-hour to rent AI servers directly instead of selling them",
+      "status": "reported",
+      "source": "Bloomberg",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-will-charge-usd5-per-gpu-hour-to-rent-ai-servers-to-its-customers-instead-of-selling-them-to-curb-smuggling-to-china-cloud-providers-will-get-a-cut-of-usd3-per-hour-and-profit-sharing-above-usd8-but-nvidia-reportedly-retains-hardware-ownership"
+    },
+    {
+      "text": "Move is designed to curb hardware smuggling to China",
+      "status": "reported",
+      "source": "Bloomberg",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-will-charge-usd5-per-gpu-hour-to-rent-ai-servers-to-its-customers-instead-of-selling-them-to-curb-smuggling-to-china-cloud-providers-will-get-a-cut-of-usd3-per-hour-and-profit-sharing-above-usd8-but-nvidia-reportedly-retains-hardware-ownership"
+    },
+    {
+      "text": "Nvidia will retain hardware ownership of Vera Rubin systems",
+      "status": "reported",
+      "source": "Bloomberg",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-will-charge-usd5-per-gpu-hour-to-rent-ai-servers-to-its-customers-instead-of-selling-them-to-curb-smuggling-to-china-cloud-providers-will-get-a-cut-of-usd3-per-hour-and-profit-sharing-above-usd8-but-nvidia-reportedly-retains-hardware-ownership"
+    },
+    {
+      "text": "Cloud providers will get a cut of $3 per hour and profit sharing above $8",
+      "status": "reported",
+      "source": "Bloomberg",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-will-charge-usd5-per-gpu-hour-to-rent-ai-servers-to-its-customers-instead-of-selling-them-to-curb-smuggling-to-china-cloud-providers-will-get-a-cut-of-usd3-per-hour-and-profit-sharing-above-usd8-but-nvidia-reportedly-retains-hardware-ownership"
+    }
+  ]
+}
