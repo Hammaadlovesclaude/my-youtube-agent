@@ -1,0 +1,47 @@
+{
+  "format": "explainer",
+  "video_id": "ZQF2MVapFPg",
+  "date": "2026-12-20",
+  "topic": "How TSMC convinced the world that 'real men' don't need fabs",
+  "wiki_title": "TSMC",
+  "title": "How TSMC Convinced the World That 'Real Men' Don't Need Fabs",
+  "duration_seconds": 517.8,
+  "uploaded_at": "2026-12-20T00:22:16+00:00",
+  "photos": 12,
+  "blender_beats": 8,
+  "sources": [
+    {
+      "title": "TSMC",
+      "url": "https://en.wikipedia.org/wiki/TSMC"
+    },
+    {
+      "title": "Morris Chang",
+      "url": "https://en.wikipedia.org/wiki/Morris_Chang"
+    },
+    {
+      "title": "Foundry model",
+      "url": "https://en.wikipedia.org/wiki/Foundry_model"
+    },
+    {
+      "title": "Semiconductor device fabrication",
+      "url": "https://en.wikipedia.org/wiki/Semiconductor_device_fabrication"
+    }
+  ],
+  "timings": {
+    "git-pull": 2.0,
+    "script-wait": 0.0,
+    "info_voice_on_runner": 174.6,
+    "assets": 49.0,
+    "blender_chip_moat_1": 387.0,
+    "blender_circuit_traces_1": 422.7,
+    "blender_chip_hero_1": 505.5,
+    "blender_wireframe_1": 300.7,
+    "blender_bar_towers_1": 392.5,
+    "blender_chip_hero_alt_1": 486.1,
+    "blender_neural_net_1": 297.8,
+    "blender_globe_network_1": 350.4,
+    "voice": 0.0,
+    "render": 1479.5
+  },
+  "voice": "kokoro"
+}
