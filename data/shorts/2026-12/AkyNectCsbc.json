@@ -1,0 +1,30 @@
+{
+  "product": "Acer Predator Atlas 8",
+  "title": "Acer Predator Atlas 8 Handheld Review",
+  "date": "2026-12-20",
+  "duration_seconds": 36.7,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/1/short.mp4",
+  "video_id": "AkyNectCsbc",
+  "sources": [
+    {
+      "name": "Tom's Hardware",
+      "title": "Acer Predator Atlas 8 Review: The best-priced Arc G3 Extreme handheld yet, but still pricey",
+      "url": "https://www.tomshardware.com/video-games/handheld-gaming/acer-predator-atlas-8-review-the-best-priced-arc-g3-extreme-handheld-yet-but-still-pricey"
+    }
+  ],
+  "narration": "Acer just dropped the ultimate handheld deal. The new Predator Atlas 8 packs Intel's Arc G3 Extreme chip to take on the MSI Claw, while undercutting it by three hundred fifty dollars according to Tom's Hardware. Tom's Hardware reports it delivers strong twelve hundred p gaming performance and features hall effect joysticks. Tom's Hardware also notes it runs Windows eleven with twenty four gigabytes of memory and a five hundred twelve gigabyte solid state drive. But at fourteen hundred forty nine dollars, is it actually worth it? Let me know in the comments.",
+  "claims": [
+    {
+      "text": "Acer's new Predator Atlas 8 handheld packs Intel's Arc G3 Extreme chip to take on the MSI Claw, undercutting it by three hundred fifty dollars",
+      "status": "confirmed",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/video-games/handheld-gaming/acer-predator-atlas-8-review-the-best-priced-arc-g3-extreme-handheld-yet-but-still-pricey"
+    },
+    {
+      "text": "Tom's Hardware reports it delivers strong twelve hundred p gaming performance and features hall effect joysticks",
+      "status": "confirmed",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/video-games/handheld-gaming/acer-predator-atlas-8-review-the-best-priced-arc-g3-extreme-handheld-yet-but-still-pricey"
+    }
+  ]
+}

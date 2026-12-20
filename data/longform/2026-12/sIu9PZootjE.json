@@ -1,0 +1,217 @@
+{
+  "rendered_at": "2026-12-20T12:02:31+00:00",
+  "product": "Nvidia AI GPUs",
+  "title": "Nvidia Shifts to $5 GPU Rentals as Senate Expands Smuggling Probe",
+  "duration_seconds": 323.9,
+  "voice": {
+    "engine": "kokoro",
+    "voice": "am_michael"
+  },
+  "sources": [
+    {
+      "name": "Tom's Hardware",
+      "title": "Nvidia\u2019s new rules force AI clouds to track who really rents their AI GPUs \u2014 move targets Chinese remote access, risks shipment delays",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidias-new-rules-force-ai-clouds-to-track-who-really-rents-their-ai-gpus-move-targets-chinese-remote-access-risks-shipment-delays"
+    },
+    {
+      "name": "Tom's Hardware",
+      "title": "Nvidia",
+      "url": "https://www.tomshardware.com/tech-industry/big-tech/nvidia-reinstated-jensen-huang-because-it-was-worried-about-the-companys-future-a-letter-to-congress-shows-it-had-no-other-replacement"
+    },
+    {
+      "name": "Tom's Hardware",
+      "title": "Nvidia will charge $5 per GPU-hour to rent AI servers to its customers instead of selling them to curb smuggling to China \u2014 cloud providers will get a cut of $3 per hour and profit sharing above $8, but Nvidia reportedly retains hardware ownership",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-will-charge-usd5-per-gpu-hour-to-rent-ai-servers-to-its-customers-instead-of-selling-them-to-curb-smuggling-to-china-cloud-providers-will-get-a-cut-of-usd3-per-hour-and-profit-sharing-above-usd8-but-nvidia-reportedly-retains-hardware-ownership"
+    },
+    {
+      "name": "Tom's Hardware",
+      "title": "Senate calls on Nvidia board members and general counsel to testify in China AI chip smuggling probe \u2014 sets Dec. 31 response deadline, Christmas Eve for Lutnick",
+      "url": "https://www.tomshardware.com/tech-industry/policy/senate-summons-nvidia-board-members-and-general-counsel-in-chip-smuggling-probe-bis-boss-jeffrey-kessler-also-called-to-give-testimony"
+    },
+    {
+      "name": "The Verge AI",
+      "title": "Congress found a guy they\u2019re madder at than Jensen Huang",
+      "url": "https://www.theverge.com/policy/1058656/commerce-secretary-howard-lutnick-senate-hearing"
+    },
+    {
+      "name": "TechCrunch AI",
+      "title": "Lutnick stands by embattled Nvidia CEO Jensen Huang | TechCrunch",
+      "url": "https://techcrunch.com/2026/12/17/lutnick-stands-by-embattled-nvidia-ceo-jensen-huang/"
+    },
+    {
+      "name": "Tom's Hardware",
+      "title": "Lutnick says smuggled Nvidia chips went from Dell and Supermicro to China \u2014 Commerce Secretary tells senators that chips likely did not go directly from Nvidia to Megaspeed",
+      "url": "https://www.tomshardware.com/tech-industry/policy/lutnick-says-smuggled-nvidia-chips-went-from-dell-and-supermicro-to-china-commerce-secretary-tells-senators-that-chips-likely-did-not-go-directly-from-nvidia-to-megaspeed"
+    },
+    {
+      "name": "TechCrunch AI",
+      "title": "Nvidia's board told to testify publicly about chip smuggling next year | TechCrunch",
+      "url": "https://techcrunch.com/2026/12/17/nvidias-board-told-to-testify-publicly-about-chip-smuggling-next-year/"
+    }
+  ],
+  "credits": [
+    "Pexels: Dima Krivoy",
+    "Pexels: To\u00e0n BDS",
+    "Pexels: \u05d7\u05d2\u05d9 \u05d3\u05e8\u05d3\u05d9\u05e7"
+  ],
+  "chapters": [
+    {
+      "title": "The Five-Dollar Pivot",
+      "narration": "Nvidia is charging five dollars per hour instead of selling AI GPUs. According to Bloomberg, Nvidia is rolling out multiyear cloud agreements where it keeps ownership of its upcoming Vera Rubin 200 servers overseas. Instead of selling those systems upfront, Nvidia plans to take the first five dollars per GPU-hour. Regional cloud providers keep the next slice between five and eight dollars, netting about three dollars an hour. Anything above eight dollars gets split right down the middle. Bloomberg reports the company might even extend this model to some United States data centers, with an option to rent back idle compute for its own research. It marks a massive shift from selling silicon to renting performance.",
+      "claims": [
+        {
+          "text": "Bloomberg reports Nvidia will charge $5 per GPU-hour to rent Vera Rubin 200 servers while retaining hardware ownership overseas.",
+          "status": "reported",
+          "source": "Bloomberg",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-will-charge-usd5-per-gpu-hour-to-rent-ai-servers-to-its-customers-instead-of-selling-them-to-curb-smuggling-to-china-cloud-providers-will-get-a-cut-of-usd3-per-hour-and-profit-sharing-above-usd8-but-nvidia-reportedly-retains-hardware-ownership"
+        },
+        {
+          "text": "Cloud providers keep the portion between $5 and $8, leaving about $3 per GPU-hour, with profit sharing above $8.",
+          "status": "reported",
+          "source": "Bloomberg",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-will-charge-usd5-per-gpu-hour-to-rent-ai-servers-to-its-customers-instead-of-selling-them-to-curb-smuggling-to-china-cloud-providers-will-get-a-cut-of-usd3-per-hour-and-profit-sharing-above-usd8-but-nvidia-reportedly-retains-hardware-ownership"
+        },
+        {
+          "text": "Nvidia could reserve the right to rent servers back from cloud providers when idle for internal AI research.",
+          "status": "reported",
+          "source": "Bloomberg",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-will-charge-usd5-per-gpu-hour-to-rent-ai-servers-to-its-customers-instead-of-selling-them-to-curb-smuggling-to-china-cloud-providers-will-get-a-cut-of-usd3-per-hour-and-profit-sharing-above-usd8-but-nvidia-reportedly-retains-hardware-ownership"
+        }
+      ]
+    },
+    {
+      "title": "The Smuggling Crisis",
+      "narration": "Smugglers diverted two point five billion dollars of Nvidia hardware to China. That eye-popping figure emerged after federal authorities arrested employees including a Supermicro co-founder in an export evasion scheme. Another California company executive was recently arrested over three hundred million dollars in diverted chips. The New York Times previously revealed that even cutting-edge Blackwell processors found their way into restricted Chinese facilities. Commerce Secretary Howard Lutnick told the Senate Banking Committee that Nvidia likely never shipped directly to bad actors. Instead, integrated server builders like Dell and Supermicro package these chips into refrigerator-sized units, which shell companies then divert abroad. By keeping ownership of future servers, Nvidia hopes to stop intermediaries from redirecting physical hardware.",
+      "claims": [
+        {
+          "text": "Supermicro employees, including co-founder Wally Liaw, were arrested in a $2.5 billion Nvidia smuggling scheme.",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/policy/lutnick-says-smuggled-nvidia-chips-went-from-dell-and-supermicro-to-china-commerce-secretary-tells-senators-that-chips-likely-did-not-go-directly-from-nvidia-to-megaspeed"
+        },
+        {
+          "text": "Earthmade Computer's CEO was arrested for smuggling $300 million worth of restricted Nvidia chips.",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/policy/lutnick-says-smuggled-nvidia-chips-went-from-dell-and-supermicro-to-china-commerce-secretary-tells-senators-that-chips-likely-did-not-go-directly-from-nvidia-to-megaspeed"
+        },
+        {
+          "text": "Reporting from The New York Times found advanced Blackwell AI chips ended up with Chinese companies restricted from accessing them.",
+          "status": "reported",
+          "source": "The New York Times",
+          "url": "https://www.theverge.com/policy/1058656/commerce-secretary-howard-lutnick-senate-hearing"
+        },
+        {
+          "text": "Lutnick testified that packaging companies like Dell and Supermicro assemble server units that shell companies subsequently divert.",
+          "status": "confirmed",
+          "source": "Howard Lutnick",
+          "url": "https://www.tomshardware.com/tech-industry/policy/lutnick-says-smuggled-nvidia-chips-went-from-dell-and-supermicro-to-china-commerce-secretary-tells-senators-that-chips-likely-did-not-go-directly-from-nvidia-to-megaspeed"
+        }
+      ]
+    },
+    {
+      "title": "Senate Summons the Board",
+      "narration": "Four Nvidia board directors face a December thirty-first Senate deadline. Senate Banking Committee leaders Tom Scott and Elizabeth Warren summoned chairman Harvey Jones and export committee members to testify on Capitol Hill. General counsel Tim Teter was also called to appear. Lawmakers are investigating how restricted chips reached Megaspeed after chief executive Jensen Huang acknowledged an affair with Megaspeed executive Alice Huang. Following his brief resignation in November, Nvidia\u2019s board engaged with senior Trump administration officials, including Scott Bessent and Cliff Sims, before reinstating Huang when officials assured them he posed no national security threat. Now senators want under-oath testimony about internal controls, threatening formal subpoenas if directors refuse to cooperate.",
+      "claims": [
+        {
+          "text": "The Senate Banking Committee invited Nvidia chair Harvey Jones and three board committee members to testify by December 31.",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/policy/senate-summons-nvidia-board-members-and-general-counsel-in-chip-smuggling-probe-bis-boss-jeffrey-kessler-also-called-to-give-testimony"
+        },
+        {
+          "text": "Jensen Huang admitted to an affair with Megaspeed executive Alice Huang amid investigations into chip smuggling.",
+          "status": "reported",
+          "source": "The Verge AI",
+          "url": "https://www.theverge.com/policy/1058656/commerce-secretary-howard-lutnick-senate-hearing"
+        },
+        {
+          "text": "A letter to Senator Cory Booker revealed Nvidia board talks with Bessent, Clayton, and Sims prior to reinstating Huang.",
+          "status": "reported",
+          "source": "The New York Times",
+          "url": "https://www.tomshardware.com/tech-industry/big-tech/nvidia-reinstated-jensen-huang-because-it-was-worried-about-the-companys-future-a-letter-to-congress-shows-it-had-no-other-replacement"
+        },
+        {
+          "text": "Senators Scott and Warren warned that subpoenas will be issued if Nvidia board members decline to testify.",
+          "status": "reported",
+          "source": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/17/nvidias-board-told-to-testify-publicly-about-chip-smuggling-next-year/"
+        }
+      ]
+    },
+    {
+      "title": "Downstream Cloud Tracking",
+      "narration": "Nvidia now forces AI clouds to identify every single downstream user. Tom\u2019s Hardware and CNBC report that Nvidia distributed tough compliance mandates following revised United States export curbs issued on November nineteenth. Neocloud providers must vet not just direct customers, but also any third parties leasing GPU hours through intermediaries. Operators must retain records and report suspected remote access breaches straight to Nvidia. At a Senate hearing on December third, Jensen Huang claimed semiconductor suppliers could hardly track end users across complex global channels. Yet Nvidia is now pushing that burden onto its cloud partners. Industry insiders tell CNBC that these strict checks could cause noticeable delivery delays for upcoming accelerator clusters.",
+      "claims": [
+        {
+          "text": "CNBC reports Nvidia distributed compliance rules requiring neoclouds to verify downstream clients and report export control breaches.",
+          "status": "reported",
+          "source": "CNBC",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidias-new-rules-force-ai-clouds-to-track-who-really-rents-their-ai-gpus-move-targets-chinese-remote-access-risks-shipment-delays"
+        },
+        {
+          "text": "Jensen Huang testified on December 3 that chip suppliers could hardly identify ultimate consumers across distribution networks.",
+          "status": "confirmed",
+          "source": "Jensen Huang",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidias-new-rules-force-ai-clouds-to-track-who-really-rents-their-ai-gpus-move-targets-chinese-remote-access-risks-shipment-delays"
+        },
+        {
+          "text": "Sources told CNBC that cloud providers anticipate delays in Nvidia hardware deliveries due to new compliance burdens.",
+          "status": "reported",
+          "source": "CNBC",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidias-new-rules-force-ai-clouds-to-track-who-really-rents-their-ai-gpus-move-targets-chinese-remote-access-risks-shipment-delays"
+        }
+      ]
+    },
+    {
+      "title": "The True Cost of Ownership",
+      "narration": "Nvidia could lock up billions of dollars in server assets overseas. Holding ownership of Vera Rubin 200 hardware gives Nvidia long-term recurring revenue and unprecedented control over physical hardware locations. It also expands its footprint into cash-strapped regional data centers that have power capacity but lack upfront capital to buy multimillion-dollar server setups. But as analysts highlight, this transition fundamentally alters Nvidia\u2019s financials. Instead of collecting instant cash margins from immediate server sales, the company absorbs hardware depreciation and utilization risks. Rapid product cycles mean new GPU generations could devalue older cloud fleets faster. If Nvidia monetizes unused servers internally, it also risks directly competing with its own hosting partners.",
+      "claims": [
+        {
+          "text": "Retaining server ownership locks up billions in capital and shifts depreciation and utilization risks onto Nvidia.",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-will-charge-usd5-per-gpu-hour-to-rent-ai-servers-to-its-customers-instead-of-selling-them-to-curb-smuggling-to-china-cloud-providers-will-get-a-cut-of-usd3-per-hour-and-profit-sharing-above-usd8-but-nvidia-reportedly-retains-hardware-ownership"
+        },
+        {
+          "text": "The rental model allows Nvidia to partner with data centers that have power but lack capital for upfront hardware purchases.",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-will-charge-usd5-per-gpu-hour-to-rent-ai-servers-to-its-customers-instead-of-selling-them-to-curb-smuggling-to-china-cloud-providers-will-get-a-cut-of-usd3-per-hour-and-profit-sharing-above-usd8-but-nvidia-reportedly-retains-hardware-ownership"
+        },
+        {
+          "text": "Transitioning from upfront hardware sales to multiyear revenue streams could impact near-term revenue and cash flow.",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-will-charge-usd5-per-gpu-hour-to-rent-ai-servers-to-its-customers-instead-of-selling-them-to-curb-smuggling-to-china-cloud-providers-will-get-a-cut-of-usd3-per-hour-and-profit-sharing-above-usd8-but-nvidia-reportedly-retains-hardware-ownership"
+        }
+      ]
+    },
+    {
+      "title": "The Verdict on Cloud Tracking",
+      "narration": "Nvidia is rewiring its entire business to survive intense regulatory scrutiny. Between five-dollar hourly compute splits and stringent downstream verification rules, the company is attempting to patch vulnerabilities that allowed billions in hardware to slip through export cracks. But passing verification duties onto neoclouds won't easily calm Washington, especially with bipartisan Senate hearings kicking off in January. If you operate an AI startup or cloud platform relying on Nvidia GPUs, expect tighter know-your-customer audits and possible delivery bottlenecks heading into next year. Do you think hourly cloud rentals will successfully stop AI chip smuggling to China, or will lawmakers impose even harsher export limits? Drop your thoughts in the comments.",
+      "claims": [
+        {
+          "text": "Bipartisan Senate Banking Committee hearings examining Nvidia chip smuggling will continue in January.",
+          "status": "reported",
+          "source": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/17/nvidias-board-told-to-testify-publicly-about-chip-smuggling-next-year/"
+        },
+        {
+          "text": "Neocloud compliance checks risk slowing deployment timelines for AI hardware customers.",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidias-new-rules-force-ai-clouds-to-track-who-really-rents-their-ai-gpus-move-targets-chinese-remote-access-risks-shipment-delays"
+        }
+      ]
+    }
+  ],
+  "shorts": [
+    {
+      "video_id": "MTkyUalRRrw",
+      "chapter": 0,
+      "title": "Nvidia Won't Sell Its Next AI GPUs: Vera Rubin #shorts"
+    }
+  ],
+  "video_id": "sIu9PZootjE"
+}

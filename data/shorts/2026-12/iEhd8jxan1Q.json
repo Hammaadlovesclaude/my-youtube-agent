@@ -1,0 +1,36 @@
+{
+  "product": "Sony A7s IV",
+  "title": "Sony A7s IV Is Finally Coming!",
+  "date": "2026-12-20",
+  "duration_seconds": 50.5,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/0/short.mp4",
+  "video_id": "iEhd8jxan1Q",
+  "sources": [
+    {
+      "name": "Sony Alpha Rumors",
+      "title": "Confirmed: Sony A7s IV with 16.8MP sensor coming soon! | sonyalpharumors",
+      "url": "https://www.sonyalpharumors.com/confirmed-sony-a7s-iv-with-16-8mp-sensor-coming-soon/"
+    }
+  ],
+  "narration": "The Sony A7s IV is finally returning. Sony Alpha Rumors reports that five trusted sources confirm the long-awaited camera is coming soon. It packs a new sixteen point eight megapixel sensor borrowed from the FX5 and the same body style as the A7r VI. Expect a price tag around four thousand six hundred euros. Astrophotographers will love shooting at one hundred thousand ISO. Would you buy this hybrid camera? According to Sony Alpha Rumors, the upcoming camera beats the FX5 by including an integrated electronic viewfinder and an alpha menu, while also letting you use accessories without sharing the hotshoe. Sony Alpha Rumors notes that the original A7s III launched back in twenty twenty.",
+  "claims": [
+    {
+      "text": "Sony A7s IV with 16.8MP sensor coming soon",
+      "status": "confirmed",
+      "source": "Sony Alpha Rumors",
+      "url": "https://www.sonyalpharumors.com/confirmed-sony-a7s-iv-with-16-8mp-sensor-coming-soon/"
+    },
+    {
+      "text": "Same Sony A7r VI body style",
+      "status": "rumor",
+      "source": "Sony Alpha Rumors",
+      "url": "https://www.sonyalpharumors.com/confirmed-sony-a7s-iv-with-16-8mp-sensor-coming-soon/"
+    },
+    {
+      "text": "4600 Euro pricing",
+      "status": "rumor",
+      "source": "Sony Alpha Rumors",
+      "url": "https://www.sonyalpharumors.com/confirmed-sony-a7s-iv-with-16-8mp-sensor-coming-soon/"
+    }
+  ]
+}
