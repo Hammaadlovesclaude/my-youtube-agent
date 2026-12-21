@@ -1,0 +1,30 @@
+{
+  "product": "RTX 3080 TrashBench AC Mod",
+  "title": "Gaming PC Built Inside an Air Conditioner Drops Thirty Degrees",
+  "date": "2026-12-21",
+  "duration_seconds": 50.8,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/0/short.mp4",
+  "video_id": "tXc2XCP0DZA",
+  "sources": [
+    {
+      "name": "Tom's Hardware",
+      "title": "Gaming PC stuffed inside an outdoor air conditioning unit runs 30C cooler on the RTX 3080 GPU \u2014 Intel Core i9-14900K CPU temps drop to 20C",
+      "url": "https://www.tomshardware.com/pc-components/pc-cases/gaming-pc-stuffed-inside-an-outdoor-air-conditioning-unit-runs-30c-cooler-on-the-rtx-3080-gpu-intel-core-i9-14900k-cpu-temps-drop-to-20c"
+    }
+  ],
+  "narration": "A modder stuffed an entire high-end gaming PC inside an old outdoor air conditioning unit. According to Tom's Hardware, Australian hardware modder TrashBench built the system using an Intel Core i9-14900K and an RTX 3080. Tom's Hardware reports that the GPU temperatures dropped by a massive thirty degrees Celsius. The processor package also saw a twenty degree Celsius improvement. Tom's Hardware notes that the VRAM showed a more modest eleven degree Celsius decrease in temperature. Tom's Hardware adds that this setup translated to about five percent higher frames per second on average for games like Cyberpunk 2077. Would you put your gaming rig inside an air conditioner?",
+  "claims": [
+    {
+      "text": "The GPU was 30 degrees Celsius cooler on average than stock",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/pc-cases/gaming-pc-stuffed-inside-an-outdoor-air-conditioning-unit-runs-30c-cooler-on-the-rtx-3080-gpu-intel-core-i9-14900k-cpu-temps-drop-to-20c"
+    },
+    {
+      "text": "CPU package showed a 20-degree Celsius improvement",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/pc-cases/gaming-pc-stuffed-inside-an-outdoor-air-conditioning-unit-runs-30c-cooler-on-the-rtx-3080-gpu-intel-core-i9-14900k-cpu-temps-drop-to-20c"
+    }
+  ]
+}

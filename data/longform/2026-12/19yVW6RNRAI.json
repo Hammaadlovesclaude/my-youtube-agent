@@ -1,0 +1,159 @@
+{
+  "rendered_at": "2026-12-21T12:31:50+00:00",
+  "product": "RTX 5070",
+  "title": "MSI Doctor Doom RTX 5070 Hits U.S. for $939.99 with 12cm Figure",
+  "duration_seconds": 336.8,
+  "voice": {
+    "engine": "kokoro",
+    "voice": "am_michael"
+  },
+  "sources": [
+    {
+      "name": "Tom's Hardware",
+      "title": "MSI\u2019s Doctor Doom RTX 5070 hits the U.S. at $939.99 \u2014 just $10 more than the standard Ventus 2X OC, with a 12 cm Doom figure included",
+      "url": "https://www.tomshardware.com/pc-components/gpus/msis-doctor-doom-rtx-5070-hits-the-u-s-at-usd939-99-just-usd10-more-than-the-standard-ventus-2x-oc-with-a-12-cm-doom-figure-included"
+    }
+  ],
+  "credits": [
+    "Image: tomshardware.com",
+    "Image: 9to5google.com",
+    "Image: wccftech.com",
+    "Pexels: RDNE Stock project"
+  ],
+  "chapters": [
+    {
+      "title": "The Ten Dollar Marvel Upgrade",
+      "narration": "The MSI Doctor Doom RTX 5070 costs nine hundred thirty-nine dollars. Custom collector hardware usually demands a massive markup over reference pricing just for a custom coat of paint. GPU manufacturers love charging premium rates for movie tie-ins. Not this time around. Over on Newegg, MSI just launched the GeForce RTX 5070 12G Doctor Doom Edition OC for nine hundred thirty-nine dollars and ninety-nine cents. Comparing that price tag to MSI's own base model Ventus 2X OC reveals an astonishing reality: you are paying a ten-dollar premium. On top of that, the retail packaging includes an actual physical collectible figure right in the box. Collectors pay almost nothing extra for the entire special edition bundle.",
+      "claims": [
+        {
+          "text": "Newegg is selling MSI's GeForce RTX 5070 12G Doctor Doom Edition OC for $939.99.",
+          "status": "confirmed",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpus/msis-doctor-doom-rtx-5070-hits-the-u-s-at-usd939-99-just-usd10-more-than-the-standard-ventus-2x-oc-with-a-12-cm-doom-figure-included"
+        },
+        {
+          "text": "The Doctor Doom edition represents a $10 premium over the standard Ventus 2X OC.",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpus/msis-doctor-doom-rtx-5070-hits-the-u-s-at-usd939-99-just-usd10-more-than-the-standard-ventus-2x-oc-with-a-12-cm-doom-figure-included"
+        }
+      ]
+    },
+    {
+      "title": "The Latverian Design",
+      "narration": "A twelve-centimeter Doctor Doom figure comes packed inside MSI's newest card. According to Tom's Hardware, MSI partnered directly with Marvel Studios to engineer this card as an official tie-in for the recently launched Avengers: Doomsday movie. The visual transformation is impossible to miss. MSI built a custom Doctor Doom-themed shroud sporting a clean black body, bright green fan blades, and a matching metallic green backplate decorated with Latverian villain artwork. MSI originally debuted this graphics card over in Taiwan on December 16, which landed two days prior to the blockbuster film premiere. Movie-branded PC components typically stay locked to overseas regions in strictly limited quantities. Seeing Newegg bring this official Marvel release directly to American buyers makes this release unusually notable.",
+      "claims": [
+        {
+          "text": "A 12 cm Doctor Doom figure is included with the graphics card.",
+          "status": "confirmed",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpus/msis-doctor-doom-rtx-5070-hits-the-u-s-at-usd939-99-just-usd10-more-than-the-standard-ventus-2x-oc-with-a-12-cm-doom-figure-included"
+        },
+        {
+          "text": "MSI partnered with Marvel Studios to create the card to tie in with the Avengers: Doomsday movie.",
+          "status": "confirmed",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpus/msis-doctor-doom-rtx-5070-hits-the-u-s-at-usd939-99-just-usd10-more-than-the-standard-ventus-2x-oc-with-a-12-cm-doom-figure-included"
+        },
+        {
+          "text": "MSI launched the card in Taiwan on December 16, two days before the movie.",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpus/msis-doctor-doom-rtx-5070-hits-the-u-s-at-usd939-99-just-usd10-more-than-the-standard-ventus-2x-oc-with-a-12-cm-doom-figure-included"
+        }
+      ]
+    },
+    {
+      "title": "Blackwell Under The Hood",
+      "narration": "Nvidia Blackwell GB205 silicon powers MSI's Doctor Doom graphics card. Tom's Hardware points out that underneath the custom Marvel aesthetics, this card delivers authentic GeForce RTX 5070 performance. You get sixty-one thousand four hundred forty CUDA cores matched with twelve gigabytes of next-generation GDDR7 memory. That VRAM operates at blazing speeds of twenty-eight gigabits per second across a one hundred ninety-two-bit memory bus, driving an immense six hundred seventy-two gigabytes per second of memory bandwidth. According to Tom's Hardware, the standard RTX 5070 delivers great gaming performance across both 1080p and 1440p resolutions, though running max settings on newer titles will require minor compromises in image quality. Power consumption remains steady at a two-hundred-fifty-watt rating delivered through a single sixteen-pin connector.",
+      "claims": [
+        {
+          "text": "The card features the Blackwell GB205 chip with 61,440 CUDA cores and 12GB of 28 Gbps GDDR7 memory on a 192-bit bus.",
+          "status": "confirmed",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpus/msis-doctor-doom-rtx-5070-hits-the-u-s-at-usd939-99-just-usd10-more-than-the-standard-ventus-2x-oc-with-a-12-cm-doom-figure-included"
+        },
+        {
+          "text": "The memory provides 672 GB/s of bandwidth, and power is rated at 250W via a single 16-pin connector.",
+          "status": "confirmed",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpus/msis-doctor-doom-rtx-5070-hits-the-u-s-at-usd939-99-just-usd10-more-than-the-standard-ventus-2x-oc-with-a-12-cm-doom-figure-included"
+        },
+        {
+          "text": "The RTX 5070 delivers great gaming performance at 1080p and 1440p with some compromises in image quality.",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpus/msis-doctor-doom-rtx-5070-hits-the-u-s-at-usd939-99-just-usd10-more-than-the-standard-ventus-2x-oc-with-a-12-cm-doom-figure-included"
+        }
+      ]
+    },
+    {
+      "title": "The Ventus 2X Comparison",
+      "narration": "The Doctor Doom edition is roughly a quarter-ounce lighter than the standard Ventus 2X OC. Tom's Hardware discovered that aside from the slight weight difference, the Doctor Doom model matches every single technical specification of MSI's budget-focused Ventus card. They share identical physical dimensions at 9.3 by 5.0 by 2.0 inches, meaning it will easily slide into compact ITX or mid-tower setups. Both models feature a factory overclock of thirty megahertz, which Tom's Hardware notes is about one percent higher than Nvidia's reference specification. Because clock speeds and power delivery match completely, you can expect identical one-to-one frame rates in every game you play.",
+      "claims": [
+        {
+          "text": "The Doctor Doom version is about a quarter-ounce lighter than the Ventus 2X OC.",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpus/msis-doctor-doom-rtx-5070-hits-the-u-s-at-usd939-99-just-usd10-more-than-the-standard-ventus-2x-oc-with-a-12-cm-doom-figure-included"
+        },
+        {
+          "text": "The Doctor Doom card matches the clock speeds, 250W power rating, 16-pin connector, and dimensions (9.3 x 5.0 x 2.0 inches) of the Ventus 2X OC.",
+          "status": "confirmed",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpus/msis-doctor-doom-rtx-5070-hits-the-u-s-at-usd939-99-just-usd10-more-than-the-standard-ventus-2x-oc-with-a-12-cm-doom-figure-included"
+        },
+        {
+          "text": "Both cards have a 30 MHz factory overclock, roughly 1% above reference spec, for 1:1 performance.",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpus/msis-doctor-doom-rtx-5070-hits-the-u-s-at-usd939-99-just-usd10-more-than-the-standard-ventus-2x-oc-with-a-12-cm-doom-figure-included"
+        }
+      ]
+    },
+    {
+      "title": "The Trade-In Dilemma",
+      "narration": "Newegg offers up to twenty-five hundred dollars to trade in your GPU. To help buyers afford the nine-hundred-forty-dollar asking price, Newegg paired this release with its official GPU Trade-In program. Shoppers can input their existing graphics card directly on Newegg's site to get an instant estimated quote. Payout values range anywhere from fifteen dollars up to twenty-five hundred dollars. There is a catch you need to know about before hitting that trade-in button. Tom's Hardware reports that during the program's debut, Newegg's trade-in offers sat well below secondary market resale values. If you want top dollar for your current rig, selling privately will net significantly more cash. But for PC builders wanting a frictionless upgrade directly into a Doctor Doom graphics card, the trade-in option provides immediate checkout credit.",
+      "claims": [
+        {
+          "text": "Newegg paired the launch with its GPU Trade-In program offering estimated trade-in credit from $15 to $2,500.",
+          "status": "confirmed",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpus/msis-doctor-doom-rtx-5070-hits-the-u-s-at-usd939-99-just-usd10-more-than-the-standard-ventus-2x-oc-with-a-12-cm-doom-figure-included"
+        },
+        {
+          "text": "Newegg's trade-in payouts were well below resale prices at debut according to Tom's Hardware.",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpus/msis-doctor-doom-rtx-5070-hits-the-u-s-at-usd939-99-just-usd10-more-than-the-standard-ventus-2x-oc-with-a-12-cm-doom-figure-included"
+        }
+      ]
+    },
+    {
+      "title": "Verdict: Should You Buy It?",
+      "narration": "A ten-dollar markup makes MSI's Doctor Doom graphics card an insane bargain. The standard Ventus 2X OC card lists on Newegg for nine hundred twenty-nine dollars and ninety-nine cents. For an extra ten bucks, you get striking metallic green Latverian graphics and a twelve-centimeter collectible figurine. Tom's Hardware notes that with no official MSRP announced, nine hundred thirty-nine dollars and ninety-nine cents remains the only United States price tag for now. MSI has not disclosed how many units were shipped stateside or if any other retailers will ever stock it. If you need a capable 1440p gaming upgrade and love Marvel comics, snatching this up before inventory disappears is a no-brainer. Would you put that Doctor Doom figure on display inside your PC case? Drop your thoughts down in the comments.",
+      "claims": [
+        {
+          "text": "Newegg sells the standard GeForce RTX 5070 12G Ventus 2X OC for $929.99.",
+          "status": "confirmed",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpus/msis-doctor-doom-rtx-5070-hits-the-u-s-at-usd939-99-just-usd10-more-than-the-standard-ventus-2x-oc-with-a-12-cm-doom-figure-included"
+        },
+        {
+          "text": "With no MSRP announced, $939.99 is the only U.S. price for now, with unknown allocation numbers.",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpus/msis-doctor-doom-rtx-5070-hits-the-u-s-at-usd939-99-just-usd10-more-than-the-standard-ventus-2x-oc-with-a-12-cm-doom-figure-included"
+        }
+      ]
+    }
+  ],
+  "shorts": [
+    {
+      "video_id": "8E17T1Y9sQI",
+      "chapter": 0,
+      "title": "MSI RTX 5070 Doctor Doom Edition Costs Just $10 Extra #shorts"
+    }
+  ],
+  "video_id": "19yVW6RNRAI"
+}
