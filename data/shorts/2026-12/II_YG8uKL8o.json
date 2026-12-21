@@ -1,0 +1,30 @@
+{
+  "product": "NVIDIA A30X",
+  "title": "Modder Unlocks Nvidia A30X With Five Dollar Raspberry Pi",
+  "date": "2026-12-21",
+  "duration_seconds": 45.9,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/0/short.mp4",
+  "video_id": "II_YG8uKL8o",
+  "sources": [
+    {
+      "name": "Tom's Hardware",
+      "title": "Renegade modder unlocks an NVIDIA A30X to double the GPU core count using a $5 Raspberry Pi \u2014 hacked GA100 jumps from 56 to 112 SMs, out-speccing a stock A100",
+      "url": "https://www.tomshardware.com/pc-components/gpus/renegade-modder-unlocks-an-nvidia-a30x-to-double-the-gpu-core-count-using-a-usd5-raspberry-pi-hacked-ga100-jumps-from-56-to-112-sms-out-speccing-a-stock-a100"
+    }
+  ],
+  "narration": "A modder doubled an NVIDIA enterprise GPU using a five dollar Raspberry Pi. According to Tom's Hardware, modder Greg Sky bypassed factory fusing on an NVIDIA A30X. He used a Raspberry Pi Pico to perform voltage fault injection. That jumped the GA100 GPU from fifty six to one hundred twelve streaming multiprocessors, actually out-speccing a stock A100. Would you risk a multi-thousand-dollar card with a five dollar chip? Tom's Hardware reports that the card shares a two hundred thirty watt power ceiling with an onboard BlueField two DPU. Because of that limit, Sky notes performance scaling is not perfect, but it is still better than stock.",
+  "claims": [
+    {
+      "text": "Modder Greg Sky bypassed factory fusing on an NVIDIA A30X using a Raspberry Pi Pico",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/gpus/renegade-modder-unlocks-an-nvidia-a30x-to-double-the-gpu-core-count-using-a-usd5-raspberry-pi-hacked-ga100-jumps-from-56-to-112-sms-out-speccing-a-stock-a100"
+    },
+    {
+      "text": "The hacked GA100 jumped from 56 to 112 SMs, out-speccing a stock A100",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/gpus/renegade-modder-unlocks-an-nvidia-a30x-to-double-the-gpu-core-count-using-a-usd5-raspberry-pi-hacked-ga100-jumps-from-56-to-112-sms-out-speccing-a-stock-a100"
+    }
+  ]
+}
