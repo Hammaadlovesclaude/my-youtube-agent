@@ -1,0 +1,47 @@
+{
+  "product": "M5 MacBook Air",
+  "title": "M5 MacBook Air At Three Hundred Dollars Off",
+  "date": "2026-12-21",
+  "duration_seconds": 42.8,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/1/short.mp4",
+  "video_id": "QeJQBvLHSCw",
+  "sources": [
+    {
+      "name": "AppleInsider",
+      "title": "Apple",
+      "url": "https://appleinsider.com/articles/26/12/21/grab-apples-m5-macbook-air-for-999-with-delivery-by-christmas?utm_source=rss"
+    },
+    {
+      "name": "MacRumors",
+      "title": "You Can Still Get the M5 MacBook Air In Time for Christmas at $300 Off",
+      "url": "https://www.macrumors.com/2026/12/21/m5-macbook-air-at-300-off/"
+    }
+  ],
+  "narration": "Grab the M5 MacBook Air for three hundred dollars off with guaranteed holiday delivery right now. MacRumors reports that prices start at nine hundred ninety-nine dollars for the thirteen-inch model. Both Amazon and Best Buy have slashed three hundred dollars off multiple configurations. AppleInsider notes that you can also save three hundred dollars on the fifteen-inch model. MacRumors points out that most of these deals can be found at Best Buy if Amazon delivery dates begin to slip. AppleInsider details that eligible color options for the base thirteen-inch deal include Midnight, Sky Blue, and Starlight. Will you grab one before they sell out?",
+  "claims": [
+    {
+      "text": "Amazon today is back with low prices on multiple models of the M5 MacBook Air, with as much as $300 off the computer and guaranteed Christmas delivery.",
+      "status": "reported",
+      "source": "MacRumors",
+      "url": "https://www.macrumors.com/2026/12/21/m5-macbook-air-at-300-off/"
+    },
+    {
+      "text": "Prices now start at $999.00 for the 512GB 13-inch model.",
+      "status": "reported",
+      "source": "MacRumors",
+      "url": "https://www.macrumors.com/2026/12/21/m5-macbook-air-at-300-off/"
+    },
+    {
+      "text": "Most of them can be found at Best Buy if Amazon's delivery dates begin to slip.",
+      "status": "reported",
+      "source": "MacRumors",
+      "url": "https://www.macrumors.com/2026/12/21/m5-macbook-air-at-300-off/"
+    },
+    {
+      "text": "If you prefer the larger 15-inch Air, or need extra storage, you can save $300 on a variety of models.",
+      "status": "reported",
+      "source": "AppleInsider",
+      "url": "https://appleinsider.com/articles/26/12/21/grab-apples-m5-macbook-air-for-999-with-delivery-by-christmas?utm_source=rss"
+    }
+  ]
+}

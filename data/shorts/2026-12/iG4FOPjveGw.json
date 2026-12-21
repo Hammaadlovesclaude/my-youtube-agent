@@ -1,0 +1,47 @@
+{
+  "product": "DeepSeek V4.1 Flash",
+  "title": "This RTX 3060 Ran DeepSeek V4.1 Flash From an SSD",
+  "date": "2026-12-21",
+  "duration_seconds": 60.7,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/0/short.mp4",
+  "video_id": "iG4FOPjveGw",
+  "sources": [
+    {
+      "name": "Tom's Hardware",
+      "title": "Open-source AI engine squeezes DeepSeek\u2019s massive 552-billion-parameter AI onto a 12GB RTX 3060 by streaming 80% of it from an SSD \u2014 claims 6 tokens per second with just 32GB of RAM",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/open-source-ai-engine-squeezes-deepseeks-massive-552-billion-parameter-ai-onto-a-12gb-rtx-3060-by-streaming-80-percent-of-it-from-an-ssd-claims-6-tokens-per-second-with-just-32gb-of-ram"
+    },
+    {
+      "name": "Tom's Hardware",
+      "title": "AMD runs DeepSeek\u2019s massive 763-billion-parameter AI model on a single 192GB Ryzen chip by keeping a 135GB lookup table on the SSD \u2014 hits up to 32 tokens per second with a drafter",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/amd-runs-deepseeks-massive-763-billion-parameter-flash-ai-model-on-a-single-192gb-ryzen-chip-by-keeping-a-135gb-lookup-table-on-the-ssd-hits-up-to-32-tokens-per-second-with-a-drafter"
+    }
+  ],
+  "narration": "An RTX 3060 just ran DeepSeek by streaming from an SSD. Tom's Hardware reports an open-source engine called Magnitude squeezed DeepSeek V4.1 Flash onto that twelve-gigabyte gaming card. Even compressed, the 552 billion parameter model takes 249 gigabytes. Magnitude keeps the hottest pieces in VRAM and 32 gigabytes of RAM, streaming over 80 percent from an SSD. Because only about 16 billion parameters activate per token, it predicts upcoming experts and preloads them early. Magnitude claims six tokens per second on the 3060, and 15 on an RTX 3090. Even AMD announced a 192-gigabyte Ryzen chip hits up to 32 tokens per second keeping its lookup table on an SSD. Would you stream a giant AI off your SSD?",
+  "claims": [
+    {
+      "text": "The open-source engine Magnitude runs DeepSeek's 552-billion-parameter V4.1 Flash model on a 12GB RTX 3060 with 32GB of RAM by offloading over 80% to an SSD.",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/open-source-ai-engine-squeezes-deepseeks-massive-552-billion-parameter-ai-onto-a-12gb-rtx-3060-by-streaming-80-percent-of-it-from-an-ssd-claims-6-tokens-per-second-with-just-32gb-of-ram"
+    },
+    {
+      "text": "Compressed to 2 bits per parameter, the October version of DeepSeek V4.1 Flash takes 249GB, with about 16 billion parameters in use at a time.",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/open-source-ai-engine-squeezes-deepseeks-massive-552-billion-parameter-ai-onto-a-12gb-rtx-3060-by-streaming-80-percent-of-it-from-an-ssd-claims-6-tokens-per-second-with-just-32gb-of-ram"
+    },
+    {
+      "text": "Magnitude predicts and preloads upcoming experts from RAM and SSD ahead of time, hitting 6 tokens per second on an RTX 3060 and 15 on an RTX 3090.",
+      "status": "reported",
+      "source": "Magnitude via Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/open-source-ai-engine-squeezes-deepseeks-massive-552-billion-parameter-ai-onto-a-12gb-rtx-3060-by-streaming-80-percent-of-it-from-an-ssd-claims-6-tokens-per-second-with-just-32gb-of-ram"
+    },
+    {
+      "text": "AMD announced its 192GB Ryzen AI Max+ PRO 495 chip hits up to 32 tokens per second on DeepSeek V4.1 Flash with a drafter while keeping a 135GB lookup table on an SSD.",
+      "status": "confirmed",
+      "source": "AMD via Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/amd-runs-deepseeks-massive-763-billion-parameter-flash-ai-model-on-a-single-192gb-ryzen-chip-by-keeping-a-135gb-lookup-table-on-the-ssd-hits-up-to-32-tokens-per-second-with-a-drafter"
+    }
+  ]
+}
