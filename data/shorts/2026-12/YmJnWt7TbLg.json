@@ -1,0 +1,41 @@
+{
+  "product": "Legend of Zelda Live-Action Movie",
+  "title": "First Legend of Zelda Movie Trailer Drops",
+  "date": "2026-12-22",
+  "duration_seconds": 34.4,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/0/short.mp4",
+  "video_id": "YmJnWt7TbLg",
+  "sources": [
+    {
+      "name": "The Verge",
+      "title": "Hyrule comes to life in the first Legend of Zelda movie trailer",
+      "url": "https://www.theverge.com/entertainment/1060930/the-legend-of-zelda-movie-trailer"
+    },
+    {
+      "name": "Engadget",
+      "title": "The Legend of Zelda movie trailer is a greatest hits of the series\u2019 key moments - Engadget",
+      "url": "https://www.engadget.com/2353906/the-legend-of-zelda-first-movie-trailer/"
+    }
+  ],
+  "narration": "Hyrule is finally coming to life on the big screen! Nintendo just dropped the very first official trailer for the live-action Legend of Zelda movie, coming April 30. According to The Verge and Engadget, the trailer gives us a look at Hyrule Castle, the Triforce, and the Master Sword. The Verge reports that Bo Bragason and Benjamin Evan Ainsworth star as Zelda and Link, with Wes Ball directing. Shigeru Miyamoto says the film is in the final editing stages. Will you be seeing this on opening night? Let us know in the comments.",
+  "claims": [
+    {
+      "text": "The live-action film hits theaters in April.",
+      "status": "confirmed",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/entertainment/1060930/the-legend-of-zelda-movie-trailer"
+    },
+    {
+      "text": "Bo Bragason and Benjamin Evan Ainsworth have been cast as Princess Zelda and Link",
+      "status": "confirmed",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/entertainment/1060930/the-legend-of-zelda-movie-trailer"
+    },
+    {
+      "text": "The film is in the final stages of editing",
+      "status": "confirmed",
+      "source": "Shigeru Miyamoto",
+      "url": "https://www.engadget.com/2353906/the-legend-of-zelda-first-movie-trailer/"
+    }
+  ]
+}
