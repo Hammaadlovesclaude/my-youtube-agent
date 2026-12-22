@@ -1,0 +1,48 @@
+{
+  "product": "Moto AI Pin",
+  "title": "Motorola's Privacy AI Pin",
+  "date": "2026-12-22",
+  "duration_seconds": 38.2,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/0/short.mp4",
+  "video_id": "MBK9WtUjk2A",
+  "sources": [
+    {
+      "name": "Android Authority",
+      "title": "Motorola\u2019s Moto AI Pin surfaces in two colors with an automatic lens cover for privacy",
+      "url": "https://www.androidauthority.com/moto-ai-pin-leak-3749394/"
+    }
+  ],
+  "narration": "Motorola just built a wearable camera with a physical lens cover to protect your privacy. According to MIXED, the Moto AI Pin packs a sixteen megapixel camera capable of four k video at thirty frames per second. It works with Qira, the cross device AI assistant from Motorola and Lenovo. Would you wear this on your shirt? Android Authority reports that leaked images show the circular gadget in black and silver, and you can pin it to your clothing or wear it as a pendant. MIXED also notes the device features end-to-end encryption and a recording indicator light.",
+  "claims": [
+    {
+      "text": "A new leak has revealed the Moto AI Pin, a wearable 4K camera that gives Motorola\u2019s Qira AI assistant a look at the world around you.",
+      "status": "reported",
+      "source": "MIXED",
+      "url": "https://www.androidauthority.com/moto-ai-pin-leak-3749394/"
+    },
+    {
+      "text": "One of the more interesting reported features is something that isn\u2019t apparent from the leaked images, which is a cover that\u2019s said to close automatically over the camera lens when it\u2019s not in use.",
+      "status": "reported",
+      "source": "MIXED",
+      "url": "https://www.androidauthority.com/moto-ai-pin-leak-3749394/"
+    },
+    {
+      "text": "The pin\u2019s 16MP square camera can apparently take both portrait and landscape photos on voice command.",
+      "status": "reported",
+      "source": "MIXED",
+      "url": "https://www.androidauthority.com/moto-ai-pin-leak-3749394/"
+    },
+    {
+      "text": "Video recording is said to top out at 4K at 30fps",
+      "status": "reported",
+      "source": "MIXED",
+      "url": "https://www.androidauthority.com/moto-ai-pin-leak-3749394/"
+    },
+    {
+      "text": "One example cited in the report is being able to ask Qira Live about an error message on your PC simply by pointing the pin\u2019s camera at the monitor.",
+      "status": "reported",
+      "source": "MIXED",
+      "url": "https://www.androidauthority.com/moto-ai-pin-leak-3749394/"
+    }
+  ]
+}
