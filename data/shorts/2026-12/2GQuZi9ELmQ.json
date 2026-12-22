@@ -1,0 +1,30 @@
+{
+  "product": "RTX 5060 gaming PC",
+  "title": "Save Three Hundred On This All White RTX 5060 Rig",
+  "date": "2026-12-22",
+  "duration_seconds": 52.3,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/0/short.mp4",
+  "video_id": "2GQuZi9ELmQ",
+  "sources": [
+    {
+      "name": "Tom's Hardware",
+      "title": "Score a $300 saving on this all-white RTX 5060 gaming PC with 32GB DDR5, now $1,699 \u2014 liquid-cooled ABS rig ships with an exclusive 20-core Intel CPU and a 1TB SSD",
+      "url": "https://www.tomshardware.com/desktops/gaming-pcs/score-a-usd300-saving-on-this-all-white-rtx-5060-gaming-pc-with-32gb-ddr5-now-usd1-699-liquid-cooled-abs-rig-ships-with-an-exclusive-20-core-intel-cpu-and-a-1tb-ssd"
+    }
+  ],
+  "narration": "Grab this massive three hundred dollar discount right now. Tom's Hardware reports you can pick up the all-white ABS Kaze II Aqua gaming PC for sixteen ninety-nine. It packs an Nvidia GeForce RTX 5060, thirty-two gigabytes of DDR5 RAM, and an exclusive twenty-core Intel Core Ultra twenty-sixty-K CPU. The rig also features a one terabyte Gen 4 SSD and liquid cooling. Tom's Hardware notes that the exclusive processor is essentially the same as the twenty-six-five-K with a slightly reduced clock speed. The publication also points out that the machine comes equipped with G.Skill Flare X5 memory running at six thousand mega-transfers per second. What game are you installing first on this white machine?",
+  "claims": [
+    {
+      "text": "You can pick up this all-white ABS Kaze II Aqua gaming PC with an Nvidia GeForce RTX 5060 for $1,699.99 right now. That's a $300 saving",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/desktops/gaming-pcs/score-a-usd300-saving-on-this-all-white-rtx-5060-gaming-pc-with-32gb-ddr5-now-usd1-699-liquid-cooled-abs-rig-ships-with-an-exclusive-20-core-intel-cpu-and-a-1tb-ssd"
+    },
+    {
+      "text": "It comes with an exclusive 20-core Intel CPU, an Nvidia GeForce GeForce RTX 5060 8GB graphics card, a 1TB NVMe SSD with Gen 4 speeds, and 32GB of DDR5-6000 RAM",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/desktops/gaming-pcs/score-a-usd300-saving-on-this-all-white-rtx-5060-gaming-pc-with-32gb-ddr5-now-usd1-699-liquid-cooled-abs-rig-ships-with-an-exclusive-20-core-intel-cpu-and-a-1tb-ssd"
+    }
+  ]
+}

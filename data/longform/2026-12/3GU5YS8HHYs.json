@@ -1,0 +1,193 @@
+{
+  "rendered_at": "2026-12-22T12:07:22+00:00",
+  "product": "Exynos 2700",
+  "title": "Samsung Exynos 2700 Revealed - 2nm Chip and Side-by-Side RAM Design",
+  "duration_seconds": 332.4,
+  "voice": {
+    "engine": "kokoro",
+    "voice": "am_michael"
+  },
+  "sources": [
+    {
+      "name": "Android Authority",
+      "title": "Exynos Modem 2700 revealed, and it could bring big satellite upgrades for some Galaxy S27 phones",
+      "url": "https://www.androidauthority.com/samsung-exynos-modem-2700-3749078/"
+    },
+    {
+      "name": "Android Authority",
+      "title": "Samsung announces Exynos 2700: Here's what the chip expected in the Galaxy S27 brings",
+      "url": "https://www.androidauthority.com/samsung-exynos-2700-announced-3748958/"
+    }
+  ],
+  "credits": [
+    "Image: androidauthority.com",
+    "Image: 9to5google.com",
+    "Image: wccftech.com"
+  ],
+  "chapters": [
+    {
+      "title": "Samsung's 2nm Powerhouse",
+      "narration": "Samsung just dropped the Exynos twenty-seven hundred with a new side-by-side layout. The company officially announced its new flagship mobile processor built on a second-generation two-nanometer process. Android Authority reports that the chip packs ten total CPU cores. Samsung is promising massive generation-over-generation gains across the board. The processor is already in mass production, according to Samsung's product page, and leaks point to the chip powering some Galaxy S27 models in select markets outside of North America. Android Authority notes the new processor follows last year's Exynos twenty-six hundred.",
+      "claims": [
+        {
+          "text": "Samsung has officially announced the Exynos 2700, its new 2nm flagship mobile processor.",
+          "status": "confirmed",
+          "source": "Android Authority",
+          "url": "https://www.androidauthority.com/samsung-exynos-2700-announced-3748958/"
+        },
+        {
+          "text": "The Exynos 2700 is built on Samsung's second-generation 2nm process",
+          "status": "confirmed",
+          "source": "Android Authority",
+          "url": "https://www.androidauthority.com/samsung-exynos-2700-announced-3748958/"
+        },
+        {
+          "text": "The Exynos 2700 sticks with a 10-core CPU",
+          "status": "confirmed",
+          "source": "Android Authority",
+          "url": "https://www.androidauthority.com/samsung-exynos-2700-announced-3748958/"
+        },
+        {
+          "text": "The processor is already in mass production, according to Samsung's product page.",
+          "status": "confirmed",
+          "source": "Android Authority",
+          "url": "https://www.androidauthority.com/samsung-exynos-2700-announced-3748958/"
+        }
+      ]
+    },
+    {
+      "title": "Crushing Heat With Side-by-Side RAM",
+      "narration": "Thermal resistance drops by twenty percent on the Exynos twenty-seven hundred. Samsung is highlighting a brand-new side-by-side packaging design. This layout places the processor and RAM next to each other instead of stacking them vertically. Android Authority notes this lowers thermal resistance compared to the older Exynos twenty-six hundred. Ideally, real world improvements should lead to better performance during intensive tasks like long gaming sessions, multitasking, and video editing. Heat has been a long-running problem on phones powered by Exynos chips, according to Android Authority.",
+      "claims": [
+        {
+          "text": "Heat has been a long-running problem on phones powered by Exynos chips.",
+          "status": "confirmed",
+          "source": "Android Authority",
+          "url": "https://www.androidauthority.com/samsung-exynos-2700-announced-3748958/"
+        },
+        {
+          "text": "This new design places the processor and RAM next to each other instead of being vertically stacked in order to lower thermal resistance by up to 20% compared to the Exynos 2600.",
+          "status": "confirmed",
+          "source": "Android Authority",
+          "url": "https://www.androidauthority.com/samsung-exynos-2700-announced-3748958/"
+        }
+      ]
+    },
+    {
+      "title": "Insane Performance and Core Layout",
+      "narration": "Four point two four gigahertz is the peak clock speed on the Exynos twenty-seven hundred. One C2-Ultra core hits that speed, alongside another C2-Ultra core at three point three six gigahertz. Four C2-Pro cores run at three point seven four gigahertz, and four C1-Pro cores sit at two point eight eight gigahertz. Android Authority reports this layout delivers up to nineteen percent better performance and up to thirty-eight percent better power efficiency than the previous generation. Plus, a report in October claimed that Samsung's internal tests showed an Exynos twenty-seven hundred device beating the Snapdragon-powered Xiaomi eighteen Pro Max by about twenty percent in Geekbench six point five multi-core testing. Android Authority also notes the chip supports LPDDR five X memory, UFS four point one and UFS five point zero storage, and four K displays at one twenty hertz.",
+      "claims": [
+        {
+          "text": "One C2-Ultra core clocked at 4.24GHz, One C2-Ultra core clocked at 3.36GHz, Four C2-Pro cores clocked at 3.74GHz, Four C1-Pro cores clocked at 2.88GHz",
+          "status": "confirmed",
+          "source": "Android Authority",
+          "url": "https://www.androidauthority.com/samsung-exynos-2700-announced-3748958/"
+        },
+        {
+          "text": "Samsung says the CPU delivers up to 19% better performance and up to 38% better power efficiency than the Exynos 2600.",
+          "status": "confirmed",
+          "source": "Android Authority",
+          "url": "https://www.androidauthority.com/samsung-exynos-2700-announced-3748958/"
+        },
+        {
+          "text": "A report in October claimed that Samsung's internal tests showed an Exynos 2700 device beating the Snapdragon-powered Xiaomi 18 Pro Max by about 20% in Geekbench 6.5's multi-core test.",
+          "status": "reported",
+          "source": "Android Authority",
+          "url": "https://www.androidauthority.com/samsung-exynos-2700-announced-3748958/"
+        }
+      ]
+    },
+    {
+      "title": "Graphics and AI Upgrades",
+      "narration": "Thirty-three percent faster graphics arrive with the new Xclipse nine seventy GPU on the Exynos twenty-seven hundred. Android Authority details that the GPU also brings up to forty percent power efficiency gains. A dedicated matrix accelerator inside the GPU enables ENSS two point zero, the next version of Samsung's AI-powered graphics technology. Furthermore, the NPU is said to be up to thirty-three percent faster and up to fifty percent more power efficient for agentic AI tasks. The chip also supports single camera sensors of up to three hundred twenty megapixels, eight K recording at thirty frames per second, and eight K playback at sixty frames per second. Android Authority points out that hardware support for Samsung's APV video codec also goes up from four K at sixty frames per second to eight K at thirty frames per second.",
+      "claims": [
+        {
+          "text": "Graphics are handled by the new Xclipse 970 GPU, with claimed gains of up to 33% in performance and up to 40% in power efficiency.",
+          "status": "confirmed",
+          "source": "Android Authority",
+          "url": "https://www.androidauthority.com/samsung-exynos-2700-announced-3748958/"
+        },
+        {
+          "text": "A dedicated matrix accelerator inside the GPU enables ENSS 2.0, the next version of Samsung's AI-powered graphics technology.",
+          "status": "confirmed",
+          "source": "Android Authority",
+          "url": "https://www.androidauthority.com/samsung-exynos-2700-announced-3748958/"
+        },
+        {
+          "text": "The NPU is said to be up to 33% faster and up to 50% more power efficient for agentic AI tasks.",
+          "status": "confirmed",
+          "source": "Android Authority",
+          "url": "https://www.androidauthority.com/samsung-exynos-2700-announced-3748958/"
+        },
+        {
+          "text": "On the camera side, the chip supports single sensors of up to 320MP, 8K recording at 30fps, and 8K playback at 60fps.",
+          "status": "confirmed",
+          "source": "Android Authority",
+          "url": "https://www.androidauthority.com/samsung-exynos-2700-announced-3748958/"
+        }
+      ]
+    },
+    {
+      "title": "Massive Satellite Upgrades",
+      "narration": "Sixteen percent smaller package size defines the brand new Exynos Modem twenty-seven hundred. Samsung also unveiled this modem featuring support for three GPP Release nineteen capabilities. Android Authority reports this brings major satellite upgrades, including NR-NTN five-G over satellite and LTE D-to-C functionality. Additionally, NB-IoT NTN has been upgraded from two R-x to four R-x to enable more stable connections in extreme environments. The new modem uses a similar four-nanometer manufacturing process as its predecessor, and the smaller package size opens up precious internal space for larger batteries. It also features a dedicated NPU for advanced AI use cases like intelligent signal processing. Android Authority notes that the older modem topped out at Release seventeen support.",
+      "claims": [
+        {
+          "text": "Samsung Semiconductor announced the Exynos Modem 2700 today, and it's expected to join the Exynos 2700 chipset in upcoming Galaxy flagships.",
+          "status": "confirmed",
+          "source": "Android Authority",
+          "url": "https://www.androidauthority.com/samsung-exynos-modem-2700-3749078/"
+        },
+        {
+          "text": "The new modem stands out from the previous Exynos Modem 5410 thanks to 3GPP Release 19 support.",
+          "status": "confirmed",
+          "source": "Android Authority",
+          "url": "https://www.androidauthority.com/samsung-exynos-modem-2700-3749078/"
+        },
+        {
+          "text": "This includes NR-NTN (New Radio/5G over satellite) support and LTE D2C (LTE over satellite) functionality. Samsung adds that NB-IoT NTN has been upgraded from 2Rx to 4Rx",
+          "status": "confirmed",
+          "source": "Android Authority",
+          "url": "https://www.androidauthority.com/samsung-exynos-modem-2700-3749078/"
+        },
+        {
+          "text": "The Exynos Modem 2700 uses a similar 4nm manufacturing process as its predecessor, but apparently has a 16% smaller package size.",
+          "status": "confirmed",
+          "source": "Android Authority",
+          "url": "https://www.androidauthority.com/samsung-exynos-modem-2700-3749078/"
+        }
+      ]
+    },
+    {
+      "title": "Verdict and Galaxy S27 Expectations",
+      "narration": "Korean outlet The Elec previously reported that the Galaxy S27, Galaxy S27 Plus, and Galaxy S27 Pro would use the Exynos twenty-seven hundred in Europe and South Korea, while Snapdragon versions head to the US and China. Trade database listings also pointed to Snapdragon chips for the Pro and Ultra models in select markets, though we should know for sure when Samsung officially launches the lineup early next year. With a two-nanometer design, side-by-side cooling, and advanced Release nineteen satellite connectivity, Samsung is swinging hard against Qualcomm. Android Authority reports there have also been rumors of an Exynos-powered Galaxy S27 Ultra following reports that Samsung found the Extreme chip running too hot in testing, though Qualcomm told Android Authority that reporting about thermal issues was inaccurate. Will you buy an Exynos-powered Galaxy S27, or are you holding out for a Snapdragon version? Let us know in the comments.",
+      "claims": [
+        {
+          "text": "Korean outlet The Elec previously reported that the Galaxy S27, Galaxy S27 Plus, and Galaxy S27 Pro would use the Exynos 2700 in Europe and South Korea, with Snapdragon versions headed to the US and China.",
+          "status": "reported",
+          "source": "Android Authority",
+          "url": "https://www.androidauthority.com/samsung-exynos-2700-announced-3748958/"
+        },
+        {
+          "text": "Trade database listings spotted in November pointed to the Exynos 2700 for the international Galaxy S27 and S27 Plus, but the Snapdragon 8 Elite Gen 6 for the Pro and the Snapdragon 8 Elite Extreme Gen 6 for the Ultra.",
+          "status": "reported",
+          "source": "Android Authority",
+          "url": "https://www.androidauthority.com/samsung-exynos-2700-announced-3748958/"
+        },
+        {
+          "text": "We should know for sure when Samsung launches the Galaxy S27 series, which is expected early next year.",
+          "status": "confirmed",
+          "source": "Android Authority",
+          "url": "https://www.androidauthority.com/samsung-exynos-2700-announced-3748958/"
+        }
+      ]
+    }
+  ],
+  "shorts": [
+    {
+      "video_id": "V8vZsaLZ4F0",
+      "chapter": 0,
+      "title": "Samsung Just Dropped the Exynos 2700 #shorts"
+    }
+  ],
+  "video_id": "3GU5YS8HHYs"
+}
