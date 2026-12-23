@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {name: gemma-26b, repo: unsloth/gemma-4-26B-A4B-it-qat-GGUF, files: "gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf", mmproj: mmproj-BF16.gguf}
+          - {name: gemma-26b, repo: unsloth/gemma-4-26B-A4B-it-qat-GGUF, files: "gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf"}
           - {name: gemma-12b, repo: unsloth/gemma-4-12B-it-qat-GGUF, files: "gemma-4-12B-it-qat-UD-Q4_K_XL.gguf", mmproj: mmproj-BF16.gguf}
           - {name: gpt-oss-20b, repo: ggml-org/gpt-oss-20b-GGUF, files: "gpt-oss-20b-MXFP4.gguf"}
           - {name: qwen4-35b-iq1, repo: unsloth/Qwen4-35B-A3B-GGUF, files: "UD-IQ1_M/Qwen4-35B-A3B-UD-IQ1_M-00001-of-00002.gguf UD-IQ1_M/Qwen4-35B-A3B-UD-IQ1_M-00002-of-00002.gguf"}
@@ -25,6 +25,7 @@ jobs:
       - run: |
           sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
           pip install -q requests Pillow numpy PyYAML
+          sudo swapoff -a; sudo rm -f /mnt/swapfile /swapfile; sudo fallocate -l 10G /swap2 && sudo chmod 600 /swap2 && sudo mkswap /swap2 && sudo swapon /swap2
           df -h / ; free -g; nproc
       - name: Get llama.cpp and the model
         run: |
@@ -43,7 +44,7 @@ jobs:
           FIRST="$(basename $(echo ${{ matrix.files }} | cut -d' ' -f1))"
           MM="${{ matrix.mmproj }}"
           LD_LIBRARY_PATH="$(dirname $SRV)" nohup "$SRV" -m "../m/$FIRST" ${MM:+--mmproj ../m/$MM} --host 127.0.0.1 --port 8737 \
-            -c 32768 -np 1 -t 4 --jinja --reasoning-budget 1024 > trial-out/server.log 2>&1 &
+            -c 32768 -ctk q8_0 -ctv q8_0 -fa on -np 1 -t 4 --jinja --reasoning-budget 1024 > trial-out/server.log 2>&1 &
           for i in $(seq 1 600); do curl -sf -m 2 http://127.0.0.1:8737/health >/dev/null && break; sleep 1; done
           curl -sf http://127.0.0.1:8737/health || { tail -30 trial-out/server.log; exit 1; }
           python -u trial/run.py 2>&1 | tee trial-out/run.log
@@ -52,4 +53,4 @@ jobs:
         run: free -g; tail -5 trial-out/server.log
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: "trial-${{ matrix.name }}", path: trial-out, retention-days: 14}
+        with: {name: "trial2-${{ matrix.name }}", path: trial-out, retention-days: 14}
