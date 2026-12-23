@@ -1,0 +1,521 @@
+{
+ "title": "How RISC-V is rewriting the rules of the chip industry",
+ "description_hook": "An academic side project at UC Berkeley grew into a global open-source hardware movement challenging decades of proprietary chip design monopolies. Discover how RISC-V is reshaping computing.",
+ "tags": [
+  "risc-v",
+  "cpu",
+  "chip design",
+  "berkeley",
+  "open source",
+  "hardware",
+  "arm",
+  "x86",
+  "semiconductors",
+  "technology"
+ ],
+ "thumbnail_text": {
+  "lines": [
+   "OPEN SOURCE",
+   "CHIPS ARE",
+   "RISING"
+  ],
+  "number": "4,500+"
+ },
+ "chapters": [
+  {
+   "title": "The Berkeley Lab",
+   "beats": [
+    {
+     "say": "How does an academic side project at UC Berkeley grow into a global movement challenging chip monopolies?",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "How RISC-V is rewriting the rules of the chip industry"
+     }
+    },
+    {
+     "say": "RISC-V is a free and open standard instruction set architecture for computer CPUs based on reduced instruction set computer principles.",
+     "visual": {
+      "type": "photo",
+      "query": "University of California Berkeley campus quad",
+      "asset": "photo_01",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/University_of_California_Berkeley_aerial_view_by_drone.jpg/1280px-University_of_California_Berkeley_aerial_view_by_drone.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "University of California Berkeley aerial view by drone.jpg",
+       "author": "Quintin Soloviev",
+       "license": "CC BY 4.0",
+       "page": "https://commons.wikimedia.org/wiki/File:University_of_California_Berkeley_aerial_view_by_drone.jpg"
+      }
+     }
+    },
+    {
+     "say": "Unlike proprietary instruction set architectures such as x86 and ARM, RISC-V is described as free and open because its specifications are released under permissive open-source licenses and can be implemented without paying royalties to any corporate monopoly.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "Unlike proprietary instruction set architectures such as x86"
+     }
+    },
+    {
+     "say": "It was developed in 2010 at the University of California, Berkeley as the fifth generation of RISC processors created at the university since 1981.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "2010",
+      "sub": "UC Berkeley"
+     }
+    },
+    {
+     "say": "David Patterson at Berkeley joined the collaboration as he was the originator of the Berkeley RISC, building directly upon his long series of cooperative RISC-based research projects at the university.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "David Patterson at Berkeley joined the collaboration as he"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Roots and History",
+   "beats": [
+    {
+     "say": "The term RISC dates from about 1980. Before then, simpler computers had always been of academic interest.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "1980",
+      "sub": "The term RISC dates from about 1980"
+     }
+    },
+    {
+     "say": "Krste Asanovic had a research requirement for an open-source CPU core. In 2010, he decided to develop and publish his own.",
+     "visual": {
+      "type": "blender",
+      "template": "circuit_traces",
+      "params": {
+       "accent": "lime",
+       "variant": 1,
+       "seed": 45
+      },
+      "asset": "circuit_traces_1"
+     }
+    },
+    {
+     "say": "Several established open-source alternatives were already available at the time, but Asanovic chose not to use them because he had specific research requirements for an entirely open-source CPU core.",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "Several established open-source alternatives were already available"
+     }
+    },
+    {
+     "say": "All of these existing options were supported by the GNU Compiler Collection, a popular free-software compiler, and had full Linux kernel support designed to aid both academic and industrial users.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "Aid both academic and industrial users"
+     }
+    },
+    {
+     "say": "He did this in a short, three-month project over the summer with several of his graduate students.",
+     "visual": {
+      "type": "mg",
+      "kind": "counter",
+      "to": 3,
+      "unit": "months",
+      "label": "He did this in a short, three-month"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Why Open Source",
+   "beats": [
+    {
+     "say": "Commercial vendors of processor intellectual property charge royalties for the use of their designs and patents.",
+     "visual": {
+      "type": "blender",
+      "template": "chip_moat",
+      "params": {
+       "accent": "amber",
+       "variant": 0,
+       "seed": 22
+      },
+      "asset": "chip_moat_1"
+     }
+    },
+    {
+     "say": "They often require non-disclosure agreements before releasing documents that describe their designs' detailed advantages.",
+     "visual": {
+      "type": "mg",
+      "kind": "quote",
+      "text": "RISC-V is described as free and open",
+      "by": "Wikipedia"
+     }
+    },
+    {
+     "say": "In many cases, traditional proprietary vendors never describe the reasons for their design choices, maintaining strict secrecy over their proprietary intellectual property and commercial instruction set architectures.",
+     "visual": {
+      "type": "blender",
+      "template": "server_racks",
+      "params": {
+       "accent": "amber",
+       "variant": 1,
+       "seed": 77
+      },
+      "asset": "server_racks_1"
+     }
+    },
+    {
+     "say": "RISC-V was begun with a goal to make a practical ISA that was open-sourced, usable academically, and deployable without royalties.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "Royalty-Free Architecture"
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Swiss Foundation",
+   "beats": [
+    {
+     "say": "To address the need for stability, the RISC-V Foundation was formed in 2015 to own, maintain, and publish intellectual property.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "2015",
+      "sub": "RISC-V Foundation Formed"
+     }
+    },
+    {
+     "say": "Commercial users require an instruction set architecture to be stable before they can use it in a commercial product that may last for many years in the consumer marketplace.",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "Commercial users require an instruction set architecture"
+     }
+    },
+    {
+     "say": "The original authors and owners completely surrendered their rights to the newly formed foundation, ensuring that intellectual property related to the definition of RISC-V would remain independent.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "The original authors and owners completely surrendered their rights"
+     }
+    },
+    {
+     "say": "In November 2019, the RISC-V Foundation announced that it would relocate to Switzerland, citing concerns over U.S. trade regulations.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "2019",
+      "sub": "In November 2019, the RISC-V Foundation announced"
+     }
+    },
+    {
+     "say": "As of March 2020, the organization was named RISC-V International, a Swiss nonprofit business association.",
+     "visual": {
+      "type": "blender",
+      "template": "globe_network",
+      "params": {
+       "accent": "white",
+       "variant": 0,
+       "seed": 88
+      },
+      "asset": "globe_network_1"
+     }
+    },
+    {
+     "say": "Only members of RISC-V International can vote to approve changes to the specifications and use the trademarked compatibility logo on their commercial hardware products.",
+     "visual": {
+      "type": "photo",
+      "query": "business conference meeting room presentation",
+      "asset": "photo_19",
+      "url": "https://live.staticflickr.com/3090/2399205847_670be71685_b.jpg",
+      "credit": {
+       "title": "engage stakeholders in your process. meet early, meet often.",
+       "author": "Engin Erdogan",
+       "license": "CC BY 2.0",
+       "page": "https://www.flickr.com/photos/33847763@N00/2399205847"
+      }
+     }
+    },
+    {
+     "say": "The organization has more than 4,500 members as of 2025.",
+     "visual": {
+      "type": "mg",
+      "kind": "big_number",
+      "value": "4,500+",
+      "label": "members as of 2025"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Hardware Ecosystem",
+   "beats": [
+    {
+     "say": "RISC-V is a popular architecture for microcontrollers and embedded systems, with higher-performance implementations targeting mobile, desktop, and server markets.",
+     "visual": {
+      "type": "blender",
+      "template": "server_racks",
+      "params": {
+       "accent": "cyan",
+       "variant": 2,
+       "seed": 91
+      },
+      "asset": "server_racks_2"
+     }
+    },
+    {
+     "say": "The instruction set is supported by several major Linux distributions, allowing developers to run high-level operating systems across a wide range of different consumer and enterprise market segments.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "Supported by several major Linux distributions"
+     }
+    },
+    {
+     "say": "The ISA is supported by several major Linux distributions, and companies offer commercial systems on a chip and microcontrollers that incorporate one or more RISC-V compatible processor cores.",
+     "visual": {
+      "type": "blender",
+      "template": "circuit_traces",
+      "params": {
+       "accent": "cyan",
+       "variant": 0,
+       "seed": 89
+      },
+      "asset": "circuit_traces_2"
+     }
+    },
+    {
+     "say": "Companies such as SiFive, Andes Technology, SpacemiT, Synopsys, Alibaba, StarFive, Espressif Systems, and Raspberry Pi offer commercial systems on a chip.",
+     "visual": {
+      "type": "mg",
+      "kind": "strike_list",
+      "items": [
+       "SiFive",
+       "Alibaba",
+       "Raspberry Pi"
+      ]
+     }
+    },
+    {
+     "say": "The Linux Foundation Europe started the RISC-V Software Ecosystem initiative on May 31, 2023.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "MAY 31, 2023",
+      "sub": "RISE Initiative Started"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Design and Architecture",
+   "beats": [
+    {
+     "say": "As a RISC architecture, the RISC-V ISA is a load-store architecture. Its floating-point instructions use IEEE 754 floating-point.",
+     "visual": {
+      "type": "blender",
+      "template": "wireframe",
+      "params": {
+       "accent": "magenta",
+       "variant": 0,
+       "seed": 33
+      },
+      "asset": "wireframe_1"
+     }
+    },
+    {
+     "say": "Notable features of the architecture include instruction bit field locations chosen to simplify the use of multiplexers in a CPU and a fixed location for the sign bit of immediate values.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "Notable features of the architecture include instruction bit field"
+     }
+    },
+    {
+     "say": "The base instruction set has a fixed length of thirty-two-bit naturally aligned instructions, while supporting variable length extensions where each instruction can be any number of sixteen-bit parcels.",
+     "visual": {
+      "type": "blender",
+      "template": "chip_hero",
+      "params": {
+       "accent": "magenta",
+       "variant": 0,
+       "seed": 12
+      },
+      "asset": "chip_hero_1"
+     }
+    },
+    {
+     "say": "RISC-V has 32 integer registers, or 16 in the embedded variant, and an additional 32 floating-point registers when the extension is implemented.",
+     "visual": {
+      "type": "mg",
+      "kind": "counter",
+      "to": 32,
+      "unit": "integer registers",
+      "label": "RISC-V has 32 integer registers, or 16"
+     }
+    },
+    {
+     "say": "The first integer register is a zero register, and the remainder are general-purpose registers.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "The first integer register is a zero register"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Modular Freedom",
+   "beats": [
+    {
+     "say": "RISC-V has a modular design, consisting of alternative base parts, with added optional extensions developed collectively.",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "RISC-V has a modular design"
+     }
+    },
+    {
+     "say": "The base specification defines instructions and their unprivileged encoding, control flow registers, memory and addressing, and logic manipulation to implement a simplified general-purpose computer.",
+     "visual": {
+      "type": "mg",
+      "kind": "code_typing",
+      "file": "notes.txt",
+      "lines": [
+       "The base specification defines",
+       "instructions and their unprivileged",
+       "encoding"
+      ]
+     }
+    },
+    {
+     "say": "The base specification alone can implement a simplified general-purpose computer with full software support, while optional extensions continue to expand its overall capabilities.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "The base specification alone can implement a simplified general-purpose"
+     }
+    },
+    {
+     "say": "In 2017, the instruction set received The Linley Group's Analyst's Choice Award for Best Technology.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "2017",
+      "sub": "Analyst's Choice Award"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Global Movement",
+   "beats": [
+    {
+     "say": "An academic side project at UC Berkeley grew into a global open-source hardware movement.",
+     "visual": {
+      "type": "mg",
+      "kind": "recap",
+      "items": [
+       "2010  UC Berkeley Project",
+       "2015  Foundation Formed",
+       "2025  4,500+ Members"
+      ]
+     }
+    },
+    {
+     "say": "RISC-V continues to challenge decades of proprietary chip design monopolies across the industry.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "RISC-V continues to challenge decades of proprietary chip design"
+     }
+    },
+    {
+     "say": "That is how an open standard instruction set architecture is rewriting the rules of the chip industry.",
+     "visual": {
+      "type": "mg",
+      "kind": "end_card",
+      "text": "Thanks for watching"
+     }
+    }
+   ]
+  }
+ ],
+ "topic": "How the RISC-V revolution is rewriting the rules of the chip industry",
+ "wiki_title": "RISC-V",
+ "sources": [
+  {
+   "title": "RISC-V",
+   "url": "https://en.wikipedia.org/wiki/RISC-V"
+  },
+  {
+   "title": "Reduced instruction set computer",
+   "url": "https://en.wikipedia.org/wiki/Reduced_instruction_set_computer"
+  },
+  {
+   "title": "University of California, Berkeley",
+   "url": "https://en.wikipedia.org/wiki/University_of_California,_Berkeley"
+  },
+  {
+   "title": "ARM architecture family",
+   "url": "https://en.wikipedia.org/wiki/ARM_architecture_family"
+  },
+  {
+   "title": "Open-source hardware",
+   "url": "https://en.wikipedia.org/wiki/Open-source_hardware"
+  }
+ ],
+ "repeats_dropped": 5,
+ "photo_log": [
+  "beat 4: no usable photo for 'historic university research laboratory equipment'; used headline",
+  "beat 7: no usable photo for 'university computer laboratory server room'; used title_card",
+  "beat 15: no usable photo for 'modern technology office building exterior'; used title_card",
+  "beat 32: no usable photo for 'printed circuit board electronic components macro'; used code_typing"
+ ],
+ "date": "2026-12-24",
+ "warnings": [
+  "808 words is outside the usual 950-1300",
+  "5 beats dropped for repeating an earlier one",
+  "photos are 16% of beats (aim for about a third)",
+  "808 words is outside the usual 950-1300",
+  "5 beats dropped for repeating an earlier one"
+ ],
+ "factcheck_log": [
+  "validation (attempt 0): 461 words in the narration: need 715-1400 (aim for 1000-1250); only 3 photo beats; need at least 5 (aim for about a third)",
+  "validation (attempt 1): 646 words in the narration: need 715-1400 (aim for 1000-1250)"
+ ],
+ "gemini": {
+  "calls": [
+   [
+    "topic",
+    3
+   ],
+   [
+    "write",
+    1
+   ],
+   [
+    "repair",
+    1
+   ],
+   [
+    "repair",
+    1
+   ],
+   [
+    "factcheck",
+    1
+   ],
+   [
+    "vision",
+    1
+   ]
+  ],
+  "ledger_entries": 8
+ }
+}
