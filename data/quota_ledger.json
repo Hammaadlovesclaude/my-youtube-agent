@@ -1,11 +1,14 @@
 {
   "pacific_date": "2026-12-23",
-  "units_used": 50,
+  "units_used": 100,
   "units_by_writer": {
-    "run-51322150683-1": 50
+    "run-51322150683-1": 50,
+    "run-51323373899-1": 50
   },
   "uploads_recorded": [
-    "KZChHto_dMQ"
+    "KZChHto_dMQ",
+    "SNxsKuFYp84",
+    "p9NK2GzPsWk"
   ],
   "failed_upload_attempts": 0,
   "failed_by_writer": {}
