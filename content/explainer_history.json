@@ -21,5 +21,13 @@
     "wiki_title": "TSMC",
     "title": "How TSMC Convinced the World That 'Real Men' Don't Need Fabs",
     "format": "explainer"
+  },
+  {
+    "date": "2026-12-23",
+    "video_id": "KZChHto_dMQ",
+    "topic": "How Google's Transformer architecture accidentally created the generative AI boom",
+    "wiki_title": "Transformer (deep learning)",
+    "title": "How Google's 2017 Transformer Paper Started the AI Boom",
+    "format": "explainer"
   }
 ]

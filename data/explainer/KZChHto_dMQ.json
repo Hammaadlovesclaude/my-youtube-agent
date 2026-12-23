@@ -1,0 +1,46 @@
+{
+  "format": "explainer",
+  "video_id": "KZChHto_dMQ",
+  "date": "2026-12-23",
+  "topic": "How Google's Transformer architecture accidentally created the generative AI boom",
+  "wiki_title": "Transformer (deep learning)",
+  "title": "How Google's 2017 Transformer Paper Started the AI Boom",
+  "duration_seconds": 362.1,
+  "uploaded_at": "2026-12-23T11:35:19+00:00",
+  "photos": 5,
+  "blender_beats": 7,
+  "sources": [
+    {
+      "title": "Transformer (deep learning)",
+      "url": "https://en.wikipedia.org/wiki/Transformer_(deep_learning)"
+    },
+    {
+      "title": "Attention Is All You Need",
+      "url": "https://en.wikipedia.org/wiki/Attention_Is_All_You_Need"
+    },
+    {
+      "title": "Large language model",
+      "url": "https://en.wikipedia.org/wiki/Large_language_model"
+    },
+    {
+      "title": "OpenAI",
+      "url": "https://en.wikipedia.org/wiki/OpenAI"
+    }
+  ],
+  "timings": {
+    "git-pull": 3.0,
+    "script-wait": 0.0,
+    "info_voice_on_runner": 101.7,
+    "assets": 7.0,
+    "blender_neural_net_1": 220.3,
+    "blender_circuit_traces_1": 414.1,
+    "blender_server_racks_1": 672.0,
+    "blender_chip_hero_1": 510.5,
+    "blender_laptop_open_1": 455.8,
+    "blender_chip_moat_1": 409.2,
+    "blender_globe_network_1": 345.1,
+    "voice": 0.0,
+    "render": 894.4
+  },
+  "voice": "kokoro"
+}
