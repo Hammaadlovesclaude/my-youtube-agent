@@ -4,7 +4,7 @@ The incident: 2026-11-23 06:07Z, Coelacanth ran 45.7s at +8% and 40.3s at the
 +25% clamp against a 35s video, so its slot was lost two days after the packet
 holding it was committed.
 """
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import pytest
 
@@ -75,8 +75,9 @@ def test_a_voice_outage_is_reported_but_never_blames_the_story():
 
 
 def test_the_run_goes_red_only_for_a_wrong_length_story(monkeypatch, capsys):
-    pk = {"stories": [_story("st-coel", "Coelacanth", "2026-12-23T0607Z"),
-                      _story("st-x", "X", "2026-12-23T1107Z")]}
+    day = (datetime.now(timezone.utc) + timedelta(days=1)).strftime("%Y-%m-%d")     # main() reads the real clock
+    pk = {"stories": [_story("st-coel", "Coelacanth", f"{day}T0607Z"),
+                      _story("st-x", "X", f"{day}T1107Z")]}
     monkeypatch.setattr(packet, "load_packet", lambda: pk)
     monkeypatch.delenv("GITHUB_STEP_SUMMARY", raising=False)
     monkeypatch.setattr(tts, "synthesize_all", _synth_by_subject({

@@ -10,7 +10,7 @@ from agent.longform import usage
 
 def test_planned_gemini_calls_stay_under_15():
     assert sum(budget.PLAN.values()) < 15
-    assert budget.PLAN["repair"] <= 2 and budget.PLAN["vision"] <= 4
+    assert budget.PLAN["repair"] <= 3 and budget.PLAN["vision"] <= 4
     assert budget.CAP <= 30
 
 
@@ -19,6 +19,7 @@ def _late_in_the_day(monkeypatch):
     """No morning hold unless a test asks for it, whatever the clock says."""
     monkeypatch.setattr(budget, "morning_hold", lambda now=None: 0)
     monkeypatch.setattr(llm, "_DAY_SPENT", set())
+    monkeypatch.setattr(llm, "_BUSY_UNTIL", {})
 
 
 HOLD = budget.morning_hold
@@ -183,3 +184,24 @@ def test_an_unreadable_answer_is_kept_when_asked_to(monkeypatch, tmp_path):
     with pytest.raises(llm.LLMError, match="unparseable"):
         llm.generate("p", want_json=True)
     assert len(list((tmp_path / "d").iterdir())) == 2
+
+
+def test_an_overloaded_model_is_passed_over_for_the_next_calls(monkeypatch):
+    """Live run 51288857051: every call spent two entries on a busy model first, 22 entries for 7 answers."""
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    monkeypatch.setenv("GEMINI_MODELS", "big,small")
+    monkeypatch.setattr(llm.time, "sleep", lambda s: None)
+    asked, down = [], {"big"}
+
+    def fake(model, *a, **k):
+        asked.append(model)
+        if model in down:
+            raise llm._HTTPFailure(503, "high demand")
+        return "{}"
+    monkeypatch.setattr(llm, "_gemini", fake)
+    for _ in range(3):
+        llm.generate("p", want_json=True)
+    assert asked == ["big", "big", "small", "small", "small"]
+    down.clear()
+    down.add("small")                                     # the only rested model fails: the passed-over one is asked again
+    assert llm.generate("p", want_json=True) == {} and asked[-1] == "big"

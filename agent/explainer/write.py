@@ -3,7 +3,7 @@
   python -m agent.explainer.write --date 2026-12-19            # content/explainer/2026-12-19.json
   python -m agent.explainer.write --date D --edl-in draft.json # skip the model: validate + resolve photos only
 
-Gemini calls: 1 topic pick, 1 script, 1-2 fact-checks, up to 2 repairs, 2-4 batched photo checks
+Gemini calls: 1 topic pick, 1 script, 1-2 fact-checks, up to 3 repairs, 2-4 batched photo checks
 (budget.py). Every fact has to come from the fetched Wikipedia text.
 """
 import argparse
@@ -19,7 +19,7 @@ from . import budget as budgetmod, history, photos, research, schema
 from .blender import registry
 
 ROOT = os.path.join(os.path.dirname(__file__), "..", "..")
-MAX_REPAIRS = 2
+MAX_REPAIRS = 3
 OURS = ("topic", "wiki_title", "sources")      # set from the research, never the model's to rewrite
 WORKDIR = os.path.join(ROOT, "workdir", "explainer_write")
 
@@ -132,7 +132,8 @@ Return ONE JSON object:
   "splits" starts a new chapter at an existing beat (only when there are too few chapters). "fields" only for errors
   about the title, tags, description_hook or thumbnail_text. Use empty lists for what you do not need.
 - A script that is too short is fixed with "inserts": new beats of 20-28 words spread over the middle chapters, each
-  telling a further detail that IS in the source text and not yet in the script. Never insert after the last beat.
+  telling a further detail that IS in the source text and not yet in the script. A beat that says again what another
+  beat already says is thrown away and does not count. Never insert after the last beat.
 - A new visual must differ in kind from the beats before and after it.
 
 ERRORS

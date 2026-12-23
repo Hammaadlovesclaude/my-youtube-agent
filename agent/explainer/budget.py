@@ -14,11 +14,11 @@ from .. import llm
 from ..longform import usage
 
 # Logical calls the writer plans to make. Photo checks are batched: up to 24 thumbnails a call.
-PLAN = {"topic": 1, "write": 1, "factcheck": 1, "repair": 2, "recheck": 1, "vision": 4}
+PLAN = {"topic": 1, "write": 1, "factcheck": 1, "repair": 3, "recheck": 1, "vision": 4}
 CAP = usage.CAPS["explainer_gemini"]          # ledger entries per day, retries included
 MIN_NEEDED = 4                                # pick + write + fact-check + one photo check
 RESERVE = int(os.getenv("EXPLAINER_GEMINI_RESERVE", "150"))   # kept for the normal long-form while it has not run
-MORNING_HOLD = 8                              # one full attempt, kept for the Air's early-morning run
+MORNING_HOLD = 10                             # one full attempt, kept for the Air's early-morning run
 MORNING_UTC_HOUR = 20                         # from here on the early-morning run may spend what was held
 LONGFORM_HISTORY = os.path.join(os.path.dirname(__file__), "..", "..", "content", "longform_history.json")
 

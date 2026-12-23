@@ -93,12 +93,12 @@ def test_an_invalid_first_draft_is_repaired(offline, edl):
     assert any("validation" in line for line in out["factcheck_log"])
 
 
-def test_it_gives_up_after_two_repairs_and_says_why(offline, edl):
+def test_it_gives_up_after_the_last_repair_and_says_why(offline, edl):
     bad = draft(edl)
     for beat in schema.beats(bad):
         beat["say"] = "Short."
     b = ScriptedBudget({"topic": [topics()], "write": [bad], "factcheck": [], "vision": [],
-                        "repair": [copy.deepcopy(bad), copy.deepcopy(bad)]})
+                        "repair": [copy.deepcopy(bad) for _ in range(write.MAX_REPAIRS)]})
     with pytest.raises(ValueError, match="words in the narration"):
         write.write("2026-12-19", b)
     assert [c for c, _ in b.log].count("repair") == write.MAX_REPAIRS
@@ -164,12 +164,15 @@ def shorten(d, words):
 
 def test_a_short_script_is_lengthened_with_inserts_only(offline, edl):
     short = shorten(draft(edl), 748)           # the length that failed run 51105674111
-    line = "The company kept going through a long and difficult year while its rivals were spending far more on their own chips."
-    reply = {"changes": [], "inserts": [{"after": 5 + 2 * k, "say": line, "visual": {"type": "mg", "kind": "headline", "text": "A long year"}}
+    def line(k):                               # ten different beats, 21 words each
+        return " ".join(f"{w}{'abcdefghij'[k]}" for w in "company kept going through some long difficult year while rivals were spending "
+                        "more money building their products around another market".split()) + "."
+    reply = {"changes": [], "inserts": [{"after": 5 + 2 * k, "say": line(k), "visual": {"type": "mg", "kind": "headline", "text": "A long year"}}
                                         for k in range(10)]}
+    reply["inserts"].append({"after": 30, "say": line(3), "visual": {"type": "mg", "kind": "headline", "text": "Again"}})
     b = ScriptedBudget({"topic": [topics()], "write": [short], "repair": [reply], "factcheck": [{"issues": []}], "vision": []})
     out = write.write("2026-12-19", b)
-    assert schema.words(out) > 900 and [c for c, _ in b.log] == ["topic", "write", "repair", "factcheck"]
+    assert schema.words(out) > 900 and out["repeats_dropped"] == 1 and [c for c, _ in b.log] == ["topic", "write", "repair", "factcheck"]
 
 
 def test_a_script_of_at_least_six_minutes_survives_a_failed_lengthening(offline, edl):
@@ -221,7 +224,7 @@ def test_photos_that_became_graphics_cannot_repeat_a_neighbour(offline, edl, mon
 def test_a_rejected_script_is_kept_for_study(offline, edl):
     bad = draft(edl)
     del bad["tags"]
-    b = ScriptedBudget({"topic": [topics()], "write": [bad], "repair": [{}, {}], "factcheck": [], "vision": []})
+    b = ScriptedBudget({"topic": [topics()], "write": [bad], "repair": [{}, {}, {}], "factcheck": [], "vision": []})
     with pytest.raises(ValueError, match="tags"):
         write.write("2026-12-19", b)
     kept = json.load(open(write.WORKDIR + "/failed/script.json"))

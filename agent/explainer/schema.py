@@ -24,6 +24,7 @@ PHOTO_TARGET_SHARE = 1 / 3
 BLENDER_SHARE = (0.08, 0.22)  # warning band around ~15%
 BLENDER_MAX_BEATS = 8         # 3D shots are the slow part on the 8 GB Air
 MAX_AUTO_FIX_SHARE = 0.15     # more broken beats than this patched by repair_structure is a bad script, not a slip
+REPEAT_SHARE = 0.6            # shared words that make two beats the same beat
 END_LINE = "Thanks for watching."
 MAX_BEAT_SENTENCES = 3        # 1-2 asked for; 3 is a warning, more is an error
 
@@ -84,6 +85,8 @@ def _is_num(v):
 
 def _check_value(kind: str, key: str, typ: str, v) -> str | None:
     where = f"{kind}.{key}"
+    if key == "unit" and v == "":
+        return None                                      # the renderer draws plain numbers
     if typ == "str":
         return None if _is_str(v) else f"{where} must be a non-empty string"
     if typ == "int":
@@ -173,14 +176,19 @@ def visual_problems(v) -> list[str]:
     return [f"unknown visual type {t!r}"]
 
 
-def _tidy_visual(v: dict) -> None:
-    """Accepts harmless variants of a right answer: numbers written as strings, one-word strings given as numbers."""
+def _tidy_visual(v: dict, say: str) -> None:
+    """Accepts harmless variants of a right answer: numbers written as strings, strings given as numbers, and a missing
+    caption, which is filled from the beat's own words."""
     def num(x):
         if isinstance(x, str) and re.fullmatch(r"-?\d+(?:\.\d+)?", x.strip().replace(",", "")):
             f = float(x.replace(",", ""))
             return int(f) if f.is_integer() else f
         return x
     for key, typ in MG_KINDS.get(v.get("kind"), {}).items():
+        if key in ("label", "sub") and not v.get(key):
+            v[key] = _cut(say, 7)
+        elif key == "unit" and not v.get(key):
+            v[key] = ""
         x = v.get(key)
         if typ in ("int", "num"):
             v[key] = num(x) if key in v else None
@@ -192,6 +200,9 @@ def _tidy_visual(v: dict) -> None:
             v[key] = str(x)
         elif typ == "pairs" and isinstance(x, list):
             v[key] = [[str(p[0]), num(p[1])] if isinstance(p, list) and len(p) == 2 else p for p in x]
+
+
+_SHARE = re.compile(r"%|per ?cent|share|fraction|half|third|quarter|majority|proportion|portion", re.I)
 
 
 def repair_structure(edl: dict) -> None:
@@ -226,17 +237,21 @@ def repair_structure(edl: dict) -> None:
     edl["chapters"] = chapters = [ch for ch in chapters if ch["beats"]]
     if not chapters:
         return
+    drop_repeated_beats(edl)
+    chapters = edl["chapters"]
     flat = beats(edl)
     for i, b in enumerate(flat):
         v = b.get("visual")
         if isinstance(v, dict) and v.get("type") == "mg":
-            _tidy_visual(v)
+            _tidy_visual(v, b["say"])
         elif isinstance(v, dict) and v.get("type") == "blender" and v.get("template") in registry.TEMPLATES:
             if registry.check_params(v["template"], v.get("params", {})):
                 v["params"] = {}                         # the template's own defaults
         problems = visual_problems(v)
         if v and not problems and v.get("kind") == "end_card" and i < len(flat) - 1:
             problems = ["an end card before the end"]
+        if v and not problems and v.get("kind") == "donut" and not _SHARE.search(f"{b['say']} {v['label']}"):
+            problems = ["a donut for something that is not a share"]
         if problems:
             before, after = (flat[j].get("visual") if 0 <= j < len(flat) else None for j in (i - 1, i + 1))
             b["visual"] = fallback_visual(b["say"], before, after)
@@ -245,6 +260,32 @@ def repair_structure(edl: dict) -> None:
         chapters[-1]["beats"].append({"say": END_LINE, "visual": {"type": "mg", "kind": "end_card"}, "auto": "no end card"})
     _merge_stub_chapters(edl)
     _ensure_recap(edl)
+
+
+def _content_words(text: str) -> set:
+    return {w for w in re.findall(r"[a-z0-9]+", text.lower()) if len(w) > 3}
+
+
+def drop_repeated_beats(edl: dict) -> int:
+    """Removes a beat that says again what an earlier one said (the small models pad a script this way). Beats of a good
+    script share at most 0.41 of their longer words (the first two uploads); the repeats seen shared 0.61-1.0. The last
+    chapter may come back to the story."""
+    seen, dropped = [], 0
+    for ch in edl["chapters"][:-1]:
+        rows = []
+        for b in ch["beats"]:
+            w = _content_words(b["say"])
+            if len(w) >= 5 and any(len(w & s) / min(len(w), len(s)) >= REPEAT_SHARE for s in seen):
+                dropped += 1
+                continue
+            if len(w) >= 5:
+                seen.append(w)
+            rows.append(b)
+        ch["beats"] = rows
+    if dropped:
+        edl["repeats_dropped"] = edl.get("repeats_dropped", 0) + dropped
+        edl["chapters"] = [ch for ch in edl["chapters"] if ch["beats"]]
+    return dropped
 
 
 def _merge_stub_chapters(edl: dict) -> None:
@@ -388,6 +429,8 @@ def validate(edl: dict) -> tuple[list[str], list[str]]:
                       f"give these beats a proper visual: " + ", ".join(f"beat {i} ({flat[i]['auto']})" for i in fixed))
     elif fixed or edl.get("auto_dropped"):
         warnings.append(f"mended without the model: {len(fixed)} visuals, {edl.get('auto_dropped', 0)} empty beats dropped")
+    if edl.get("repeats_dropped"):
+        warnings.append(f"{edl['repeats_dropped']} beats dropped for repeating an earlier one")
     for tpl, k in uses.items():
         if k > registry.MAX_USES:
             errors.append(f"3D template {tpl!r} is used {k} times; at most {registry.MAX_USES}")
@@ -415,9 +458,19 @@ def validate(edl: dict) -> tuple[list[str], list[str]]:
 
 # ---------------------------------------------------------------- fallbacks --
 
+_DANGLING = set("a an the of by in on at to for from with and or but as that which was were is are be been into its their "
+                "his her than then so while when use".split())
 _NUMBER = re.compile(r"(?:[$£€]\s?\d[\d,.]*(?:\s?(?:trillion|billion|million|thousand|percent|%))?|"
                      r"\d[\d,.]*\s?(?:trillion|billion|million|thousand|percent|%))", re.I)
 _YEAR = re.compile(r"\b(1[89]\d\d|20[0-3]\d)\b")
+
+
+def _cut(text: str, n: int) -> str:
+    """The first n words, not ending on a small word such as "was a" when something was cut off."""
+    ws = text.split()[:n]
+    while 3 < len(ws) < len(text.split()) and ws[-1].lower().strip(",;:") in _DANGLING:
+        ws.pop()
+    return " ".join(ws).rstrip(".,;:- ")
 
 
 def fallback_candidates(say: str) -> list[dict]:
@@ -426,13 +479,13 @@ def fallback_candidates(say: str) -> list[dict]:
     m = _NUMBER.search(say)
     if m:
         out.append({"type": "mg", "kind": "big_number", "value": m.group(0).strip(),
-                    "label": " ".join(say.split()[:8]).rstrip(".,;")})
+                    "label": _cut(say, 8)})
     y = _YEAR.search(say)
     if y:
-        out.append({"type": "mg", "kind": "date_stamp", "date": y.group(1), "sub": " ".join(say.split()[:7]).rstrip(".,;")})
+        out.append({"type": "mg", "kind": "date_stamp", "date": y.group(1), "sub": _cut(say, 7)})
     first = re.split(r"(?<=[.!?])\s+", say.strip())[0].rstrip(".")
     clause = first.split(",")[0] if len(first.split(",")[0].split()) >= 3 else first
-    short = " ".join(clause.split()[:9]).rstrip(",;:- ")
+    short = _cut(clause, 9)
     out.append({"type": "mg", "kind": "headline", "text": short})
     out.append({"type": "mg", "kind": "title_card", "text": short})
     # A third kind that always works: a beat has two neighbours, so two could both be taken.

@@ -84,21 +84,6 @@
       "date": "1990",
       "sub": "The Elman network"
      }
-    },
-    {
-     "say": "In theory, information from one token can propagate arbitrarily far down the sequence in an Elman network, but in practice the vanishing-gradient problem leaves the model's state at the end of a long sentence without precise, extractable information about preceding tokens.",
-     "visual": {
-      "type": "photo",
-      "query": "Recurrent neural network flowchart",
-      "asset": "photo_05",
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Structural_diagrams_of_unidirectional_and_bidirectional_recurrent_neural_networks.png/1280px-Structural_diagrams_of_unidirectional_and_bidirectional_recurrent_neural_networks.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "credit": {
-       "title": "Structural diagrams of unidirectional and bidirectional recurrent neural networks.png",
-       "author": "Incfk8",
-       "license": "CC BY-SA 4.0",
-       "page": "https://commons.wikimedia.org/wiki/File:Structural_diagrams_of_unidirectional_and_bidirectional_recurrent_neural_networks.png"
-      }
-     }
     }
    ]
   },
@@ -119,7 +104,7 @@
      "visual": {
       "type": "mg",
       "kind": "title_card",
-      "text": "One key architectural element of LSTM was the use"
+      "text": "One key architectural element of LSTM"
      }
     },
     {
@@ -178,14 +163,6 @@
    "title": "Attention Without Recurrence",
    "beats": [
     {
-     "say": "Recurrent networks were hard to parallelize, preventing them from being accelerated efficiently on GPUs.",
-     "visual": {
-      "type": "mg",
-      "kind": "headline",
-      "text": "Recurrent networks were hard to parallelize"
-     }
-    },
-    {
      "say": "In 2016, decomposable attention applied a self-attention mechanism to feedforward networks, achieving state-of-the-art results in textual entailment with an order of magnitude fewer parameters.",
      "visual": {
       "type": "photo",
@@ -204,10 +181,12 @@
      "say": "In 2016, Jakob Uszkoreit suspected that attention without recurrence would be sufficient for language translation.",
      "visual": {
       "type": "mg",
-      "kind": "headline",
-      "text": "In 2016, Jakob Uszkoreit suspected that attention without recurrence"
-     },
-     "auto": "name_cards needs 'sub'"
+      "kind": "name_cards",
+      "items": [
+       "Jakob Uszkoreit"
+      ],
+      "sub": "attention without recurrence, 2016"
+     }
     },
     {
      "say": "The original encoder-decoder Transformer was introduced in a paper submitted to arXiv on June 12, 2017.",
@@ -238,7 +217,7 @@
      "visual": {
       "type": "mg",
       "kind": "headline",
-      "text": "The eight authors were Ashish Vaswani"
+      "text": "Eight authors, one paper"
      }
     }
    ]
@@ -290,10 +269,10 @@
      "say": "The original paper used a learning-rate warmup schedule, increasing linearly for the first 4,000 steps.",
      "visual": {
       "type": "mg",
-      "kind": "title_card",
-      "text": "The original paper used a learning-rate warmup schedule"
-     },
-     "auto": "counter needs 'label'"
+      "kind": "counter",
+      "to": 4000,
+      "label": "learning-rate warmup steps"
+     }
     },
     {
      "say": "By 2026, the paper has been cited more than 150,000 times, placing it among the top ten most-cited papers of the 21st century.",
@@ -348,15 +327,6 @@
      }
     },
     {
-     "say": "In October 2019, Google started using BERT to process search queries more effectively, and by 2020 Google Translate replaced previous models with a transformer-encoder RNN-decoder architecture.",
-     "visual": {
-      "type": "mg",
-      "kind": "date_stamp",
-      "date": "2019",
-      "sub": "In October 2019, Google started using BERT"
-     }
-    },
-    {
      "say": "At the end of 2022, ChatGPT, a chatbot based on a fine-tuned variant of GPT-3.5, became unexpectedly popular.",
      "visual": {
       "type": "mg",
@@ -397,7 +367,7 @@
       "type": "mg",
       "kind": "date_stamp",
       "date": "2015",
-      "sub": "OpenAI was founded in 2015 as a"
+      "sub": "OpenAI was founded in 2015"
      }
     },
     {
@@ -413,19 +383,23 @@
      "say": "OpenAI was originally founded as a nonprofit in December 2015 by Elon Musk, Sam Altman, Ilya Sutskever, Greg Brockman, and several other prominent researchers and technologists.",
      "visual": {
       "type": "mg",
-      "kind": "date_stamp",
-      "date": "2015",
-      "sub": "OpenAI was originally founded as a nonprofit"
-     },
-     "auto": "name_cards needs 'sub'"
+      "kind": "name_cards",
+      "items": [
+       "Elon Musk",
+       "Sam Altman",
+       "Ilya Sutskever",
+       "Greg Brockman"
+      ],
+      "sub": "OpenAI, December 2015"
+     }
     },
     {
      "say": "As of September 2026, ChatGPT is the fifth-most-visited website globally.",
      "visual": {
       "type": "mg",
-      "kind": "donut",
-      "value": 5,
-      "label": "global website rank, Sept 2026"
+      "kind": "big_number",
+      "value": "5th",
+      "label": "most-visited website, Sept 2026"
      }
     }
    ]
@@ -451,7 +425,7 @@
      "visual": {
       "type": "mg",
       "kind": "headline",
-      "text": "Transformer models are also used in systems for image"
+      "text": "Image and video generation"
      }
     },
     {
@@ -464,19 +438,11 @@
      }
     },
     {
-     "say": "Transformer models are also used in systems for image and video generation, although these systems differ significantly in how they represent and process their respective inputs and outputs.",
-     "visual": {
-      "type": "mg",
-      "kind": "headline",
-      "text": "Transformer models are also used in systems for image"
-     }
-    },
-    {
      "say": "The vision transformer adapts the architecture to images by processing image patches as a sequence of tokens.",
      "visual": {
       "type": "mg",
       "kind": "title_card",
-      "text": "The vision transformer adapts the architecture to images by"
+      "text": "The vision transformer adapts the architecture to images"
      }
     },
     {
@@ -545,15 +511,15 @@
  ],
  "date": "2026-12-23",
  "warnings": [
-  "864 words is outside the usual 950-1300",
-  "mended without the model: 4 visuals, 0 empty beats dropped",
-  "864 words is outside the usual 950-1300",
-  "mended without the model: 4 visuals, 0 empty beats dropped",
-  "photos are 14% of beats (aim for about a third)"
+  "755 words is outside the usual 950-1300",
+  "mended without the model: 1 visuals, 0 empty beats dropped",
+  "4 beats dropped for repeating an earlier one",
+  "photos are 12% of beats (aim for about a third)"
  ],
  "factcheck_log": [
   "validation (attempt 0): 476 words in the narration: need 715-1400 (aim for 1000-1250)",
-  "validation (attempt 1): 661 words in the narration: need 715-1400 (aim for 1000-1250)"
+  "validation (attempt 1): 661 words in the narration: need 715-1400 (aim for 1000-1250)",
+  "2026-12-23: repeated beats removed and five graphics restored by hand after the run"
  ],
  "gemini": {
   "calls": [
@@ -587,5 +553,6 @@
    ]
   ],
   "ledger_entries": 22
- }
+ },
+ "repeats_dropped": 4
 }

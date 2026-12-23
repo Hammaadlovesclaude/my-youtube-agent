@@ -54,3 +54,11 @@ def _isolate_story_ledger(tmp_path, monkeypatch):
     Autouse, so a test cannot forget."""
     from agent import packet
     monkeypatch.setattr(packet, "LEDGER_PATH", str(tmp_path / "story_history.json"))
+
+
+@pytest.fixture(autouse=True)
+def _forget_model_states(monkeypatch):
+    """agent/llm.py remembers spent and overloaded models for the life of the process; tests share one."""
+    from agent import llm
+    monkeypatch.setattr(llm, "_DAY_SPENT", set())
+    monkeypatch.setattr(llm, "_BUSY_UNTIL", {})

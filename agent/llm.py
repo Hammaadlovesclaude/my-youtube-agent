@@ -137,6 +137,10 @@ class _OutOfAttempts(Exception):
 # (provider, model) pairs that answered "requests per day" 429 in this process. Asking them again cannot work before
 # the midnight-Pacific reset, and every ask costs a ledger entry.
 _DAY_SPENT: set = set()
+# (provider, model) -> time.monotonic() until which it is passed over, after it was busy twice in one call. Without
+# this every call of a run first spends two entries (and minutes) on the same overloaded model.
+_BUSY_UNTIL: dict = {}
+BUSY_SECONDS = 600
 
 
 def _keep_bad_reply(provider: str, model: str, text: str) -> None:
@@ -178,15 +182,19 @@ def generate(prompt: str, system: str = "", want_json: bool = False,
             # Busy models (503) usually recover within minutes; a daily cap (429) does not.
             print(f"[llm] every model was busy; trying again in {wait} s")
             time.sleep(wait)
+        # Overloaded models are passed over on the first round while another one is left to ask.
+        now = time.monotonic()
+        rested = [c for c in chain if _BUSY_UNTIL.get(c[:2], 0) <= now and c[:2] not in _DAY_SPENT]
         try:
-            result, busy = _try_chain(chain, prompt, system, want_json, temperature, timeout, images, errors, meter,
+            result, busy = _try_chain(rested if rested and not wait else chain, prompt, system, want_json, temperature, timeout, images, errors, meter,
                                       schema)
         except _OutOfAttempts:
             errors.append("attempt budget for this call used up")
             break
         if result is not _NONE:
             return result
-        if not busy:
+        passed_over = not wait and any(c[:2] not in _DAY_SPENT for c in chain if c not in rested)
+        if not busy and not passed_over:
             break
     raise LLMError("Every model failed:\n  " + "\n  ".join(errors[-8:]))
 
@@ -229,6 +237,7 @@ def _try_chain(chain, prompt, system, want_json, temperature, timeout, images, e
                 return result, False
             except _HTTPFailure as e:
                 errors.append(f"{provider}:{model}: {e}")
+                print(f"[llm] {provider}:{model}: {str(e)[:200]}")
                 if e.status == 400 and extra.pop("schema", None):
                     print(f"[llm] {provider}:{model} refused the JSON schema; asking without it: {str(e)[:200]}")
                     continue
@@ -240,12 +249,17 @@ def _try_chain(chain, prompt, system, want_json, temperature, timeout, images, e
                     break  # quota: move to the next model straight away
                 busy = True
                 if attempt:
+                    _BUSY_UNTIL[(provider, model)] = time.monotonic() + BUSY_SECONDS
                     break
                 time.sleep(5)
             except (json.JSONDecodeError, ValueError) as e:
                 errors.append(f"{provider}:{model}: unparseable JSON: {e}")
+                print(f"[llm] {provider}:{model}: unparseable JSON: {e}")
             except requests.RequestException as e:
                 errors.append(f"{provider}:{model}: {type(e).__name__}: {e}")
+                print(f"[llm] {provider}:{model}: {type(e).__name__}")
                 busy = True
+                if attempt:
+                    _BUSY_UNTIL[(provider, model)] = time.monotonic() + BUSY_SECONDS
                 time.sleep(3)
     return _NONE, busy

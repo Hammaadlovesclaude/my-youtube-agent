@@ -233,3 +233,34 @@ def test_gemini_shapes_know_every_graphic_parameter():
     props = schema.visual_schema()["properties"]
     assert {k for spec in schema.MG_KINDS.values() for k in spec} <= set(props)
     assert set(props["kind"]["enum"]) == set(schema.MG_KINDS)
+
+
+def test_a_beat_that_repeats_an_earlier_one_is_dropped(edl):
+    """The first live script on the small model said the same sentence twice to reach the length."""
+    say = beats(edl)[4]["say"] + " Processing separate inputs differently across their respective systems."
+    beats(edl)[4]["say"] = say
+    n = len(beats(edl))
+    edl["chapters"][3]["beats"].insert(1, {"say": say.replace("differently", "very differently"), "visual": photo()})
+    _, warnings = schema.validate(schema.normalize(edl))
+    assert len(beats(edl)) == n and any("repeating an earlier one" in w for w in warnings)
+
+
+def test_a_donut_needs_a_share(edl):
+    b = beats(edl)[5]
+    b["say"], b["visual"] = "It is now the fifth most visited website.", {"type": "mg", "kind": "donut", "value": 5, "label": "global rank"}
+    schema.normalize(edl)
+    assert b["visual"]["kind"] != "donut" and "donut" in b["auto"]
+
+
+def test_a_cut_line_does_not_end_on_a_small_word():
+    v = schema.fallback_visual("The firm that Huang ran was founded in a diner in San Jose", None, None)
+    assert v["text"] == "The firm that Huang ran was founded"
+
+
+def test_a_missing_caption_is_filled_and_the_graphic_kept(edl):
+    b = beats(edl)[5]
+    b["visual"] = {"type": "mg", "kind": "milestones", "points": [["2016", 1], ["2017", 2], ["2018", 3]]}
+    c = beats(edl)[12]
+    c["visual"] = {"type": "mg", "kind": "name_cards", "items": ["Jensen Huang"]}
+    assert errors_of(edl) == [] and schema.auto_fixed(edl) == []
+    assert b["visual"]["kind"] == "milestones" and c["visual"]["sub"] in c["say"]
