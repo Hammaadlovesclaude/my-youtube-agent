@@ -1,0 +1,591 @@
+{
+ "title": "How Google's 2017 Transformer Paper Started the AI Boom",
+ "description_hook": "In 2017, a Google research paper meant to improve machine translation quietly introduced the transformer architecture. This video explores how that single breakthrough became the backbone of ChatGPT and the modern AI race.",
+ "tags": [
+  "transformer architecture",
+  "attention is all you need",
+  "generative ai",
+  "machine learning",
+  "chatgpt history",
+  "google research",
+  "deep learning",
+  "large language models",
+  "llm history",
+  "neural networks"
+ ],
+ "thumbnail_text": {
+  "lines": [
+   "HOW GOOGLE",
+   "MADE",
+   "THE AI BOOM"
+  ],
+  "number": "2017"
+ },
+ "chapters": [
+  {
+   "title": "The Translation Problem",
+   "beats": [
+    {
+     "say": "In 2017, eight Google researchers published a paper titled Attention Is All You Need.",
+     "visual": {
+      "type": "photo",
+      "query": "Attention Is All You Need arXiv",
+      "asset": "photo_00",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Attention_Is_All_You_Need_-_Encoder-decoder_Architecture.png/1280px-Attention_Is_All_You_Need_-_Encoder-decoder_Architecture.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "Attention Is All You Need - Encoder-decoder Architecture.png",
+       "author": "Google",
+       "license": "CC BY-SA 4.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Attention_Is_All_You_Need_-_Encoder-decoder_Architecture.png"
+      }
+     }
+    },
+    {
+     "say": "Their goal was simple: improve machine translation by fixing old recurrent neural networks.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "Attention Is All You Need"
+     }
+    },
+    {
+     "say": "Before transformers, recurrent neural networks struggled with the vanishing-gradient problem, which left the model's state at the end of a long sentence without precise, extractable information about preceding tokens.",
+     "visual": {
+      "type": "photo",
+      "query": "Neural network graph diagram",
+      "asset": "photo_02",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Red_neuronal_con_2capas.jpg/1280px-Red_neuronal_con_2capas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "Red neuronal con 2capas.jpg",
+       "author": "SheilaUACAM",
+       "license": "CC BY-SA 4.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Red_neuronal_con_2capas.jpg"
+      }
+     }
+    },
+    {
+     "say": "Before transformers, recurrent neural networks processed text one token at a time from first to last.",
+     "visual": {
+      "type": "blender",
+      "template": "neural_net",
+      "params": {
+       "accent": "cyan",
+       "variant": 0,
+       "seed": 12
+      },
+      "asset": "neural_net_1"
+     }
+    },
+    {
+     "say": "A well-cited early example of sequence modelling was the Elman network from 1990.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "1990",
+      "sub": "The Elman network"
+     }
+    },
+    {
+     "say": "In theory, information from one token can propagate arbitrarily far down the sequence in an Elman network, but in practice the vanishing-gradient problem leaves the model's state at the end of a long sentence without precise, extractable information about preceding tokens.",
+     "visual": {
+      "type": "photo",
+      "query": "Recurrent neural network flowchart",
+      "asset": "photo_05",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Structural_diagrams_of_unidirectional_and_bidirectional_recurrent_neural_networks.png/1280px-Structural_diagrams_of_unidirectional_and_bidirectional_recurrent_neural_networks.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "Structural diagrams of unidirectional and bidirectional recurrent neural networks.png",
+       "author": "Incfk8",
+       "license": "CC BY-SA 4.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Structural_diagrams_of_unidirectional_and_bidirectional_recurrent_neural_networks.png"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "title": "The LSTM Era",
+   "beats": [
+    {
+     "say": "A key breakthrough was LSTM, described in a 1995 technical report and published in 1997.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "A key breakthrough was LSTM"
+     },
+     "auto": "milestones needs 'unit'"
+    },
+    {
+     "say": "One key architectural element of LSTM was the use of multiplicative gating units, in which the outputs of some neurons modulate the outputs of others to improve sequence modelling.",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "One key architectural element of LSTM was the use"
+     }
+    },
+    {
+     "say": "LSTM used multiplicative gating units to mitigate the vanishing gradient problem in long sequences.",
+     "visual": {
+      "type": "blender",
+      "template": "circuit_traces",
+      "params": {
+       "accent": "amber",
+       "variant": 1,
+       "seed": 45
+      },
+      "asset": "circuit_traces_1"
+     }
+    },
+    {
+     "say": "By 2016, Google Translate was revamped to Google Neural Machine Translation using eight LSTM encoder layers and eight decoder layers.",
+     "visual": {
+      "type": "photo",
+      "query": "Googleplex Mountain View",
+      "asset": "photo_09",
+      "url": "https://live.staticflickr.com/7146/6617014925_a69cb41e79_b.jpg",
+      "credit": {
+       "title": "Google Security Van at the Googleplex, Mountain View, California",
+       "author": "sirexkat",
+       "license": "CC BY-SA 2.0",
+       "page": "https://www.flickr.com/photos/77158296@N00/6617014925"
+      }
+     }
+    },
+    {
+     "say": "That system took nine months to develop, outperforming the statistical approach which took ten years.",
+     "visual": {
+      "type": "mg",
+      "kind": "big_number",
+      "value": "9 months",
+      "label": "GNMT development time"
+     }
+    },
+    {
+     "say": "Seq2seq models with attention still suffered from the same issue with recurrent networks, which is that they are hard to parallelize, preventing them from being accelerated on modern graphics processing units.",
+     "visual": {
+      "type": "blender",
+      "template": "server_racks",
+      "params": {
+       "accent": "cyan",
+       "variant": 0,
+       "seed": 99
+      },
+      "asset": "server_racks_1"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Attention Without Recurrence",
+   "beats": [
+    {
+     "say": "Recurrent networks were hard to parallelize, preventing them from being accelerated efficiently on GPUs.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "Recurrent networks were hard to parallelize"
+     }
+    },
+    {
+     "say": "In 2016, decomposable attention applied a self-attention mechanism to feedforward networks, achieving state-of-the-art results in textual entailment with an order of magnitude fewer parameters.",
+     "visual": {
+      "type": "photo",
+      "query": "Data center servers hallway",
+      "asset": "photo_13",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Suite_Hallway.jpg/1280px-Suite_Hallway.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "Suite Hallway.jpg",
+       "author": "GAP",
+       "license": "Public domain",
+       "page": "https://commons.wikimedia.org/wiki/File:Suite_Hallway.jpg"
+      }
+     }
+    },
+    {
+     "say": "In 2016, Jakob Uszkoreit suspected that attention without recurrence would be sufficient for language translation.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "In 2016, Jakob Uszkoreit suspected that attention without recurrence"
+     },
+     "auto": "name_cards needs 'sub'"
+    },
+    {
+     "say": "The original encoder-decoder Transformer was introduced in a paper submitted to arXiv on June 12, 2017.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "2017-06-12",
+      "sub": "arXiv submission"
+     }
+    },
+    {
+     "say": "The predecessors of transformers were developed as an improvement over previous architectures for machine translation, but have found many applications since across diverse scientific fields.",
+     "visual": {
+      "type": "photo",
+      "query": "Research laboratory computers",
+      "asset": "photo_16",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/NACA_Computer_at_the_Lewis_Flight_Propulsion_Laboratory_%28GRC-1951-C-27174%29.jpg/1280px-NACA_Computer_at_the_Lewis_Flight_Propulsion_Laboratory_%28GRC-1951-C-27174%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "NACA Computer at the Lewis Flight Propulsion Laboratory (GRC-1951-C-27174).jpg",
+       "author": "NASA Glenn Research Center",
+       "license": "Public domain",
+       "page": "https://commons.wikimedia.org/wiki/File:NACA_Computer_at_the_Lewis_Flight_Propulsion_Laboratory_(GRC-1951-C-27174).jpg"
+      }
+     }
+    },
+    {
+     "say": "The eight authors were Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan Gomez, Łukasz Kaiser, and Illia Polosukhin.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "The eight authors were Ashish Vaswani"
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Architecture",
+   "beats": [
+    {
+     "say": "Transformers process tokens in parallel during training by using a multi-head attention mechanism.",
+     "visual": {
+      "type": "blender",
+      "template": "chip_hero",
+      "params": {
+       "accent": "lime",
+       "variant": 0,
+       "seed": 9
+      },
+      "asset": "chip_hero_1"
+     }
+    },
+    {
+     "say": "Because standard self-attention has computational and memory costs that grow quadratically with sequence length, independent attention heads allowed the model to focus on different aspects simultaneously.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "Multi-head attention mechanism"
+     }
+    },
+    {
+     "say": "Because self-attention is permutation-equivariant, static or learned positional encodings are added to capture token order.",
+     "visual": {
+      "type": "mg",
+      "kind": "code_typing",
+      "lines": [
+       "PE(pos, 2i) = sin(pos / 10000^(2i/dmodel))",
+       "PE(pos, 2i+1) = cos(pos / 10000^(2i/dmodel))"
+      ]
+     }
+    },
+    {
+     "say": "The original transformer used dropout during training to reduce overfitting by applying it to the output of each sublayer before its residual connection and normalization steps.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "Dropout used to reduce overfitting"
+     }
+    },
+    {
+     "say": "The original paper used a learning-rate warmup schedule, increasing linearly for the first 4,000 steps.",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "The original paper used a learning-rate warmup schedule"
+     },
+     "auto": "counter needs 'label'"
+    },
+    {
+     "say": "By 2026, the paper has been cited more than 150,000 times, placing it among the top ten most-cited papers of the 21st century.",
+     "visual": {
+      "type": "mg",
+      "kind": "big_number",
+      "value": "150,000+",
+      "label": "citations by 2026"
+     }
+    }
+   ]
+  },
+  {
+   "title": "From Translation to GPT",
+   "beats": [
+    {
+     "say": "Soon after developing the Transformer, Google researchers used a decoder-only variation to generate fictitious Wikipedia articles.",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "Soon after developing the Transformer"
+     }
+    },
+    {
+     "say": "The reference implementation of the original Transformer was written in a TensorFlow library, paving the way for massive language models to emerge across the entire research community.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "The reference implementation of the original Transformer was written"
+     }
+    },
+    {
+     "say": "In 2018, BERT was introduced as an encoder-only transformer model, and Google started using it to process search queries in October 2019.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "OCT 2019",
+      "sub": "Google Search updates to BERT"
+     }
+    },
+    {
+     "say": "Starting in 2018, the OpenAI GPT series of decoder-only transformers became state of the art in natural language generation.",
+     "visual": {
+      "type": "blender",
+      "template": "laptop_open",
+      "params": {
+       "accent": "cyan",
+       "variant": 1,
+       "seed": 33
+      },
+      "asset": "laptop_open_1"
+     }
+    },
+    {
+     "say": "In October 2019, Google started using BERT to process search queries more effectively, and by 2020 Google Translate replaced previous models with a transformer-encoder RNN-decoder architecture.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "2019",
+      "sub": "In October 2019, Google started using BERT"
+     }
+    },
+    {
+     "say": "At the end of 2022, ChatGPT, a chatbot based on a fine-tuned variant of GPT-3.5, became unexpectedly popular.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "ChatGPT released late 2022"
+     }
+    }
+   ]
+  },
+  {
+   "title": "The AI Boom",
+   "beats": [
+    {
+     "say": "The unexpected popularity of ChatGPT triggered a boom around large language models across the industry.",
+     "visual": {
+      "type": "blender",
+      "template": "chip_moat",
+      "params": {
+       "accent": "amber",
+       "variant": 0,
+       "seed": 88
+      },
+      "asset": "chip_moat_1"
+     }
+    },
+    {
+     "say": "Microsoft invested over thirteen billion dollars into OpenAI, migrating their systems to an Azure-based supercomputing platform to accelerate the training of advanced foundational models.",
+     "visual": {
+      "type": "mg",
+      "kind": "big_number",
+      "value": "$13,000,000,000",
+      "label": "Microsoft investment in OpenAI"
+     }
+    },
+    {
+     "say": "OpenAI was founded in 2015 as a nonprofit, with a 2019 restructuring creating a for-profit subsidiary.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "2015",
+      "sub": "OpenAI was founded in 2015 as a"
+     }
+    },
+    {
+     "say": "By March 2026, OpenAI closed a funding round with a post-money valuation of US$852 billion.",
+     "visual": {
+      "type": "mg",
+      "kind": "big_number",
+      "value": "$852B",
+      "label": "OpenAI valuation, March 2026"
+     }
+    },
+    {
+     "say": "OpenAI was originally founded as a nonprofit in December 2015 by Elon Musk, Sam Altman, Ilya Sutskever, Greg Brockman, and several other prominent researchers and technologists.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "2015",
+      "sub": "OpenAI was originally founded as a nonprofit"
+     },
+     "auto": "name_cards needs 'sub'"
+    },
+    {
+     "say": "As of September 2026, ChatGPT is the fifth-most-visited website globally.",
+     "visual": {
+      "type": "mg",
+      "kind": "donut",
+      "value": 5,
+      "label": "global website rank, Sept 2026"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Beyond Text",
+   "beats": [
+    {
+     "say": "Transformers have also been applied in modalities far beyond text.",
+     "visual": {
+      "type": "blender",
+      "template": "globe_network",
+      "params": {
+       "accent": "magenta",
+       "variant": 2,
+       "seed": 11
+      },
+      "asset": "globe_network_1"
+     }
+    },
+    {
+     "say": "Transformer models are also used in systems for image and video generation, although these systems differ in how they represent and process their inputs and outputs.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "Transformer models are also used in systems for image"
+     }
+    },
+    {
+     "say": "Four days after the publication of Attention Is All You Need, a multimodal transformer architecture, MultiModel, was published.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "JUNE 2017",
+      "sub": "MultiModel published"
+     }
+    },
+    {
+     "say": "Transformer models are also used in systems for image and video generation, although these systems differ significantly in how they represent and process their respective inputs and outputs.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "Transformer models are also used in systems for image"
+     }
+    },
+    {
+     "say": "The vision transformer adapts the architecture to images by processing image patches as a sequence of tokens.",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "The vision transformer adapts the architecture to images by"
+     }
+    },
+    {
+     "say": "Today, transformer models are used in natural language processing, computer vision, reinforcement learning, audio, robotics, and chess.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "Today, transformer models are used in natural language processing"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Conclusion",
+   "beats": [
+    {
+     "say": "What started as an attempt to improve machine translation at Google quietly built the backbone of modern artificial intelligence.",
+     "visual": {
+      "type": "mg",
+      "kind": "recap",
+      "items": [
+       "2017  Attention Is All You Need",
+       "2018  BERT and early GPT",
+       "2022  ChatGPT release",
+       "2026  Global AI boom"
+      ]
+     }
+    },
+    {
+     "say": "A 2017 research paper changed the trajectory of technology across the globe.",
+     "visual": {
+      "type": "mg",
+      "kind": "end_card",
+      "text": "Thanks for watching"
+     }
+    }
+   ]
+  }
+ ],
+ "topic": "How Google's Transformer architecture accidentally created the generative AI boom",
+ "wiki_title": "Transformer (deep learning)",
+ "sources": [
+  {
+   "title": "Transformer (deep learning)",
+   "url": "https://en.wikipedia.org/wiki/Transformer_(deep_learning)"
+  },
+  {
+   "title": "Attention Is All You Need",
+   "url": "https://en.wikipedia.org/wiki/Attention_Is_All_You_Need"
+  },
+  {
+   "title": "Large language model",
+   "url": "https://en.wikipedia.org/wiki/Large_language_model"
+  },
+  {
+   "title": "OpenAI",
+   "url": "https://en.wikipedia.org/wiki/OpenAI"
+  }
+ ],
+ "photo_log": [
+  "beat 24: no usable photo for 'Wikipedia office San Francisco'; used title_card",
+  "beat 28: no usable photo for 'Google search data center'; used date_stamp",
+  "beat 32: no usable photo for 'OpenAI logo headquarters'; used date_stamp",
+  "beat 37: no usable photo for 'Artificial intelligence generated art'; used headline",
+  "beat 40: no usable photo for 'Computer vision laboratory'; used title_card"
+ ],
+ "date": "2026-12-23",
+ "warnings": [
+  "864 words is outside the usual 950-1300",
+  "mended without the model: 4 visuals, 0 empty beats dropped",
+  "864 words is outside the usual 950-1300",
+  "mended without the model: 4 visuals, 0 empty beats dropped",
+  "photos are 14% of beats (aim for about a third)"
+ ],
+ "factcheck_log": [
+  "validation (attempt 0): 476 words in the narration: need 715-1400 (aim for 1000-1250)",
+  "validation (attempt 1): 661 words in the narration: need 715-1400 (aim for 1000-1250)"
+ ],
+ "gemini": {
+  "calls": [
+   [
+    "topic",
+    3
+   ],
+   [
+    "write",
+    3
+   ],
+   [
+    "repair",
+    4
+   ],
+   [
+    "repair",
+    3
+   ],
+   [
+    "factcheck",
+    3
+   ],
+   [
+    "vision",
+    3
+   ],
+   [
+    "vision",
+    3
+   ]
+  ],
+  "ledger_entries": 22
+ }
+}
