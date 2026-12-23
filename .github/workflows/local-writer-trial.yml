@@ -1,0 +1,55 @@
+name: Local writer trial
+# Trial branch only: free models writing an explainer script on the runner. No secrets, commits nothing, uploads no video.
+on:
+  push:
+    branches: [local-writer-trial]
+permissions:
+  contents: read
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: gemma-26b, repo: unsloth/gemma-4-26B-A4B-it-qat-GGUF, files: "gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf", mmproj: mmproj-BF16.gguf}
+          - {name: gemma-12b, repo: unsloth/gemma-4-12B-it-qat-GGUF, files: "gemma-4-12B-it-qat-UD-Q4_K_XL.gguf", mmproj: mmproj-BF16.gguf}
+          - {name: gpt-oss-20b, repo: ggml-org/gpt-oss-20b-GGUF, files: "gpt-oss-20b-MXFP4.gguf"}
+          - {name: qwen4-35b-iq1, repo: unsloth/Qwen4-35B-A3B-GGUF, files: "UD-IQ1_M/Qwen4-35B-A3B-UD-IQ1_M-00001-of-00002.gguf UD-IQ1_M/Qwen4-35B-A3B-UD-IQ1_M-00002-of-00002.gguf"}
+    name: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+          pip install -q requests Pillow numpy PyYAML
+          df -h / ; free -g; nproc
+      - name: Get llama.cpp and the model
+        run: |
+          mkdir -p ../lc ../m
+          curl -fsSL https://github.com/ggml-org/llama.cpp/releases/download/b13649/llama-b13649-bin-ubuntu-x64.tar.gz | tar xz -C ../lc
+          for f in ${{ matrix.files }} ${{ matrix.mmproj }}; do
+            curl -fsSL --retry 5 -o "../m/$(basename $f)" "https://huggingface.co/${{ matrix.repo }}/resolve/main/$f"
+          done
+          ls -lh ../m
+      - name: Write a script
+        env:
+          VISION: ${{ matrix.mmproj && '1' || '0' }}
+        run: |
+          mkdir -p trial-out
+          SRV="$(find ../lc -name llama-server -type f | head -1)"
+          FIRST="$(basename $(echo ${{ matrix.files }} | cut -d' ' -f1))"
+          MM="${{ matrix.mmproj }}"
+          LD_LIBRARY_PATH="$(dirname $SRV)" nohup "$SRV" -m "../m/$FIRST" ${MM:+--mmproj ../m/$MM} --host 127.0.0.1 --port 8737 \
+            -c 32768 -np 1 -t 4 --jinja --reasoning-budget 1024 > trial-out/server.log 2>&1 &
+          for i in $(seq 1 600); do curl -sf -m 2 http://127.0.0.1:8737/health >/dev/null && break; sleep 1; done
+          curl -sf http://127.0.0.1:8737/health || { tail -30 trial-out/server.log; exit 1; }
+          python -u trial/run.py 2>&1 | tee trial-out/run.log
+          exit ${PIPESTATUS[0]}
+      - if: always()
+        run: free -g; tail -5 trial-out/server.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "trial-${{ matrix.name }}", path: trial-out, retention-days: 14}
