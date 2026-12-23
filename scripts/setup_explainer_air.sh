@@ -56,6 +56,7 @@ cat > "$PLIST" <<PLISTEOF
     <key>PATH</key><string>$HOME/bin:$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
     <key>HOME</key><string>$HOME</string>
   </dict>
+  <key>Nice</key><integer>10</integer>
   <key>StandardOutPath</key><string>$HOME/Library/Logs/explainer-nightly.launchd.log</string>
   <key>StandardErrorPath</key><string>$HOME/Library/Logs/explainer-nightly.launchd.log</string>
 </dict>
