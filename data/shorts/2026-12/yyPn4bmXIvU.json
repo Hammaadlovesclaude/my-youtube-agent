@@ -1,0 +1,36 @@
+{
+  "product": "AirPods with cameras",
+  "title": "Apple's Next Big AI Device Is AirPods",
+  "date": "2026-12-23",
+  "duration_seconds": 48.1,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/1/short.mp4",
+  "video_id": "yyPn4bmXIvU",
+  "sources": [
+    {
+      "name": "MacRumors",
+      "title": "AirPods With Cameras Could Be Apple's 'Flagship AI Device'",
+      "url": "https://www.macrumors.com/2026/12/23/airpods-with-cameras-could-be-flagship-ai-device/"
+    }
+  ],
+  "narration": "Apple is turning upcoming AirPods into a flagship AI device with built-in cameras. According to Bloomberg's Mark Gurman, Siri will use these low-resolution cameras to identify nearby objects. Gurman reports Apple plans to launch the camera-equipped earbuds in late twenty twenty-seven. Would you wear camera earbuds? MacRumors reports that Gurman believes these camera-equipped earbuds will be a major hit because so many people already own AirPods. Bloomberg's Mark Gurman explains that these low-resolution sensors will not let you take photos or record videos, but instead help Siri guide you through the world. MacRumors notes that an earlier demo found in macOS code showed a wearer saving a book name by holding it up to Siri.",
+  "claims": [
+    {
+      "text": "Apple is counting on AirPods with built-in cameras to become its flagship AI device",
+      "status": "reported",
+      "source": "Mark Gurman",
+      "url": "https://www.macrumors.com/2026/12/23/airpods-with-cameras-could-be-flagship-ai-device/"
+    },
+    {
+      "text": "Siri will use the cameras to identify nearby objects",
+      "status": "reported",
+      "source": "Mark Gurman",
+      "url": "https://www.macrumors.com/2026/12/23/airpods-with-cameras-could-be-flagship-ai-device/"
+    },
+    {
+      "text": "Apple plans to bring the feature to the next generation of AirPods Pro in late 2027",
+      "status": "reported",
+      "source": "Mark Gurman",
+      "url": "https://www.macrumors.com/2026/12/23/airpods-with-cameras-could-be-flagship-ai-device/"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "product": "Nvidia App",
+  "title": "Nvidia App Bug Generates Seven Terabytes of Writes",
+  "date": "2026-12-23",
+  "duration_seconds": 42.8,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/0/short.mp4",
+  "video_id": "1bmvqRMQMjk",
+  "sources": [
+    {
+      "name": "Tom's Hardware",
+      "title": "Nvidia App reportedly rewrites one 5.3MB file about 30,000 times after a single screenshot \u2014 Windows logged nearly 7 terabytes of overlay writes in seven weeks",
+      "url": "https://www.tomshardware.com/pc-components/gpu-drivers/nvidia-app-reportedly-rewrites-one-5-3mb-file-about-30-000-times-after-a-single-screenshot-windows-logged-nearly-7-terabytes-of-overlay-writes-in-seven-weeks"
+    }
+  ],
+  "narration": "One screenshot breaks the Nvidia App completely. Tom's Hardware reports a single screenshot causes the software to rewrite a five point three megabyte index file thirty thousand times. According to a GeForce forums user, Windows logged nearly seven terabytes of overlay writes in just seven weeks. The constant writing adds up to about one hundred fifty seven gigabytes per launch at the application level. Tom's Hardware reports that recording a one-second video before shutting down the system avoids the rebuild. Fortunately, the drive write counter suggests it is not an actual drive killer, according to Tom's Hardware. Have you checked your overlay logs yet?",
+  "claims": [
+    {
+      "text": "The Nvidia App reportedly rewrites one 5.3MB file about 30,000 times after a single screenshot",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/gpu-drivers/nvidia-app-reportedly-rewrites-one-5-3mb-file-about-30-000-times-after-a-single-screenshot-windows-logged-nearly-7-terabytes-of-overlay-writes-in-seven-weeks"
+    },
+    {
+      "text": "Windows logged nearly 7 terabytes of overlay writes in seven weeks",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/gpu-drivers/nvidia-app-reportedly-rewrites-one-5-3mb-file-about-30-000-times-after-a-single-screenshot-windows-logged-nearly-7-terabytes-of-overlay-writes-in-seven-weeks"
+    },
+    {
+      "text": "The index, which catalogs everything in the gallery, is only about 5.3MB but is rewritten about 30,000 times per launch",
+      "status": "reported",
+      "source": "GeForce forums",
+      "url": "https://www.tomshardware.com/pc-components/gpu-drivers/nvidia-app-reportedly-rewrites-one-5-3mb-file-about-30-000-times-after-a-single-screenshot-windows-logged-nearly-7-terabytes-of-overlay-writes-in-seven-weeks"
+    },
+    {
+      "text": "The figure is about 157GB of writes per launch at the application level",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/gpu-drivers/nvidia-app-reportedly-rewrites-one-5-3mb-file-about-30-000-times-after-a-single-screenshot-windows-logged-nearly-7-terabytes-of-overlay-writes-in-seven-weeks"
+    }
+  ]
+}
