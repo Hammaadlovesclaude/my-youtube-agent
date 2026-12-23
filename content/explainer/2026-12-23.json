@@ -189,6 +189,14 @@
      }
     },
     {
+     "say": "That went against conventional wisdom at the time, and even his father Hans Uszkoreit, a well-known computational linguist, was skeptical.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "Even his father was skeptical"
+     }
+    },
+    {
      "say": "The original encoder-decoder Transformer was introduced in a paper submitted to arXiv on June 12, 2017.",
      "visual": {
       "type": "mg",
@@ -198,7 +206,7 @@
      }
     },
     {
-     "say": "The predecessors of transformers were developed as an improvement over previous architectures for machine translation, but have found many applications since across diverse scientific fields.",
+     "say": "Transformers were first developed as an improvement over previous architectures for machine translation, but have found many applications since.",
      "visual": {
       "type": "photo",
       "query": "Research laboratory computers",
@@ -218,6 +226,14 @@
       "type": "mg",
       "kind": "headline",
       "text": "Eight authors, one paper"
+     }
+    },
+    {
+     "say": "The name Transformer was picked because Uszkoreit liked the sound of that word.",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "Why Transformer? He liked the sound"
      }
     }
    ]
@@ -239,11 +255,11 @@
      }
     },
     {
-     "say": "Because standard self-attention has computational and memory costs that grow quadratically with sequence length, independent attention heads allowed the model to focus on different aspects simultaneously.",
+     "say": "There is a price: standard self-attention has computational and memory costs that grow quadratically with sequence length.",
      "visual": {
       "type": "mg",
       "kind": "headline",
-      "text": "Multi-head attention mechanism"
+      "text": "Costs grow quadratically"
      }
     },
     {
@@ -297,11 +313,11 @@
      }
     },
     {
-     "say": "The reference implementation of the original Transformer was written in a TensorFlow library, paving the way for massive language models to emerge across the entire research community.",
+     "say": "The reference implementation of the original Transformer was written in a TensorFlow library.",
      "visual": {
       "type": "mg",
       "kind": "headline",
-      "text": "The reference implementation of the original Transformer was written"
+      "text": "Reference code in TensorFlow"
      }
     },
     {
@@ -353,7 +369,7 @@
      }
     },
     {
-     "say": "Microsoft invested over thirteen billion dollars into OpenAI, migrating their systems to an Azure-based supercomputing platform to accelerate the training of advanced foundational models.",
+     "say": "Microsoft has invested over thirteen billion dollars into OpenAI, whose systems have run on an Azure-based supercomputing platform.",
      "visual": {
       "type": "mg",
       "kind": "big_number",
@@ -380,26 +396,11 @@
      }
     },
     {
-     "say": "OpenAI was originally founded as a nonprofit in December 2015 by Elon Musk, Sam Altman, Ilya Sutskever, Greg Brockman, and several other prominent researchers and technologists.",
-     "visual": {
-      "type": "mg",
-      "kind": "name_cards",
-      "items": [
-       "Elon Musk",
-       "Sam Altman",
-       "Ilya Sutskever",
-       "Greg Brockman"
-      ],
-      "sub": "OpenAI, December 2015"
-     }
-    },
-    {
      "say": "As of September 2026, ChatGPT is the fifth-most-visited website globally.",
      "visual": {
       "type": "mg",
-      "kind": "big_number",
-      "value": "5th",
-      "label": "most-visited website, Sept 2026"
+      "kind": "headline",
+      "text": "Fifth most visited website globally"
      }
     }
    ]
@@ -511,7 +512,7 @@
  ],
  "date": "2026-12-23",
  "warnings": [
-  "755 words is outside the usual 950-1300",
+  "727 words is outside the usual 950-1300",
   "mended without the model: 1 visuals, 0 empty beats dropped",
   "4 beats dropped for repeating an earlier one",
   "photos are 12% of beats (aim for about a third)"
@@ -519,7 +520,7 @@
  "factcheck_log": [
   "validation (attempt 0): 476 words in the narration: need 715-1400 (aim for 1000-1250)",
   "validation (attempt 1): 661 words in the narration: need 715-1400 (aim for 1000-1250)",
-  "2026-12-23: repeated beats removed and five graphics restored by hand after the run"
+  "2026-12-23: after the run, repeated beats removed, graphics restored, and every risky claim checked by hand against the source articles (four lines reworded, two sourced beats added)"
  ],
  "gemini": {
   "calls": [

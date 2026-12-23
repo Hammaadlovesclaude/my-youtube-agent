@@ -5,6 +5,7 @@
   data/explainer/<video_id>.json   the upload record the format comparison reads
 
   python -m agent.explainer.history check --date 2026-12-19      exit 0 if that day is already uploaded
+  python -m agent.explainer.history next-date                      the day a run without a date writes
   python -m agent.explainer.history record --meta meta.json --video-id ID
 """
 import argparse
@@ -13,7 +14,7 @@ import json
 import os
 import re
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from difflib import SequenceMatcher
 
 ROOT = os.path.join(os.path.dirname(__file__), "..", "..")
@@ -95,6 +96,20 @@ def record_upload(meta: dict, video_id: str, history_path: str = None, record_di
     return row
 
 
+CATCH_UP_UTC_HOUR = 13        # the Air's afternoon attempt at the same day's video starts about then
+
+
+def next_date(now: datetime = None, edl_dir: str = None) -> str:
+    """The video a run without a date should write: today's while the Air can still make it and it has no script (the
+    morning attempt failed), otherwise tomorrow's. UTC days: a late start after 18:30 UTC, already the next day in
+    India, must not skip one."""
+    now = now or datetime.now(timezone.utc)
+    today = now.strftime("%Y-%m-%d")
+    if now.hour < CATCH_UP_UTC_HOUR and not os.path.exists(os.path.join(edl_dir or EDL_DIR, f"{today}.json")):
+        return today
+    return (now + timedelta(days=1)).strftime("%Y-%m-%d")
+
+
 def upload_ids(record_dir: str = None) -> set[str]:
     """Every explainer video id on record (the weekly orphan check must not call them lost uploads)."""
     ids = {h["video_id"] for h in load() if h.get("video_id")} if record_dir is None else set()
@@ -108,10 +123,14 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("check")
     c.add_argument("--date", required=True)
+    sub.add_parser("next-date")
     r = sub.add_parser("record")
     r.add_argument("--meta", required=True)
     r.add_argument("--video-id", required=True)
     args = ap.parse_args(argv)
+    if args.cmd == "next-date":
+        print(next_date())
+        return 0
     if args.cmd == "check":
         row = uploaded(load(), args.date)
         print(f"uploaded {row['video_id']}" if row else "not uploaded")

@@ -12,7 +12,7 @@ name: Explainer script
 run-name: explainer ${{ inputs.date || 'next-day' }} ${{ inputs.token }}
 
 on:
-  # Writes and voices TOMORROW's video, so the Air's early-morning job finds it ready. Google's free quotas (20 requests
+  # Writes and voices TOMORROW's video (today's first, if its script is still missing before 13:00 UTC), so the Air's early-morning job finds it ready. Google's free quotas (20 requests
   # per model per key per day) reset at 08:00 UTC and are usually spent by the evening, so the hour matters: GitHub ran
   # the 08:45 cron at 14:40-18:13 UTC (2026-12-19 to 22), when only the smallest model was left. The Mac's longform-slot
   # signal arrives on time (11:41 and 15:41 UTC). Whichever comes first writes the script; the others find it done.
@@ -66,7 +66,7 @@ jobs:
         id: date
         run: |
           if [ -z "$VIDEO_DATE" ]; then
-            VIDEO_DATE="$(date -u -d tomorrow +%F)"   # UTC: a late start after 18:30 UTC must not skip a day
+            VIDEO_DATE="$(python3 -m agent.explainer.history next-date)"
             echo "VIDEO_DATE=$VIDEO_DATE" >> "$GITHUB_ENV"
           fi
           if ! [[ "$VIDEO_DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then

@@ -57,3 +57,14 @@ def test_check_cli_exit_codes(tmp_path, monkeypatch, capsys):
     assert history.main(["check", "--date", "2026-12-19"]) == 1
     history.record_upload(META, "abc", str(tmp_path / "h.json"), str(tmp_path / "r"), NOW)
     assert history.main(["check", "--date", "2026-12-19"]) == 0
+
+
+def test_a_run_without_a_date_writes_todays_missing_script_first(tmp_path):
+    from datetime import datetime, timezone
+
+    def at(hour):
+        return history.next_date(datetime(2026, 12, 24, hour, 41, tzinfo=timezone.utc), str(tmp_path))
+    assert at(11) == "2026-12-24"                       # the afternoon attempt can still use it
+    assert at(15) == at(21) == "2026-12-25"             # too late for today; 21:41 UTC is the 25th in India already
+    (tmp_path / "2026-12-24.json").write_text("{}")
+    assert at(11) == "2026-12-25"
