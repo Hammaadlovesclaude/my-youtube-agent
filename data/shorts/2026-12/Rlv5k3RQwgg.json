@@ -1,0 +1,47 @@
+{
+  "product": "Claude Saved Logins",
+  "title": "Claude Can Now Sign Into Websites For You",
+  "date": "2026-12-23",
+  "duration_seconds": 52.1,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/0/short.mp4",
+  "video_id": "Rlv5k3RQwgg",
+  "sources": [
+    {
+      "name": "Android Authority",
+      "title": "Claude can now save your passwords and sign in for you, but you should think twice",
+      "url": "https://www.androidauthority.com/claude-saved-logins-feature-3749521/"
+    },
+    {
+      "name": "AppleInsider",
+      "title": "Don",
+      "url": "https://appleinsider.com/articles/26/12/22/dont-let-claude-save-your-website-passwords-even-though-it-can?utm_source=rss"
+    }
+  ],
+  "narration": "Claude can now automatically sign into your websites and save your passwords for you. According to Android Authority, Anthropic is rolling out the feature to Pro, Max, and Ultra users in the US. AppleInsider reports you can choose always allow or ask every time with a passkey. But security experts warn that prompt injection attacks could let rogue AI agents abuse your account access. According to AppleInsider, prompt injection involves hiding malicious instructions in content an AI model processes, which could cause the agent to perform unauthorized actions. Android Authority notes that Anthropic's own support document warns against prompt injection risks and suggests avoiding giving Claude access to sensitive information. Would you trust an AI with your website logins?",
+  "claims": [
+    {
+      "text": "Claude can now save your site logins so it can sign in for you during tasks",
+      "status": "confirmed",
+      "source": "Android Authority",
+      "url": "https://www.androidauthority.com/claude-saved-logins-feature-3749521/"
+    },
+    {
+      "text": "The feature is rolling out to Pro, Max, and Ultra users in the US",
+      "status": "confirmed",
+      "source": "Android Authority",
+      "url": "https://www.androidauthority.com/claude-saved-logins-feature-3749521/"
+    },
+    {
+      "text": "Users can save website credentials and decide whether Claude needs permission each time it signs in",
+      "status": "confirmed",
+      "source": "AppleInsider",
+      "url": "https://appleinsider.com/articles/26/12/22/dont-let-claude-save-your-website-passwords-even-though-it-can?utm_source=rss"
+    },
+    {
+      "text": "An attacker doesn't need to obtain your password if they can manipulate an AI agent that's already signed into your account",
+      "status": "reported",
+      "source": "AppleInsider",
+      "url": "https://appleinsider.com/articles/26/12/22/dont-let-claude-save-your-website-passwords-even-though-it-can?utm_source=rss"
+    }
+  ]
+}

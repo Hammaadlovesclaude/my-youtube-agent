@@ -1,0 +1,36 @@
+{
+  "product": "SteamOS 3.10.2",
+  "title": "SteamOS 3.10.2 Secretly Fixes Nvidia GPUs",
+  "date": "2026-12-23",
+  "duration_seconds": 56.5,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/1/short.mp4",
+  "video_id": "tZEw_zcgOhs",
+  "sources": [
+    {
+      "name": "Tom's Hardware",
+      "title": "Latest SteamOS preview makes Nvidia GPUs workable at last \u2014 near-stable support comes with the caveat of an awkward installation process",
+      "url": "https://www.tomshardware.com/software/linux/latest-steamos-preview-makes-nvidia-gpus-workable-at-last-near-stable-support-comes-with-the-caveat-of-an-awkward-installation-process"
+    }
+  ],
+  "narration": "SteamOS just unlocked near-stable Nvidia support without hacky workarounds. Tom's Hardware reports that SteamOS version three point ten point two introduces this via its preview channel. Valve engineer Pierre-Loup Griffais previously confirmed they are working closely with Nvidia. But the catch is an awkward installation process requiring users to temporarily disable their GPU. According to Tom's Hardware, users on the r/SteamOS subreddit say it works surprisingly well after manually enabling hardware acceleration for Steam's Big Picture and Gaming modes. Tom's Hardware also reports that Valve's patch notes mention specific fixes including support for Mesh Shaders on Turing and newer hardware, plus patches for rendering corruption in Shadow of the Tomb Raider and The Surge 2. Will you install SteamOS on your Nvidia rig?",
+  "claims": [
+    {
+      "text": "SteamOS 3.10.2 preview introduces near-stable support for Nvidia graphics cards",
+      "status": "confirmed",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/software/linux/latest-steamos-preview-makes-nvidia-gpus-workable-at-last-near-stable-support-comes-with-the-caveat-of-an-awkward-installation-process"
+    },
+    {
+      "text": "Valve is working very closely with Nvidia to build out compatibility",
+      "status": "confirmed",
+      "source": "Pierre-Loup Griffais",
+      "url": "https://www.tomshardware.com/software/linux/latest-steamos-preview-makes-nvidia-gpus-workable-at-last-near-stable-support-comes-with-the-caveat-of-an-awkward-installation-process"
+    },
+    {
+      "text": "Users say it works well after manually enabling hardware acceleration",
+      "status": "reported",
+      "source": "r/SteamOS subreddit",
+      "url": "https://www.tomshardware.com/software/linux/latest-steamos-preview-makes-nvidia-gpus-workable-at-last-near-stable-support-comes-with-the-caveat-of-an-awkward-installation-process"
+    }
+  ]
+}
