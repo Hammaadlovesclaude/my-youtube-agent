@@ -12,7 +12,10 @@ import re
 
 from .blender import registry
 
-WORDS_HARD = (750, 1400)      # outside this the video is too short or too long (750 words = about 5 minutes)
+# Outside this the video is too short or too long. The format is 6-9 minutes; the first two uploads ran 0.504 and
+# 0.525 s per word (1027 words = 517.8 s, 1103 = 579.4 s), so 715 words is 6 minutes. It was 750, on the wrong
+# assumption that this was 5 minutes. Scripts under WORDS_SOFT are still sent back once to be made longer.
+WORDS_HARD = (715, 1400)
 WORDS_SOFT = (950, 1300)      # outside this: a warning
 CHAPTERS = (7, 10)
 PHOTO_MIN_BEATS = 5           # fewer photo beats than this fails the EDL
@@ -20,6 +23,8 @@ PHOTO_WARN_SHARE = 0.20
 PHOTO_TARGET_SHARE = 1 / 3
 BLENDER_SHARE = (0.08, 0.22)  # warning band around ~15%
 BLENDER_MAX_BEATS = 8         # 3D shots are the slow part on the 8 GB Air
+MAX_AUTO_FIX_SHARE = 0.15     # more broken beats than this patched by repair_structure is a bad script, not a slip
+END_LINE = "Thanks for watching."
 MAX_BEAT_SENTENCES = 3        # 1-2 asked for; 3 is a warning, more is an error
 
 # kind -> {param: type name}. Every key listed is required. Types: str, int, num, strs, pairs.
@@ -45,7 +50,7 @@ MG_KINDS = {
     "end_card": {},
 }
 LIST_SIZES = {"items": (1, 6), "survivors": (1, 6), "lines": (1, 8), "data": (2, 7), "points": (3, 8)}
-FALLBACK_KINDS = ("big_number", "date_stamp", "headline", "title_card")
+FALLBACK_KINDS = ("big_number", "date_stamp", "headline", "title_card", "code_typing")
 
 MG_GUIDE = """\
 big_number {value: "$5,000,000,000,000" (a figure written out, with its unit/sign), label: "first company ever, 2025"}
@@ -144,16 +149,146 @@ def cap_blender(edl: dict) -> int:
     return replaced
 
 
+def visual_problems(v) -> list[str]:
+    """What is wrong with one visual, on its own."""
+    if not isinstance(v, dict):
+        return ["the visual is missing"]
+    t = v.get("type")
+    if t == "mg":
+        spec = MG_KINDS.get(v.get("kind"))
+        if spec is None:
+            return [f"unknown motion graphic kind {v.get('kind')!r}"]
+        out = [f"{v['kind']} needs {key!r}" if key not in v else _check_value(v["kind"], key, typ, v[key])
+               for key, typ in spec.items()]
+        return [p for p in out if p]
+    if t == "photo":
+        q = v.get("query")
+        if not _is_str(q):
+            return ["a photo beat needs a query"]
+        if len(q.split()) < 2 or q.strip().lower() in GENERIC_QUERIES:
+            return [f"photo query {q!r} is too generic; name the real thing, person or place"]
+        return []
+    if t == "blender":
+        return list(registry.check_params(v.get("template"), v.get("params", {})))
+    return [f"unknown visual type {t!r}"]
+
+
+def _tidy_visual(v: dict) -> None:
+    """Accepts harmless variants of a right answer: numbers written as strings, one-word strings given as numbers."""
+    def num(x):
+        if isinstance(x, str) and re.fullmatch(r"-?\d+(?:\.\d+)?", x.strip().replace(",", "")):
+            f = float(x.replace(",", ""))
+            return int(f) if f.is_integer() else f
+        return x
+    for key, typ in MG_KINDS.get(v.get("kind"), {}).items():
+        x = v.get(key)
+        if typ in ("int", "num"):
+            v[key] = num(x) if key in v else None
+            if typ == "int" and isinstance(v[key], float) and v[key].is_integer():
+                v[key] = int(v[key])
+            if v[key] is None:
+                del v[key]
+        elif typ == "str" and _is_num(x):
+            v[key] = str(x)
+        elif typ == "pairs" and isinstance(x, list):
+            v[key] = [[str(p[0]), num(p[1])] if isinstance(p, list) and len(p) == 2 else p for p in x]
+
+
+def repair_structure(edl: dict) -> None:
+    """Mends small slips in the script's structure without a model call, using only what the script already says: a
+    beat with no usable visual gets a graphic of its own words, a beat with nothing to say goes, and the ending gets
+    its recap (of the chapter titles) and end card. Every mended beat is marked "auto"; validate() fails a script with
+    too many of them. Nothing here changes or adds a factual claim."""
+    chapters = edl.get("chapters")
+    if not isinstance(chapters, list):
+        return
+    for ch in chapters:
+        if not isinstance(ch, dict) or not isinstance(ch.get("beats"), list):
+            return                                       # validate() reports it
+    dropped = 0
+    for ch in chapters:
+        rows = []
+        for b in ch["beats"]:
+            v = b.get("visual") if isinstance(b, dict) else None
+            if isinstance(v, dict) and v.get("kind") == "end_card":
+                v["type"] = "mg"
+                if not _is_str(b.get("say")):            # the model often leaves the closing card silent
+                    b["say"] = END_LINE
+            if not isinstance(b, dict) or not _is_str(b.get("say")):
+                dropped += 1
+                continue
+            rows.append(b)
+        ch["beats"] = rows
+        if rows and not _is_str(ch.get("title")):
+            ch["title"] = " ".join(rows[0]["say"].split()[:4]).rstrip(".,;:")
+    if dropped:
+        edl["auto_dropped"] = edl.get("auto_dropped", 0) + dropped
+    edl["chapters"] = chapters = [ch for ch in chapters if ch["beats"]]
+    if not chapters:
+        return
+    flat = beats(edl)
+    for i, b in enumerate(flat):
+        v = b.get("visual")
+        if isinstance(v, dict) and v.get("type") == "mg":
+            _tidy_visual(v)
+        elif isinstance(v, dict) and v.get("type") == "blender" and v.get("template") in registry.TEMPLATES:
+            if registry.check_params(v["template"], v.get("params", {})):
+                v["params"] = {}                         # the template's own defaults
+        problems = visual_problems(v)
+        if v and not problems and v.get("kind") == "end_card" and i < len(flat) - 1:
+            problems = ["an end card before the end"]
+        if problems:
+            before, after = (flat[j].get("visual") if 0 <= j < len(flat) else None for j in (i - 1, i + 1))
+            b["visual"] = fallback_visual(b["say"], before, after)
+            b["auto"] = problems[0]
+    if flat[-1]["visual"].get("kind") != "end_card":
+        chapters[-1]["beats"].append({"say": END_LINE, "visual": {"type": "mg", "kind": "end_card"}, "auto": "no end card"})
+    _merge_stub_chapters(edl)
+    _ensure_recap(edl)
+
+
+def _merge_stub_chapters(edl: dict) -> None:
+    """A chapter of one beat joins the chapter before it while there are chapters to spare."""
+    chapters = edl["chapters"]
+    i = 1
+    while i < len(chapters):
+        if len(chapters[i]["beats"]) < 2 and len(chapters) > CHAPTERS[0]:
+            chapters[i - 1]["beats"] += chapters.pop(i)["beats"]
+        else:
+            i += 1
+
+
+def _ensure_recap(edl: dict) -> None:
+    last = edl["chapters"][-1]["beats"]
+    if any(b["visual"].get("kind") == "recap" for b in last):
+        return
+    titles = [" ".join(ch["title"].split()) for ch in edl["chapters"][1:-1] if _is_str(ch.get("title"))]
+    if len(titles) < 3:
+        return
+    if len(titles) > 6:
+        titles = [titles[round(k * (len(titles) - 1) / 5)] for k in range(6)]
+    photos = sum(b["visual"].get("type") == "photo" for b in beats(edl))
+    for b in reversed(last[:-1]):
+        if b["visual"].get("type") != "photo" or photos > PHOTO_MIN_BEATS:
+            b["visual"] = {"type": "mg", "kind": "recap", "items": titles}
+            b["auto"] = "no recap"
+            return
+
+
+def auto_fixed(edl: dict) -> list[int]:
+    return [i for i, b in enumerate(beats(edl)) if b.get("auto")]
+
+
 def break_repeats(edl: dict) -> int:
-    """Replaces a motion graphic that repeats its neighbour's kind with another one built from its own words, so a
-    model slip does not fail the night. Photos and 3D are left alone. Returns how many were changed."""
+    """Replaces a visual that repeats its neighbour's kind with a motion graphic built from its own words, so a
+    model slip does not fail the night. Photos only while there are photos to spare. Returns how many were changed."""
     bs = beats(edl) if isinstance(edl.get("chapters"), list) else []
     changed = 0
     for i in range(1, len(bs)):
         prev, v = bs[i - 1].get("visual"), bs[i].get("visual")
-        if not (isinstance(prev, dict) and isinstance(v, dict) and v.get("type") == "mg"):
+        if not (isinstance(prev, dict) and isinstance(v, dict)) or visual_key(prev) != visual_key(v):
             continue
-        if visual_key(prev) != visual_key(v):
+        if v.get("type") == "photo" and sum((b.get("visual") or {}).get("type") == "photo" for b in bs) <= PHOTO_MIN_BEATS + 1:
             continue
         after = bs[i + 1].get("visual") if i + 1 < len(bs) else None
         bs[i]["visual"] = fallback_visual(str(bs[i].get("say", "")), prev, after)
@@ -162,7 +297,8 @@ def break_repeats(edl: dict) -> int:
 
 
 def normalize(edl: dict) -> dict:
-    """Trims strings, caps the 3D beats, breaks repeated graphics and names every 3D beat's asset ({template}_{n})."""
+    """Mends the structure, trims strings, caps the 3D beats, breaks repeated graphics and names every 3D beat's asset ({template}_{n})."""
+    repair_structure(edl)
     cap_blender(edl)
     break_repeats(edl)
     n = {}
@@ -217,8 +353,11 @@ def validate(edl: dict) -> tuple[list[str], list[str]]:
             errors.append(f"chapter {ci} ({ch['title']!r}) has fewer than 2 beats")
         for bi, b in enumerate(ch["beats"]):
             if (not isinstance(b, dict) or not _is_str(b.get("say")) or not isinstance(b.get("visual"), dict)):
-                errors.append(f"chapter {ci} beat {bi} needs say and visual")
-                return errors, warnings
+                missing = [k for k, ok in (("say", isinstance(b, dict) and _is_str(b.get("say"))),
+                                           ("visual", isinstance(b, dict) and isinstance(b.get("visual"), dict))) if not ok]
+                errors.append(f"chapter {ci} beat {bi} needs {' and '.join(missing)}")
+    if any(" beat " in e and " needs " in e for e in errors):
+        return errors, warnings
     flat = beats(edl)
     n = len(flat)
     wc = words(edl)
@@ -237,32 +376,18 @@ def validate(edl: dict) -> tuple[list[str], list[str]]:
             warnings.append(f"beat {i}: 3 sentences")
         v = b["visual"]
         t = v.get("type")
-        if t == "mg":
-            spec = MG_KINDS.get(v.get("kind"))
-            if spec is None:
-                errors.append(f"beat {i}: unknown motion graphic kind {v.get('kind')!r}")
-                continue
-            for key, typ in spec.items():
-                if key not in v:
-                    errors.append(f"beat {i}: {v['kind']} needs {key!r}")
-                    continue
-                problem = _check_value(v["kind"], key, typ, v[key])
-                if problem:
-                    errors.append(f"beat {i}: {problem}")
-        elif t == "photo":
+        if t == "photo":
             counts["photo"] += 1
-            q = v.get("query")
-            if not _is_str(q):
-                errors.append(f"beat {i}: a photo beat needs a query")
-            elif len(q.split()) < 2 or q.strip().lower() in GENERIC_QUERIES:
-                errors.append(f"beat {i}: photo query {q!r} is too generic; name the real thing, person or place")
         elif t == "blender":
             counts["blender"] += 1
-            tpl = v.get("template")
-            uses[tpl] = uses.get(tpl, 0) + 1
-            errors += [f"beat {i}: {e}" for e in registry.check_params(tpl, v.get("params", {}))]
-        else:
-            errors.append(f"beat {i}: unknown visual type {t!r}")
+            uses[v.get("template")] = uses.get(v.get("template"), 0) + 1
+        errors += [f"beat {i}: {p}" for p in visual_problems(v)]
+    fixed = auto_fixed(edl)
+    if len(fixed) + edl.get("auto_dropped", 0) > MAX_AUTO_FIX_SHARE * n:
+        errors.append(f"{len(fixed) + edl.get('auto_dropped', 0)} of {n} beats came without a usable visual or narration; "
+                      f"give these beats a proper visual: " + ", ".join(f"beat {i} ({flat[i]['auto']})" for i in fixed))
+    elif fixed or edl.get("auto_dropped"):
+        warnings.append(f"mended without the model: {len(fixed)} visuals, {edl.get('auto_dropped', 0)} empty beats dropped")
     for tpl, k in uses.items():
         if k > registry.MAX_USES:
             errors.append(f"3D template {tpl!r} is used {k} times; at most {registry.MAX_USES}")
@@ -310,6 +435,10 @@ def fallback_candidates(say: str) -> list[dict]:
     short = " ".join(clause.split()[:9]).rstrip(",;:- ")
     out.append({"type": "mg", "kind": "headline", "text": short})
     out.append({"type": "mg", "kind": "title_card", "text": short})
+    # A third kind that always works: a beat has two neighbours, so two could both be taken.
+    ws = short.split()
+    out.append({"type": "mg", "kind": "code_typing", "file": "notes.txt",
+                "lines": [" ".join(ws[k:k + 4]) for k in range(0, len(ws), 4)]})
     return out
 
 
@@ -321,3 +450,55 @@ def fallback_visual(say: str, before: dict | None, after: dict | None) -> dict:
         if visual_key(c) not in avoid:
             return c
     return cands[-1]
+
+
+# ------------------------------------------------------- shapes for Gemini --
+# Enforced by the server (llm.generate schema=), so an answer is always valid JSON with a say and a visual in every
+# beat. One flat visual object: one alternative per kind would exceed the server's limits on schema size.
+
+def _obj(props: dict, required: list) -> dict:
+    return {"type": "object", "properties": props, "required": required}
+
+
+_S, _I = {"type": "string"}, {"type": "integer"}
+_STRS = {"type": "array", "items": _S}
+_MIXED = {"type": ["string", "number"]}
+_PAIRS = {"type": "array", "items": {"type": "array", "prefixItems": [_S, {"type": "number"}], "minItems": 2, "maxItems": 2}}
+
+
+def visual_schema() -> dict:
+    return _obj({
+        "type": {"type": "string", "enum": ["photo", "blender", "mg"]}, "query": _S,
+        "template": {"type": "string", "enum": sorted(registry.TEMPLATES)},
+        "params": _obj({"accent": _S, "variant": _I, "seed": _I, "left": _S, "right": _S,
+                        "values": {"type": "array", "items": {"type": "number"}}}, []),
+        "kind": {"type": "string", "enum": list(MG_KINDS)},
+        "value": _MIXED, "label": _S, "text": _S, "by": _S, "date": _S, "sub": _S, "from": _MIXED, "to": _MIXED,
+        "total": _I, "out": _S, "in": _S, "unit": _S, "items": _STRS, "survivors": _STRS, "lines": _STRS,
+        "data": _PAIRS, "points": _PAIRS}, ["type"])
+
+
+def script_schema() -> dict:
+    beat = _obj({"say": _S, "visual": visual_schema()}, ["say", "visual"])
+    chapter = _obj({"title": _S, "beats": {"type": "array", "items": beat}}, ["title", "beats"])
+    return _obj({"title": _S, "description_hook": _S, "tags": _STRS,
+                 "thumbnail_text": _obj({"lines": _STRS, "number": _S}, ["lines", "number"]),
+                 "chapters": {"type": "array", "items": chapter}},
+                ["title", "description_hook", "tags", "thumbnail_text", "chapters"])
+
+
+def repair_schema() -> dict:
+    return _obj({
+        "changes": {"type": "array", "items": _obj({"i": _I, "say": _S, "visual": visual_schema()}, ["i"])},
+        "inserts": {"type": "array", "items": _obj({"after": _I, "say": _S, "visual": visual_schema()},
+                                                   ["after", "say", "visual"])},
+        "splits": {"type": "array", "items": _obj({"before": _I, "title": _S}, ["before", "title"])},
+        "fields": _obj({"title": _S, "description_hook": _S, "tags": _STRS,
+                        "thumbnail_text": _obj({"lines": _STRS, "number": _S}, ["lines", "number"])}, [])},
+        ["changes", "inserts"])
+
+
+def check_schema() -> dict:
+    issue = _obj({"i": _I, "verdict": {"type": "string", "enum": ["rewrite", "drop"]}, "say": _S,
+                  "visual": visual_schema(), "reason": _S}, ["i", "verdict", "reason"])
+    return _obj({"issues": {"type": "array", "items": issue}}, ["issues"])

@@ -12,9 +12,12 @@ name: Explainer script
 run-name: explainer ${{ inputs.date || 'next-day' }} ${{ inputs.token }}
 
 on:
-  # 08:45 UTC, just after Google's free-tier quotas reset (midnight Pacific): writes and voices TOMORROW's video, so
-  # the Air's 05:00 IST job finds it ready. At 05:00 IST itself the day's quotas are usually spent (20 requests per
-  # model per key per day). The Air still dispatches this itself when the script is missing.
+  # Writes and voices TOMORROW's video, so the Air's early-morning job finds it ready. Google's free quotas (20 requests
+  # per model per key per day) reset at 08:00 UTC and are usually spent by the evening, so the hour matters: GitHub ran
+  # the 08:45 cron at 14:40-18:13 UTC (2026-12-19 to 22), when only the smallest model was left. The Mac's longform-slot
+  # signal arrives on time (11:41 and 15:41 UTC). Whichever comes first writes the script; the others find it done.
+  repository_dispatch:
+    types: [longform-slot]
   schedule:
     - cron: "45 8 * * *"
   workflow_dispatch:
@@ -29,6 +32,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
   write:
@@ -36,11 +40,13 @@ jobs:
     timeout-minutes: 40
     outputs:
       date: ${{ steps.date.outputs.date }}
+      voice: ${{ steps.voice.outputs.needed }}
     concurrency:
       group: repo-data-writers
       cancel-in-progress: false
     env:
       PYTHONUNBUFFERED: "1"
+      LLM_DEBUG_DIR: ${{ github.workspace }}/workdir/explainer_write/failed
       VIDEO_DATE: ${{ inputs.date }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
@@ -60,7 +66,7 @@ jobs:
         id: date
         run: |
           if [ -z "$VIDEO_DATE" ]; then
-            VIDEO_DATE="$(TZ=Asia/Kolkata date -d tomorrow +%F)"
+            VIDEO_DATE="$(date -u -d tomorrow +%F)"   # UTC: a late start after 18:30 UTC must not skip a day
             echo "VIDEO_DATE=$VIDEO_DATE" >> "$GITHUB_ENV"
           fi
           if ! [[ "$VIDEO_DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
@@ -81,6 +87,15 @@ jobs:
         run: |
           if [ -f "content/explainer/$VIDEO_DATE.json" ]; then echo "script for $VIDEO_DATE already written"; exit 0; fi
           python -m agent.explainer.write --date "$VIDEO_DATE"
+
+      # The rejected script and any unreadable model answers, so a failure can be studied without spending calls.
+      - uses: actions/upload-artifact@v4
+        if: ${{ failure() }}
+        with:
+          name: explainer-failed-${{ github.run_id }}
+          path: workdir/explainer_write/failed
+          retention-days: 14
+          if-no-files-found: ignore
 
       # Same rebase-and-retry push as the other data writers. Runs after a failure too: the Gemini ledger must book
       # the calls that were made.
@@ -103,8 +118,19 @@ jobs:
           echo "::error::could not push the explainer script after 5 attempts"
           exit 1
 
+      # Several triggers a day reach this point with the script already written: narrate it only once.
+      - name: Is the narration still missing?
+        id: voice
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          have="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=explainer-voice-$VIDEO_DATE&per_page=10" \
+            --jq '[.artifacts[] | select(.expired | not)] | length' || echo 0)"
+          if [ "$have" -gt 0 ] 2>/dev/null; then echo "needed=false"; else echo "needed=true"; fi >> "$GITHUB_OUTPUT"
+
   voice:
     needs: write
+    if: needs.write.outputs.voice == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 150
     env:

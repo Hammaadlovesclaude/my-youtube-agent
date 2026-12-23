@@ -1,4 +1,5 @@
 import json
+from datetime import datetime, timezone
 
 import pytest
 
@@ -11,6 +12,16 @@ def test_planned_gemini_calls_stay_under_15():
     assert sum(budget.PLAN.values()) < 15
     assert budget.PLAN["repair"] <= 2 and budget.PLAN["vision"] <= 4
     assert budget.CAP <= 30
+
+
+@pytest.fixture(autouse=True)
+def _late_in_the_day(monkeypatch):
+    """No morning hold unless a test asks for it, whatever the clock says."""
+    monkeypatch.setattr(budget, "morning_hold", lambda now=None: 0)
+    monkeypatch.setattr(llm, "_DAY_SPENT", set())
+
+
+HOLD = budget.morning_hold
 
 
 def book(provider, n):
@@ -113,3 +124,62 @@ def test_normal_video_done_reads_todays_utc_row(monkeypatch, tmp_path):
     assert not budget.normal_video_done("2026-12-19")
     monkeypatch.setattr(budget, "LONGFORM_HISTORY", str(tmp_path / "missing.json"))
     assert not budget.normal_video_done("2026-12-17")
+
+
+def test_daytime_runs_leave_enough_for_the_morning_run(monkeypatch):
+    """2026-12-21 and 22: two failed daytime runs spent 29-30 of 30, so the 23:00 UTC run stopped before its first call."""
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    day, night = datetime(2026, 12, 22, 16, tzinfo=timezone.utc), datetime(2026, 12, 22, 23, tzinfo=timezone.utc)
+    monkeypatch.setattr(budget, "morning_hold", lambda now=None: HOLD(day))
+    b = budget.Budget()
+    book("explainer_gemini", b.cap)
+    with pytest.raises(budget.BudgetError, match="kept for the morning run"):
+        budget.Budget().preflight()
+    monkeypatch.setattr(budget, "morning_hold", lambda now=None: HOLD(night))
+    monkeypatch.setattr(budget, "normal_video_done", lambda: True)
+    budget.Budget().preflight()
+    assert budget.Budget().cap == budget.MORNING_HOLD >= sum(budget.PLAN[k] for k in ("topic", "write", "factcheck", "repair", "recheck")) + 1
+
+
+def test_a_model_out_of_daily_quota_is_asked_only_once(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    for k in ("GEMINI_API_KEY_2", "OPENROUTER_API_KEY"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("GEMINI_MODELS", "big,small")
+    asked = []
+
+    def fake(model, *a, **k):
+        asked.append(model)
+        if model == "big":
+            raise llm._HTTPFailure(429, "Rate limit exceeded for model big (limit: 20 requests per day on Free Tier)")
+        return "{}"
+    monkeypatch.setattr(llm, "_gemini", fake)
+    b = budget.Budget()
+    for _ in range(3):
+        b.generate("x", "p", want_json=True)
+    assert asked == ["big", "small", "small", "small"] and b.spent == 4
+
+
+def test_a_refused_schema_is_retried_without_it_on_the_same_model(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    monkeypatch.setenv("GEMINI_MODELS", "big,small")
+    asked = []
+
+    def fake(model, *a, schema=None, **k):
+        asked.append((model, bool(schema)))
+        if schema:
+            raise llm._HTTPFailure(400, "INVALID_ARGUMENT: schema too complex")
+        return "{}"
+    monkeypatch.setattr(llm, "_gemini", fake)
+    assert llm.generate("p", want_json=True, schema={"type": "object"}) == {}
+    assert asked == [("big", True), ("big", False)]
+
+
+def test_an_unreadable_answer_is_kept_when_asked_to(monkeypatch, tmp_path):
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    monkeypatch.setenv("GEMINI_MODELS", "m")
+    monkeypatch.setenv("LLM_DEBUG_DIR", str(tmp_path / "d"))
+    monkeypatch.setattr(llm, "_gemini", lambda *a, **k: '{"a": 1,, }')
+    with pytest.raises(llm.LLMError, match="unparseable"):
+        llm.generate("p", want_json=True)
+    assert len(list((tmp_path / "d").iterdir())) == 2

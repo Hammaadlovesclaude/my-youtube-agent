@@ -3,6 +3,7 @@ import json
 
 import pytest
 
+from agent import llm
 from agent.explainer import budget as budgetmod, history, photos, research, schema, write
 
 
@@ -75,9 +76,11 @@ def test_a_drop_that_breaks_the_rules_triggers_one_repair(offline, edl):
     issues = {"issues": [{"i": i, "verdict": "drop", "reason": "x"} for i in drop_ids[:4]]}
     # the repair returns a script with five photo beats again
     fixed = draft(edl)
-    b = ScriptedBudget({"topic": [topics()], "write": [draft(edl)], "factcheck": [issues], "repair": [fixed], "vision": []})
+    b = ScriptedBudget({"topic": [topics()], "write": [draft(edl)], "factcheck": [issues], "repair": [fixed],
+                        "recheck": [{"issues": []}], "vision": []})
     write.write("2026-12-19", b)
-    assert [c for c, _ in b.log] == ["topic", "write", "factcheck", "repair"]
+    # the repair brought narration back after the fact-check, so that is checked too
+    assert [c for c, _ in b.log] == ["topic", "write", "factcheck", "repair", "recheck"]
 
 
 def test_an_invalid_first_draft_is_repaired(offline, edl):
@@ -147,3 +150,79 @@ def test_the_repair_prompt_carries_the_source_text(offline, edl):
     write.write("2026-12-19", b)
     repair = next(p for label, p in prompts if label == "repair")
     assert "x" * 100 in repair and "=== SOURCE: Wikipedia article \"Nvidia\"" in repair
+
+
+def shorten(d, words):
+    """Cuts narration from the middle until the script has at most `words` words."""
+    flat = schema.beats(d)
+    i = 5
+    while schema.words(d) > words:
+        flat[i]["say"] = " ".join(flat[i]["say"].split()[:5])
+        i += 1
+    return d
+
+
+def test_a_short_script_is_lengthened_with_inserts_only(offline, edl):
+    short = shorten(draft(edl), 748)           # the length that failed run 51105674111
+    line = "The company kept going through a long and difficult year while its rivals were spending far more on their own chips."
+    reply = {"changes": [], "inserts": [{"after": 5 + 2 * k, "say": line, "visual": {"type": "mg", "kind": "headline", "text": "A long year"}}
+                                        for k in range(10)]}
+    b = ScriptedBudget({"topic": [topics()], "write": [short], "repair": [reply], "factcheck": [{"issues": []}], "vision": []})
+    out = write.write("2026-12-19", b)
+    assert schema.words(out) > 900 and [c for c, _ in b.log] == ["topic", "write", "repair", "factcheck"]
+
+
+def test_a_script_of_at_least_six_minutes_survives_a_failed_lengthening(offline, edl):
+    class Busy(ScriptedBudget):
+        def generate(self, label, prompt, **kw):
+            if label == "repair":
+                raise llm.LLMError("busy")
+            return super().generate(label, prompt, **kw)
+    b = Busy({"topic": [topics()], "write": [shorten(draft(edl), 748)], "factcheck": [{"issues": []}], "vision": []})
+    assert schema.words(write.write("2026-12-19", b)) >= schema.WORDS_HARD[0]
+
+
+def test_a_repair_that_makes_things_worse_is_thrown_away(offline, edl, tmp_path):
+    bad = draft(edl)
+    del bad["thumbnail_text"]
+    worse = {"chapters": [{"title": "x", "beats": []}]}
+    good = {"changes": [], "inserts": [], "fields": {"thumbnail_text": {"lines": ["ONE", "TWO"], "number": "1993"}}}
+    b = ScriptedBudget({"topic": [topics()], "write": [bad], "repair": [worse, good], "factcheck": [{"issues": []}], "vision": []})
+    out = write.write("2026-12-19", b)
+    assert out["thumbnail_text"]["number"] == "1993" and len(out["chapters"]) == len(edl["chapters"])
+
+
+def test_apply_repair_uses_the_old_numbering_for_everything(edl):
+    schema.normalize(edl)
+    flat = schema.beats(edl)
+    first = len(edl["chapters"][0]["beats"])
+    new = write.apply_repair(edl, {
+        "changes": [{"i": first + 1, "say": "Changed."}, {"i": 999, "say": "no"}, {"i": 2, "visual": {"type": "mg", "kind": "nope"}}],
+        "inserts": [{"after": 1, "say": "Inserted.", "visual": {}}, {"after": len(flat) - 1, "say": "after the end"}],
+        "splits": [{"before": first + 1, "title": "New Part"}]})
+    says = [b["say"] for b in schema.beats(new)]
+    assert says[2] == "Inserted." and says[first + 2] == "Changed." and len(says) == len(flat) + 1
+    assert new["chapters"][2]["title"] == "New Part" and new["chapters"][2]["beats"][0]["say"] == "Changed."
+    assert [b["visual"] for b in schema.beats(new)][3] == flat[2]["visual"]      # the broken visual was not used
+    assert "Changed." not in [b["say"] for b in flat]                            # the input is untouched
+
+
+def test_photos_that_became_graphics_cannot_repeat_a_neighbour(offline, edl, monkeypatch):
+    def resolve(e, b, w):
+        flat = schema.beats(e)
+        flat[3]["visual"] = {"type": "mg", "kind": "title_card", "text": "a b"}
+        flat[4]["visual"] = {"type": "mg", "kind": "title_card", "text": "c d"}
+        return []
+    monkeypatch.setattr(photos, "resolve", resolve)
+    b = ScriptedBudget({"topic": [topics()], "write": [draft(edl)], "factcheck": [{"issues": []}], "vision": []})
+    write.write("2026-12-19", b)
+
+
+def test_a_rejected_script_is_kept_for_study(offline, edl):
+    bad = draft(edl)
+    del bad["tags"]
+    b = ScriptedBudget({"topic": [topics()], "write": [bad], "repair": [{}, {}], "factcheck": [], "vision": []})
+    with pytest.raises(ValueError, match="tags"):
+        write.write("2026-12-19", b)
+    kept = json.load(open(write.WORKDIR + "/failed/script.json"))
+    assert kept["errors"] and kept["edl"]["chapters"]

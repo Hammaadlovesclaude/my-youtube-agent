@@ -3,21 +3,24 @@
   python -m agent.explainer.write --date 2026-12-19            # content/explainer/2026-12-19.json
   python -m agent.explainer.write --date D --edl-in draft.json # skip the model: validate + resolve photos only
 
-Gemini calls: 1 topic pick, 1 script, 1 fact-check, up to 2 repairs, 2-4 batched photo checks
+Gemini calls: 1 topic pick, 1 script, 1-2 fact-checks, up to 2 repairs, 2-4 batched photo checks
 (budget.py). Every fact has to come from the fetched Wikipedia text.
 """
 import argparse
+import copy
 import json
 import os
 import sys
 from datetime import date as _date
 
+from .. import llm
 from ..longform import focus
 from . import budget as budgetmod, history, photos, research, schema
 from .blender import registry
 
 ROOT = os.path.join(os.path.dirname(__file__), "..", "..")
 MAX_REPAIRS = 2
+OURS = ("topic", "wiki_title", "sources")      # set from the research, never the model's to rewrite
 WORKDIR = os.path.join(ROOT, "workdir", "explainer_write")
 
 
@@ -66,6 +69,7 @@ LENGTH AND SHAPE
 - 1000-1250 words of narration in total (the "say" fields). 7-10 chapters. Count the words.
 - Chapter 0 is a cold open of 3-5 beats. Its first beat is the hook: one startling specific fact or a question
   the video answers. The last chapter wraps up the answer, then a "recap" beat, then a final "end_card" beat.
+  Every beat has narration, the recap and the end_card too.
 - A beat is 1-2 short sentences (at most ~28 words), spoken as written, with ONE visual.
 - Chapter titles are short and plain (2-4 words), e.g. "A Booth at Denny's".
 
@@ -116,14 +120,28 @@ END OF SOURCE TEXT
 SCRIPT
 <<script>>"""
 
-REPAIR_PROMPT = """This video script (JSON) failed validation. Fix ONLY what the errors say and return the COMPLETE
-corrected JSON object, nothing else. Keep the facts, the order and the voice. Do not add facts that are not in the
-source text; when you add narration keep it to what the script already says.
+REPAIR_PROMPT = """This video script has the problems listed under ERRORS. Return ONLY the changes that fix them, never the
+whole script. Beats are numbered [0], [1], ... in the SCRIPT below. Keep the facts, the order and the voice.
+
+Return ONE JSON object:
+{"changes": [{"i": 12, "say": "new narration (leave out to keep it)", "visual": {...} (leave out to keep it)}],
+ "inserts": [{"after": 12, "say": "...", "visual": {...}}],
+ "splits": [{"before": 20, "title": "New Chapter"}],
+ "fields": {"title": "...", "tags": [...], "description_hook": "...", "thumbnail_text": {"lines": [...], "number": "..."}}}
+- "changes" replaces parts of an existing beat. "inserts" adds a new beat after an existing one, in the same chapter.
+  "splits" starts a new chapter at an existing beat (only when there are too few chapters). "fields" only for errors
+  about the title, tags, description_hook or thumbnail_text. Use empty lists for what you do not need.
+- A script that is too short is fixed with "inserts": new beats of 20-28 words spread over the middle chapters, each
+  telling a further detail that IS in the source text and not yet in the script. Never insert after the last beat.
+- A new visual must differ in kind from the beats before and after it.
 
 ERRORS
 <<errors>>
 
 RULES RECAP: <<recap>>
+
+MOTION GRAPHIC KINDS
+<<mg>>
 
 THE ONLY FACTS YOU MAY USE ARE IN THIS SOURCE TEXT (hedge vague dates; add nothing from memory):
 <<sources>>
@@ -163,7 +181,17 @@ def pick_topic(budget, today: str) -> dict:
     raise RuntimeError("no usable topic: every candidate was a repeat or had no Wikipedia article")
 
 
-def _script_text(edl: dict) -> str:
+def _script_text(edl: dict, full: bool = False) -> str:
+    """The script numbered by beat. `full`: with chapter titles, whole visuals and the other fields, for repairs."""
+    if full:
+        head = {k: edl.get(k) for k in ("title", "description_hook", "tags", "thumbnail_text")}
+        rows, n = [json.dumps(head, ensure_ascii=False)], 0
+        for ch in edl.get("chapters", []):
+            rows.append(f"== CHAPTER: {ch.get('title')}")
+            for b in ch.get("beats", []):
+                rows.append(f"[{n}] {b.get('say')}   (visual: {json.dumps(b.get('visual'), ensure_ascii=False)})")
+                n += 1
+        return "\n".join(rows)
     rows = []
     for i, b in enumerate(schema.beats(edl)):
         v = b["visual"]
@@ -210,23 +238,122 @@ def apply_factcheck(edl: dict, issues: list) -> list[str]:
     return log
 
 
-def validated(edl: dict, budget, sources_text: str, log: list) -> tuple[dict, list[str]]:
-    """normalize + validate, spending up to MAX_REPAIRS model calls on fixes. Raises with every error if still bad."""
-    for attempt in range(MAX_REPAIRS + 1):
-        schema.normalize(edl)
-        errors, warnings = schema.validate(edl)
+def apply_repair(edl: dict, reply) -> dict:
+    """A copy of the script with the model's changes in it. Entries that make no sense are ignored."""
+    new = copy.deepcopy(edl)
+    if not isinstance(reply, dict):
+        return new
+    if isinstance(reply.get("chapters"), list):          # a whole script after all
+        return {**reply, **{k: edl[k] for k in OURS if k in edl}}
+
+    def rows(key):
+        return [r for r in reply.get(key) or [] if isinstance(r, dict)]
+
+    def index(v):
+        return v if isinstance(v, int) and not isinstance(v, bool) and 0 <= v < len(flat) else None
+
+    flat = schema.beats(new)
+    for r in rows("changes"):
+        i = index(r.get("i"))
+        if i is None:
+            continue
+        if isinstance(r.get("say"), str) and r["say"].strip():
+            flat[i]["say"] = r["say"].strip()
+        if isinstance(r.get("visual"), dict) and not schema.visual_problems(r["visual"]):
+            flat[i]["visual"] = r["visual"]
+            flat[i].pop("auto", None)
+    inserts, splits = {}, {}
+    for r in rows("inserts"):
+        i = index(r.get("after"))
+        if i is not None and i < len(flat) - 1 and isinstance(r.get("say"), str) and r["say"].strip():
+            inserts.setdefault(i, []).append({"say": r["say"].strip(), "visual": r.get("visual")})
+    for r in rows("splits"):
+        i = index(r.get("before"))
+        if i is not None and isinstance(r.get("title"), str) and r["title"].strip():
+            splits[i] = r["title"].strip()
+    chapters, n = [], 0
+    for ch in new["chapters"]:
+        chapters.append({**ch, "beats": []})
+        for k, b in enumerate(ch["beats"]):
+            if k and n in splits:
+                chapters.append({"title": splits[n], "beats": []})
+            chapters[-1]["beats"] += [b] + inserts.get(n, [])
+            n += 1
+    new["chapters"] = chapters
+    fields = reply.get("fields")
+    if isinstance(fields, dict):
+        new.update({k: fields[k] for k in ("title", "tags", "description_hook", "thumbnail_text") if fields.get(k)})
+    return new
+
+
+def _checked(edl: dict) -> tuple[list[str], list[str], tuple]:
+    """(errors, warnings, badness): badness orders two versions of a script, smaller is better."""
+    schema.normalize(edl)
+    errors, warnings = schema.validate(edl)
+    try:
+        wc = schema.words(edl)
+    except (KeyError, TypeError, AttributeError):
+        wc = 0
+    lo, hi = schema.WORDS_SOFT
+    return errors, warnings, (len(errors), max(0, lo - wc, wc - hi))
+
+
+def validated(edl: dict, budget, sources_text: str, log: list, lengthen: bool = False) -> tuple[dict, list[str]]:
+    """normalize + validate, spending up to MAX_REPAIRS model calls on fixes. A repair that does not make the script
+    better is thrown away. `lengthen`: also try once to bring a valid but short script up to the usual length.
+    Raises with every error if still bad."""
+    chapters = edl.get("chapters")
+    if not isinstance(chapters, list) or not all(isinstance(c, dict) and isinstance(c.get("beats"), list) for c in chapters):
+        _keep_failed(edl, ["no usable chapters"])
+        raise ValueError("the script failed validation:\n  chapters is missing or not a list of {title, beats}")
+    errors, warnings, bad = _checked(edl)
+    for attempt in range(MAX_REPAIRS):
+        short = schema.WORDS_SOFT[0] - schema.words(edl) if lengthen and not errors else 0
+        if budget is None or not (errors or (short > 0 and attempt == 0)):
+            break
+        asks = errors
         if not errors:
-            return edl, warnings
-        log.append(f"validation (attempt {attempt}): " + "; ".join(errors))
-        if attempt == MAX_REPAIRS or budget is None:
-            raise ValueError("the script failed validation:\n  " + "\n  ".join(errors))
-        keep = {k: edl[k] for k in ("topic", "wiki_title", "sources") if k in edl}
-        edl = budget.generate("repair", fill(REPAIR_PROMPT, errors="\n".join(f"- {e}" for e in errors),
-                                             recap=RULES_RECAP, sources=sources_text,
-                                             script=json.dumps(edl, ensure_ascii=False)),
-                              want_json=True, temperature=0.3, timeout=300)
-        edl.update(keep)     # the fetched sources are ours, not the model's to rewrite
-    raise AssertionError("unreachable")
+            asks = [f"{schema.words(edl)} words in the narration: add about {short + 60} words "
+                    f"({(short + 60) // 24 + 1} new beats) of further detail from the source text"]
+        log.append(f"validation (attempt {attempt}): " + "; ".join(asks))
+        print(f"[write] {log[-1]}")
+        try:
+            reply = budget.generate("repair", fill(REPAIR_PROMPT, errors="\n".join(f"- {e}" for e in asks),
+                                                   recap=RULES_RECAP, mg=schema.MG_GUIDE, sources=sources_text,
+                                                   script=_script_text(edl, full=True)),
+                                    want_json=True, temperature=0.3, timeout=300, schema=schema.repair_schema())
+        except (llm.LLMError, budgetmod.BudgetError) as e:
+            if errors:
+                raise
+            print(f"[write] could not lengthen the script, keeping it as it is: {str(e)[:200]}")
+            break
+        new = apply_repair(edl, reply)
+        new_errors, new_warnings, new_bad = _checked(new)
+        if new_bad < bad:
+            edl, errors, warnings, bad = new, new_errors, new_warnings, new_bad
+        else:
+            print("[write] the repair did not improve the script; keeping the version before it")
+    if errors:
+        _keep_failed(edl, errors)
+        raise ValueError("the script failed validation:\n  " + "\n  ".join(errors))
+    return edl, warnings
+
+
+def _keep_failed(edl: dict, errors: list) -> None:
+    """The rejected script, for the workflow to keep as an artifact."""
+    folder = os.path.join(WORKDIR, "failed")
+    os.makedirs(folder, exist_ok=True)
+    with open(os.path.join(folder, "script.json"), "w") as f:
+        json.dump({"errors": errors, "edl": edl}, f, indent=1, ensure_ascii=False)
+
+
+def factcheck(edl: dict, budget, src_text: str, log: list, label: str = "factcheck") -> None:
+    """Checks every beat against the sources and applies the rewrites and drops in place."""
+    issues = budget.generate(label, fill(CHECK_PROMPT, sources=src_text, script=_script_text(edl)),
+                             want_json=True, temperature=0.1, timeout=400, schema=schema.check_schema())
+    for line in apply_factcheck(edl, issues.get("issues", []) if isinstance(issues, dict) else issues):
+        print(f"[factcheck] {line}")
+        log.append(f"factcheck: {line}")
 
 
 def write(day: str, budget, edl_in: dict = None) -> dict:
@@ -239,17 +366,19 @@ def write(day: str, budget, edl_in: dict = None) -> dict:
         edl = budget.generate("write", fill(WRITE_PROMPT, topic=topic["topic"], angle=topic.get("angle", ""),
                                             wiki_title=topic["wiki_title"], sources=src_text,
                                             templates=registry.describe(), mg=schema.MG_GUIDE),
-                              want_json=True, temperature=0.8, timeout=400)
+                              want_json=True, temperature=0.8, timeout=400, schema=schema.script_schema())
+        if not isinstance(edl, dict):
+            raise ValueError("the model did not return a script object")
         edl["topic"], edl["wiki_title"] = topic["topic"], topic["wiki_title"]
         edl["sources"] = [{"title": s["title"], "url": s["url"]} for s in sources]
-        edl, _ = validated(edl, budget, src_text, log)
-        issues = budget.generate("factcheck", fill(CHECK_PROMPT, sources=src_text, script=_script_text(edl)),
-                                 want_json=True, temperature=0.1, timeout=400)
-        changes = apply_factcheck(edl, issues.get("issues", []) if isinstance(issues, dict) else issues)
-        for line in changes:
-            print(f"[factcheck] {line}")
-        log += [f"factcheck: {c}" for c in changes]
+        edl, _ = validated(edl, budget, src_text, log, lengthen=True)
+        factcheck(edl, budget, src_text, log)
+        checked = {b["say"] for b in schema.beats(edl)} | {schema.END_LINE}
         edl, warnings = validated(edl, budget, src_text, log)
+        if any(b["say"] not in checked for b in schema.beats(edl)):
+            # A repair wrote narration after the fact-check, so it is checked too. No model repair after this one.
+            factcheck(edl, budget, src_text, log, "recheck")
+            edl, warnings = validated(edl, None, src_text, log)
     else:
         edl = edl_in
         edl, warnings = validated(edl, None, "", log)
@@ -259,10 +388,12 @@ def write(day: str, budget, edl_in: dict = None) -> dict:
     edl["photo_log"] = photos.resolve(edl, budget, work)
     for line in edl["photo_log"]:
         print(f"[photos] {line}")
+    schema.break_repeats(edl)    # photos that became motion graphics can now match a neighbour
     errors, more = schema.validate(edl)
     if errors:   # a photo fallback can only break the no-repeat rule or the photo floor
         errors = [e for e in errors if "photo beats" not in e]
     if errors:
+        _keep_failed(edl, errors)
         raise ValueError("after photo fallbacks the script is invalid:\n  " + "\n  ".join(errors))
     edl.update(date=day, warnings=warnings + more, factcheck_log=log,
                gemini={"calls": budget.log, "ledger_entries": budget.spent} if budget else None)

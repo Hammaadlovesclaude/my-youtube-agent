@@ -173,3 +173,43 @@ def test_story_ledger_merge_keeps_the_higher_attempt_count():
     theirs = {"stories": {"st-a": {"status": "proposed", "attempts": 3, "history": []}}}
     merged = rdc.merge_story_ledger(ours, theirs)
     assert merged["stories"]["st-a"]["attempts"] == 3
+
+
+def test_usage_ledger_adds_what_both_runs_spent(tmp_path, monkeypatch):
+    base = {"2026-12-22": {"gemini_text": 100}, "2026-12-23": {"gemini_text": 10, "explainer_gemini": 1}}
+    ours = {"2026-12-22": {"gemini_text": 100}, "2026-12-23": {"gemini_text": 30, "explainer_gemini": 1, "pexels": 4}}
+    theirs = {"2026-12-22": {"gemini_text": 100}, "2026-12-23": {"gemini_text": 17, "explainer_gemini": 8}}
+    merged = rdc.merge_usage(ours, theirs, base)
+    assert merged["2026-12-23"] == {"gemini_text": 37, "explainer_gemini": 8, "pexels": 4}
+    assert merged["2026-12-22"] == {"gemini_text": 100}
+
+
+def test_overlapping_usage_commits_rebase_cleanly_with_real_git(tmp_path, monkeypatch):
+    """The explainer and the long-form job start on the same signal and both push data/longform_usage.json."""
+    import subprocess
+
+    def git(*args, ok=True):
+        out = subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *args], cwd=tmp_path, capture_output=True, text=True)
+        assert out.returncode == 0 or not ok, out.stderr
+        return out
+
+    path = tmp_path / "data" / "longform_usage.json"
+    path.parent.mkdir()
+
+    def commit(n):
+        path.write_text(json.dumps({"2026-12-23": {"gemini_text": n}}, indent=2))
+        git("add", ".")
+        git("commit", "-qm", str(n))
+
+    git("init", "-qb", "main")
+    commit(10)
+    git("checkout", "-qb", "mine")
+    commit(17)
+    git("checkout", "-q", "main")
+    commit(30)
+    git("checkout", "-q", "mine")
+    assert git("rebase", "main", ok=False).returncode != 0
+    monkeypatch.chdir(tmp_path)
+    assert rdc.main() == 0
+    git("-c", "core.editor=true", "rebase", "--continue")
+    assert json.loads(path.read_text()) == {"2026-12-23": {"gemini_text": 37}}

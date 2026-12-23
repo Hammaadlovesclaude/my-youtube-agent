@@ -14,10 +14,12 @@ from .. import llm
 from ..longform import usage
 
 # Logical calls the writer plans to make. Photo checks are batched: up to 24 thumbnails a call.
-PLAN = {"topic": 1, "write": 1, "factcheck": 1, "repair": 2, "vision": 4}
+PLAN = {"topic": 1, "write": 1, "factcheck": 1, "repair": 2, "recheck": 1, "vision": 4}
 CAP = usage.CAPS["explainer_gemini"]          # ledger entries per day, retries included
 MIN_NEEDED = 4                                # pick + write + fact-check + one photo check
 RESERVE = int(os.getenv("EXPLAINER_GEMINI_RESERVE", "150"))   # kept for the normal long-form while it has not run
+MORNING_HOLD = 8                              # one full attempt, kept for the Air's early-morning run
+MORNING_UTC_HOUR = 20                         # from here on the early-morning run may spend what was held
 LONGFORM_HISTORY = os.path.join(os.path.dirname(__file__), "..", "..", "content", "longform_history.json")
 
 
@@ -31,21 +33,29 @@ def normal_video_done(today: str = None) -> bool:
         return False
 
 
+def morning_hold(now: datetime = None) -> int:
+    """Entries a run must leave untouched. The Air's early-morning IST run is late in the same UTC day; daytime runs
+    that failed used to spend the whole share, so the morning run stopped before its first call (2026-12-21 and 22)."""
+    now = now or datetime.now(timezone.utc)
+    return 0 if now.hour >= MORNING_UTC_HOUR else MORNING_HOLD
+
+
 class BudgetError(RuntimeError):
     """Not enough of today's Gemini allowance to run; the run should go red rather than start."""
 
 
 class Budget:
     def __init__(self, cap: int = None):
-        self.cap = min(cap or CAP, usage.remaining("explainer_gemini"))
+        self.cap = max(0, min(cap or CAP, usage.remaining("explainer_gemini") - morning_hold()))
         self.spent = 0
         self.log: list[tuple[str, int]] = []
 
     def preflight(self) -> None:
         text_left = usage.remaining("gemini_text")
-        if usage.remaining("explainer_gemini") < MIN_NEEDED:
+        if self.cap < MIN_NEEDED:
             raise BudgetError(f"explainer Gemini budget for today is used up "
-                              f"({usage.used('explainer_gemini')}/{usage.CAPS['explainer_gemini']})")
+                              f"({usage.used('explainer_gemini')}/{usage.CAPS['explainer_gemini']}"
+                              f", {morning_hold()} kept for the morning run)")
         reserve = 0 if normal_video_done() else RESERVE
         if text_left < self.cap + reserve:
             raise BudgetError(f"only {text_left} Gemini calls are left today (cap {usage.CAPS['gemini_text']}); "

@@ -41,6 +41,10 @@ Neither file is source code and neither needs a human:
   data/analytics_capabilities.json - a whole-file probe result; the newer
     probed_at wins outright.
 
+  data/longform_usage.json - calls per service per UTC day. Both sides counted
+    their own calls on top of the same base, so the total is ours + theirs -
+    base.
+
 Usage (from a mid-rebase working tree):
   python scripts/resolve_data_conflicts.py
 """
@@ -59,6 +63,7 @@ STORY_LEDGER = "content/story_history.json"
 NICHE_SCAN = "data/niche_scan.json"
 CHANNEL_HISTORY = "data/channel_history.json"
 CAPABILITIES = "data/analytics_capabilities.json"
+USAGE = "data/longform_usage.json"
 
 # How far along a story is. A merge must never move one backwards: a run that
 # published is authoritative over one that only claimed.
@@ -212,6 +217,29 @@ def merge_capabilities(ours: dict, theirs: dict) -> dict:
     return max(ours, theirs, key=lambda d: str(d.get("probed_at") or ""))
 
 
+def merge_usage(ours: dict, theirs: dict, base: dict | None = None) -> dict:
+    """data/longform_usage.json - {day: {service: calls}}. The explainer and the long-form job run at the same time and
+    each adds its own calls to the counts it started from, so what both added is ours + theirs - base."""
+    base = base or {}
+    merged = {}
+    for day in sorted(set(ours) | set(theirs)):
+        o, t, b = ours.get(day) or {}, theirs.get(day) or {}, base.get(day) or {}
+        if day in base and (day not in ours or day not in theirs):
+            continue                                     # one side pruned an old day
+        merged[day] = {k: max(o.get(k, 0), t.get(k, 0), o.get(k, 0) + t.get(k, 0) - b.get(k, 0))
+                       for k in sorted(set(o) | set(t))}
+    return merged
+
+
+def base_version(path: str) -> dict:
+    """The common ancestor of a conflicted file, {} when there is none."""
+    out = subprocess.run(["git", "show", f":1:{path}"], capture_output=True, text=True)
+    try:
+        return json.loads(out.stdout) if out.returncode == 0 else {}
+    except ValueError:
+        return {}
+
+
 def merge_topics(ours: list, theirs: list) -> list:
     merged, seen = [], set()
     for entry in ours + theirs:
@@ -318,7 +346,7 @@ def main() -> int:
         return 0
 
     counts = {"ledger": 0, "topics": 0, "records": 0, "stories": 0, "niche": 0,
-              "channel": 0, "capabilities": 0}
+              "channel": 0, "capabilities": 0, "usage": 0}
     merges = {
         LEDGER: ("ledger", merge_ledger),
         TOPICS: ("topics", merge_topics),
@@ -326,6 +354,7 @@ def main() -> int:
         NICHE_SCAN: ("niche", merge_niche_scan),
         CHANNEL_HISTORY: ("channel", merge_channel_history),
         CAPABILITIES: ("capabilities", merge_capabilities),
+        USAGE: ("usage", lambda o, t: merge_usage(o, t, base_version(USAGE))),
     }
     unresolved = []
     for path in paths:
@@ -353,7 +382,8 @@ def main() -> int:
           f"{counts['ledger']} ledger, {counts['topics']} topic history, "
           f"{counts['stories']} story ledger, {counts['niche']} niche scan, "
           f"{counts['channel']} channel history, "
-          f"{counts['capabilities']} analytics capabilities.")
+          f"{counts['capabilities']} analytics capabilities, "
+          f"{counts['usage']} usage ledger.")
     if unresolved:
         # Never pretend to have fixed something outside these three shapes -
         # a conflict in source code is a real conflict and needs a human.

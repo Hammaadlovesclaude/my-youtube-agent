@@ -64,9 +64,10 @@ def available() -> bool:
 
 
 def _gemini(model: str, prompt: str, system: str, want_json: bool,
-            temperature: float, timeout: int, images: list[bytes] = None, key: str = None) -> str:
-    # JSON mode would need a full responseFormat schema here; parse_json
-    # already tolerates fenced or wrapped JSON, so want_json is unused.
+            temperature: float, timeout: int, images: list[bytes] = None, key: str = None,
+            schema: dict = None) -> str:
+    # want_json alone changes nothing here (parse_json tolerates fenced or wrapped JSON); a `schema` makes the
+    # server produce valid JSON of that shape, which the small models do not manage on their own for long answers.
     parts = [{"type": "text", "text": prompt}] + [
         {"type": "image", "mime_type": "image/jpeg", "data": base64.b64encode(b).decode()}
         for b in images or []]
@@ -74,8 +75,11 @@ def _gemini(model: str, prompt: str, system: str, want_json: bool,
             "generation_config": {"temperature": temperature}}
     if system:
         body["system_instruction"] = system
-    r = requests.post(GEMINI_URL, headers={"x-goog-api-key": key or os.environ["GEMINI_API_KEY"]},
-                      json=body, timeout=timeout)
+    headers = {"x-goog-api-key": key or os.environ["GEMINI_API_KEY"]}
+    if schema:
+        body["response_format"] = {"type": "text", "mime_type": "application/json", "schema": schema}
+        headers["Api-Revision"] = "2026-05-20"
+    r = requests.post(GEMINI_URL, headers=headers, json=body, timeout=timeout)
     if r.status_code != 200:
         raise _HTTPFailure(r.status_code, r.text[:300])
     data = r.json()
@@ -130,13 +134,32 @@ class _OutOfAttempts(Exception):
     pass
 
 
+# (provider, model) pairs that answered "requests per day" 429 in this process. Asking them again cannot work before
+# the midnight-Pacific reset, and every ask costs a ledger entry.
+_DAY_SPENT: set = set()
+
+
+def _keep_bad_reply(provider: str, model: str, text: str) -> None:
+    """Saves an unparseable answer when LLM_DEBUG_DIR is set, so the failure can be studied without new calls."""
+    folder = os.getenv("LLM_DEBUG_DIR")
+    if not folder:
+        return
+    try:
+        os.makedirs(folder, exist_ok=True)
+        with open(os.path.join(folder, f"reply_{len(os.listdir(folder)):02d}_{provider}_{model}.txt".replace("/", "_")), "w") as f:
+            f.write(text)
+    except OSError as e:
+        print(f"[llm] could not save the bad reply: {e}")
+
+
 def generate(prompt: str, system: str = "", want_json: bool = False,
              temperature: float = 0.7, timeout: int = 240, images: list[bytes] = None,
-             meter: dict = None):
+             meter: dict = None, schema: dict = None):
     """Returns the first successful answer (parsed when want_json). `images`
     (JPEG bytes) go only to Gemini models that can see. `meter` ({"left": n}) caps
     how many ledger-counted attempts this call may make, across every model and
-    retry; the caller reads what is left afterwards."""
+    retry; the caller reads what is left afterwards. `schema` (JSON Schema) is enforced
+    by Gemini; a model that refuses the schema is asked again without it."""
     chain = []
     models = (_models("GEMINI_VISION_MODELS", DEFAULT_GEMINI_VISION_MODELS) if images
               else _models("GEMINI_MODELS", DEFAULT_GEMINI_MODELS))
@@ -156,7 +179,8 @@ def generate(prompt: str, system: str = "", want_json: bool = False,
             print(f"[llm] every model was busy; trying again in {wait} s")
             time.sleep(wait)
         try:
-            result, busy = _try_chain(chain, prompt, system, want_json, temperature, timeout, images, errors, meter)
+            result, busy = _try_chain(chain, prompt, system, want_json, temperature, timeout, images, errors, meter,
+                                      schema)
         except _OutOfAttempts:
             errors.append("attempt budget for this call used up")
             break
@@ -170,11 +194,18 @@ def generate(prompt: str, system: str = "", want_json: bool = False,
 _NONE = object()
 
 
-def _try_chain(chain, prompt, system, want_json, temperature, timeout, images, errors, meter=None):
+def _try_chain(chain, prompt, system, want_json, temperature, timeout, images, errors, meter=None,
+               schema=None):
     """(answer, False) on success; (_NONE, busy) otherwise, busy = some model failed in a way that can heal."""
     busy = False
     for provider, model, call in chain:
+        if (provider, model) in _DAY_SPENT:
+            errors.append(f"{provider}:{model}: daily free quota already used up")
+            continue
         cap = "gemini_text" if provider.startswith("gemini") else "openrouter"
+        extra = {"schema": schema} if schema and provider.startswith("gemini") else {}
+        if images:
+            extra["images"] = images
         for attempt in range(2):
             if meter is not None and meter["left"] <= 0:
                 raise _OutOfAttempts
@@ -186,18 +217,26 @@ def _try_chain(chain, prompt, system, want_json, temperature, timeout, images, e
             if meter is not None:
                 meter["left"] -= 1
             try:
-                text = (call(model, prompt, system, want_json, temperature, timeout, images=images)
-                        if images else call(model, prompt, system, want_json, temperature, timeout))
+                text = call(model, prompt, system, want_json, temperature, timeout, **extra)
                 if not text.strip():
                     raise _HTTPFailure(503, "empty answer")
-                result = parse_json(text) if want_json else text
+                try:
+                    result = parse_json(text) if want_json else text
+                except ValueError:
+                    _keep_bad_reply(provider, model, text)
+                    raise
                 print(f"[llm] answered by {provider}:{model}")
                 return result, False
             except _HTTPFailure as e:
                 errors.append(f"{provider}:{model}: {e}")
+                if e.status == 400 and extra.pop("schema", None):
+                    print(f"[llm] {provider}:{model} refused the JSON schema; asking without it: {str(e)[:200]}")
+                    continue
                 if e.status not in _SKIP_STATUSES:
                     break  # a 400/401/403 will not heal on retry
                 if e.status == 429:
+                    if "per day" in str(e).lower():
+                        _DAY_SPENT.add((provider, model))
                     break  # quota: move to the next model straight away
                 busy = True
                 if attempt:

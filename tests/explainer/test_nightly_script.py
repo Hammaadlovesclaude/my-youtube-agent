@@ -84,3 +84,12 @@ def test_voice_runs_in_its_own_long_job_that_holds_no_data_lock():
     assert "QWEN_DEVICE: cpu" in voice and "download.pytorch.org/whl/cpu" in voice and "kokoro-onnx" in voice
     assert "repo-data-writers" in top and "repo-data-writers" not in voice
     assert "\nconcurrency:" not in wf                                    # the lock is on the write job only
+
+
+def test_the_next_days_script_is_started_by_the_on_time_signal_and_voiced_once():
+    wf = open(os.path.join(ROOT, ".github", "workflows", "explainer-script.yml")).read()
+    top, voice = wf.split("\n  voice:\n")
+    assert "types: [longform-slot]" in top                                # GitHub's own cron ran 6-9 hours late
+    assert "date -u -d tomorrow" in top                                   # a late start after 18:30 UTC keeps its day
+    assert "explainer-voice-$VIDEO_DATE" in top and "actions: read" in top
+    assert "needs.write.outputs.voice == 'true'" in voice
