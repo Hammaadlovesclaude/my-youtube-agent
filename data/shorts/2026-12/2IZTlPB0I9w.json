@@ -1,0 +1,30 @@
+{
+  "product": "Meta Ray-Ban Glasses",
+  "title": "Meta Ray-Ban Glasses Banned In The Netherlands",
+  "date": "2026-12-24",
+  "duration_seconds": 45.2,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/0/short.mp4",
+  "video_id": "2IZTlPB0I9w",
+  "sources": [
+    {
+      "name": "MacRumors",
+      "title": "Dutch Court Halts Sales of Meta Ray-Ban and Oakley Glasses",
+      "url": "https://www.macrumors.com/2026/12/24/dutch-court-halts-sales-meta-ray-ban-oakley/"
+    }
+  ],
+  "narration": "A Dutch court just banned Meta Ray-Ban glasses sales over privacy fears. MacRumors reports the Amsterdam District Court ruled the recording light is not effective enough. Meta cannot use Dutch recordings to train AI. Apple is also reportedly preparing rival smart glasses for June twenty twenty seven. According to MacRumors, the interim ruling also covers Oakley glasses and takes effect immediately. MacRumors notes that penalties start January eighteenth at one hundred thousand euros per day, capped at ten million euros. Bloomberg's Mark Gurman reports that Apple plans to announce its own wearable glasses with cameras at WWDC in June twenty twenty seven.",
+  "claims": [
+    {
+      "text": "A Dutch court has ordered an immediate halt to sales of Meta's camera-equipped Ray-Ban and Oakley glasses in the Netherlands over privacy concerns",
+      "status": "confirmed",
+      "source": "MacRumors",
+      "url": "https://www.macrumors.com/2026/12/24/dutch-court-halts-sales-meta-ray-ban-oakley/"
+    },
+    {
+      "text": "Apple plans to announce its first pair of wearable glasses at WWDC in June 2027",
+      "status": "reported",
+      "source": "Mark Gurman",
+      "url": "https://www.macrumors.com/2026/12/24/dutch-court-halts-sales-meta-ray-ban-oakley/"
+    }
+  ]
+}

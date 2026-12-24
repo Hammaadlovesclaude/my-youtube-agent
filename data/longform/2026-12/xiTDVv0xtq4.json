@@ -1,0 +1,129 @@
+{
+  "rendered_at": "2026-12-24T12:07:03+00:00",
+  "product": "Nvidia App",
+  "title": "Nvidia App Bug Rewrites One File 30,000 Times Causing Massive SSD Wear",
+  "duration_seconds": 337.4,
+  "voice": {
+    "engine": "kokoro",
+    "voice": "am_michael"
+  },
+  "sources": [
+    {
+      "name": "Tom's Hardware",
+      "title": "Nvidia App reportedly rewrites one 5.3MB file about 30,000 times after a single screenshot \u2014 Windows logged nearly 7 terabytes of overlay writes in seven weeks",
+      "url": "https://www.tomshardware.com/pc-components/gpu-drivers/nvidia-app-reportedly-rewrites-one-5-3mb-file-about-30-000-times-after-a-single-screenshot-windows-logged-nearly-7-terabytes-of-overlay-writes-in-seven-weeks"
+    }
+  ],
+  "credits": [
+    "Image: tomshardware.com",
+    "Pexels: Media Hopper Studio",
+    "Pexels: Tima Miroshnichenko",
+    "Pexels: Emrul Kausar Emon"
+  ],
+  "chapters": [
+    {
+      "title": "The Seven Terabyte Bug",
+      "narration": "The Nvidia App rewrote a single file thirty thousand times after one screenshot, according to Tom's Hardware. A user on the GeForce forums discovered that the index file for the capture gallery, which is only about five point three megabytes, gets hammered during application launch. Windows logged nearly seven terabytes of application level writes from the Nvidia Overlay over seven weeks. That is roughly one terabyte of data written every single week just from the overlay background process. Tom's Hardware reports that between October twenty-eighth and December eighteenth, Windows usage records showed six thousand nine hundred seventy-one gigabytes written, representing roughly sixty-two percent of all application writes on the system. The original forum poster also noted that their writes increased from fifty-seven gigabytes per launch in late October to one hundred fifty-eight gigabytes in mid-December after adding about three thousand new screenshots.",
+      "claims": [
+        {
+          "text": "The Nvidia App is reportedly rescanning your entire capture gallery at launch, even after just one screenshot.",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpu-drivers/nvidia-app-reportedly-rewrites-one-5-3mb-file-about-30-000-times-after-a-single-screenshot-windows-logged-nearly-7-terabytes-of-overlay-writes-in-seven-weeks"
+        },
+        {
+          "text": "The index file, which catalogs everything in the gallery, is only about 5.3MB but is rewritten about 30,000 times per launch.",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpu-drivers/nvidia-app-reportedly-rewrites-one-5-3mb-file-about-30-000-times-after-a-single-screenshot-windows-logged-nearly-7-terabytes-of-overlay-writes-in-seven-weeks"
+        },
+        {
+          "text": "Windows had logged roughly 7 TB of application-level writes from the Nvidia Overlay over seven weeks, or about 1 TB per week.",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpu-drivers/nvidia-app-reportedly-rewrites-one-5-3mb-file-about-30-000-times-after-a-single-screenshot-windows-logged-nearly-7-terabytes-of-overlay-writes-in-seven-weeks"
+        }
+      ]
+    },
+    {
+      "title": "How the Checksum Fails",
+      "narration": "Nvidia App calculates checksum twice resulting in false checksum mismatches that trigger massive gallery rebuilds. The software keeps a file called UGCTracker.json that stores an index of screenshots and videos. When the overlay starts up, it calculates a checksum of the gallery folder and compares it to the stored one. If they do not match, the application assumes the index is outdated and rebuilds it completely from scratch. Taking a single screenshot causes the overlay to calculate the checksum twice, around zero point four seconds apart. Since that first number is often wrong, the next launch finds a false mismatch and starts the punishing rebuild loop. In fact, a rebuild on a gallery of about twenty-seven thousand files took about forty minutes. According to Tom's Hardware, the index file is only around five point three megabytes, but the overlay allegedly rewrites all of it again and again during a rebuild, seemingly saving the whole index once per file instead of just doing so at the end. A second user report covered by Tom's Hardware involved more than ten thousand images on a hard drive, where the overlay purportedly rescanned after every restart and made the hard drive noisy for at least three minutes.",
+      "claims": [
+        {
+          "text": "The software keeps a file called UGCTracker.json that stores an index of all the screenshots and videos in the gallery.",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpu-drivers/nvidia-app-reportedly-rewrites-one-5-3mb-file-about-30-000-times-after-a-single-screenshot-windows-logged-nearly-7-terabytes-of-overlay-writes-in-seven-weeks"
+        },
+        {
+          "text": "Take a screenshot, for example. The overlay calculates the checksum twice, around 0.4 seconds apart.",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpu-drivers/nvidia-app-reportedly-rewrites-one-5-3mb-file-about-30-000-times-after-a-single-screenshot-windows-logged-nearly-7-terabytes-of-overlay-writes-in-seven-weeks"
+        }
+      ]
+    },
+    {
+      "title": "The Real Impact on Your SSD",
+      "narration": "Nvidia App writes cost zero point two percent SSD endurance rating over seven weeks of use. According to Tom's Hardware, only an estimated thirty gigabytes of the one hundred fifty-seven gigabytes written per launch actually reaches the solid state drive due to caching. The drive's own write counter rose sixteen gigabytes in twenty-six minutes during a rebuild. For a conventional one terabyte SSD with a six hundred terabytes written rating, seven terabytes of system writes equals about zero point two percent of its total endurance rating in seven weeks. It is a massive waste of processor resources and drive writes, but thankfully not an absolute drive killer. Tom's Hardware points out that when factoring in the caching ratio, the seven terabytes of application writes translates to about one point three terabytes on the actual solid state drive. During testing cited by Tom's Hardware, thirty-seven out of forty-one HDR screenshots resulted in different checksums during a single session while the remaining four matched, showing just how inconsistent the bug can be.",
+      "claims": [
+        {
+          "text": "It would appear that only an estimated estimated 30GB of the 157GB reaches the SSD.",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpu-drivers/nvidia-app-reportedly-rewrites-one-5-3mb-file-about-30-000-times-after-a-single-screenshot-windows-logged-nearly-7-terabytes-of-overlay-writes-in-seven-weeks"
+        },
+        {
+          "text": "For a conventional 1TB SSD with a 600 terabytes written (TBW) rating, that is about 0.2% of the endurance rating in seven weeks.",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpu-drivers/nvidia-app-reportedly-rewrites-one-5-3mb-file-about-30-000-times-after-a-single-screenshot-windows-logged-nearly-7-terabytes-of-overlay-writes-in-seven-weeks"
+        }
+      ]
+    },
+    {
+      "title": "How to Check and Fix It",
+      "narration": "Nvidia App overlay log check reveals bug with CRC log lines in local app data. You can check if your system is affected right now by opening your overlay log file in the local app data folder. Look for CxNative underscore NVIDIA Overlay dot log and compare the numbers after CRC in the last two lines. Different numbers mean your system is affected by the bug. Fortunately, there is a simple workaround discovered by users. Recording a one-second video before shutting down your system ensures the saved checksum is correct, replacing the bad one left by screenshots. Alternatively, turning off the overlay stops the writes immediately, though you do lose your screenshots and on-screen stats. Tom's Hardware notes that sometimes the checksum numbers can match, so the forum poster suggests trying a few screenshots about ten seconds apart. Tom's Hardware also advises that if a rebuild has already started, it is prudent to let it finish because closing the overlay mid-process will make it start all over again the next time the overlay launches.",
+      "claims": [
+        {
+          "text": "You can check for the issue by taking a screenshot and then opening the overlay\u2019s log, CxNative_NVIDIA Overlay.log, in the NVIDIA Overlay folder under %LOCALAPPDATA%\\NVIDIA Corporation.",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpu-drivers/nvidia-app-reportedly-rewrites-one-5-3mb-file-about-30-000-times-after-a-single-screenshot-windows-logged-nearly-7-terabytes-of-overlay-writes-in-seven-weeks"
+        },
+        {
+          "text": "Making a short video as the last capture before shutdown is a workaround that reportedly ensures the checksum saved is correct",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpu-drivers/nvidia-app-reportedly-rewrites-one-5-3mb-file-about-30-000-times-after-a-single-screenshot-windows-logged-nearly-7-terabytes-of-overlay-writes-in-seven-weeks"
+        },
+        {
+          "text": "Turning off the overlay stops the writes immediately; however, you also lose screenshots, recording, and on-screen statistics.",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpu-drivers/nvidia-app-reportedly-rewrites-one-5-3mb-file-about-30-000-times-after-a-single-screenshot-windows-logged-nearly-7-terabytes-of-overlay-writes-in-seven-weeks"
+        }
+      ]
+    },
+    {
+      "title": "Verdict and Your Thoughts",
+      "narration": "Nvidia App fix status remains unpatched by official driver updates as forum threads stay unanswered. Nvidia employees have not yet replied in the forum thread, and there is no official driver fix released for this specific bug yet. While it will not instantly destroy your solid state drive, burning through thousands of file rewrites per launch is completely unacceptable for modern graphics software. Should Nvidia prioritize fixing background software bloat over adding new features, or do you plan to disable the overlay until a patch drops? Let me know your thoughts in the comments below. Tom's Hardware notes that this issue is different from a problem last month where the GeForce driver was writing to a log file while the system was idle, which Nvidia eventually fixed with the sixty-two point forty driver update.",
+      "claims": [
+        {
+          "text": "Nvidia employees have not replied in the thread, and there does not seem to be an official fix yet.",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpu-drivers/nvidia-app-reportedly-rewrites-one-5-3mb-file-about-30-000-times-after-a-single-screenshot-windows-logged-nearly-7-terabytes-of-overlay-writes-in-seven-weeks"
+        }
+      ]
+    }
+  ],
+  "shorts": [
+    {
+      "video_id": "0TgNE0bFh2Q",
+      "chapter": 0,
+      "title": "Nvidia App Destroys SSDs With One Screenshot #shorts"
+    }
+  ],
+  "video_id": "xiTDVv0xtq4"
+}

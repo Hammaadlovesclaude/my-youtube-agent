@@ -1,20 +1,13 @@
 {
-  "pacific_date": "2026-12-23",
-  "units_used": 150,
+  "pacific_date": "2026-12-24",
+  "units_used": 50,
   "units_by_writer": {
-    "run-51322150683-1": 50,
-    "run-51323373899-1": 50,
-    "run-51473106546-1": 50
+    "run-51577481308-1": 50
   },
   "uploads_recorded": [
-    "KZChHto_dMQ",
-    "SNxsKuFYp84",
-    "p9NK2GzPsWk",
-    "Rlv5k3RQwgg",
-    "tZEw_zcgOhs",
-    "1bmvqRMQMjk",
-    "yyPn4bmXIvU",
-    "zzBYv4RxJVY"
+    "xiTDVv0xtq4",
+    "0TgNE0bFh2Q",
+    "2IZTlPB0I9w"
   ],
   "failed_upload_attempts": 0,
   "failed_by_writer": {}
