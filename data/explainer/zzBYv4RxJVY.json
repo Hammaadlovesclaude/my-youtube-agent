@@ -1,0 +1,51 @@
+{
+  "format": "explainer",
+  "video_id": "zzBYv4RxJVY",
+  "date": "2026-12-24",
+  "topic": "How the RISC-V revolution is rewriting the rules of the chip industry",
+  "wiki_title": "RISC-V",
+  "title": "How RISC-V is rewriting the rules of the chip industry",
+  "duration_seconds": 396.1,
+  "uploaded_at": "2026-12-24T00:28:17+00:00",
+  "photos": 2,
+  "blender_beats": 8,
+  "sources": [
+    {
+      "title": "RISC-V",
+      "url": "https://en.wikipedia.org/wiki/RISC-V"
+    },
+    {
+      "title": "Reduced instruction set computer",
+      "url": "https://en.wikipedia.org/wiki/Reduced_instruction_set_computer"
+    },
+    {
+      "title": "University of California, Berkeley",
+      "url": "https://en.wikipedia.org/wiki/University_of_California,_Berkeley"
+    },
+    {
+      "title": "ARM architecture family",
+      "url": "https://en.wikipedia.org/wiki/ARM_architecture_family"
+    },
+    {
+      "title": "Open-source hardware",
+      "url": "https://en.wikipedia.org/wiki/Open-source_hardware"
+    }
+  ],
+  "timings": {
+    "git-pull": 1.0,
+    "script-wait": 561.0,
+    "info_voice_on_runner": 158.2,
+    "assets": 3.0,
+    "blender_circuit_traces_1": 417.9,
+    "blender_chip_moat_1": 388.6,
+    "blender_server_racks_1": 628.4,
+    "blender_globe_network_1": 343.4,
+    "blender_server_racks_2": 681.5,
+    "blender_circuit_traces_2": 435.1,
+    "blender_wireframe_1": 289.6,
+    "blender_chip_hero_1": 509.8,
+    "voice": 0.0,
+    "render": 864.1
+  },
+  "voice": "kokoro"
+}

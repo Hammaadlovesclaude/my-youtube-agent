@@ -29,5 +29,13 @@
     "wiki_title": "Transformer (deep learning)",
     "title": "How Google's 2017 Transformer Paper Started the AI Boom",
     "format": "explainer"
+  },
+  {
+    "date": "2026-12-24",
+    "video_id": "zzBYv4RxJVY",
+    "topic": "How the RISC-V revolution is rewriting the rules of the chip industry",
+    "wiki_title": "RISC-V",
+    "title": "How RISC-V is rewriting the rules of the chip industry",
+    "format": "explainer"
   }
 ]
