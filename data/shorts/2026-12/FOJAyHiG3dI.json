@@ -1,0 +1,45 @@
+{
+  "product": "iPhone 18",
+  "title": "iPhone 18 Drops The Camera Plateau",
+  "date": "2026-12-24",
+  "duration_seconds": 30.2,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/1/short.mp4",
+  "video_id": "FOJAyHiG3dI",
+  "sources": [
+    {
+      "name": "AppleInsider",
+      "title": "New dummy unit leak shows Apple",
+      "url": "https://appleinsider.com/articles/26/12/24/new-dummy-unit-leak-shows-apples-spring-2027-iphones?utm_source=rss"
+    },
+    {
+      "name": "MacRumors",
+      "title": "New Leak Shows iPhone 18, 18e, and Air 2 Designs Side-by-Side",
+      "url": "https://www.macrumors.com/2026/12/24/leak-shows-iphone-18-18e-and-air-2-designs/"
+    },
+    {
+      "name": "AppleInsider",
+      "title": "Design revisions have not been kind to iPhone 18, will still be a huge seller",
+      "url": "https://appleinsider.com/articles/26/12/23/design-revisions-have-not-been-kind-to-iphone-18-will-still-be-a-huge-seller?utm_source=rss"
+    },
+    {
+      "name": "AppleInsider",
+      "title": "iPhone Duo 2 rumored to get iPhone 18 Pro-like camera island",
+      "url": "https://appleinsider.com/articles/26/12/23/iphone-duo-2-rumored-to-get-iphone-18-pro-like-camera-island?utm_source=rss"
+    }
+  ],
+  "narration": "Apple is completely dropping the raised camera plateau on the iPhone eighteen. Leaker Sonny Dickson revealed dummy units showing two camera lenses protruding directly from a flat back glass panel. Bloomberg reports the iPhone eighteen could launch by March twenty twenty seven. According to MacRumors, the Chinese leaker known as Fixed Focus Digital says Apple plans to cut costs by using a flat sheet of glass for the back of the phone. Would you buy a flush camera design?",
+  "claims": [
+    {
+      "text": "Newly leaked dummy units reveal Apple is dropping the raised camera plateau entirely for a flush, minimalist back design.",
+      "status": "rumor",
+      "source": "Sonny Dickson",
+      "url": "https://www.macrumors.com/2026/12/24/leak-shows-iphone-18-18e-and-air-2-designs/"
+    },
+    {
+      "text": "Bloomberg's Mark Gurman expects Apple to unveil the iPhone 18 and iPhone 18e by March 2027.",
+      "status": "rumor",
+      "source": "Mark Gurman",
+      "url": "https://www.macrumors.com/2026/12/24/leak-shows-iphone-18-18e-and-air-2-designs/"
+    }
+  ]
+}

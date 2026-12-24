@@ -1,0 +1,47 @@
+{
+  "product": "GPT-6.2 Cyber",
+  "title": "OpenAI Just Released GPT-6.2 Cyber",
+  "date": "2026-12-24",
+  "duration_seconds": 48.7,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/0/short.mp4",
+  "video_id": "BCaXC09Pro8",
+  "sources": [
+    {
+      "name": "TechCrunch AI",
+      "title": "OpenAI is loosening restrictions on its models for cybersecurity pros | TechCrunch",
+      "url": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/"
+    },
+    {
+      "name": "OpenAI News",
+      "title": "Introducing GPT\u20116.2 Cyber and cyber-critical models in Daybreak",
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber"
+    }
+  ],
+  "narration": "OpenAI just dropped GPT-6.2 Cyber, a specialized model built entirely for automated hacking and reverse engineering. According to OpenAI, it scored higher than Google's Gemini Titanium on ExploitBench Plus. OpenAI reports it achieved arbitrary code execution in eighty-two point seven percent of cases. TechCrunch reports that Greg Brockman and OpenAI testing uncovered Windows kernel vulnerabilities worth over one million dollars in bounties. OpenAI notes the model can operate with very little human direction. TechCrunch reports that OpenAI released the model for select teams participating in its Daybreak Red program. Would you trust an AI to fix your software bugs?",
+  "claims": [
+    {
+      "text": "OpenAI released GPT-6.2 Cyber for automated vulnerability research and binary reverse engineering.",
+      "status": "confirmed",
+      "source": "OpenAI News",
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber"
+    },
+    {
+      "text": "GPT-6.2 Cyber scored higher than Google's Gemini Titanium and Anthropic's Claude Mythos 5.2 on ExploitBench Plus.",
+      "status": "confirmed",
+      "source": "TechCrunch AI",
+      "url": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/"
+    },
+    {
+      "text": "GPT-6.2 Cyber achieved arbitrary code execution in 82.7% of cases on ExploitBench Plus.",
+      "status": "confirmed",
+      "source": "OpenAI News",
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber"
+    },
+    {
+      "text": "GPT-6.2 Cyber uncovered Windows kernel vulnerabilities worth more than $1 million in estimated bounties on DeepBinary.",
+      "status": "confirmed",
+      "source": "OpenAI News",
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber"
+    }
+  ]
+}
