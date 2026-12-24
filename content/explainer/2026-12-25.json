@@ -1,0 +1,778 @@
+{
+ "title": "How a desperate British PC maker built the chip inside your phone",
+ "description_hook": "Faced with fierce American PC competition, a tiny Cambridge company designed an ultra-efficient RISC chip out of sheer resource scarcity. It survived corporate collapse to quietly power nearly every mobile device on earth.",
+ "tags": [
+  "arm",
+  "acorn computers",
+  "apple newton",
+  "risc",
+  "semiconductors",
+  "cambridge",
+  "softbank",
+  "tech history",
+  "smartphones",
+  "silicon"
+ ],
+ "thumbnail_text": {
+  "lines": [
+   "THE CHIP",
+   "INSIDE",
+   "EVERY PHONE"
+  ],
+  "number": "99%"
+ },
+ "chapters": [
+  {
+   "title": "The Invisible Chip",
+   "beats": [
+    {
+     "say": "Virtually every modern smartphone runs on a processor design created by a British company in Cambridge.",
+     "visual": {
+      "type": "blender",
+      "template": "phone_slab",
+      "params": {
+       "accent": "cyan",
+       "variant": 0,
+       "seed": 42
+      },
+      "asset": "phone_slab_1"
+     }
+    },
+    {
+     "say": "Today, processors based on Arm architectures are used in all classes of computing devices, from phones up to supercomputers.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "Every computing device"
+     }
+    },
+    {
+     "say": "Yet the company does not manufacture or sell physical CPUs. It only designs and licenses its technology as intellectual property.",
+     "visual": {
+      "type": "blender",
+      "template": "circuit_traces",
+      "params": {
+       "accent": "lime",
+       "variant": 1,
+       "seed": 12
+      },
+      "asset": "circuit_traces_1"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Acorn and the BBC",
+   "beats": [
+    {
+     "say": "The story began in Cambridge in 1978, when Hermann Hauser and Chris Curry founded Cambridge Processor Unit, later Acorn Computers.",
+     "visual": {
+      "type": "photo",
+      "query": "Acorn Atom computer",
+      "asset": "photo_03",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Acorn_Atom_1981.jpg/1280px-Acorn_Atom_1981.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "Acorn Atom 1981.jpg",
+       "author": "Simon Inns",
+       "license": "CC BY 2.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Acorn_Atom_1981.jpg"
+      }
+     }
+    },
+    {
+     "say": "Before starting the firm, Sophie Wilson designed an automated cow-feeder controller using the 6502 microprocessor during her summer vacation from Cambridge studies.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "Sophie Wilson's early 6502 designs"
+     }
+    },
+    {
+     "say": "Acorn's breakthrough came when they won a contract with the BBC for a computer education project, creating the BBC Micro.",
+     "visual": {
+      "type": "blender",
+      "template": "circuit_traces",
+      "params": {
+       "accent": "amber",
+       "variant": 0,
+       "seed": 10
+      },
+      "asset": "circuit_traces_2"
+     }
+    },
+    {
+     "say": "The founders chose the name Acorn because they wanted a growth-oriented identity, and it conveniently appeared ahead of Apple in local telephone directories.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "The founders chose the name Acorn because they wanted"
+     }
+    },
+    {
+     "say": "Acorn also developed the original RISC OS operating system and used the BBC Micro to establish a strong legacy in British computer education.",
+     "visual": {
+      "type": "blender",
+      "template": "laptop_open",
+      "params": {
+       "accent": "cyan",
+       "variant": 1,
+       "seed": 11
+      },
+      "asset": "laptop_open_1"
+     }
+    },
+    {
+     "say": "Sophie Wilson designed the BBC Micro's operating system and its version of BASIC during the summer of 1981.",
+     "visual": {
+      "type": "mg",
+      "kind": "name_cards",
+      "items": [
+       "Sophie Wilson",
+       "Steve Furber"
+      ],
+      "survivors": [],
+      "data": [],
+      "points": [],
+      "sub": "Sophie Wilson designed the BBC Micro's operating"
+     }
+    },
+    {
+     "say": "To double the performance of the BBC Micro, Acorn struck a deal with Hitachi to secure faster dynamic memory running at four megahertz.",
+     "visual": {
+      "type": "blender",
+      "template": "chip_hero",
+      "params": {
+       "accent": "cyan",
+       "variant": 0,
+       "seed": 4
+      },
+      "asset": "chip_hero_1"
+     }
+    }
+   ]
+  },
+  {
+   "title": "The 1983 Crisis",
+   "beats": [
+    {
+     "say": "By 1981, the IBM Personal Computer arrived, changing the desktop market into a business tool where 8-bit designs could not compete.",
+     "visual": {
+      "type": "photo",
+      "query": "IBM Personal Computer",
+      "asset": "photo_10",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Ibm_pc_5150.jpg/1280px-Ibm_pc_5150.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "Ibm pc 5150.jpg",
+       "author": "Ruben de Rijcke",
+       "license": "CC BY-SA 3.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Ibm_pc_5150.jpg"
+      }
+     }
+    },
+    {
+     "say": "Acorn set a goal to produce a new machine with ten times the performance of the BBC Micro at the same price.",
+     "visual": {
+      "type": "mg",
+      "kind": "big_number",
+      "value": "10x",
+      "label": "performance goal"
+     }
+    },
+    {
+     "say": "Acorn's engineers studied existing 16-bit and 32-bit designs on the market, concluding they were expensive and required too many support chips.",
+     "visual": {
+      "type": "mg",
+      "kind": "strike_list",
+      "items": [
+       "Too expensive",
+       "Too many support chips"
+      ]
+     }
+    },
+    {
+     "say": "The team studied Berkeley RISC papers and visited Western Design Center where high school students laid out chips on Apple II computers, proving that small teams could successfully design processors.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "The team studied Berkeley RISC papers and visited Western"
+     }
+    },
+    {
+     "say": "Visiting the Western Design Center in Arizona convinced Acorn that a tiny group could design an entirely new processor without massive corporate engineering budgets.",
+     "visual": {
+      "type": "blender",
+      "template": "wireframe",
+      "params": {
+       "accent": "amber",
+       "variant": 1,
+       "seed": 7
+      },
+      "asset": "wireframe_1"
+     }
+    },
+    {
+     "say": "Sophie Wilson began designing a custom chip in October 1983.",
+     "visual": {
+      "type": "photo",
+      "query": "Selwyn College Cambridge",
+      "asset": "photo_15",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Selwyn_College_Old_Court%2C_Cambridge%2C_UK_-_Diliff.jpg/1280px-Selwyn_College_Old_Court%2C_Cambridge%2C_UK_-_Diliff.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "Selwyn College Old Court, Cambridge, UK - Diliff.jpg",
+       "author": "Diliff",
+       "license": "CC BY-SA 3.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Selwyn_College_Old_Court,_Cambridge,_UK_-_Diliff.jpg"
+      }
+     }
+    },
+    {
+     "say": "The design concept benefited from Berkeley's RISC research, combining a register-heavy layout with quick interrupt handling inspired by the 6502.",
+     "visual": {
+      "type": "blender",
+      "template": "neural_net",
+      "params": {
+       "accent": "magenta",
+       "variant": 0,
+       "seed": 15
+      },
+      "asset": "neural_net_1"
+     }
+    },
+    {
+     "say": "Wilson tested existing sixteen-bit processors and discovered they all stalled around four megabits per second of bandwidth while requiring costly external chips.",
+     "visual": {
+      "type": "mg",
+      "kind": "bars",
+      "data": [
+       [
+        "Tested CPUs",
+        4
+       ],
+       [
+        "Target Bandwidth",
+        10
+       ]
+      ],
+      "points": [],
+      "unit": ""
+     }
+    }
+   ]
+  },
+  {
+   "title": "Building the RISC",
+   "beats": [
+    {
+     "say": "Drawing inspiration from research at the University of California, Berkeley, they built a reduced instruction set computer processor.",
+     "visual": {
+      "type": "blender",
+      "template": "quads_vs_tris",
+      "params": {
+       "accent": "magenta",
+       "left": "RISC",
+       "right": "CISC",
+       "values": []
+      },
+      "asset": "quads_vs_tris_1"
+     }
+    },
+    {
+     "say": "The original Acorn RISC Machine, or ARM1, was delivered on April 26, 1985, and worked on its very first try.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "26 APR 1985",
+      "sub": "ARM1 works first time"
+     }
+    },
+    {
+     "say": "The design stored program counters and processor flags within a single thirty-two-bit register, halving the critical interrupt overhead compared to rival processors.",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "The design stored program counters and processor flags within"
+     }
+    },
+    {
+     "say": "The instruction set was modified to take advantage of page mode dynamic random-access memory, which doubled memory access performance for graphics.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "Page mode DRAM speed"
+     }
+    },
+    {
+     "say": "A key feature of the design was its exceptionally low electric power consumption and low heat generation.",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "A key feature of the design was its exceptionally"
+     }
+    },
+    {
+     "say": "Sophie Wilson and Steve Furber ensured the design could handle interrupts quickly without extra hardware, cutting overhead significantly compared to traditional architectures.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "Quick interrupt handling"
+     }
+    },
+    {
+     "say": "Acorn introduced the ARM processor commercially in 1986 as a co-processor module for the BBC Micro before releasing the Archimedes computer.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "1986",
+      "sub": "Acorn introduced the ARM processor commercially"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Apple and Spin-off",
+   "beats": [
+    {
+     "say": "Apple selected the ARM processor for its upcoming Newton project, an early personal digital assistant.",
+     "visual": {
+      "type": "photo",
+      "query": "Apple Newton MessagePad",
+      "asset": "photo_25",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Apple_Newton_MessagePad_H1000_in_NMAH.jpg/1280px-Apple_Newton_MessagePad_H1000_in_NMAH.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "Apple Newton MessagePad H1000 in NMAH.jpg",
+       "author": "National Museum of American History",
+       "license": "CC0",
+       "page": "https://commons.wikimedia.org/wiki/File:Apple_Newton_MessagePad_H1000_in_NMAH.jpg"
+      }
+     }
+    },
+    {
+     "say": "Apple engineer Steve Sakoman originally planned to use AT&T's Hobbit processor, but slow progress prompted Apple to back Acorn's innovative RISC architecture instead.",
+     "visual": {
+      "type": "mg",
+      "kind": "swap",
+      "out": "Hobbit",
+      "in": "ARM",
+      "lines": [],
+      "data": [],
+      "points": [],
+      "label": "Apple engineer Steve Sakoman originally planned"
+     }
+    },
+    {
+     "say": "The processor business was separated on December 3, 1990, as a joint venture with Acorn, Apple, and VLSI Technology.",
+     "visual": {
+      "type": "mg",
+      "kind": "milestones",
+      "points": [
+       [
+        "1978",
+        1
+       ],
+       [
+        "1985",
+        2
+       ],
+       [
+        "1990",
+        3
+       ]
+      ],
+      "unit": ""
+     }
+    },
+    {
+     "say": "Apple provided a US$3 million investment, and Larry Tesler helped recruit the first CEO, Robin Saxby.",
+     "visual": {
+      "type": "mg",
+      "kind": "name_cards",
+      "items": [
+       "Larry Tesler",
+       "Robin Saxby"
+      ],
+      "survivors": [],
+      "data": [],
+      "points": [],
+      "sub": "Apple provided a US$3 million investment"
+     }
+    },
+    {
+     "say": "At incorporation, the joint venture replaced Acorn RISC Machine with Advanced RISC Machines because Apple refused to feature a rival computer maker's name.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "At incorporation, the joint venture replaced Acorn RISC Machine"
+     }
+    },
+    {
+     "say": "The company opened Silicon Valley and Tokyo offices in 1994 and invested in Palmchip Corporation in 1997.",
+     "visual": {
+      "type": "mg",
+      "kind": "milestones",
+      "points": [
+       [
+        "1994",
+        1
+       ],
+       [
+        "1997",
+        2
+       ],
+       [
+        "1998",
+        3
+       ]
+      ],
+      "unit": ""
+     }
+    },
+    {
+     "say": "The company achieved its first profitable year in 1993.",
+     "visual": {
+      "type": "mg",
+      "kind": "counter",
+      "to": 1993,
+      "unit": "First profit",
+      "lines": [],
+      "data": [],
+      "points": [],
+      "label": "The company achieved its first profitable year"
+     }
+    },
+    {
+     "say": "Acorn provided twelve employees while VLSI Technology contributed crucial development tools, enabling the joint venture to advance the RISC processor design.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "Acorn provided twelve employees while VLSI Technology contributed crucial"
+     }
+    },
+    {
+     "say": "By February 1999, Apple's original stake had fallen to fourteen point eight percent.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "1999",
+      "sub": "By February 1999, Apple's original stake had"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Public and SoftBank",
+   "beats": [
+    {
+     "say": "In 1998, the company was first listed on the London Stock Exchange and Nasdaq, changing its name to ARM Holdings.",
+     "visual": {
+      "type": "photo",
+      "query": "London Stock Exchange building",
+      "asset": "photo_34",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/London_-_Wellington_-_Stock_Exchange_Tower_-_Royal_Exchange.jpg/1280px-London_-_Wellington_-_Stock_Exchange_Tower_-_Royal_Exchange.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "London - Wellington - Stock Exchange Tower - Royal Exchange.jpg",
+       "author": "Txllxt TxllxT",
+       "license": "CC BY-SA 4.0",
+       "page": "https://commons.wikimedia.org/wiki/File:London_-_Wellington_-_Stock_Exchange_Tower_-_Royal_Exchange.jpg"
+      }
+     }
+    },
+    {
+     "say": "Warren East succeeded Robin Saxby as chief executive in 2001, leading the business across twelve years of explosive mobile phone expansion.",
+     "visual": {
+      "type": "mg",
+      "kind": "name_cards",
+      "items": [
+       "Warren East"
+      ],
+      "survivors": [],
+      "lines": [],
+      "data": [],
+      "points": [],
+      "sub": "Warren East succeeded Robin Saxby as chief"
+     }
+    },
+    {
+     "say": "SoftBank acquired Arm in 2016 for twenty-four billion three hundred million pounds, and later transferred a stake to the SoftBank Vision Fund.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "2016",
+      "sub": "SoftBank acquired Arm in 2016 for twenty-four"
+     }
+    },
+    {
+     "say": "Japanese conglomerate SoftBank Group made an agreed offer for Arm on July 18, 2016, valuing the company at £24.3 billion.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "SoftBank takeover"
+     }
+    },
+    {
+     "say": "In 2017, SoftBank transferred a twenty-five percent stake in Arm to its Vision Fund, which received major backing from Saudi Arabia's sovereign wealth fund.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "2017",
+      "sub": "In 2017, SoftBank transferred a twenty-five percent"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Nvidia and IPO",
+   "beats": [
+    {
+     "say": "In September 2020, Nvidia announced plans to acquire Arm for US$40 billion, which would have been the largest semiconductor acquisition.",
+     "visual": {
+      "type": "mg",
+      "kind": "big_number",
+      "value": "$40 billion",
+      "label": "In September 2020, Nvidia announced plans to acquire"
+     }
+    },
+    {
+     "say": "The proposed acquisition faced fierce opposition from tech companies like Google, Microsoft, and Qualcomm due to potential competition concerns.",
+     "visual": {
+      "type": "mg",
+      "kind": "strike_list",
+      "items": [
+       "Google",
+       "Microsoft",
+       "Qualcomm"
+      ]
+     }
+    },
+    {
+     "say": "A severe management crisis erupted when Arm China's chief executive Allen Wu defied dismissal attempts and publicly declared the joint venture independent.",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "A severe management crisis erupted when Arm China's chief"
+     }
+    },
+    {
+     "say": "Regulatory hurdles and antitrust concerns from the European Commission, UK authorities, and the US Federal Trade Commission ultimately caused the Nvidia deal to collapse.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "Regulatory hurdles and antitrust concerns from the European Commission"
+     }
+    },
+    {
+     "say": "The merger attempt was cancelled in February 2022 due to regulatory pressure from antitrust and national security concerns.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "2022",
+      "sub": "The merger attempt was cancelled in February"
+     }
+    },
+    {
+     "say": "Following the executive standoff, senior engineering talent exited Arm China in 2023 to establish Borui Jingxin, an aggressive domestic chip design rival.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "Following the executive standoff"
+     }
+    },
+    {
+     "say": "Arm subsequently filed for an IPO on the Nasdaq in August 2023, going public at a valuation of US$54.5 billion.",
+     "visual": {
+      "type": "mg",
+      "kind": "big_number",
+      "value": "$54.5 billion",
+      "label": "Arm subsequently filed for an IPO"
+     }
+    },
+    {
+     "say": "In addition to mobile devices, processors based on Arm are deployed as microcontrollers in embedded systems, smart TVs, and smartwatches.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "In addition to mobile devices"
+     }
+    },
+    {
+     "say": "Arm diversified its portfolio beyond Cortex application processors by developing Mali graphics chips and ray-tracing Immortalis GPUs for advanced mobile gaming.",
+     "visual": {
+      "type": "photo",
+      "query": "mobile smartphone gaming screen",
+      "asset": "photo_47",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/App-augmented-reality-game-gps-163042.jpg/1280px-App-augmented-reality-game-gps-163042.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "App-augmented-reality-game-gps-163042.jpg",
+       "author": "Mimzy",
+       "license": "CC0",
+       "page": "https://commons.wikimedia.org/wiki/File:App-augmented-reality-game-gps-163042.jpg"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "title": "Global Dominance",
+   "beats": [
+    {
+     "say": "Today, Arm processor designs are used in all classes of computing devices, powering virtually all modern smartphones.",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "Today, Arm processor designs are used in all classes"
+     }
+    },
+    {
+     "say": "Major technology companies often license these designs to integrate them into their own systems-on-chip alongside graphics and modem components.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "Licensing intellectual property"
+     }
+    },
+    {
+     "say": "Supercomputer maker Cray integrated ARM blades into its XC50 systems, enabling installations like the University of Bristol's Isambard to achieve massive parallel compute.",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "Supercomputer maker Cray integrated ARM blades into its XC50"
+     }
+    },
+    {
+     "say": "Even the world's fastest supercomputers, such as Japan's Fugaku and China's LineShine, rely on Arm architecture.",
+     "visual": {
+      "type": "photo",
+      "query": "supercomputer server room",
+      "asset": "photo_51",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Vlsci_pan_e_small-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "credit": {
+       "title": "Vlsci pan e small-2.jpg",
+       "author": "Vlsci",
+       "license": "CC BY-SA 3.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Vlsci_pan_e_small-2.jpg"
+      }
+     }
+    },
+    {
+     "say": "China's LineShine supercomputer reached number one globally using three-hundred-and-four-core Armv9 processors, demonstrating the architecture's incredible scalability from handhelds to exascale systems.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "China's LineShine supercomputer reached number one globally using three-hundred-and-four-core"
+     }
+    },
+    {
+     "say": "A British computer maker created a simple chip architecture that quietly conquered the entire computing world.",
+     "visual": {
+      "type": "mg",
+      "kind": "recap",
+      "items": [
+       "1978 Acorn founded",
+       "1983 RISC design starts",
+       "1990 Joint venture formed",
+       "2016 SoftBank acquisition"
+      ]
+     }
+    },
+    {
+     "say": "That is how a tiny Cambridge project became the invisible engine inside billions of devices.",
+     "visual": {
+      "type": "mg",
+      "kind": "end_card"
+     }
+    }
+   ]
+  }
+ ],
+ "topic": "How a desperate British PC maker accidentally built the chip inside every smartphone",
+ "wiki_title": "Arm Holdings",
+ "sources": [
+  {
+   "title": "Arm Holdings",
+   "url": "https://en.wikipedia.org/wiki/Arm_Holdings"
+  },
+  {
+   "title": "Acorn Computers",
+   "url": "https://en.wikipedia.org/wiki/Acorn_Computers"
+  },
+  {
+   "title": "Sophie Wilson",
+   "url": "https://en.wikipedia.org/wiki/Sophie_Wilson"
+  },
+  {
+   "title": "Apple Newton",
+   "url": "https://en.wikipedia.org/wiki/Apple_Newton"
+  },
+  {
+   "title": "ARM architecture family",
+   "url": "https://en.wikipedia.org/wiki/ARM_architecture_family"
+  }
+ ],
+ "repeats_dropped": 5,
+ "photo_log": [
+  "beat 6: no usable photo for 'vintage telephone directory business listings'; used headline",
+  "beat 29: no usable photo for 'Acorn Computers headquarters building'; used headline",
+  "beat 41: no usable photo for 'corporate headquarters boardroom conflict'; used title_card",
+  "beat 51: 'supercomputer server room' could not be checked (thumbnails refused); first licensed candidate used"
+ ],
+ "date": "2026-12-25",
+ "warnings": [
+  "5 beats dropped for repeating an earlier one",
+  "photos are 18% of beats (aim for about a third)",
+  "5 beats dropped for repeating an earlier one",
+  "photos are 13% of beats (aim for about a third)"
+ ],
+ "factcheck_log": [
+  "validation (attempt 0): 491 words in the narration: need 715-1400 (aim for 1000-1250); beats 3 and 4 use the same visual kind (photo) twice in a row",
+  "validation (attempt 1): 656 words in the narration: need 715-1400 (aim for 1000-1250)",
+  "factcheck: beat 0 rewritten (The source text does not mention that the company was 'desperate' when creating the design.): Virtually every modern smartphone runs on a processor design created by a desperate British company in Cambridge.  ->  Virtually every modern smartphone runs on a processor design created by a British company in Cambridge.",
+  "factcheck: beat 11 rewritten (The source text does not support 'Out of sheer resource scarcity'.): Out of sheer resource scarcity, Sophie Wilson began designing a simple custom chip in October 1983.  ->  Sophie Wilson began designing a custom chip in October 1983.",
+  "factcheck: beat 19 rewritten (The source text states the company was formed/changed on 3 December 1990, and that it was structured as a joint venture between Acorn, Apple, and VLSI Technolog): To fund further development, the processor business was separated in November 1990 as a joint venture with Acorn, Apple, and VLSI Technology.  ->  The processor business was separated on December 3, 1990, as a joint venture with Acorn, Apple, and VLSI Technology.",
+  "factcheck: beat 19 on-screen text corrected",
+  "factcheck: beat 21 rewritten (The beat chronology mixed up the naming and office opening dates; Advanced RISC Machines Ltd changed its name to ARM Ltd in 1998, whereas the offices opened in ): Following its founding, the company opened Silicon Valley and Tokyo offices in 1994 and invested in Palmchip Corporation in 1997.  ->  The company opened Silicon Valley and Tokyo offices in 1994 and invested in Palmchip Corporation in 1997.",
+  "factcheck: beat 21 on-screen text corrected",
+  "factcheck: beat 22 rewritten (The source text states 'Its first profitable year was 1993' regarding the joint venture company, without referring to the name change in that specific context.): The newly named Advanced RISC Machines achieved its first profitable year in 1993.  ->  The company achieved its first profitable year in 1993.",
+  "factcheck: beat 22 on-screen text corrected",
+  "factcheck: beat 23 rewritten (The source text places the opening of Silicon Valley and Tokyo offices in 1994, not linked as a consequence of the 1999 Apple stake drop.): By February 1999, Apple's original stake had fallen to fourteen point eight percent, while the company established key offices in Silicon Valley and Tokyo to expand globally.  ->  By February 1999, Apple's original stake had fallen to fourteen point eight percent.",
+  "factcheck: beat 23 on-screen text corrected",
+  "factcheck: beat 36 rewritten (The source text does not support the word 'desperate'.): A desperate British computer maker created a simple chip architecture that quietly conquered the entire computing world.  ->  A British computer maker created a simple chip architecture that quietly conquered the entire computing world.",
+  "factcheck: beat 36 on-screen text corrected",
+  "validation (attempt 0): 713 words in the narration: need 715-1400 (aim for 1000-1250)"
+ ],
+ "gemini": {
+  "calls": [
+   [
+    "topic",
+    1
+   ],
+   [
+    "write",
+    3
+   ],
+   [
+    "repair",
+    1
+   ],
+   [
+    "repair",
+    1
+   ],
+   [
+    "factcheck",
+    1
+   ],
+   [
+    "repair",
+    5
+   ],
+   [
+    "recheck",
+    3
+   ],
+   [
+    "vision",
+    1
+   ]
+  ],
+  "ledger_entries": 16
+ }
+}
