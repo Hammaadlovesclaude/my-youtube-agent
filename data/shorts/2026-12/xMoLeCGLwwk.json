@@ -1,0 +1,48 @@
+{
+  "product": "Nvidia AI Servers",
+  "title": "How \"Destroyed\" Nvidia AI Servers End Up in China",
+  "date": "2026-12-25",
+  "duration_seconds": 53.3,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/0/short.mp4",
+  "video_id": "xMoLeCGLwwk",
+  "sources": [
+    {
+      "name": "Tom's Hardware",
+      "title": "Working Nvidia AI servers declared ",
+      "url": "https://www.tomshardware.com/tech-industry/data-centers/nvidia-servers-that-were-destroyed-in-a-fire-reportedly-turn-up-in-china-in-great-condition-smugglers-may-have-found-a-way-to-bypass-export-controls"
+    }
+  ],
+  "narration": "Nvidia servers declared destroyed in a fire turned up working in China. According to The Information, via Tom's Hardware, smugglers found a wild loophole around export controls. An overseas company buys Nvidia AI servers, installs them locally, and runs them for months. Then a disaster hits, like a fire, and the servers are declared dead. A licensed e-waste company certifies them as scrap metal, strips the logos, and ships them to China. Once there, The Information reports working hardware sells for fifty percent above Nvidia's prices, with Blackwell B300 servers disguised as legal L20D units. Nvidia recently said it will rent servers instead of selling them, though existing hardware isn't in its hands. Will renting stop smugglers, or will buyers always find a loophole?",
+  "claims": [
+    {
+      "text": "Nvidia servers said to be destroyed during a fire later turned up in China in working condition.",
+      "status": "reported",
+      "source": "The Information via Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/data-centers/nvidia-servers-that-were-destroyed-in-a-fire-reportedly-turn-up-in-china-in-great-condition-smugglers-may-have-found-a-way-to-bypass-export-controls"
+    },
+    {
+      "text": "An overseas company buys Nvidia AI servers, installs them in local data centers for months, and later reports them as non-operational after a disaster such as a fire.",
+      "status": "reported",
+      "source": "The Information via Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/data-centers/nvidia-servers-that-were-destroyed-in-a-fire-reportedly-turn-up-in-china-in-great-condition-smugglers-may-have-found-a-way-to-bypass-export-controls"
+    },
+    {
+      "text": "A licensed e-waste disposal company certifies the servers as scrap metal, strips Nvidia-adjacent logos, and exports them to China as scrap.",
+      "status": "reported",
+      "source": "The Information via Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/data-centers/nvidia-servers-that-were-destroyed-in-a-fire-reportedly-turn-up-in-china-in-great-condition-smugglers-may-have-found-a-way-to-bypass-export-controls"
+    },
+    {
+      "text": "Working smuggled hardware allegedly sells in China for 50% more than Nvidia's prices, with buyers listing Blackwell B300 servers as L20D units.",
+      "status": "reported",
+      "source": "The Information via Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/data-centers/nvidia-servers-that-were-destroyed-in-a-fire-reportedly-turn-up-in-china-in-great-condition-smugglers-may-have-found-a-way-to-bypass-export-controls"
+    },
+    {
+      "text": "Nvidia said it will rent AI servers to customers instead of selling them to prevent smuggling, though existing servers have different hardware ownership.",
+      "status": "confirmed",
+      "source": "Nvidia via Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/data-centers/nvidia-servers-that-were-destroyed-in-a-fire-reportedly-turn-up-in-china-in-great-condition-smugglers-may-have-found-a-way-to-bypass-export-controls"
+    }
+  ]
+}

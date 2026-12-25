@@ -1,0 +1,30 @@
+{
+  "product": "Cerebras Wafer-Scale AI Chip",
+  "title": "Cerebras AI Chip Sued Over Lifespan",
+  "date": "2026-12-25",
+  "duration_seconds": 52.6,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/1/short.mp4",
+  "video_id": "bJXpqqwoUAY",
+  "sources": [
+    {
+      "name": "Tom's Hardware",
+      "title": "World\u2019s largest chip is wearing out far faster than Cerebras told investors, lawsuit alleges \u2014 short-seller pegs real lifespan at 1.5 to 2.5 years, wafer-scale system measured idling at 80% of its rated power, versus 20% for Nvidia GPUs",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/worlds-largest-chip-is-wearing-out-far-faster-than-cerebras-told-investors-lawsuit-alleges-short-seller-pegs-real-lifespan-at-1-5-to-2-5-years-wafer-scale-system-measured-idling-at-80-percent-of-its-rated-power-versus-20-percent-for-nvidia-gpus"
+    }
+  ],
+  "narration": "The world's largest AI chip might wear out in just two years. A new investor lawsuit claims the Cerebras CS-3 system degrades far faster than IPO paperwork stated. Tom's Hardware reports that continuous dummy operations to stop thermal cracking keep power draw high even when idling. Culper Research pegs real lifespan at one point five to two point five years. According to Tom's Hardware, the proposed class action filed in federal court in Northern California says the chips' real working life falls short of the three to five years used to spread equipment costs. Tom's Hardware also reports that fewer than zero point five percent of CS-3 chips have been taken out of service since launching in twenty twenty four according to the company. Will this lawsuit impact the company's future?",
+  "claims": [
+    {
+      "text": "A new lawsuit alleges the world's largest AI chip wears out far faster than Cerebras told IPO investors",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/worlds-largest-chip-is-wearing-out-far-faster-than-cerebras-told-investors-lawsuit-alleges-short-seller-pegs-real-lifespan-at-1-5-to-2-5-years-wafer-scale-system-measured-idling-at-80-percent-of-its-rated-power-versus-20-percent-for-nvidia-gpus"
+    },
+    {
+      "text": "Culper Research pegs real lifespan at 1.5 to 2.5 years",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/worlds-largest-chip-is-wearing-out-far-faster-than-cerebras-told-investors-lawsuit-alleges-short-seller-pegs-real-lifespan-at-1-5-to-2-5-years-wafer-scale-system-measured-idling-at-80-percent-of-its-rated-power-versus-20-percent-for-nvidia-gpus"
+    }
+  ]
+}
