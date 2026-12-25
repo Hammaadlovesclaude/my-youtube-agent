@@ -1,0 +1,51 @@
+{
+  "format": "explainer",
+  "video_id": "zdnCbpru7Xw",
+  "date": "2026-12-25",
+  "topic": "How a desperate British PC maker accidentally built the chip inside every smartphone",
+  "wiki_title": "Arm Holdings",
+  "title": "How a desperate British PC maker built the chip inside your phone",
+  "duration_seconds": 543.9,
+  "uploaded_at": "2026-12-25T00:48:43+00:00",
+  "photos": 6,
+  "blender_beats": 8,
+  "sources": [
+    {
+      "title": "Arm Holdings",
+      "url": "https://en.wikipedia.org/wiki/Arm_Holdings"
+    },
+    {
+      "title": "Acorn Computers",
+      "url": "https://en.wikipedia.org/wiki/Acorn_Computers"
+    },
+    {
+      "title": "Sophie Wilson",
+      "url": "https://en.wikipedia.org/wiki/Sophie_Wilson"
+    },
+    {
+      "title": "Apple Newton",
+      "url": "https://en.wikipedia.org/wiki/Apple_Newton"
+    },
+    {
+      "title": "ARM architecture family",
+      "url": "https://en.wikipedia.org/wiki/ARM_architecture_family"
+    }
+  ],
+  "timings": {
+    "git-pull": 2.0,
+    "script-wait": 0.0,
+    "info_voice_on_runner": 261.3,
+    "assets": 611.0,
+    "blender_phone_slab_1": 540.9,
+    "blender_circuit_traces_1": 587.0,
+    "blender_circuit_traces_2": 625.5,
+    "blender_laptop_open_1": 702.7,
+    "blender_chip_hero_1": 776.0,
+    "blender_wireframe_1": 380.8,
+    "blender_neural_net_1": 378.8,
+    "blender_quads_vs_tris_1": 353.3,
+    "voice": 0.0,
+    "render": 1306.2
+  },
+  "voice": "kokoro"
+}
