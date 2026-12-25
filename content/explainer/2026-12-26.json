@@ -1,0 +1,503 @@
+{
+ "title": "How DeepMind Taught a Machine to Beat the Go World Champion",
+ "description_hook": "Go was considered immune to AI intuition, until a neural network that learned by playing against itself changed everything. Discover the story of AlphaGo.",
+ "tags": [
+  "alphago",
+  "deepmind",
+  "go",
+  "ai",
+  "neural network",
+  "lee sedol",
+  "machine learning",
+  "google"
+ ],
+ "thumbnail_text": {
+  "lines": [
+   "HOW AI BEAT",
+   "THE GO WORLD",
+   "CHAMPION"
+  ],
+  "number": "4-1"
+ },
+ "chapters": [
+  {
+   "title": "Ancient Game",
+   "beats": [
+    {
+     "say": "How did a computer program defeat the human world champion at an ancient board game thought to be immune to AI intuition?",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "How Google's DeepMind Taught a Machine to Beat the Go World Champion"
+     }
+    },
+    {
+     "say": "Go is considered much more difficult for computers to win than other games such as chess. Its strategic and aesthetic nature makes it hard to directly construct an evaluation function. Almost two decades after IBM's computer Deep Blue beat world chess champion Garry Kasparov in the 1997 match, the strongest Go programs using artificial intelligence techniques only reached about amateur 5-dan level, and still could not beat a professional Go player without a handicap.",
+     "visual": {
+      "type": "photo",
+      "query": "Go board and stones",
+      "asset": "photo_01",
+      "url": "https://live.staticflickr.com/4093/4867276096_bb77344aa2_b.jpg",
+      "credit": {
+       "title": "Go",
+       "author": "A.Davey",
+       "license": "CC BY 2.0",
+       "page": "https://www.flickr.com/photos/40595948@N00/4867276096"
+      }
+     }
+    },
+    {
+     "say": "Its much larger branching factor makes it prohibitively difficult to use traditional AI methods such as alpha–beta pruning, tree traversal, and heuristic search.",
+     "visual": {
+      "type": "blender",
+      "template": "wireframe",
+      "params": {
+       "accent": "cyan",
+       "variant": 0,
+       "seed": 42
+      },
+      "asset": "wireframe_1"
+     }
+    },
+    {
+     "say": "In 2012, the software program Zen, running on a four PC cluster, beat Masaki Takemiya twice at five and four stone handicaps. In 2013, Crazy Stone beat Yoshio Ishida at a four stone handicap.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "Early Go Programs"
+     }
+    }
+   ]
+  },
+  {
+   "title": "London Project",
+   "beats": [
+    {
+     "say": "The London-based DeepMind Technologies, an acquired subsidiary of Google, formed the AlphaGo research project around 2014 to test how well a neural network using deep learning can compete at Go. AlphaGo represents a significant improvement over previous Go programs. In 500 games against other available Go programs, including Crazy Stone and Zen, AlphaGo running on a single computer won all but one.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "2014",
+      "sub": "The London-based DeepMind Technologies, an acquired subsidiary"
+     }
+    },
+    {
+     "say": "A neural network is trained to identify the best moves and the winning percentages of these moves. This improves the strength of the tree search resulting in stronger move selection.",
+     "visual": {
+      "type": "blender",
+      "template": "neural_net",
+      "params": {
+       "accent": "magenta",
+       "variant": 1,
+       "seed": 12
+      },
+      "asset": "neural_net_1"
+     }
+    },
+    {
+     "say": "A limited amount of game-specific feature detection pre-processing is applied to the input before it is sent to the neural networks. The networks are convolutional neural networks with 12 layers, trained by reinforcement learning.",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "A limited amount of game-specific feature detection pre-processing"
+     }
+    },
+    {
+     "say": "AlphaGo's algorithm uses a combination of machine learning and tree search techniques, combined with extensive training, both from human and computer play.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "Machine Learning Meets Tree Search"
+     }
+    },
+    {
+     "say": "AlphaGo was initially trained to mimic human play by attempting to match the moves of expert players from recorded historical games, using a database of around 30 million moves.",
+     "visual": {
+      "type": "mg",
+      "kind": "counter",
+      "to": 30000000,
+      "unit": "moves",
+      "items": [
+       "Expert database"
+      ],
+      "label": "AlphaGo was initially trained to mimic human"
+     }
+    }
+   ]
+  },
+  {
+   "title": "First Match",
+   "beats": [
+    {
+     "say": "In October 2015, in a match against Fan Hui, the original AlphaGo became the first computer Go program to beat a human professional Go player without handicap on a full-sized 19 by 19 board. The announcement of the news was delayed until January 27, 2016 to coincide with the publication of a paper in the journal Nature describing the algorithms used.",
+     "visual": {
+      "type": "photo",
+      "query": "Fan Hui Go player",
+      "asset": "photo_09",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/FAN_Hui_vs_BAO_Yun.jpg/1280px-FAN_Hui_vs_BAO_Yun.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "FAN Hui vs BAO Yun.jpg",
+       "author": "lyonshinogi",
+       "license": "CC BY-SA 2.0",
+       "page": "https://commons.wikimedia.org/wiki/File:FAN_Hui_vs_BAO_Yun.jpg"
+      }
+     }
+    },
+    {
+     "say": "The distributed version of AlphaGo defeated the European Go champion Fan Hui, a 2-dan professional, five to zero. The announcement was delayed until January 2016.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "2016",
+      "sub": "The distributed version of AlphaGo defeated"
+     },
+     "auto": "milestones.points must be a list of 3-8 entries"
+    },
+    {
+     "say": "In a similar matchup, AlphaGo running on multiple computers won all 500 games played against other Go programs, and 77 percent of games played against AlphaGo running on a single computer.",
+     "visual": {
+      "type": "blender",
+      "template": "server_racks",
+      "params": {
+       "accent": "magenta",
+       "variant": 1,
+       "seed": 99
+      },
+      "asset": "server_racks_1"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Seoul Series",
+   "beats": [
+    {
+     "say": "In March 2016, AlphaGo played South Korean professional Go player Lee Sedol, ranked 9-dan, one of the best players at Go, with five games taking place at the Four Seasons Hotel in Seoul, South Korea. AlphaGo ran on Google's cloud computing with its servers located in the United States, and each side had two hours of thinking time plus three 60-second byoyomi periods.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "2016",
+      "sub": "In March 2016, AlphaGo played South Korean"
+     }
+    },
+    {
+     "say": "Out of five games, AlphaGo won four games and Lee won the fourth game, which made him recorded as the only human player who beat AlphaGo in all of its 74 official games.",
+     "visual": {
+      "type": "mg",
+      "kind": "name_cards",
+      "items": [
+       "AlphaGo",
+       "Lee Sedol"
+      ],
+      "data": [
+       [
+        "AlphaGo",
+        4
+       ],
+       [
+        "Lee Sedol",
+        1
+       ]
+      ],
+      "points": [
+       [
+        "Game",
+        4
+       ],
+       [
+        "Won",
+        1
+       ]
+      ],
+      "sub": "Out of five games, AlphaGo won four"
+     }
+    },
+    {
+     "say": "The prize was one million US dollars. Since AlphaGo won four out of five and thus the series, the prize will be donated to charities, including UNICEF, and Lee Sedol received one hundred fifty thousand dollars for participating.",
+     "visual": {
+      "type": "mg",
+      "kind": "counter",
+      "to": 1000000,
+      "unit": "USD prize",
+      "items": [
+       "Charity donation"
+      ],
+      "data": [
+       [
+        "Prize",
+        1000000
+       ],
+       [
+        "Lee",
+        150000
+       ]
+      ],
+      "points": [
+       [
+        "Prize",
+        1000000
+       ],
+       [
+        "Lee",
+        150000
+       ]
+      ],
+      "label": "The prize was one million US dollars"
+     }
+    },
+    {
+     "say": "The win by AlphaGo was chosen by Science as one of the Breakthrough of the Year runners-up on December 22, 2016.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "22 DEC 2016",
+      "sub": "Science Breakthrough Runner-up"
+     }
+    },
+    {
+     "say": "Lee Sedol played white and won the fourth game, following an unexpected move at White 78 described as a brilliant tesuji and by Gu Li as a divine move.",
+     "visual": {
+      "type": "blender",
+      "template": "chip_hero",
+      "params": {
+       "accent": "lime",
+       "variant": 2,
+       "seed": 55
+      },
+      "asset": "chip_hero_1"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Master Run",
+   "beats": [
+    {
+     "say": "On December 29, 2016, a new account on the Tygem server named Magister from South Korea began to play games with professional players, later changing its name to Master on December 30. As of January 5, 2017, AlphaGo Master's online record was 60 wins and 0 losses, playing at the pace of 10 games per day against many world champions.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "Magister becomes Master"
+     }
+    },
+    {
+     "say": "DeepMind confirmed that Magister and Master were both played by an updated version of AlphaGo, called AlphaGo Master.",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "DeepMind confirmed that Magister and Master were both played"
+     }
+    },
+    {
+     "say": "Master played at the pace of ten games per day with little or no resting between games. Its adversaries included many world champions such as Ke Jie, Park Jeong-hwan, Yuta Iyama, and Tuo Jiaxi.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "10 Games Per Day Against World Champions"
+     }
+    },
+    {
+     "say": "AlphaGo Master's online record was 60 wins and 0 losses, including three victories over Go's top-ranked player, Ke Jie.",
+     "visual": {
+      "type": "mg",
+      "kind": "bars",
+      "data": [
+       [
+        "Wins",
+        60
+       ],
+       [
+        "Losses",
+        0
+       ]
+      ],
+      "points": [
+       [
+        "Wins",
+        60
+       ],
+       [
+        "Losses",
+        0
+       ]
+      ],
+      "unit": ""
+     }
+    },
+    {
+     "say": "At the 2017 Future of Go Summit, the Master version of AlphaGo beat Ke Jie in a three-game match, after which AlphaGo was awarded professional 9-dan by the Chinese Weiqi Association.",
+     "visual": {
+      "type": "blender",
+      "template": "globe_network",
+      "params": {
+       "accent": "cyan",
+       "variant": 1,
+       "seed": 91
+      },
+      "asset": "globe_network_1"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Self Taught",
+   "beats": [
+    {
+     "say": "After the match between AlphaGo and Ke Jie, DeepMind retired AlphaGo while continuing AI research in other areas.",
+     "visual": {
+      "type": "mg",
+      "kind": "quote",
+      "text": "we're looking forward to playing some official, full-length games",
+      "by": "Demis Hassabis"
+     }
+    },
+    {
+     "say": "The self-taught AlphaGo Zero achieved a 100 to 0 victory against the early competitive version of AlphaGo, and was completely self-taught without learning from human games. AlphaGo's team published an article in Nature on October 19, 2017, introducing AlphaGo Zero, which surpassed the strength of AlphaGo Lee in three days by winning 100 games to zero.",
+     "visual": {
+      "type": "blender",
+      "template": "chip_moat",
+      "params": {
+       "accent": "amber",
+       "variant": 0,
+       "seed": 73
+      },
+      "asset": "chip_moat_1"
+     }
+    },
+    {
+     "say": "Its successor AlphaZero was perceived as the world's top player in Go by the end of the 2010s.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "END OF 2010S",
+      "sub": "AlphaZero Top Player"
+     }
+    },
+    {
+     "say": "In a paper released on arXiv on December 5, 2017, DeepMind claimed that it generalized AlphaGo Zero's approach into a single AlphaZero algorithm, which achieved within 24 hours a superhuman level of play.",
+     "visual": {
+      "type": "blender",
+      "template": "circuit_traces",
+      "params": {
+       "accent": "lime",
+       "variant": 0,
+       "seed": 77
+      },
+      "asset": "circuit_traces_1"
+     }
+    },
+    {
+     "say": "AlphaZero has in turn been succeeded by a program known as MuZero which learns without being taught the rules.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "AlphaZero has in turn been succeeded by a program"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Final Summary",
+   "beats": [
+    {
+     "say": "AlphaGo represented a significant improvement over previous Go programs, bridging neural networks and Monte Carlo tree search.",
+     "visual": {
+      "type": "mg",
+      "kind": "recap",
+      "items": [
+       "2014  Project formed",
+       "2015  Fan Hui match",
+       "2016  Lee Sedol match",
+       "2017  Master and Zero"
+      ]
+     }
+    },
+    {
+     "say": "From its initial matches in London and Seoul to its online streak as Master, AlphaGo fundamentally changed how we understand artificial intelligence and game strategy.",
+     "visual": {
+      "type": "mg",
+      "kind": "end_card"
+     }
+    }
+   ]
+  }
+ ],
+ "topic": "How Google's DeepMind taught a machine to beat the Go world champion",
+ "wiki_title": "AlphaGo",
+ "sources": [
+  {
+   "title": "AlphaGo",
+   "url": "https://en.wikipedia.org/wiki/AlphaGo"
+  },
+  {
+   "title": "Lee Sedol",
+   "url": "https://en.wikipedia.org/wiki/Lee_Sedol"
+  },
+  {
+   "title": "Google DeepMind",
+   "url": "https://en.wikipedia.org/wiki/Google_DeepMind"
+  },
+  {
+   "title": "Monte Carlo tree search",
+   "url": "https://en.wikipedia.org/wiki/Monte_Carlo_tree_search"
+  },
+  {
+   "title": "AlphaGo versus Lee Sedol",
+   "url": "https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol"
+  }
+ ],
+ "repeats_dropped": 2,
+ "photo_log": [
+  "beat 4: no usable photo for 'Google DeepMind London office'; used date_stamp",
+  "beat 12: no usable photo for 'Four Seasons Hotel Seoul'; used date_stamp",
+  "beat 18: no usable photo for 'Demis Hassabis'; used title_card"
+ ],
+ "date": "2026-12-26",
+ "warnings": [
+  "beat 1: 3 sentences",
+  "beat 4: 3 sentences",
+  "mended without the model: 1 visuals, 0 empty beats dropped",
+  "2 beats dropped for repeating an earlier one",
+  "photos are 17% of beats (aim for about a third)",
+  "3D beats are 24% of beats (aim for about 15%, at most 8)",
+  "beat 1: 3 sentences",
+  "beat 4: 3 sentences",
+  "mended without the model: 1 visuals, 0 empty beats dropped",
+  "2 beats dropped for repeating an earlier one",
+  "3D beats are 24% of beats (aim for about 15%, at most 8)"
+ ],
+ "factcheck_log": [
+  "validation (attempt 0): 626 words in the narration: need 715-1400 (aim for 1000-1250)",
+  "validation (attempt 1): beats 18 and 19 use the same visual kind (photo) twice in a row",
+  "factcheck: beat 16 rewritten (Source says Lee Sedol played black in game 1, 3, and 5, and played white in game 2 and 4. Also source says Lee Sedol played white and won the fourth game, and G): Lee Sedol played white and won the fourth game, following an unexpected move at White 78 described as a brilliant tesuji and by Gu Li as a divine move.  ->  Lee Sedol played white and won the fourth game, following an unexpected move at White 78 described as a brilliant tesuji and by Gu Li as a divine move."
+ ],
+ "gemini": {
+  "calls": [
+   [
+    "topic",
+    3
+   ],
+   [
+    "write",
+    1
+   ],
+   [
+    "repair",
+    1
+   ],
+   [
+    "repair",
+    1
+   ],
+   [
+    "factcheck",
+    1
+   ],
+   [
+    "vision",
+    1
+   ]
+  ],
+  "ledger_entries": 8
+ }
+}
