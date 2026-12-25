@@ -1,0 +1,59 @@
+{
+  "product": "ChatGPT desktop app for Intel Macs",
+  "title": "Your Intel Mac ChatGPT App Has an Expiration Date",
+  "date": "2026-12-25",
+  "duration_seconds": 54.8,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/1/short.mp4",
+  "video_id": "1bQ2ahBJOYU",
+  "sources": [
+    {
+      "name": "AppleInsider",
+      "title": "ChatGPT & Codex for Intel-based Macs will no longer be supported",
+      "url": "https://appleinsider.com/articles/26/12/23/chatgpt-codex-for-intel-based-macs-will-no-longer-be-supported?utm_source=rss"
+    },
+    {
+      "name": "MacRumors",
+      "title": "OpenAI to End ChatGPT and Codex Support for Intel Macs on January 15",
+      "url": "https://www.macrumors.com/2026/12/24/openai-to-end-chatgpt-and-codex-support-for-intel-macs-on-january-15/"
+    }
+  ],
+  "narration": "OpenAI is killing ChatGPT desktop app support for Intel Macs. According to AppleInsider, an OpenAI support document spotted by Mac Magazine confirms support ends on January fifteenth, twenty twenty-seven. MacRumors reports the cutoff also hits the Codex command-line tool and IDE extension. Your existing app will still open. However, OpenAI says there will be no more bug fixes or compatibility guarantees, and AppleInsider warns future updates could break it. They also note this follows Apple dropping Intel Macs in macOS Golden Gate. Separately, MacRumors says OpenAI is retiring ChatGPT Classic on January thirtieth. Intel Mac owners can still use chatgpt.com in a browser. Are you still using an Intel Mac, or did you upgrade to Apple Silicon?",
+  "claims": [
+    {
+      "text": "OpenAI is ending support for the ChatGPT desktop app on Intel-based Macs on January 15, 2027.",
+      "status": "confirmed",
+      "source": "OpenAI via AppleInsider and Mac Magazine",
+      "url": "https://appleinsider.com/articles/26/12/23/chatgpt-codex-for-intel-based-macs-will-no-longer-be-supported?utm_source=rss"
+    },
+    {
+      "text": "OpenAI will also end support for the Codex command-line tool and Codex IDE extension on Intel-based Macs on January 15, 2027.",
+      "status": "confirmed",
+      "source": "MacRumors",
+      "url": "https://www.macrumors.com/2026/12/24/openai-to-end-chatgpt-and-codex-support-for-intel-macs-on-january-15/"
+    },
+    {
+      "text": "Existing installations will not be disabled, but OpenAI will no longer guarantee compatibility or bug fixes, and future updates could render the Intel version unusable.",
+      "status": "confirmed",
+      "source": "AppleInsider",
+      "url": "https://appleinsider.com/articles/26/12/23/chatgpt-codex-for-intel-based-macs-will-no-longer-be-supported?utm_source=rss"
+    },
+    {
+      "text": "Apple announced that macOS Golden Gate ended support for Intel-based Macs.",
+      "status": "confirmed",
+      "source": "AppleInsider",
+      "url": "https://appleinsider.com/articles/26/12/23/chatgpt-codex-for-intel-based-macs-will-no-longer-be-supported?utm_source=rss"
+    },
+    {
+      "text": "OpenAI plans to retire ChatGPT Classic on January 30, 2027.",
+      "status": "confirmed",
+      "source": "MacRumors",
+      "url": "https://www.macrumors.com/2026/12/24/openai-to-end-chatgpt-and-codex-support-for-intel-macs-on-january-15/"
+    },
+    {
+      "text": "Intel Mac users can continue to use ChatGPT on chatgpt.com.",
+      "status": "confirmed",
+      "source": "MacRumors",
+      "url": "https://www.macrumors.com/2026/12/24/openai-to-end-chatgpt-and-codex-support-for-intel-macs-on-january-15/"
+    }
+  ]
+}

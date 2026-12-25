@@ -1,0 +1,54 @@
+{
+  "product": "Crescent Island AI GPU",
+  "title": "Can Intel Ship $22B of Crescent Island GPUs?",
+  "date": "2026-12-25",
+  "duration_seconds": 61.6,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/0/short.mp4",
+  "video_id": "tD7XeZtbXoY",
+  "sources": [
+    {
+      "name": "Tom's Hardware",
+      "title": "Intel reportedly lands up to $22 billion in Crescent Island AI GPU commitments from Chinese cloud giants \u2014 Alibaba, ByteDance, and Tencent said to want over two million accelerators",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/intel-reportedly-lands-up-to-usd22-billion-in-crescent-island-ai-gpu-commitments-from-chinese-cloud-giants-alibaba-bytedance-and-tencent-said-to-want-over-two-million-accelerators"
+    }
+  ],
+  "narration": "Intel reportedly landed up to twenty-two billion dollars in AI commitments. According to Reuters, Alibaba, ByteDance, and Tencent want over two million Crescent Island GPUs, also called the Intel GPU D270. SemiAnalysis reports Intel plans to sell them for eight thousand to eleven thousand dollars, undercutting Nvidia's RTX Pro 5500 after Nvidia suspended shipments. Tom's Hardware notes the D270 packs one point three petaflops of FP8 compute and up to four hundred eighty gigabytes of memory. Here's the catch. That performance blows past US export limits for China, and Reuters says there are no firm orders yet. Plus, Intel reportedly expects volume production in twenty twenty-seven, aiming for one million Crescent Island cards a year. Will Washington block this deal, or is Intel's AI comeback real?",
+  "claims": [
+    {
+      "text": "Intel has reportedly secured purchase commitments worth $16 billion to $22 billion for over two million Crescent Island AI GPUs (Intel GPU D270) from Chinese cloud giants including Alibaba, ByteDance, and Tencent.",
+      "status": "reported",
+      "source": "Reuters",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/intel-reportedly-lands-up-to-usd22-billion-in-crescent-island-ai-gpu-commitments-from-chinese-cloud-giants-alibaba-bytedance-and-tencent-said-to-want-over-two-million-accelerators"
+    },
+    {
+      "text": "Intel intends to sell Crescent Island accelerators for $8,000 to $11,000 each, below the roughly $11,400 price of Nvidia's RTX Pro 5500 after Nvidia suspended shipments.",
+      "status": "reported",
+      "source": "SemiAnalysis",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/intel-reportedly-lands-up-to-usd22-billion-in-crescent-island-ai-gpu-commitments-from-chinese-cloud-giants-alibaba-bytedance-and-tencent-said-to-want-over-two-million-accelerators"
+    },
+    {
+      "text": "The Intel GPU D270 delivers peak FP8 compute performance of 1.3 PFLOPS and supports up to 480 GB of LPDDR5X memory.",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/intel-reportedly-lands-up-to-usd22-billion-in-crescent-island-ai-gpu-commitments-from-chinese-cloud-giants-alibaba-bytedance-and-tencent-said-to-want-over-two-million-accelerators"
+    },
+    {
+      "text": "The Intel GPU D270's total processing performance exceeds the 4,800 TPP threshold set by the U.S. government for AI accelerators exported to China without a license.",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/intel-reportedly-lands-up-to-usd22-billion-in-crescent-island-ai-gpu-commitments-from-chinese-cloud-giants-alibaba-bytedance-and-tencent-said-to-want-over-two-million-accelerators"
+    },
+    {
+      "text": "Chinese customers have not yet placed firm orders with Intel.",
+      "status": "reported",
+      "source": "Reuters",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/intel-reportedly-lands-up-to-usd22-billion-in-crescent-island-ai-gpu-commitments-from-chinese-cloud-giants-alibaba-bytedance-and-tencent-said-to-want-over-two-million-accelerators"
+    },
+    {
+      "text": "Intel reportedly expects to start volume production in the second quarter of 2027 and aims to reach one million units of annual output.",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/intel-reportedly-lands-up-to-usd22-billion-in-crescent-island-ai-gpu-commitments-from-chinese-cloud-giants-alibaba-bytedance-and-tencent-said-to-want-over-two-million-accelerators"
+    }
+  ]
+}
