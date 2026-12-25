@@ -65,7 +65,7 @@ depend on one laptop being awake.
 ### What must be created manually
 
 1. **A fine-grained personal access token**
-   - Repository access: only `hammaadban111-art/my-youtube-agent`
+   - Repository access: only `Hammaadlovesclaude/my-youtube-agent`
    - Repository permissions: **Contents: read-only** and **Metadata:
      read-only**, plus the one that actually matters:
      **Actions: read and write** — `repository_dispatch` is an Actions write.
@@ -80,7 +80,7 @@ depend on one laptop being awake.
 3. **The request**, sent at each of `01:07`, `06:07`, `11:07` and `16:07` UTC:
 
    ```
-   POST https://api.github.com/repos/hammaadban111-art/my-youtube-agent/dispatches
+   POST https://api.github.com/repos/Hammaadlovesclaude/my-youtube-agent/dispatches
    Authorization: Bearer <THE TOKEN>
    Accept: application/vnd.github+json
    X-GitHub-Api-Version: 2022-11-28

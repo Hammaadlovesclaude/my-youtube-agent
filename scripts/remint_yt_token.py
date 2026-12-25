@@ -31,7 +31,7 @@ SCOPES = [
     "https://www.googleapis.com/auth/youtube.force-ssl",
 ]
 
-REPO = "hammaadban111-art/my-youtube-agent"
+REPO = "Hammaadlovesclaude/my-youtube-agent"
 
 
 def load_env(path=".env"):

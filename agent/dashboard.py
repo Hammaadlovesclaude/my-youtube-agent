@@ -1477,7 +1477,7 @@ function renderHeader() {
           <span class="header-date num">${esc(dateStr)}</span>
           <button id="themeBtn" class="btn" onclick="toggleTheme()">${currentTheme === "dark" ? "Theme: Dark" : "Theme: Light"}</button>
           <a class="btn" href="https://www.youtube.com/@histoyandmystery" target="_blank" rel="noopener">View channel ↗</a>
-          <a class="btn" href="https://github.com/hammaadban111-art/my-youtube-agent/actions" target="_blank" rel="noopener">View runs ↗</a>
+          <a class="btn" href="https://github.com/Hammaadlovesclaude/my-youtube-agent/actions" target="_blank" rel="noopener">View runs ↗</a>
         </div>
       </div>
       <div class="header-rule"></div>
@@ -2263,7 +2263,7 @@ function renderIncidents(failures) {
   return `
     <div class="section-header">
       <div class="section-title">Incidents <span class="badge signal">${list.length}</span></div>
-      <a href="https://github.com/hammaadban111-art/my-youtube-agent/actions" target="_blank" rel="noopener" class="btn">View Actions ↗</a>
+      <a href="https://github.com/Hammaadlovesclaude/my-youtube-agent/actions" target="_blank" rel="noopener" class="btn">View Actions ↗</a>
     </div>
     <div class="failures-list">
       ${list.map(f => `
