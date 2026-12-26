@@ -1,0 +1,726 @@
+{
+ "title": "How an Obscure Image Contest Accidentally Sparked Modern AI",
+ "description_hook": "In 2006, machine learning researchers believed clever algorithms were everything and data was cheap. A young professor named Fei-Fei Li bet her career on the exact opposite idea. The resulting 14-million-image library triggered the 2012 deep learning revolution and created modern artificial intelligence.",
+ "tags": [
+  "artificial intelligence",
+  "imagenet",
+  "alexnet",
+  "fei-fei li",
+  "geoffrey hinton",
+  "deep learning",
+  "computer vision",
+  "machine learning",
+  "neural networks",
+  "tech history"
+ ],
+ "thumbnail_text": {
+  "lines": [
+   "HOW A DATASET",
+   "UNLOCKED MODERN",
+   "AI REVOLUTION"
+  ],
+  "number": "14,197,122 IMAGES"
+ },
+ "chapters": [
+  {
+   "title": "The Underdog Database",
+   "beats": [
+    {
+     "say": "In late September 2012, an obscure academic image recognition contest was won by software that crushed its competition by more than ten percentage points.",
+     "visual": {
+      "type": "mg",
+      "kind": "big_number",
+      "value": "10.8%",
+      "label": "margin over runner-up, 2012"
+     }
+    },
+    {
+     "say": "The artificial intelligence community was caught completely off guard. For years, leading researchers had dismissed the database powering that competition as mindless, brute-force clerical work.",
+     "visual": {
+      "type": "blender",
+      "template": "neural_net",
+      "params": {
+       "accent": "cyan",
+       "variant": 0,
+       "seed": 12
+      },
+      "asset": "neural_net_1"
+     }
+    },
+    {
+     "say": "That unloved project was ImageNet, a catalog of fourteen million labeled photos assembled by a young Princeton assistant professor named Fei-Fei Li.",
+     "visual": {
+      "type": "photo",
+      "query": "Fei-Fei Li speaking",
+      "asset": "photo_02",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Fei-Fei_Li_at_AI_for_Good_2017.jpg",
+      "credit": {
+       "title": "Fei-Fei Li at AI for Good 2017",
+       "author": "ITU Pictures",
+       "license": "CC BY 2.0",
+       "page": "https://commons.wikimedia.org/w/index.php?curid=69625478"
+      }
+     }
+    },
+    {
+     "say": "Her radical gamble on data rather than clever code transformed visual recognition overnight, igniting the modern deep learning revolution we are living in today.",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "The ImageNet Revolution"
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Model Obsession",
+   "beats": [
+    {
+     "say": "Back in 2006, machine learning was obsessed with mathematical algorithms and model architectures. Almost nobody cared about expanding training datasets.",
+     "visual": {
+      "type": "blender",
+      "template": "wireframe",
+      "params": {
+       "accent": "lime",
+       "variant": 1,
+       "seed": 4
+      },
+      "asset": "wireframe_1"
+     }
+    },
+    {
+     "say": "Computer vision researchers believed the path forward was manual feature engineering, crafting clever formulas like SIFT, SURF, and histogram of oriented gradients.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "Better models, not better data"
+     }
+    },
+    {
+     "say": "The datasets used to test these models were tiny. The popular PASCAL VOC benchmark contained only twenty object classes and fewer than twenty thousand images.",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "The datasets used to test these models were tiny"
+     }
+    },
+    {
+     "say": "Artificial neural networks were largely out of favor, routinely outperformed by mathematical techniques like support vector machines, AdaBoost, and kernel regression.",
+     "visual": {
+      "type": "mg",
+      "kind": "strike_list",
+      "items": [
+       "Support Vector Machines",
+       "AdaBoost",
+       "Kernel Regression"
+      ]
+     }
+    },
+    {
+     "say": "Fei-Fei Li saw this as a fundamental dead end. She believed models could never learn to see if they were only trained on toy datasets.",
+     "visual": {
+      "type": "blender",
+      "template": "globe_network",
+      "params": {
+       "accent": "magenta",
+       "variant": 0,
+       "seed": 7
+      },
+      "asset": "globe_network_1"
+     }
+    },
+    {
+     "say": "Instead of writing another clever algorithm, she resolved to map out the entire visual world, gathering millions of labeled pictures for computers to study.",
+     "visual": {
+      "type": "mg",
+      "kind": "word_morph",
+      "from": "20 classes",
+      "to": "real world",
+      "lines": [
+       "the data gap"
+      ],
+      "sub": "Instead of writing another clever algorithm, she"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Mapping Visual Reality",
+   "beats": [
+    {
+     "say": "In 2007, as an assistant professor at Princeton, Li met with professor Christiane Fellbaum, one of the co-creators of WordNet.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "2007",
+      "sub": "In 2007, as an assistant professor"
+     }
+    },
+    {
+     "say": "WordNet organized the English language into hierarchical synonym sets called synsets, grouping nouns from broad concepts like mammal down to specific dog breeds.",
+     "visual": {
+      "type": "mg",
+      "kind": "name_cards",
+      "items": [
+       "Fei-Fei Li",
+       "Christiane Fellbaum"
+      ],
+      "lines": [
+       "Princeton University, 2007"
+      ],
+      "sub": "WordNet organized the English language into hierarchical"
+     }
+    },
+    {
+     "say": "Li was inspired by a 1987 estimate that the average human recognizes roughly thirty thousand different kinds of objects during their lifetime.",
+     "visual": {
+      "type": "photo",
+      "query": "Princeton University campus aerial",
+      "asset": "photo_12",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Princeton_University_and_Downtown_Princeton%2C_December_2025_%28Aerial%29.jpg/1280px-Princeton_University_and_Downtown_Princeton%2C_December_2025_%28Aerial%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "Princeton University and Downtown Princeton, December 2025 (Aerial).jpg",
+       "author": "Szeremeta",
+       "license": "CC BY-SA 4.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Princeton_University_and_Downtown_Princeton,_December_2025_(Aerial).jpg"
+      }
+     }
+    },
+    {
+     "say": "She filtered WordNet down to twenty-one thousand, eight hundred forty-one countable, visually illustrable nouns, giving each category its own unique WordNet ID.",
+     "visual": {
+      "type": "mg",
+      "kind": "big_number",
+      "value": "21841",
+      "label": "countable, visually illustrable nouns"
+     }
+    },
+    {
+     "say": "Colleagues warned her that brute-force data collection was mundane work that would kill her academic tenure track, but Li refused to back down.",
+     "visual": {
+      "type": "photo",
+      "query": "Fei-Fei Li 2015",
+      "asset": "photo_14",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Classification_of_images_progress_human.png/1280px-Classification_of_images_progress_human.png",
+      "credit": {
+       "title": "File:Classification of images progress human.png",
+       "author": "Sandegud",
+       "license": "CC0",
+       "page": "https://commons.wikimedia.org/w/index.php?curid=40198652"
+      }
+     }
+    },
+    {
+     "say": "Her initial ambition called for forty thousand categories and four hundred million images, with every single image verified three times by human eyes.",
+     "visual": {
+      "type": "mg",
+      "kind": "bars",
+      "data": [
+       [
+        "PASCAL VOC 2010",
+        19737
+       ],
+       [
+        "ImageNet Plan",
+        400000000
+       ]
+      ],
+      "points": [
+       [
+        "PASCAL VOC 2010",
+        19737
+       ],
+       [
+        "ImageNet Plan",
+        400000000
+       ]
+      ],
+      "unit": ""
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Mechanical Army",
+   "beats": [
+    {
+     "say": "The logistics quickly proved impossible for a small university lab. Humans can accurately classify at most two images per second without making careless mistakes.",
+     "visual": {
+      "type": "blender",
+      "template": "server_racks",
+      "params": {
+       "accent": "white",
+       "variant": 1,
+       "seed": 33
+      },
+      "asset": "server_racks_1"
+     }
+    },
+    {
+     "say": "At that classification speed, manually labeling the entire collection would require nineteen human-years of non-stop, round-the-clock labor with zero breaks.",
+     "visual": {
+      "type": "mg",
+      "kind": "counter",
+      "to": 19,
+      "items": [
+       "human-years of continuous labor"
+      ],
+      "label": "At that classification speed, manually labeling"
+     }
+    },
+    {
+     "say": "The solution was Amazon Mechanical Turk, a crowdsourcing website where online gig workers completed micro-tasks for modest fees.",
+     "visual": {
+      "type": "photo",
+      "query": "Amazon Mechanical Turk interface",
+      "asset": "photo_18",
+      "url": "https://live.staticflickr.com/4132/4971574709_ce89b561fe_b.jpg",
+      "credit": {
+       "title": "Amazon Mechanical Turk Testing Has Gotten 'brent payne seo' Banned! #Google #SEO",
+       "author": "BrentDPayne",
+       "license": "CC BY-SA 2.0",
+       "page": "https://www.flickr.com/photos/25785996@N06/4971574709"
+      }
+     }
+    },
+    {
+     "say": "Between July 2008 and April 2010, forty-nine thousand workers across one hundred and sixty-seven countries filtered and labeled over one hundred sixty million candidate images.",
+     "visual": {
+      "type": "mg",
+      "kind": "people_grid",
+      "from": 167,
+      "to": 49000
+     }
+    },
+    {
+     "say": "Workers filtered and labeled candidate images scraped from online image search engines like Google, Yahoo, and Flickr using synonyms in multiple languages.",
+     "visual": {
+      "type": "photo",
+      "query": "German Shepherd dog",
+      "asset": "photo_20",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/20110425_German_Shepherd_Dog_8505.jpg/1280px-20110425_German_Shepherd_Dog_8505.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "20110425 German Shepherd Dog 8505.jpg",
+       "author": "Jakub Hałun",
+       "license": "CC BY-SA 4.0",
+       "page": "https://commons.wikimedia.org/wiki/File:20110425_German_Shepherd_Dog_8505.jpg"
+      }
+     }
+    },
+    {
+     "say": "By 2012, ImageNet was the world's largest academic customer of Mechanical Turk, where the average worker identified fifty candidate pictures every minute.",
+     "visual": {
+      "type": "mg",
+      "kind": "big_number",
+      "value": "50 / min",
+      "label": "average worker labeling speed"
+     }
+    }
+   ]
+  },
+  {
+   "title": "A Quiet Poster",
+   "beats": [
+    {
+     "say": "On April 30, 2010, Li's team published their summary statistics: fourteen million, one hundred ninety-seven thousand, one hundred twenty-two images across twenty-one thousand, eight hundred forty-one categories.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "2010",
+      "sub": "On April 30, 2010, Li's team published"
+     }
+    },
+    {
+     "say": "Over one million images were annotated with bounding boxes, giving models exact pixel coordinates to locate objects rather than just identifying them.",
+     "visual": {
+      "type": "mg",
+      "kind": "milestones",
+      "data": [
+       [
+        "Synsets",
+        21841
+       ],
+       [
+        "Total Images",
+        14197122
+       ],
+       [
+        "Bounding Boxes",
+        1034908
+       ]
+      ],
+      "points": [
+       [
+        "Synsets",
+        21841
+       ],
+       [
+        "Total Images",
+        14197122
+       ],
+       [
+        "Bounding Boxes",
+        1034908
+       ]
+      ],
+      "unit": ""
+     }
+    },
+    {
+     "say": "They had introduced the dataset earlier at the 2009 CVPR conference in Florida, but only as a poster pinned up in a crowded hall.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "2009",
+      "sub": "They had introduced the dataset earlier"
+     }
+    },
+    {
+     "say": "Researchers walked past it with mild curiosity. Almost nobody downloaded the dataset, because prevailing models simply could not process that volume of data.",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "Researchers walked past it with mild curiosity"
+     },
+     "auto": "date_stamp needs 'date'"
+    },
+    {
+     "say": "Li realized that simply making the library available was not enough. To change the field, she needed to create an undeniable annual competition.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "Build a contest to prove the data"
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Challenge Begins",
+   "beats": [
+    {
+     "say": "In 2009, researcher Alex Berg suggested adding object localization, and Li partnered with the established PASCAL VOC competition to launch an annual challenge.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "2009",
+      "sub": "In 2009, researcher Alex Berg suggested adding"
+     }
+    },
+    {
+     "say": "Starting in 2010, the ImageNet Large Scale Visual Recognition Challenge trimmed the list to one thousand non-overlapping categories, including ninety distinct dog breeds.",
+     "visual": {
+      "type": "mg",
+      "kind": "donut",
+      "value": 5,
+      "label": "% of full ImageNet synsets (1,000 / 21,841)"
+     }
+    },
+    {
+     "say": "The 2010 competition drew eleven participating teams. A linear support vector machine won, reaching a top-five accuracy of seventy-one point eight percent.",
+     "visual": {
+      "type": "blender",
+      "template": "quads_vs_tris",
+      "params": {
+       "accent": "amber",
+       "variant": 0,
+       "seed": 50,
+       "left": "SVM WINNER",
+       "right": "PASCAL VOC"
+      },
+      "asset": "quads_vs_tris_1"
+     }
+    },
+    {
+     "say": "In 2011, another linear support vector machine built by XRCE won the contest, edging top-five accuracy up to seventy-four point two percent.",
+     "visual": {
+      "type": "mg",
+      "kind": "bars",
+      "data": [
+       [
+        "2010 Winner",
+        71.8
+       ],
+       [
+        "2011 XRCE",
+        74.2
+       ]
+      ],
+      "points": [
+       [
+        "2010 Winner",
+        71.8
+       ],
+       [
+        "2011 XRCE",
+        74.2
+       ]
+      ],
+      "unit": ""
+     }
+    },
+    {
+     "say": "Progress was painfully slow. The vision establishment remained convinced that slight tweaks to hand-engineered feature detectors were the only way forward.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "Progress was painfully slow"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Enter AlexNet",
+   "beats": [
+    {
+     "say": "In 2011, deep learning pioneer Geoffrey Hinton asked colleagues what evidence it would take to convince them that neural networks were the future.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "2011",
+      "sub": "In 2011, deep learning pioneer Geoffrey Hinton"
+     },
+     "auto": "quote needs 'by'"
+    },
+    {
+     "say": "Computer vision sceptic Jitendra Malik recommended PASCAL VOC. When Hinton replied that dataset was too small, Malik pointed him to ImageNet.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "Computer vision sceptic Jitendra Malik recommended PASCAL VOC"
+     }
+    },
+    {
+     "say": "Hinton teamed up with his University of Toronto PhD students Alex Krizhevsky and Ilya Sutskever under the team name SuperVision.",
+     "visual": {
+      "type": "mg",
+      "kind": "swap",
+      "out": "PASCAL VOC",
+      "in": "ImageNet",
+      "lines": [
+       "Malik's challenge to Hinton"
+      ],
+      "label": "Hinton teamed up with his University"
+     }
+    },
+    {
+     "say": "Together, they built AlexNet, an eight-layer convolutional neural network boasting sixty million parameters and six hundred and fifty thousand individual artificial neurons.",
+     "visual": {
+      "type": "mg",
+      "kind": "name_cards",
+      "items": [
+       "Alex Krizhevsky",
+       "Ilya Sutskever",
+       "Geoffrey Hinton"
+      ],
+      "lines": [
+       "Team SuperVision, University of Toronto"
+      ],
+      "sub": "Together, they built AlexNet, an eight-layer convolutional"
+     }
+    },
+    {
+     "say": "To train a model of that scale on one point two million images, Krizhevsky wrote custom code running across two Nvidia GTX 580 graphics cards.",
+     "visual": {
+      "type": "blender",
+      "template": "neural_net",
+      "params": {
+       "accent": "magenta",
+       "variant": 1,
+       "seed": 88
+      },
+      "asset": "neural_net_2"
+     }
+    },
+    {
+     "say": "Priced at five hundred dollars each, the two GPUs provided three gigabytes of memory apiece, chewing through over two thousand forward passes per second.",
+     "visual": {
+      "type": "photo",
+      "query": "Nvidia GeForce GTX 580",
+      "asset": "photo_37",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Nvidia%4040nm%40Fermi%40GF110%40GeForce_GTX_580%40UA10B338_1041A1_N2Y540.000_GF110-375-A1_DSCx2_polysilicon%405x.jpg/1280px-Nvidia%4040nm%40Fermi%40GF110%40GeForce_GTX_580%40UA10B338_1041A1_N2Y540.000_GF110-375-A1_DSCx2_polysilicon%405x.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "Nvidia@40nm@Fermi@GF110@GeForce GTX 580@UA10B338 1041A1 N2Y540.000 GF110-375-A1 DSCx2 polysilicon@5x.jpg",
+       "author": "Fritzchens Fritz",
+       "license": "CC0",
+       "page": "https://commons.wikimedia.org/wiki/File:Nvidia@40nm@Fermi@GF110@GeForce_GTX_580@UA10B338_1041A1_N2Y540.000_GF110-375-A1_DSCx2_polysilicon@5x.jpg"
+      }
+     }
+    },
+    {
+     "say": "On September 30, 2012, AlexNet won the competition with an astonishing top-five error rate of fifteen point three percent.",
+     "visual": {
+      "type": "blender",
+      "template": "chip_hero",
+      "params": {
+       "accent": "lime",
+       "variant": 0,
+       "seed": 14
+      },
+      "asset": "chip_hero_1"
+     }
+    },
+    {
+     "say": "It beat the second-place entry from Oxford VGG by more than ten point eight percentage points, an unprecedented margin in computer vision history.",
+     "visual": {
+      "type": "mg",
+      "kind": "big_number",
+      "value": "15.3%",
+      "label": "AlexNet top-5 error, 2012"
+     }
+    },
+    {
+     "say": "The Economist observed that suddenly people started paying attention, not just within the AI research community, but across the entire technology industry.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "The Economist observed that suddenly people started paying attention"
+     },
+     "auto": "quote needs 'by'"
+    }
+   ]
+  },
+  {
+   "title": "The Floodgates Open",
+   "beats": [
+    {
+     "say": "The 2012 result shattered traditional computer vision overnight. In 2013, almost every high-ranking submission abandoned manual feature engineering for convolutional networks.",
+     "visual": {
+      "type": "blender",
+      "template": "circuit_traces",
+      "params": {
+       "accent": "cyan",
+       "variant": 0,
+       "seed": 91
+      },
+      "asset": "circuit_traces_1"
+     }
+    },
+    {
+     "say": "In March 2013, Google acquired DNNresearch, a company co-founded by Hinton, Krizhevsky, and Sutskever, for forty-four million dollars.",
+     "visual": {
+      "type": "photo",
+      "query": "Googleplex Mountain View headquarters",
+      "asset": "photo_42",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Googleplex_HQ_%28cropped%29.jpg/1280px-Googleplex_HQ_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "Googleplex HQ (cropped).jpg",
+       "author": "Asoundd",
+       "license": "CC BY-SA 4.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Googleplex_HQ_(cropped).jpg"
+      }
+     }
+    },
+    {
+     "say": "By 2014, over fifty institutions entered the contest, with GoogLeNet winning classification and Oxford's VGGNet taking first place in object localization.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "50+ institutions compete in ILSVRC 2014"
+     }
+    },
+    {
+     "say": "In 2015, Microsoft's ResNet achieved a test error of three point five seven percent, surpassing Andrej Karpathy's human baseline of roughly five point one percent.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "2015",
+      "sub": "In 2015, Microsoft's ResNet achieved a test"
+     }
+    },
+    {
+     "say": "By 2017, twenty-nine out of thirty-eight competing teams achieved greater than ninety-five percent accuracy, leading organizers to retire the challenge as solved.",
+     "visual": {
+      "type": "mg",
+      "kind": "donut",
+      "value": 76,
+      "label": "% of 2017 teams above 95% accuracy"
+     }
+    },
+    {
+     "say": "Fei-Fei Li's relentless push for scale had proven that algorithms were never the missing piece; they simply starved without enough data to learn.",
+     "visual": {
+      "type": "mg",
+      "kind": "recap",
+      "items": [
+       "2006  the data hypothesis",
+       "2009  14M images on Mechanical Turk",
+       "2010  1,000-class challenge begins",
+       "2012  AlexNet drops error by 10.8%"
+      ]
+     }
+    },
+    {
+     "say": "A little-noticed image contest launched in 2010 ended up handing modern artificial intelligence the visual fuel it needed to conquer the world.",
+     "visual": {
+      "type": "mg",
+      "kind": "end_card"
+     }
+    }
+   ]
+  }
+ ],
+ "topic": "How an obscure image competition accidentally triggered the modern AI revolution",
+ "wiki_title": "ImageNet",
+ "sources": [
+  {
+   "title": "ImageNet",
+   "url": "https://en.wikipedia.org/wiki/ImageNet"
+  },
+  {
+   "title": "AlexNet",
+   "url": "https://en.wikipedia.org/wiki/AlexNet"
+  },
+  {
+   "title": "Fei-Fei Li",
+   "url": "https://en.wikipedia.org/wiki/Fei-Fei_Li"
+  },
+  {
+   "title": "Geoffrey Hinton",
+   "url": "https://en.wikipedia.org/wiki/Geoffrey_Hinton"
+  }
+ ],
+ "photo_log": [
+  "beat 6: no usable photo for 'PASCAL VOC visual object classes'; used title_card",
+  "beat 10: no usable photo for 'Christiane Fellbaum Princeton'; used date_stamp",
+  "beat 14: 'Fei-Fei Li 2015' could not be checked (thumbnails refused); first licensed candidate used",
+  "beat 22: no usable photo for 'Fei-Fei Li presenting research'; used date_stamp",
+  "beat 24: no usable photo for 'Miami Beach Florida convention center'; used date_stamp",
+  "beat 27: no usable photo for 'Alex Berg computer vision'; used date_stamp",
+  "beat 31: no usable photo for 'PASCAL VOC challenge poster'; used headline",
+  "beat 33: no usable photo for 'Geoffrey Hinton 2017'; used headline",
+  "beat 44: no usable photo for 'Microsoft Redmond campus building'; used date_stamp"
+ ],
+ "date": "2026-12-27",
+ "warnings": [
+  "mended without the model: 3 visuals, 0 empty beats dropped",
+  "mended without the model: 3 visuals, 0 empty beats dropped",
+  "photos are 15% of beats (aim for about a third)"
+ ],
+ "factcheck_log": [
+  "factcheck: beat 13 rewritten (The source says ImageNet filtered WordNet to 21,841 countable nouns, whereas 30,000 was the estimate of objects an average person recognizes.): She filtered WordNet down to twenty-one thousand, eight hundred forty-one countable, visually illustrable nouns, giving each category its own unique WordNet ID.  ->  She filtered WordNet down to twenty-one thousand, eight hundred forty-one countable, visually illustrable nouns, giving each category its own unique WordNet ID.",
+  "factcheck: beat 13 on-screen text corrected",
+  "factcheck: beat 20 rewritten (The source says the images were scraped using synonyms in multiple languages, while Mechanical Turk workers helped with the classification and labeling of image): Workers scraped images from search engines like Google, Yahoo, and Flickr, searching synonyms in multiple languages like German shepherd, Alsatian, and pastore tedesco.  ->  Workers filtered and labeled candidate images scraped from online image search engines like Google, Yahoo, and Flickr using synonyms in multiple languages.",
+  "factcheck: beat 42 rewritten (DNNresearch Inc. was co-founded by Hinton with his two graduate students, rather than being a startup founded by all four individuals together.): In March 2013, Google acquired Hinton, Krizhevsky, and Sutskever's startup DNNresearch for forty-four million dollars, cementing deep learning's commercial arrival.  ->  In March 2013, Google acquired DNNresearch, a company co-founded by Hinton, Krizhevsky, and Sutskever, for forty-four million dollars."
+ ],
+ "gemini": {
+  "calls": [
+   [
+    "topic",
+    1
+   ],
+   [
+    "write",
+    2
+   ],
+   [
+    "factcheck",
+    3
+   ],
+   [
+    "vision",
+    1
+   ]
+  ],
+  "ledger_entries": 7
+ }
+}

@@ -72,5 +72,10 @@
     "media_library": 22,
     "openverse": 7,
     "pexels": 24
+  },
+  "2026-12-26": {
+    "explainer_gemini": 7,
+    "gemini_text": 7,
+    "openverse": 22
   }
 }
