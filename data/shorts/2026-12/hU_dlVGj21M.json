@@ -1,0 +1,54 @@
+{
+  "product": "sanoTTS",
+  "title": "How sanoTTS Fits an Entire AI in a QR Code",
+  "date": "2026-12-26",
+  "duration_seconds": 48.8,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/0/short.mp4",
+  "video_id": "hU_dlVGj21M",
+  "sources": [
+    {
+      "name": "Tom's Hardware",
+      "title": "AI lab crams an entire text-to-speech AI into a 2,795-byte QR code \u2014 2.5-bit compression shrinks the 8,979-parameter model, no download required",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nepal-based-ai-lab-squeezes-a-text-to-speech-model-into-a-single-qr-code-all-2-795-bytes-load-from-the-square-itself-with-no-model-download"
+    }
+  ],
+  "narration": "Ampixa Labs crammed its sanoTTS talking AI into one QR code. Tom's Hardware reports the open-source voice fits in just two thousand seven hundred ninety-five bytes. That is eight thousand nine hundred seventy-nine parameters, about seventeen times smaller than a Casio calculator chatbot. Ampixa compressed numbers from sixteen bits down to roughly two point five bits, shrinking the voice from eighteen point three kilobytes into a web link. Scan it, and your phone speaks with no model download. According to Tom's Hardware, the developer calls this a pure gimmick, since tests misheard about one word in nine. Their real goal is running voices on cheap chips like the roughly three-dollar ESP32-S3. What tiny gadget would you give a voice?",
+  "claims": [
+    {
+      "text": "Nepal-based Ampixa Labs fit its 8,979-parameter sanoTTS text-to-speech model into a single 2,795-byte QR code.",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nepal-based-ai-lab-squeezes-a-text-to-speech-model-into-a-single-qr-code-all-2-795-bytes-load-from-the-square-itself-with-no-model-download"
+    },
+    {
+      "text": "The 8,979-parameter sanoTTS model is about 17 times smaller than a chatbot designed for a Casio calculator.",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nepal-based-ai-lab-squeezes-a-text-to-speech-model-into-a-single-qr-code-all-2-795-bytes-load-from-the-square-itself-with-no-model-download"
+    },
+    {
+      "text": "Ampixa compressed each number from 16 bits to about 2.5 bits on average, shrinking the voice from 18.3KB to fit inside a QR web link.",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nepal-based-ai-lab-squeezes-a-text-to-speech-model-into-a-single-qr-code-all-2-795-bytes-load-from-the-square-itself-with-no-model-download"
+    },
+    {
+      "text": "Scanning the QR code opens a web page that speaks text with no model download needed.",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nepal-based-ai-lab-squeezes-a-text-to-speech-model-into-a-single-qr-code-all-2-795-bytes-load-from-the-square-itself-with-no-model-download"
+    },
+    {
+      "text": "The developer called the QR code a pure gimmick, and speech-recognition tests misheard roughly one word in nine.",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nepal-based-ai-lab-squeezes-a-text-to-speech-model-into-a-single-qr-code-all-2-795-bytes-load-from-the-square-itself-with-no-model-download"
+    },
+    {
+      "text": "Ampixa Labs aims to bring text-to-speech to small chips like the roughly $3 ESP32-S3 microcontroller.",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nepal-based-ai-lab-squeezes-a-text-to-speech-model-into-a-single-qr-code-all-2-795-bytes-load-from-the-square-itself-with-no-model-download"
+    }
+  ]
+}

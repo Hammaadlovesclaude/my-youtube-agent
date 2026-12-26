@@ -1,0 +1,212 @@
+{
+  "rendered_at": "2026-12-26T11:52:23+00:00",
+  "product": "Nvidia AI Chips",
+  "title": "Nvidia AI Servers Smuggled to China as Scrap - The New Export Loophole",
+  "duration_seconds": 267.3,
+  "voice": {
+    "engine": "kokoro",
+    "voice": "am_michael"
+  },
+  "sources": [
+    {
+      "name": "Tom's Hardware",
+      "title": "Trump to sign sweeping AI chip and tool export bill despite economic warnings \u2014 calls it unnecessary as China threatens \u2018resolute countermeasures\u2019",
+      "url": "https://www.tomshardware.com/tech-industry/policy/trump-to-sign-sweeping-ai-chip-and-tool-export-bill-despite-economic-warnings-calls-it-unnecessary-as-china-threatens-resolute-countermeasures"
+    },
+    {
+      "name": "Tom's Hardware",
+      "title": "Nvidia AI chips hit glut in the wake of fresh US government restrictions \u2014 used market shocked with fewer customers to buy servers",
+      "url": "https://www.tomshardware.com/pc-components/gpus/nvidia-ai-chips-hit-glut-in-the-wake-of-fresh-us-government-restrictions-used-market-shocked-with-fewer-customers-to-buy-servers"
+    },
+    {
+      "name": "Engadget",
+      "title": "Singapore plans charges against Megaspeed - Engadget",
+      "url": "https://www.engadget.com/2356265/singapore-plans-charges-against-megaspeed/"
+    },
+    {
+      "name": "Tom's Hardware",
+      "title": "Export control loophole lets Chinese firms rent AI GPUs inside the US \u2014 ex-White House official warns Northern Virginia could become a Chinese AI hub",
+      "url": "https://www.tomshardware.com/tech-industry/policy/export-control-loophole-lets-chinese-firms-rent-ai-gpus-inside-the-us-ex-white-house-official-warns-northern-virginia-could-become-a-chinese-ai-hub"
+    },
+    {
+      "name": "Tom's Hardware",
+      "title": "Working Nvidia AI servers declared ",
+      "url": "https://www.tomshardware.com/tech-industry/data-centers/nvidia-servers-that-were-destroyed-in-a-fire-reportedly-turn-up-in-china-in-great-condition-smugglers-may-have-found-a-way-to-bypass-export-controls"
+    },
+    {
+      "name": "Tom's Hardware",
+      "title": "Chinese firms signed deals for over $512 million of restricted Nvidia chips from 2023 to 2026 \u2014 public stock exchange filings reveal continued demand for AI chips despite export controls",
+      "url": "https://www.tomshardware.com/tech-industry/policy/chinese-firms-signed-deals-for-over-usd512-million-of-restricted-nvidia-chips-from-2023-to-2026-public-stock-exchange-filings-reveal-continued-demand-for-ai-chips-despite-export-controls"
+    }
+  ],
+  "credits": [
+    "Image: tomshardware.com",
+    "Image: wccftech.com"
+  ],
+  "chapters": [
+    {
+      "title": "Servers Destined for the Fire",
+      "narration": "Working Nvidia AI servers declared destroyed in a fire turned up in China in great condition. Smugglers reportedly certify stripped hardware as e-waste scrap for a fifty percent markup. The Information reports that this smuggling operation takes months and requires insider access. Two smugglers detailed a plan to move Nvidia servers from South Korea to China under the guise of being destroyed. Tom's Hardware notes that servers are installed in a different country, run for a few months, and written off as damaged. Nvidia employees do not check on these servers unless called for on-site repairs, according to Tom's Hardware.",
+      "claims": [
+        {
+          "text": "Working Nvidia AI servers declared destroyed in a fire turned up in China in great condition",
+          "status": "reported",
+          "source": "The Information",
+          "url": "https://www.tomshardware.com/tech-industry/data-centers/nvidia-servers-that-were-destroyed-in-a-fire-reportedly-turn-up-in-china-in-great-condition-smugglers-may-have-found-a-way-to-bypass-export-controls"
+        },
+        {
+          "text": "Smugglers certify stripped hardware as e-waste scrap for a 50% markup",
+          "status": "reported",
+          "source": "The Information",
+          "url": "https://www.tomshardware.com/tech-industry/data-centers/nvidia-servers-that-were-destroyed-in-a-fire-reportedly-turn-up-in-china-in-great-condition-smugglers-may-have-found-a-way-to-bypass-export-controls"
+        },
+        {
+          "text": "Two smugglers detailed a plan to move Nvidia servers from South Korea to China",
+          "status": "reported",
+          "source": "The Information",
+          "url": "https://www.tomshardware.com/tech-industry/data-centers/nvidia-servers-that-were-destroyed-in-a-fire-reportedly-turn-up-in-china-in-great-condition-smugglers-may-have-found-a-way-to-bypass-export-controls"
+        }
+      ]
+    },
+    {
+      "title": "Millions in Restricted Deals",
+      "narration": "Chinese firms signed deals for over five hundred twelve million dollars of restricted Nvidia chips from twenty twenty-three to twenty twenty-six. Stock exchange filings reveal continued demand for AI chips despite export controls. A CBS News investigation found twenty-three deals signed, involving A100 GPUs, H200 GPUs, and Blackwell Ultra B300 GPUs that were never approved for export to China. At least one hundred seventy-seven point five million dollars worth of hardware was delivered to Chinese end users. Tom's Hardware points out that some firms apparently acquired export licenses to legally purchase the hardware.",
+      "claims": [
+        {
+          "text": "Chinese firms signed deals for over $512 million of restricted Nvidia chips from 2023 to 2026",
+          "status": "reported",
+          "source": "CBS News",
+          "url": "https://www.tomshardware.com/tech-industry/policy/chinese-firms-signed-deals-for-over-usd512-million-of-restricted-nvidia-chips-from-2023-to-2026-public-stock-exchange-filings-reveal-continued-demand-for-ai-chips-despite-export-controls"
+        },
+        {
+          "text": "23 deals were signed between 2023 and August 2026 with a combined value of $512.1 million",
+          "status": "reported",
+          "source": "CBS News",
+          "url": "https://www.tomshardware.com/tech-industry/policy/chinese-firms-signed-deals-for-over-usd512-million-of-restricted-nvidia-chips-from-2023-to-2026-public-stock-exchange-filings-reveal-continued-demand-for-ai-chips-despite-export-controls"
+        },
+        {
+          "text": "At least $177.5 million worth of hardware was delivered to Chinese end users",
+          "status": "reported",
+          "source": "CBS News",
+          "url": "https://www.tomshardware.com/tech-industry/policy/chinese-firms-signed-deals-for-over-usd512-million-of-restricted-nvidia-chips-from-2023-to-2026-public-stock-exchange-filings-reveal-continued-demand-for-ai-chips-despite-export-controls"
+        }
+      ]
+    },
+    {
+      "title": "Used Market Shock",
+      "narration": "Nvidia AI chips hit a glut in the wake of fresh US government restrictions. The used market was shocked with fewer customers to buy servers. Exporters who held chips suddenly lack big-ticket spot buyers who can complete purchases. Los Angeles-based GPU Mart witnessed sellers sitting on ready-to-ship servers crammed with Nvidia chips. Founder Jack Duhamel noted that the market is experiencing a supply shock. Tom's Hardware highlights that institutional investors and pension funds hold large debt issued against these GPUs as collateral.",
+      "claims": [
+        {
+          "text": "Nvidia AI chips hit a glut in the wake of fresh US government restrictions",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpus/nvidia-ai-chips-hit-glut-in-the-wake-of-fresh-us-government-restrictions-used-market-shocked-with-fewer-customers-to-buy-servers"
+        },
+        {
+          "text": "GPU Mart founder Jack Duhamel said what we are seeing is there is a supply shock",
+          "status": "reported",
+          "source": "Jack Duhamel",
+          "url": "https://www.tomshardware.com/pc-components/gpus/nvidia-ai-chips-hit-glut-in-the-wake-of-fresh-us-government-restrictions-used-market-shocked-with-fewer-customers-to-buy-servers"
+        },
+        {
+          "text": "Resale market is estimated at just about $1 billion traded each year",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpus/nvidia-ai-chips-hit-glut-in-the-wake-of-fresh-us-government-restrictions-used-market-shocked-with-fewer-customers-to-buy-servers"
+        }
+      ]
+    },
+    {
+      "title": "Sweeping New Export Bill",
+      "narration": "Congress passed a sweeping bill imposing tighter export controls on AI chips and chipmaking tools. President Donald Trump criticized the bill, saying it would hurt the economy, but confirmed he would still sign it into law despite China warning of resolute countermeasures. ASML and the European Union raised concerns about unintended consequences and extraterritorial application of US export controls. Meanwhile, China stated the legislation is detrimental to bilateral ties. Tom's Hardware reports that the European Commission hopes the US and EU can work together before the legislation enters into force.",
+      "claims": [
+        {
+          "text": "Congress passed a sweeping bill that would impose tighter export controls on AI chips and chipmaking tools",
+          "status": "confirmed",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/policy/trump-to-sign-sweeping-ai-chip-and-tool-export-bill-despite-economic-warnings-calls-it-unnecessary-as-china-threatens-resolute-countermeasures"
+        },
+        {
+          "text": "President Donald Trump said that he would still sign the bill into law",
+          "status": "confirmed",
+          "source": "Donald Trump",
+          "url": "https://www.tomshardware.com/tech-industry/policy/trump-to-sign-sweeping-ai-chip-and-tool-export-bill-despite-economic-warnings-calls-it-unnecessary-as-china-threatens-resolute-countermeasures"
+        },
+        {
+          "text": "ASML and the Dutch government raised concerns about unintended consequences",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/policy/trump-to-sign-sweeping-ai-chip-and-tool-export-bill-despite-economic-warnings-calls-it-unnecessary-as-china-threatens-resolute-countermeasures"
+        }
+      ]
+    },
+    {
+      "title": "Singapore Megaspeed Charges",
+      "narration": "Singapore plans to bring charges against Megaspeed, the company at the center of the Nvidia scandal. Court documents show the firm will be accused of violating two laws involving the handling of criminal proceeds. Megaspeed arranged for twelve billion dollars worth of Nvidia chips to be sent to China from March twenty twenty-four to June twenty twenty-five. Singaporean authorities appointed an inspector to examine Megaspeed alongside an ongoing criminal investigation. Engadget notes that the US Department of Justice is also investigating the company.",
+      "claims": [
+        {
+          "text": "Singapore plans to bring up charges against Megaspeed",
+          "status": "reported",
+          "source": "The Wall Street Journal",
+          "url": "https://www.engadget.com/2356265/singapore-plans-charges-against-megaspeed/"
+        },
+        {
+          "text": "Megaspeed arranged for $12 billion worth of NVIDIA chips to be sent to China from March 2024 to June 2025",
+          "status": "reported",
+          "source": "The Wall Street Journal",
+          "url": "https://www.engadget.com/2356265/singapore-plans-charges-against-megaspeed/"
+        },
+        {
+          "text": "Singapore's Ministry of Finance appointed an inspector to examine Megaspeed",
+          "status": "confirmed",
+          "source": "Singapore Ministry of Finance",
+          "url": "https://www.engadget.com/2356265/singapore-plans-charges-against-megaspeed/"
+        }
+      ]
+    },
+    {
+      "title": "Northern Virginia Loophole",
+      "narration": "An export control loophole allows Chinese firms to rent AI GPUs inside the United States. Former White House official Chris McGuire warned during an interview that Northern Virginia could become a Chinese AI hub. While data centers outside the United States face new restrictions, regulations do not prohibit providing China with computing power access from data centers inside the United States. Major cloud providers like Microsoft, Amazon, Google, and Oracle have been providing this compute. Tom's Hardware states that McGuire called this loophole obvious for so long.",
+      "claims": [
+        {
+          "text": "Export control loophole lets Chinese firms rent AI GPUs inside the US",
+          "status": "reported",
+          "source": "Chris McGuire",
+          "url": "https://www.tomshardware.com/tech-industry/policy/export-control-loophole-lets-chinese-firms-rent-ai-gpus-inside-the-us-ex-white-house-official-warns-northern-virginia-could-become-a-chinese-ai-hub"
+        },
+        {
+          "text": "Regulations actually did not prohibit providing China with computing power access from data centers inside the United States",
+          "status": "reported",
+          "source": "Chris McGuire",
+          "url": "https://www.tomshardware.com/tech-industry/policy/export-control-loophole-lets-chinese-firms-rent-ai-gpus-inside-the-us-ex-white-house-official-warns-northern-virginia-could-become-a-chinese-ai-hub"
+        },
+        {
+          "text": "Microsoft, Amazon, Google, and Oracle have been providing these chip powers to Chinese companies",
+          "status": "reported",
+          "source": "Chris McGuire",
+          "url": "https://www.tomshardware.com/tech-industry/policy/export-control-loophole-lets-chinese-firms-rent-ai-gpus-inside-the-us-ex-white-house-official-warns-northern-virginia-could-become-a-chinese-ai-hub"
+        }
+      ]
+    },
+    {
+      "title": "Should You Buy?",
+      "narration": "With fresh US export bills, used market gluts, and smuggled servers disguised as scrap metal, the race for Nvidia AI compute is more chaotic than ever. Will tighter export controls and scrap audits actually stop the flow of advanced chips to China, or will loopholes like domestic data center rentals keep winning? Drop your thoughts in the comments below.",
+      "claims": [
+        {
+          "text": "Congress passed a sweeping bill that would impose tighter export controls on AI chips",
+          "status": "confirmed",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/policy/trump-to-sign-sweeping-ai-chip-and-tool-export-bill-despite-economic-warnings-calls-it-unnecessary-as-china-threatens-resolute-countermeasures"
+        }
+      ]
+    }
+  ],
+  "shorts": [
+    {
+      "video_id": "xrVuAznlPxQ",
+      "chapter": 2,
+      "title": "Nvidia AI Chips Hit A Massive Used Market Glut #shorts"
+    }
+  ],
+  "video_id": "WRYBY0v5WD8"
+}
