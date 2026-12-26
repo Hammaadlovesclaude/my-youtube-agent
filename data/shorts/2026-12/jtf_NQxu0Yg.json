@@ -1,0 +1,36 @@
+{
+  "product": "Rabbit OS3",
+  "title": "Rabbit OS3 Gives The R1 A Complete Rebirth",
+  "date": "2026-12-26",
+  "duration_seconds": 50.1,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/0/short.mp4",
+  "video_id": "jtf_NQxu0Yg",
+  "sources": [
+    {
+      "name": "The Verge",
+      "title": "Rabbit R1 gets a \u2018rebirth\u2019 with OS3 software overhaul",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update"
+    }
+  ],
+  "narration": "The poorly received Rabbit R1 gadget is getting a complete software rebirth. According to The Verge, the new OS3 update brings an agentic operating system to the device. Founder Jesse Lyu says it fixes battery life, jumping up to forty hours of standby time. You can even vibe-code native apps using sketches. Would you give the R1 a second chance? The Verge reports that OS3 previously launched on macOS, Windows, and Linux in September. Founder Jesse Lyu now views the R1 as just one device in a network of hardware running OS3, with up to twenty devices enabled per account. According to The Verge, Rabbit offers its own hosted models from twenty dollars per month, or lets you plug in third-party API keys.",
+  "claims": [
+    {
+      "text": "The update brings better battery life, multiple agents, and improved vibe-coding",
+      "status": "confirmed",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update"
+    },
+    {
+      "text": "OS3 arrives on the R1 having previously launched on macOS, Windows, and Linux",
+      "status": "confirmed",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update"
+    },
+    {
+      "text": "The R1 should now get thirty to forty hours of standby time",
+      "status": "reported",
+      "source": "Jesse Lyu",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update"
+    }
+  ]
+}
