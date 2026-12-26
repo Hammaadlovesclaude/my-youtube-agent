@@ -1,0 +1,50 @@
+{
+  "format": "explainer",
+  "video_id": "xNqmEeT28KI",
+  "date": "2026-12-26",
+  "topic": "How Google's DeepMind taught a machine to beat the Go world champion",
+  "wiki_title": "AlphaGo",
+  "title": "How DeepMind Taught a Machine to Beat the Go World Champion",
+  "duration_seconds": 425.3,
+  "uploaded_at": "2026-12-26T00:06:11+00:00",
+  "photos": 2,
+  "blender_beats": 7,
+  "sources": [
+    {
+      "title": "AlphaGo",
+      "url": "https://en.wikipedia.org/wiki/AlphaGo"
+    },
+    {
+      "title": "Lee Sedol",
+      "url": "https://en.wikipedia.org/wiki/Lee_Sedol"
+    },
+    {
+      "title": "Google DeepMind",
+      "url": "https://en.wikipedia.org/wiki/Google_DeepMind"
+    },
+    {
+      "title": "Monte Carlo tree search",
+      "url": "https://en.wikipedia.org/wiki/Monte_Carlo_tree_search"
+    },
+    {
+      "title": "AlphaGo versus Lee Sedol",
+      "url": "https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol"
+    }
+  ],
+  "timings": {
+    "git-pull": 2.0,
+    "script-wait": 0.0,
+    "info_voice_on_runner": 170.2,
+    "assets": 2.0,
+    "blender_wireframe_1": 224.0,
+    "blender_neural_net_1": 225.1,
+    "blender_server_racks_1": 629.9,
+    "blender_chip_hero_1": 516.3,
+    "blender_globe_network_1": 345.9,
+    "blender_chip_moat_1": 410.5,
+    "blender_circuit_traces_1": 439.1,
+    "voice": 0.0,
+    "render": 966.5
+  },
+  "voice": "kokoro"
+}
