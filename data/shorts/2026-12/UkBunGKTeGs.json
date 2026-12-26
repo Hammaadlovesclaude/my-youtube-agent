@@ -1,0 +1,48 @@
+{
+  "product": "Open-IOV GeForce GPU-sharing driver",
+  "title": "Why Nvidia Rejected the Open-IOV GeForce Driver",
+  "date": "2026-12-26",
+  "duration_seconds": 61.9,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/0/short.mp4",
+  "video_id": "UkBunGKTeGs",
+  "sources": [
+    {
+      "name": "Tom's Hardware",
+      "title": "Nvidia engineer rejects free GeForce GPU-sharing driver for the Linux kernel, calls its developer\u2019s email \u2018nonsensical LLM word salad\u2019 \u2014 Open-IOV dev alleges conflict of interest, is told to \u2018stop harassing this project\u2019",
+      "url": "https://www.tomshardware.com/pc-components/gpu-drivers/nvidia-engineer-rejects-free-geforce-gpu-sharing-driver-for-the-linux-kernel-calls-its-developers-email-nonsensical-llm-word-salad-open-iov-dev-alleges-conflict-of-interest-is-told-to-stop-harassing-this-project"
+    }
+  ],
+  "narration": "An Nvidia engineer just rejected a free GeForce GPU-sharing driver for Linux. According to Tom's Hardware, developer Arthur Rasmusson built Open-IOV to share one GeForce card across up to four virtual machines for free. He tested it on the GeForce RTX 3090 and the GeForce RTX 5090, bypassing Nvidia's paid vGPU license. When Rasmusson pitched adding it to the Linux kernel, maintainer Alexandre Courbot rejected it, calling his email nonsensical LLM word salad. Courbot says the work belongs outside the kernel, citing undocumented firmware. Rasmusson alleged a conflict of interest, and Nvidia's John Hubbard told him to stop harassing the project. Open-IOV still works on cards like the GeForce RTX 5090 as a separate download. Did Nvidia reject this over code quality, or to protect paid licenses?",
+  "claims": [
+    {
+      "text": "Nvidia engineer Alexandre Courbot declined a proposal to add the Open-IOV GeForce GPU-sharing driver to the Linux kernel.",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/gpu-drivers/nvidia-engineer-rejects-free-geforce-gpu-sharing-driver-for-the-linux-kernel-calls-its-developers-email-nonsensical-llm-word-salad-open-iov-dev-alleges-conflict-of-interest-is-told-to-stop-harassing-this-project"
+    },
+    {
+      "text": "Arthur Rasmusson's Open-IOV driver lets up to four virtual machines share one GeForce GPU without a paid vGPU license and has live test results on the RTX 3090 and RTX 5090.",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/gpu-drivers/nvidia-engineer-rejects-free-geforce-gpu-sharing-driver-for-the-linux-kernel-calls-its-developers-email-nonsensical-llm-word-salad-open-iov-dev-alleges-conflict-of-interest-is-told-to-stop-harassing-this-project"
+    },
+    {
+      "text": "Courbot called Rasmusson's email 'nonsensical LLM word salad' and said faking the GSP for undocumented firmware interfaces belongs in user space outside the kernel.",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/gpu-drivers/nvidia-engineer-rejects-free-geforce-gpu-sharing-driver-for-the-linux-kernel-calls-its-developers-email-nonsensical-llm-word-salad-open-iov-dev-alleges-conflict-of-interest-is-told-to-stop-harassing-this-project"
+    },
+    {
+      "text": "Rasmusson alleged a conflict of interest over Nvidia's paid vGPU feature, and Nvidia's John Hubbard told him to 'stop harassing' the Nova project.",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/gpu-drivers/nvidia-engineer-rejects-free-geforce-gpu-sharing-driver-for-the-linux-kernel-calls-its-developers-email-nonsensical-llm-word-salad-open-iov-dev-alleges-conflict-of-interest-is-told-to-stop-harassing-this-project"
+    },
+    {
+      "text": "Open-IOV remains available to download and install outside the kernel.",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/gpu-drivers/nvidia-engineer-rejects-free-geforce-gpu-sharing-driver-for-the-linux-kernel-calls-its-developers-email-nonsensical-llm-word-salad-open-iov-dev-alleges-conflict-of-interest-is-told-to-stop-harassing-this-project"
+    }
+  ]
+}
