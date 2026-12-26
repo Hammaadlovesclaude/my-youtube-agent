@@ -1,0 +1,42 @@
+{
+  "product": "Neutrino-2",
+  "title": "How This Huge 26B AI Runs on a MacBook Air",
+  "date": "2026-12-26",
+  "duration_seconds": 48.5,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/0/short.mp4",
+  "video_id": "ZU-XDia73AQ",
+  "sources": [
+    {
+      "name": "Tom's Hardware",
+      "title": "AI startup crams 26.4B reasoning model into 4.8GB file for fanless MacBook Air and 8GB Nvidia GPUs \u2014 Neutrino-2 hits 102 tokens per second, but early testers report endless loops",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/ai-startup-crams-26-4b-reasoning-model-into-4-8gb-file-for-fanless-macbook-air-and-8gb-nvidia-gpus-neutrino-2-hits-102-tokens-per-second-but-early-testers-report-endless-loops"
+    }
+  ],
+  "narration": "A massive reasoning AI model just got shrunk into a four-gigabyte file. Startup Fermion Research released Neutrino-2, cramming twenty-six point four billion parameters into just four point eight gigabytes. According to Tom's Hardware, that lets it run locally on a fanless MacBook Air and eight-gigabyte Nvidia graphics cards. On an M5 MacBook Air, it blazes through structured output at up to one hundred and two tokens per second. But early testers on Reddit, including an RTX 4070 owner, report the model getting stuck in endless repetition loops, with one Hugging Face user logging a single command repeated one hundred sixty-four times. Would you trust an AI running locally on an eight-gigabyte card?",
+  "claims": [
+    {
+      "text": "Fermion Research released Neutrino-2, compressing a 26.4-billion parameter reasoning model into a 4.8GB file",
+      "status": "confirmed",
+      "source": "Fermion Research",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/ai-startup-crams-26-4b-reasoning-model-into-4-8gb-file-for-fanless-macbook-air-and-8gb-nvidia-gpus-neutrino-2-hits-102-tokens-per-second-but-early-testers-report-endless-loops"
+    },
+    {
+      "text": "Neutrino-2 runs locally on a passively cooled MacBook Air with 16GB memory and Nvidia graphics cards with 8GB or more of VRAM",
+      "status": "confirmed",
+      "source": "Fermion Research",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/ai-startup-crams-26-4b-reasoning-model-into-4-8gb-file-for-fanless-macbook-air-and-8gb-nvidia-gpus-neutrino-2-hits-102-tokens-per-second-but-early-testers-report-endless-loops"
+    },
+    {
+      "text": "Neutrino-2 reaches up to 102 tokens per second on an M5 MacBook Air for structured output",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/ai-startup-crams-26-4b-reasoning-model-into-4-8gb-file-for-fanless-macbook-air-and-8gb-nvidia-gpus-neutrino-2-hits-102-tokens-per-second-but-early-testers-report-endless-loops"
+    },
+    {
+      "text": "Testers on Reddit and Hugging Face reported repetition loops including an RTX 4070 owner and a user logging 164 repeated commands",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/ai-startup-crams-26-4b-reasoning-model-into-4-8gb-file-for-fanless-macbook-air-and-8gb-nvidia-gpus-neutrino-2-hits-102-tokens-per-second-but-early-testers-report-endless-loops"
+    }
+  ]
+}
