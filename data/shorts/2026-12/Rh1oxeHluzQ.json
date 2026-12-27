@@ -1,0 +1,36 @@
+{
+  "product": "Nvidia Frontier Model & Cloud Rental",
+  "title": "Nvidia Is Becoming A Cloud Giant",
+  "date": "2026-12-27",
+  "duration_seconds": 36.8,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/0/short.mp4",
+  "video_id": "Rh1oxeHluzQ",
+  "sources": [
+    {
+      "name": "Tom's Hardware",
+      "title": "Nvidia plans to become a frontier model company, will rent out AI hardware and monitor chips for decades \u2014 Jensen Huang eyes massive recurring revenue while rivaling top customers",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers"
+    }
+  ],
+  "narration": "Nvidia is becoming an AI model giant. Tom's Hardware reports that Nvidia plans to become a frontier AI model company and rent out its own AI hardware directly. According to CEO Jensen Huang, speaking on the No Priors podcast, this move will create massive recurring revenue. Nvidia will retain hardware ownership to monitor chips and address security concerns. Tom's Hardware notes this puts Nvidia in direct competition with cloud giants like AWS and OpenAI. Would you rent your AI chips straight from Nvidia?",
+  "claims": [
+    {
+      "text": "Nvidia plans to become a developer of frontier AI models and rent out its AI hardware.",
+      "status": "confirmed",
+      "source": "Jensen Huang",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers"
+    },
+    {
+      "text": "Nvidia will retain ownership of its technology through the entire supply chain and rent the product.",
+      "status": "confirmed",
+      "source": "Jensen Huang",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers"
+    },
+    {
+      "text": "Nvidia plans to build one of the largest recurring revenues businesses in the world.",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers"
+    }
+  ]
+}
