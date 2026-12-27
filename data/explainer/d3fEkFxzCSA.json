@@ -1,0 +1,47 @@
+{
+  "format": "explainer",
+  "video_id": "d3fEkFxzCSA",
+  "date": "2026-12-27",
+  "topic": "How an obscure image competition accidentally triggered the modern AI revolution",
+  "wiki_title": "ImageNet",
+  "title": "How an Obscure Image Contest Accidentally Sparked Modern AI",
+  "duration_seconds": 522.4,
+  "uploaded_at": "2026-12-27T00:25:56+00:00",
+  "photos": 6,
+  "blender_beats": 8,
+  "sources": [
+    {
+      "title": "ImageNet",
+      "url": "https://en.wikipedia.org/wiki/ImageNet"
+    },
+    {
+      "title": "AlexNet",
+      "url": "https://en.wikipedia.org/wiki/AlexNet"
+    },
+    {
+      "title": "Fei-Fei Li",
+      "url": "https://en.wikipedia.org/wiki/Fei-Fei_Li"
+    },
+    {
+      "title": "Geoffrey Hinton",
+      "url": "https://en.wikipedia.org/wiki/Geoffrey_Hinton"
+    }
+  ],
+  "timings": {
+    "git-pull": 2.0,
+    "script-wait": 0.0,
+    "info_voice_on_runner": 251.6,
+    "assets": 610.0,
+    "blender_neural_net_1": 219.5,
+    "blender_wireframe_1": 228.1,
+    "blender_globe_network_1": 316.5,
+    "blender_server_racks_1": 634.9,
+    "blender_quads_vs_tris_1": 292.7,
+    "blender_neural_net_2": 296.3,
+    "blender_chip_hero_1": 507.4,
+    "blender_circuit_traces_1": 439.8,
+    "voice": 0.0,
+    "render": 1263.3
+  },
+  "voice": "kokoro"
+}
