@@ -1,0 +1,613 @@
+{
+ "title": "How Intel Nearly Broke Itself For The Pentium",
+ "description_hook": "Intel gambled its entire future on a radical, unproven chip architecture while surviving a catastrophic math flaw that nearly destroyed its reputation. Discover how the pioneer of the microprocessor built the Pentium and lived to tell the tale.",
+ "tags": [
+  "intel",
+  "pentium",
+  "microprocessor",
+  "history",
+  "technology",
+  "business",
+  "engineering",
+  "silicon valley",
+  "cpu"
+ ],
+ "thumbnail_text": {
+  "lines": [
+   "INTEL AND",
+   "THE PENTIUM",
+   "GAMBLE"
+  ],
+  "number": "$475,000,000"
+ },
+ "chapters": [
+  {
+   "title": "The Big Bet",
+   "beats": [
+    {
+     "say": "What happens when a technology giant bets its entire future on a single, radical chip architecture?",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "How Intel Nearly Broke Itself For The Pentium"
+     }
+    },
+    {
+     "say": "In the early nineteen nineties, Intel needed a successor to its aging i486 processor.",
+     "visual": {
+      "type": "photo",
+      "query": "Intel 4004 processor",
+      "asset": "photo_01",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/The_Intel_4004_CPU.png/1280px-The_Intel_4004_CPU.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "The Intel 4004 CPU.png",
+       "author": "OJB Quantum",
+       "license": "CC BY 4.0",
+       "page": "https://commons.wikimedia.org/wiki/File:The_Intel_4004_CPU.png"
+      }
+     }
+    },
+    {
+     "say": "Founded in nineteen sixty-eight by Gordon Moore, Robert Noyce, and Arthur Rock, the company had grown into a titan of Silicon Valley.",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "Founded in nineteen sixty-eight by Gordon Moore"
+     }
+    },
+    {
+     "say": "The new design was called the P5, later known to the world as the Pentium.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "The P5 Architecture"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Dual Pipelines",
+   "beats": [
+    {
+     "say": "Designing the P5 meant throwing out the rulebook for complex instruction set computers.",
+     "visual": {
+      "type": "blender",
+      "template": "chip_hero",
+      "params": {
+       "accent": "cyan",
+       "variant": 0,
+       "seed": 12
+      },
+      "asset": "chip_hero_1"
+     }
+    },
+    {
+     "say": "The design team started their work in June nineteen eighty-nine under the leadership of John Crawford and Donald Alpert. They aimed to build a processor that could boost floating-point performance significantly over the old i486.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "The P5 Design Team"
+     }
+    },
+    {
+     "say": "The founders wanted to build a semiconductor memory market, but microprocessors soon became their primary business focus.",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "The founders wanted to build a semiconductor memory market"
+     }
+    },
+    {
+     "say": "Engineers added dual integer pipelines, allowing the processor to complete two instructions per clock cycle.",
+     "visual": {
+      "type": "mg",
+      "kind": "big_number",
+      "value": "2",
+      "label": "instructions per clock cycle"
+     }
+    },
+    {
+     "say": "Certain academics and RISC competitors had argued this was impossible for a CISC instruction set.",
+     "visual": {
+      "type": "photo",
+      "query": "Gordon Moore Robert Noyce",
+      "asset": "photo_08",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Gordon_Moore_and_Robert_Noyce_at_Intel_in_1970.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "credit": {
+       "title": "Gordon Moore and Robert Noyce at Intel in 1970.png",
+       "author": "Intel Free Press",
+       "license": "CC BY-SA 2.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Gordon_Moore_and_Robert_Noyce_at_Intel_in_1970.png"
+      }
+     }
+    },
+    {
+     "say": "By late nineteen ninety, the team found the planned features could not fit onto the die.",
+     "visual": {
+      "type": "blender",
+      "template": "circuit_traces",
+      "params": {
+       "accent": "amber",
+       "variant": 1,
+       "seed": 45
+      },
+      "asset": "circuit_traces_1"
+     }
+    },
+    {
+     "say": "They had to redesign the circuit features to slim down the chip without sacrificing performance.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "Slimming Down the Die"
+     }
+    },
+    {
+     "say": "The name Pentium was chosen after Intel lost a trademark dispute over the number three eighty-six in court.",
+     "visual": {
+      "type": "photo",
+      "query": "Intel 80386 microprocessor",
+      "asset": "photo_11",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/A80386DX-25_SX218.jpg/1280px-A80386DX-25_SX218.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "A80386DX-25 SX218.jpg",
+       "author": "Mister rf",
+       "license": "CC BY-SA 4.0",
+       "page": "https://commons.wikimedia.org/wiki/File:A80386DX-25_SX218.jpg"
+      }
+     }
+    },
+    {
+     "say": "The name Pentium was derived from the Greek word pente meaning five, representing the fifth generation of x86 processors. Lexicon Branding was hired to come up with this non-numeric name.",
+     "visual": {
+      "type": "mg",
+      "kind": "word_morph",
+      "from": "80586",
+      "to": "Pentium",
+      "points": [
+       [
+        "pente",
+        5
+       ]
+      ],
+      "sub": "The name Pentium was derived"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Birth of Pentium",
+   "beats": [
+    {
+     "say": "The suffix ium was added because the processor would otherwise have been named 80586.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "The suffix ium was added because the processor would"
+     }
+    },
+    {
+     "say": "The design was taped out in April nineteen ninety-two, and beta testing began immediately.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "APRIL 1992",
+      "sub": "Design taped out"
+     }
+    },
+    {
+     "say": "The first computer systems featuring the Pentium arrived in the summer of nineteen ninety-three.",
+     "visual": {
+      "type": "blender",
+      "template": "laptop_open",
+      "params": {
+       "accent": "magenta",
+       "variant": 0,
+       "seed": 88
+      },
+      "asset": "laptop_open_1"
+     }
+    },
+    {
+     "say": "The new processor introduced several major enhancements over the i486, including a significantly faster floating-point unit.",
+     "visual": {
+      "type": "blender",
+      "template": "chip_hero",
+      "params": {
+       "accent": "cyan",
+       "variant": 1,
+       "seed": 55
+      },
+      "asset": "chip_hero_2"
+     }
+    },
+    {
+     "say": "The P5 architecture featured a wide sixty-four-bit burst-mode data bus, separate code and data caches, and advanced branch prediction capabilities to maximize performance.",
+     "visual": {
+      "type": "blender",
+      "template": "server_racks",
+      "params": {
+       "accent": "cyan",
+       "variant": 0,
+       "seed": 42
+      },
+      "asset": "server_racks_1"
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Math Flaw",
+   "beats": [
+    {
+     "say": "Then came a microscopic error with massive consequences.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "Then came a microscopic error with massive consequences"
+     }
+    },
+    {
+     "say": "In nineteen ninety-four, a mathematics professor named Thomas Nicely discovered a bug in the Pentium floating-point unit.",
+     "visual": {
+      "type": "mg",
+      "kind": "quote",
+      "text": "Intel fixes a Pentium FPU glitch",
+      "by": "Alexander Wolfe"
+     }
+    },
+    {
+     "say": "Missing values in a lookup table led to calculations acquiring small errors when dividing certain numbers.",
+     "visual": {
+      "type": "blender",
+      "template": "chip_hero_alt",
+      "params": {
+       "accent": "lime",
+       "variant": 2,
+       "seed": 33
+      },
+      "asset": "chip_hero_alt_1"
+     }
+    },
+    {
+     "say": "The Sweeney, Robertson, and Tocher algorithm was chosen because it could generate two bits of the division result per clock cycle.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "SRT Division Algorithm"
+     }
+    },
+    {
+     "say": "Intel opted to replace the shift-and-subtract division algorithm with the SRT algorithm to improve speed.",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "Intel opted to replace the shift-and-subtract division algorithm"
+     }
+    },
+    {
+     "say": "Five array cells in the actual chips were supposed to contain positive two, but instead contained zero.",
+     "visual": {
+      "type": "mg",
+      "kind": "big_number",
+      "value": "5",
+      "label": "empty array cells"
+     }
+    },
+    {
+     "say": "This specific divider error meant that calculations relying on those empty cells introduced cumulative errors. In worst-case scenarios, the discrepancy could rise as high as the fifth significant digit.",
+     "visual": {
+      "type": "blender",
+      "template": "wireframe",
+      "params": {
+       "accent": "amber",
+       "variant": 1,
+       "seed": 15
+      },
+      "asset": "wireframe_1"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Public Outcry",
+   "beats": [
+    {
+     "say": "Intel initially claimed the flaw was not serious and would not affect most users.",
+     "visual": {
+      "type": "photo",
+      "query": "Andrew Grove",
+      "asset": "photo_25",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Andy_Grove_in_His_Office.jpg/1280px-Andy_Grove_in_His_Office.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "Andy Grove in His Office.jpg",
+       "author": "Intel Free Press",
+       "license": "CC BY 2.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Andy_Grove_in_His_Office.jpg"
+      }
+     }
+    },
+    {
+     "say": "The company offered to replace processors only to users who could prove they were affected.",
+     "visual": {
+      "type": "mg",
+      "kind": "strike_list",
+      "items": [
+       "No questions asked",
+       "Automatic recall",
+       "Free replacement"
+      ]
+     }
+    },
+    {
+     "say": "As news of the bug spread rapidly across the internet, tech publications and major news networks picked up the story.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "As news of the bug spread rapidly across"
+     }
+    },
+    {
+     "say": "That response sparked a public relations storm across the tech industry.",
+     "visual": {
+      "type": "blender",
+      "template": "globe_network",
+      "params": {
+       "accent": "white",
+       "variant": 0,
+       "seed": 77
+      },
+      "asset": "globe_network_1"
+     }
+    },
+    {
+     "say": "IBM paused the sale of personal computers containing Intel processors.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "IBM paused the sale of personal computers containing Intel"
+     }
+    },
+    {
+     "say": "CEO Andy Grove later admitted the mistake in their approach.",
+     "visual": {
+      "type": "mg",
+      "kind": "quote",
+      "text": "I think the kernel of the issue we missed was that we presumed to tell somebody what they should or shouldn't worry about.",
+      "by": "Andy Grove"
+     }
+    },
+    {
+     "say": "The controversy deepened when critics learned that Intel had discovered the issue by June 1994, choosing not to publicly disclose details or recall affected CPUs before Nicely's report.",
+     "visual": {
+      "type": "photo",
+      "query": "microprocessor silicon wafer",
+      "asset": "photo_31",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Hot_off_the_press_%E2%80%94_the_latest_D-Wave_wafer_of_quantum_processors_and_TIME_cover_story.jpg/1280px-Hot_off_the_press_%E2%80%94_the_latest_D-Wave_wafer_of_quantum_processors_and_TIME_cover_story.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "Hot off the press — the latest D-Wave wafer of quantum processors and TIME cover story.jpg",
+       "author": "Steve Jurvetson",
+       "license": "CC BY 2.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Hot_off_the_press_%E2%80%94_the_latest_D-Wave_wafer_of_quantum_processors_and_TIME_cover_story.jpg"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Full Recall",
+   "beats": [
+    {
+     "say": "On December twentieth, nineteen ninety-four, Intel relented and offered to replace all flawed Pentium processors on request.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "DEC 20, 1994",
+      "sub": "Full recall announced"
+     }
+    },
+    {
+     "say": "It was the first full recall of a computer chip in history.",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "It was the first full recall of a computer"
+     }
+    },
+    {
+     "say": "The company faced severe criticism for initially barring resellers and OEMs from participating in the processor replacement program.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "The Recall Controversy"
+     }
+    },
+    {
+     "say": "In its nineteen ninety-four annual report, Intel announced a massive pretax charge.",
+     "visual": {
+      "type": "mg",
+      "kind": "big_number",
+      "value": "$475,000,000",
+      "label": "pretax charge, 1994"
+     }
+    },
+    {
+     "say": "The charge covered the replacement and write-off of the defective microprocessors.",
+     "visual": {
+      "type": "photo",
+      "query": "Nasdaq MarketSite New York",
+      "asset": "photo_36",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Nasdaq_MarketSite_%2851494550508%29.jpg/1280px-Nasdaq_MarketSite_%2851494550508%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "Nasdaq MarketSite (51494550508).jpg",
+       "author": "ajay_suresh",
+       "license": "CC BY 2.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Nasdaq_MarketSite_(51494550508).jpg"
+      }
+     }
+    },
+    {
+     "say": "Following the recall, the semiconductor industry adopted formal verification methods. Symbolic trajectory evaluation and theorem proving became standard tools during the development of subsequent CPU architectures.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "Following the recall"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Legacy",
+   "beats": [
+    {
+     "say": "Despite the painful blunder, the Pentium became a household name by the end of the nineteen nineties.",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "Despite the painful blunder"
+     }
+    },
+    {
+     "say": "During the late nineties, the partnership between Microsoft Windows and Intel shaped the personal computer landscape.",
+     "visual": {
+      "type": "photo",
+      "query": "Microsoft Windows 95 logo",
+      "asset": "photo_39",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Windows_95_%26_Microsoft_Plus_CD_Room_de_instalaci%C3%B3n.jpg/1280px-Windows_95_%26_Microsoft_Plus_CD_Room_de_instalaci%C3%B3n.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "Windows 95 & Microsoft Plus CD Room de instalación.jpg",
+       "author": "Pedro Cambra",
+       "license": "CC BY 2.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Windows_95_%26_Microsoft_Plus_CD_Room_de_instalaci%C3%B3n.jpg"
+      }
+     }
+    },
+    {
+     "say": "The crisis also permanently changed how the semiconductor industry tests hardware.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "New Formal Verification Methods"
+     }
+    },
+    {
+     "say": "Word-level model checking was developed in nineteen ninety-six to prevent similar SRT algorithm errors.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "1996",
+      "sub": "Model checking introduced"
+     }
+    },
+    {
+     "say": "Intel survived its biggest gamble and emerged as the dominant supplier of personal computer microprocessors.",
+     "visual": {
+      "type": "photo",
+      "query": "Intel Corporation headquarters",
+      "asset": "photo_42",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Intelheadquarters.jpg/1280px-Intelheadquarters.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "Intelheadquarters.jpg",
+       "author": "User Coolcaesar on en.wikipedia",
+       "license": "CC BY-SA 3.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Intelheadquarters.jpg"
+      }
+     }
+    },
+    {
+     "say": "Here is a quick recap of how Intel built and nearly broke its empire.",
+     "visual": {
+      "type": "mg",
+      "kind": "recap",
+      "items": [
+       "1993  The Pentium chip launches",
+       "1994  The FDIV math bug discovered",
+       "1994  $475 million pretax charge",
+       "1996  Formal verification adopted"
+      ]
+     }
+    },
+    {
+     "say": "Thanks for watching.",
+     "visual": {
+      "type": "mg",
+      "kind": "end_card"
+     }
+    }
+   ]
+  }
+ ],
+ "topic": "How the company that invented the microprocessor nearly destroyed itself to build the Pentium",
+ "wiki_title": "Intel",
+ "sources": [
+  {
+   "title": "Intel",
+   "url": "https://en.wikipedia.org/wiki/Intel"
+  },
+  {
+   "title": "P6 (microarchitecture)",
+   "url": "https://en.wikipedia.org/wiki/P6_(microarchitecture)"
+  },
+  {
+   "title": "Pentium FDIV bug",
+   "url": "https://en.wikipedia.org/wiki/Pentium_FDIV_bug"
+  },
+  {
+   "title": "Pentium (original)",
+   "url": "https://en.wikipedia.org/wiki/Pentium_(original)"
+  }
+ ],
+ "repeats_dropped": 1,
+ "photo_log": [
+  "beat 8: 'Gordon Moore Robert Noyce' could not be checked (thumbnails refused); first licensed candidate used",
+  "beat 18: no usable photo for 'Thomas R Nicely'; used headline",
+  "beat 27: no usable photo for 'CNN broadcast studio 1994'; used headline",
+  "beat 29: no usable photo for 'IBM headquarters Armonk New York'; used headline"
+ ],
+ "date": "2026-12-28",
+ "warnings": [
+  "739 words is outside the usual 950-1300",
+  "1 beats dropped for repeating an earlier one",
+  "739 words is outside the usual 950-1300",
+  "1 beats dropped for repeating an earlier one",
+  "photos are 18% of beats (aim for about a third)"
+ ],
+ "factcheck_log": [
+  "validation (attempt 0): 440 words in the narration: need 715-1400 (aim for 1000-1250)",
+  "validation (attempt 1): 568 words in the narration: need 715-1400 (aim for 1000-1250)",
+  "factcheck: beat 31 rewritten (The source text states Intel became aware of the issue independently by June 1994 and began fixing it, but chose not to publicly disclose any details or recall ): The controversy deepened when critics pointed out that Intel had known about the hardware flaw for months before Nicely made it public. Despite fixing the manufacturing mask quietly, they chose not to notify customers.  ->  The controversy deepened when critics learned that Intel had discovered the issue by June 1994, choosing not to publicly disclose details or recall affected CPUs before Nicely's report."
+ ],
+ "gemini": {
+  "calls": [
+   [
+    "topic",
+    3
+   ],
+   [
+    "write",
+    1
+   ],
+   [
+    "repair",
+    1
+   ],
+   [
+    "repair",
+    1
+   ],
+   [
+    "factcheck",
+    1
+   ],
+   [
+    "vision",
+    1
+   ],
+   [
+    "vision",
+    1
+   ]
+  ],
+  "ledger_entries": 9
+ }
+}
