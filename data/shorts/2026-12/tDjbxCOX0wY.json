@@ -1,0 +1,30 @@
+{
+  "product": "PS5 and PS5 Pro",
+  "title": "PS5 and PS5 Pro Run Windows 11 Natively",
+  "date": "2026-12-27",
+  "duration_seconds": 39.3,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/1/short.mp4",
+  "video_id": "tDjbxCOX0wY",
+  "sources": [
+    {
+      "name": "Tom's Hardware",
+      "title": "Jailbroken PS5 and PS5 Pro run Windows 11 natively in Geekbench 7 \u2014 Vulkan score of 101,048 rivals desktop RTX 4060",
+      "url": "https://www.tomshardware.com/video-games/playstation/jailbroken-ps5-and-ps5-pro-run-windows-11-natively-in-geekbench-7-vulkan-score-of-101-048-rivals-desktop-rtx-4060"
+    }
+  ],
+  "narration": "Modders just jailbroke a PlayStation 5 and PlayStation 5 Pro to run Windows 11 natively. Tom's Hardware reports that a homebrew project called PSWloader boots custom UEFI firmware to run Microsoft's operating system. In Geekbench 7 testing, the Vulkan score hit one hundred one thousand and forty-eight. Tom's Hardware states this rivals a desktop RTX 4060. Tom's Hardware also notes the project supports the standard console with thirty-six compute units and the Pro with sixty compute units. Would you install Windows on your console?",
+  "claims": [
+    {
+      "text": "Modders successfully jailbroke a PS5 and PS5 Pro to run Windows 11 natively in Geekbench 7 with a Vulkan score of 101,048",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/video-games/playstation/jailbroken-ps5-and-ps5-pro-run-windows-11-natively-in-geekbench-7-vulkan-score-of-101-048-rivals-desktop-rtx-4060"
+    },
+    {
+      "text": "The PSWloader project boots a custom UEFI firmware that launches Microsoft's standard Windows Boot Manager",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/video-games/playstation/jailbroken-ps5-and-ps5-pro-run-windows-11-natively-in-geekbench-7-vulkan-score-of-101-048-rivals-desktop-rtx-4060"
+    }
+  ]
+}

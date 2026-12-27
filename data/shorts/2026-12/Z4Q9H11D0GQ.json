@@ -1,0 +1,36 @@
+{
+  "product": "GeForce RTX 50-series gaming laptops",
+  "title": "RTX Fifty Series Laptops Slash Prices",
+  "date": "2026-12-27",
+  "duration_seconds": 35.3,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/0/short.mp4",
+  "video_id": "Z4Q9H11D0GQ",
+  "sources": [
+    {
+      "name": "Tom's Hardware",
+      "title": "Save up to $1,000 on RTX 50-series gaming laptops over the holidays \u2014 Intel and AMD deals start at $899.99",
+      "url": "https://www.tomshardware.com/laptops/gaming-laptops/save-up-to-usd1-000-on-rtx-50-series-gaming-laptops-over-the-holidays-intel-and-amd-deals-start-at-usd899-99"
+    }
+  ],
+  "narration": "Retailers are slashing up to one thousand dollars off RTX fifty series gaming laptops right now. According to Tom's Hardware, you can grab the MSI Crosshair sixteen for thirteen hundred eighty nine dollars. That is a seven hundred nine dollar discount. Meanwhile, the Gigabyte Gaming A16 Pro with an RTX fifty eighty is down to twenty three hundred thirty dollars. Tom's Hardware reports that the Gigabyte machine packs sixteen gigabytes of VRAM and a one terabyte solid state drive. Which laptop deal are you grabbing?",
+  "claims": [
+    {
+      "text": "Retailers are slashing up to $1,000 off RTX 50-series gaming laptops",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/laptops/gaming-laptops/save-up-to-usd1-000-on-rtx-50-series-gaming-laptops-over-the-holidays-intel-and-amd-deals-start-at-usd899-99"
+    },
+    {
+      "text": "MSI Crosshair 16 is down to $1,389.98, saving $709.02",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/laptops/gaming-laptops/save-up-to-usd1-000-on-rtx-50-series-gaming-laptops-over-the-holidays-intel-and-amd-deals-start-at-usd899-99"
+    },
+    {
+      "text": "Gigabyte Gaming A16 Pro is down to $2,330",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/laptops/gaming-laptops/save-up-to-usd1-000-on-rtx-50-series-gaming-laptops-over-the-holidays-intel-and-amd-deals-start-at-usd899-99"
+    }
+  ]
+}
