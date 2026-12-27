@@ -1,0 +1,30 @@
+{
+  "product": "RTX 4070 Neushade Engine",
+  "title": "RTX 4070 Runs Neural Path Tracing at 60 FPS",
+  "date": "2026-12-27",
+  "duration_seconds": 44.3,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/0/short.mp4",
+  "video_id": "MApzj1h7mkI",
+  "sources": [
+    {
+      "name": "Tom's Hardware",
+      "title": "Indie dev runs full neural path tracing at 60 FPS on an RTX 4070 \u2014 Neushade engine shades 3D scenes with tiny 10,000-weight neural networks",
+      "url": "https://www.tomshardware.com/video-games/pc-gaming/indie-dev-runs-full-neural-path-tracing-at-60-fps-on-an-rtx-4070-neushade-engine-shades-3d-scenes-with-tiny-10-000-weight-neural-networks"
+    }
+  ],
+  "narration": "Neural path tracing at sixty frames per second on an RTX 4070 is finally real. Tom's Hardware reports that FrostPunchGames achieved this breakthrough using tiny ten thousand weight neural networks inside their Neushade engine. According to the developer, these compact networks avoid expensive VRAM trips by running directly inside compute shaders. Tom's Hardware notes the demo uses the Bistro scene from Amazon Lumberyard to showcase indoor and outdoor lighting. While normal path tracing takes tens of seconds per frame, this hybrid setup renders complex lighting instantly. Would you play a fully path traced indie game on your current GPU?",
+  "claims": [
+    {
+      "text": "An indie developer is running full neural path tracing at 60 FPS on an RTX 4070",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/video-games/pc-gaming/indie-dev-runs-full-neural-path-tracing-at-60-fps-on-an-rtx-4070-neushade-engine-shades-3d-scenes-with-tiny-10-000-weight-neural-networks"
+    },
+    {
+      "text": "FPG said that it's using neural networks with approximately 10,000 weights each",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/video-games/pc-gaming/indie-dev-runs-full-neural-path-tracing-at-60-fps-on-an-rtx-4070-neushade-engine-shades-3d-scenes-with-tiny-10-000-weight-neural-networks"
+    }
+  ]
+}

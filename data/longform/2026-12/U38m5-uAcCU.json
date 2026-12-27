@@ -1,0 +1,123 @@
+{
+  "rendered_at": "2026-12-27T12:16:25+00:00",
+  "product": "Nvidia GeForce GPUs",
+  "title": "Nvidia Engineer Rejects Free GeForce GPU Sharing Driver, Calls It LLM Word Salad",
+  "duration_seconds": 203.7,
+  "voice": {
+    "engine": "kokoro",
+    "voice": "am_michael"
+  },
+  "sources": [
+    {
+      "name": "Tom's Hardware",
+      "title": "Nvidia engineer rejects free GeForce GPU-sharing driver for the Linux kernel, calls its developer\u2019s email \u2018nonsensical LLM word salad\u2019 \u2014 Open-IOV dev alleges conflict of interest, is told to \u2018stop harassing this project\u2019",
+      "url": "https://www.tomshardware.com/pc-components/gpu-drivers/nvidia-engineer-rejects-free-geforce-gpu-sharing-driver-for-the-linux-kernel-calls-its-developers-email-nonsensical-llm-word-salad-open-iov-dev-alleges-conflict-of-interest-is-told-to-stop-harassing-this-project"
+    }
+  ],
+  "credits": [
+    "Image: tomshardware.com",
+    "Image: wccftech.com",
+    "Image: macworld.com",
+    "Pexels: Atakan Ozkan"
+  ],
+  "chapters": [
+    {
+      "title": "The Rejection",
+      "narration": "An Nvidia engineer called a free GeForce GPU sharing driver nonsensical LLM word salad. Alexandre Courbot, who co-maintains the new open-source Nova Linux driver, dismissed a proposal to add the Open-IOV driver to the kernel. Arthur Rasmusson created the driver to let multiple virtual machines share one GeForce card for free, a feature normally reserved for expensive enterprise hardware. According to Tom's Hardware, the first no came within hours from Nova's other maintainer Danilo Krummrich of Red Hat, who stated that Nova is the chosen route and there is no room for duplicate efforts. Rasmusson came back four days later offering to rebuild the driver in Rust on top of Nova, which prompted Courbot's harsh email reply.",
+      "claims": [
+        {
+          "text": "Alexandre Courbot declined a proposal on the mailing list to add Open-IOV to the kernel",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpu-drivers/nvidia-engineer-rejects-free-geforce-gpu-sharing-driver-for-the-linux-kernel-calls-its-developers-email-nonsensical-llm-word-salad-open-iov-dev-alleges-conflict-of-interest-is-told-to-stop-harassing-this-project"
+        },
+        {
+          "text": "Courbot called Rasmusson's email nonsensical LLM word salad",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpu-drivers/nvidia-engineer-rejects-free-geforce-gpu-sharing-driver-for-the-linux-kernel-calls-its-developers-email-nonsensical-llm-word-salad-open-iov-dev-alleges-conflict-of-interest-is-told-to-stop-harassing-this-project"
+        }
+      ]
+    },
+    {
+      "title": "How Open-IOV Works",
+      "narration": "Recent Nvidia cards from the RTX 20-series and up handle housekeeping through a small processor inside the GPU called the GPU System Processor, or GSP. The Open-IOV driver gives each virtual machine a fake GSP so Nvidia standard drivers run without modification. This add-on bypasses the need for a paid vGPU license. Tom's Hardware reports that this works as an add-on that users can install themselves, allowing virtual machines to share the hardware without paying for enterprise features.",
+      "claims": [
+        {
+          "text": "Recent Nvidia cards, from the RTX 20-series and up, hand housekeeping to a small processor inside the GPU, known as the GPU System Processor",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpu-drivers/nvidia-engineer-rejects-free-geforce-gpu-sharing-driver-for-the-linux-kernel-calls-its-developers-email-nonsensical-llm-word-salad-open-iov-dev-alleges-conflict-of-interest-is-told-to-stop-harassing-this-project"
+        },
+        {
+          "text": "The Open-IOV driver gives each VM a fake GSP so that Nvidia\u2019s standard driver runs in that VM without modification",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpu-drivers/nvidia-engineer-rejects-free-geforce-gpu-sharing-driver-for-the-linux-kernel-calls-its-developers-email-nonsensical-llm-word-salad-open-iov-dev-alleges-conflict-of-interest-is-told-to-stop-harassing-this-project"
+        }
+      ]
+    },
+    {
+      "title": "The Kernel Debate",
+      "narration": "Nova is getting GPU sharing through the traditional SR-IOV method, but retail GeForce cards lack this hardware feature. Courbot argued that faking the GSP inside the kernel means chasing undocumented and variable Nvidia firmware interfaces for a growing list of proprietary guest drivers. He stated that this work belongs in user space as an ordinary program outside the kernel. Tom's Hardware notes that Rasmusson disputed the undocumented claim by pointing out that Nvidia publishes the relevant GSP structures as open source.",
+      "claims": [
+        {
+          "text": "Nova is also getting GPU sharing, but it relies on the traditional SR-IOV method",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpu-drivers/nvidia-engineer-rejects-free-geforce-gpu-sharing-driver-for-the-linux-kernel-calls-its-developers-email-nonsensical-llm-word-salad-open-iov-dev-alleges-conflict-of-interest-is-told-to-stop-harassing-this-project"
+        },
+        {
+          "text": "Courbot\u2019s technical objection is that faking the GSP inside the kernel means chasing Nvidia firmware interfaces",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpu-drivers/nvidia-engineer-rejects-free-geforce-gpu-sharing-driver-for-the-linux-kernel-calls-its-developers-email-nonsensical-llm-word-salad-open-iov-dev-alleges-conflict-of-interest-is-told-to-stop-harassing-this-project"
+        }
+      ]
+    },
+    {
+      "title": "User-Space Rivals",
+      "narration": "Courbot pointed to Caraxes, created by Silas M\u00fcller at the University of Stuttgart, as an alternative approach. Caraxes also fakes the GSP for unmodified drivers, but runs as a normal program on the host instead of inside the kernel. M\u00fcller noted that his project is an AI coded prototype and that while a solution mostly does not require kernel code, a kernel interface helps handle safe memory mapping checks. Tom's Hardware reports that Caraxes runs Windows 11 and Linux virtual machines, with performance close to full speed in heavy GPU computing during M\u00fcller's tests.",
+      "claims": [
+        {
+          "text": "Courbot\u2019s cited alternative is Caraxes, made by Silas M\u00fcller at the University of Stuttgart",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpu-drivers/nvidia-engineer-rejects-free-geforce-gpu-sharing-driver-for-the-linux-kernel-calls-its-developers-email-nonsensical-llm-word-salad-open-iov-dev-alleges-conflict-of-interest-is-told-to-stop-harassing-this-project"
+        },
+        {
+          "text": "Caraxes runs Windows 11 and Linux VMs with performance close to full speed in heavy GPU computing",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpu-drivers/nvidia-engineer-rejects-free-geforce-gpu-sharing-driver-for-the-linux-kernel-calls-its-developers-email-nonsensical-llm-word-salad-open-iov-dev-alleges-conflict-of-interest-is-told-to-stop-harassing-this-project"
+        }
+      ]
+    },
+    {
+      "title": "The Verdict",
+      "narration": "Open version one point zero point nine of Open-IOV arrived in December with live test results for the RTX thirty-ninety and fifty-ninety cards. Rasmusson plans to maintain the project for the multi-year haul despite needing updates with every kernel change. Should you rely on community add-ons for virtual machine GPU sharing, or will you stick to official hardware? Let us know in the comments. Tom's Hardware points out that the project remains available for enthusiasts who want separate virtual machines for work and play on existing RTX cards.",
+      "claims": [
+        {
+          "text": "Version 1.0.9 arriving on Dec. 23",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpu-drivers/nvidia-engineer-rejects-free-geforce-gpu-sharing-driver-for-the-linux-kernel-calls-its-developers-email-nonsensical-llm-word-salad-open-iov-dev-alleges-conflict-of-interest-is-told-to-stop-harassing-this-project"
+        },
+        {
+          "text": "Rasmusson now reports live test results for the RTX 3090 and 5090 GPUs",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpu-drivers/nvidia-engineer-rejects-free-geforce-gpu-sharing-driver-for-the-linux-kernel-calls-its-developers-email-nonsensical-llm-word-salad-open-iov-dev-alleges-conflict-of-interest-is-told-to-stop-harassing-this-project"
+        }
+      ]
+    }
+  ],
+  "shorts": [
+    {
+      "video_id": "1qLwiZUiHOw",
+      "chapter": 0,
+      "title": "Nvidia Engineer Roasts Free GPU Driver #shorts"
+    }
+  ],
+  "video_id": "U38m5-uAcCU"
+}
