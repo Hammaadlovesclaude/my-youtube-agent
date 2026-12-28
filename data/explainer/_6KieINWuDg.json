@@ -1,0 +1,47 @@
+{
+  "format": "explainer",
+  "video_id": "_6KieINWuDg",
+  "date": "2026-12-28",
+  "topic": "How the company that invented the microprocessor nearly destroyed itself to build the Pentium",
+  "wiki_title": "Intel",
+  "title": "How Intel Nearly Broke Itself For The Pentium",
+  "duration_seconds": 335.7,
+  "uploaded_at": "2026-12-28T00:23:34+00:00",
+  "photos": 8,
+  "blender_beats": 8,
+  "sources": [
+    {
+      "title": "Intel",
+      "url": "https://en.wikipedia.org/wiki/Intel"
+    },
+    {
+      "title": "P6 (microarchitecture)",
+      "url": "https://en.wikipedia.org/wiki/P6_(microarchitecture)"
+    },
+    {
+      "title": "Pentium FDIV bug",
+      "url": "https://en.wikipedia.org/wiki/Pentium_FDIV_bug"
+    },
+    {
+      "title": "Pentium (original)",
+      "url": "https://en.wikipedia.org/wiki/Pentium_(original)"
+    }
+  ],
+  "timings": {
+    "git-pull": 1.0,
+    "script-wait": 0.0,
+    "info_voice_on_runner": 200.4,
+    "assets": 132.0,
+    "blender_chip_hero_1": 500.2,
+    "blender_circuit_traces_1": 428.4,
+    "blender_laptop_open_1": 497.9,
+    "blender_chip_hero_2": 511.2,
+    "blender_server_racks_1": 688.9,
+    "blender_chip_hero_alt_1": 496.3,
+    "blender_wireframe_1": 304.7,
+    "blender_globe_network_1": 387.0,
+    "voice": 0.0,
+    "render": 893.4
+  },
+  "voice": "kokoro"
+}
