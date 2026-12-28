@@ -1,0 +1,602 @@
+{
+ "title": "How Bell Labs Invented the Transistor and Gave It Away",
+ "description_hook": "Discover how three physicists at Bell Labs invented the humble solid-state switch that revolutionized electronics, only for corporate monopoly and internal infighting to let others commercialize the modern world.",
+ "tags": [
+  "bell labs",
+  "transistor",
+  "physics",
+  "history of technology",
+  "silicon valley",
+  "electronics",
+  "semiconductors",
+  "nobel prize",
+  "shockley",
+  "bardeen",
+  "brattain"
+ ],
+ "thumbnail_text": {
+  "lines": [
+   "BELL LABS",
+   "THE TRANSISTOR",
+   "GIVEN AWAY"
+  ],
+  "number": "1947"
+ },
+ "chapters": [
+  {
+   "title": "The Glass Triode",
+   "beats": [
+    {
+     "say": "What is the fragile glass device that consumed substantial power and enabled amplified radio technology and long-distance telephony in 1907?",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "The 1907 Thermionic Triode"
+     }
+    },
+    {
+     "say": "The thermionic triode was the main active component in electronic equipment before transistors were developed.",
+     "visual": {
+      "type": "photo",
+      "query": "Vacuum tube",
+      "asset": "photo_01",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/RCA_%E2%80%99808%E2%80%99_Power_Vacuum_Tube.jpg/1280px-RCA_%E2%80%99808%E2%80%99_Power_Vacuum_Tube.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "RCA ’808’ Power Vacuum Tube.jpg",
+       "author": "池田正樹 ( talk )masaki ikeda",
+       "license": "Public domain",
+       "page": "https://commons.wikimedia.org/wiki/File:RCA_%E2%80%99808%E2%80%99_Power_Vacuum_Tube.jpg"
+      }
+     }
+    },
+    {
+     "say": "Before solid-state electronics, bulky vacuum tubes were standard, but they suffered from short lifespans and required substantial energy to heat their cathodes.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "The Energy Burden of Vacuum Tubes"
+     }
+    },
+    {
+     "say": "Compared with the vacuum tube, transistors are generally smaller and require less power to operate, while providing high reliability and physical ruggedness against mechanical shock.",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "Compared with the vacuum tube"
+     }
+    },
+    {
+     "say": "However, the triode was fragile and consumed a substantial amount of power.",
+     "visual": {
+      "type": "blender",
+      "template": "circuit_traces",
+      "params": {
+       "accent": "amber",
+       "variant": 0,
+       "seed": 12
+      },
+      "asset": "circuit_traces_1"
+     }
+    },
+    {
+     "say": "Physicists tried for decades to find a solid-state replacement.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "1925",
+      "sub": "First FET patent filed"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Two Gold Contacts",
+   "beats": [
+    {
+     "say": "From November 17 to December 23, 1947, John Bardeen and Walter Brattain performed experiments at AT and T Bell Labs in Murray Hill, New Jersey.",
+     "visual": {
+      "type": "photo",
+      "query": "Bell Labs Murray Hill",
+      "asset": "photo_06",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Haupteingang_Nokia_Bell_Labs_Murray_Hill%2C_NJ.jpg/1280px-Haupteingang_Nokia_Bell_Labs_Murray_Hill%2C_NJ.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "Haupteingang Nokia Bell Labs Murray Hill, NJ.jpg",
+       "author": "Ckaack",
+       "license": "CC BY-SA 4.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Haupteingang_Nokia_Bell_Labs_Murray_Hill,_NJ.jpg"
+      }
+     }
+    },
+    {
+     "say": "They observed that when two gold point contacts were applied to a crystal of germanium, a signal was produced with output power greater than input.",
+     "visual": {
+      "type": "mg",
+      "kind": "name_cards",
+      "items": [
+       "John Bardeen",
+       "Walter Brattain"
+      ],
+      "survivors": [],
+      "data": [],
+      "points": [],
+      "sub": "They observed that when two gold point"
+     }
+    },
+    {
+     "say": "This groundbreaking observation of signal amplification proved that solid-state materials could successfully replace fragile glass valves without requiring a heated cathode.",
+     "visual": {
+      "type": "blender",
+      "template": "neural_net",
+      "params": {
+       "accent": "cyan",
+       "variant": 0,
+       "seed": 22
+      },
+      "asset": "neural_net_1"
+     }
+    },
+    {
+     "say": "Solid State Physics Group leader William Shockley saw the potential in this and worked to expand semiconductor knowledge.",
+     "visual": {
+      "type": "photo",
+      "query": "William Shockley physicist",
+      "asset": "photo_09",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/William_Shockley%2C_Stanford_University.jpg/1280px-William_Shockley%2C_Stanford_University.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "William Shockley, Stanford University.jpg",
+       "author": "Chuck Painter / Stanford News Service",
+       "license": "CC BY 3.0",
+       "page": "https://commons.wikimedia.org/wiki/File:William_Shockley,_Stanford_University.jpg"
+      }
+     }
+    },
+    {
+     "say": "Shockley's team initially attempted to build a field-effect transistor by trying to modulate the conductivity of a semiconductor, but was unsuccessful due to surface states and materials issues.",
+     "visual": {
+      "type": "blender",
+      "template": "wireframe",
+      "params": {
+       "accent": "cyan",
+       "variant": 0,
+       "seed": 101
+      },
+      "asset": "wireframe_1"
+     }
+    },
+    {
+     "say": "John R. Pierce coined the term transistor as a contraction of transresistance.",
+     "visual": {
+      "type": "mg",
+      "kind": "word_morph",
+      "from": "transresistance",
+      "to": "transistor",
+      "items": [],
+      "survivors": [],
+      "data": [],
+      "points": [],
+      "sub": "John R. Pierce coined the term transistor"
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Nobel Prize",
+   "beats": [
+    {
+     "say": "What was invented in 1947 by physicists John Bardeen, Walter Brattain, and William Shockley at Bell Labs?",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "The First Point-Contact Transistor"
+     }
+    },
+    {
+     "say": "They jointly received the 1956 Nobel Prize in Physics for their researches on semiconductors and their discovery of the transistor effect.",
+     "visual": {
+      "type": "blender",
+      "template": "chip_hero",
+      "params": {
+       "accent": "cyan",
+       "variant": 1,
+       "seed": 45
+      },
+      "asset": "chip_hero_1"
+     }
+    },
+    {
+     "say": "AT and T first used transistors in telecommunications equipment in the No. 4A Toll Crossbar Switching System in 1953.",
+     "visual": {
+      "type": "mg",
+      "kind": "big_number",
+      "value": "1953",
+      "label": "Toll Crossbar Switching System"
+     }
+    },
+    {
+     "say": "Following the initial discovery, researchers continued to refine the manufacturing processes, eventually achieving higher operating frequencies and lower power consumption.",
+     "visual": {
+      "type": "photo",
+      "query": "Early semiconductor manufacturing",
+      "asset": "photo_15",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/SL414_Power_Amplifier_IC_%2815872760073%29.jpg/1280px-SL414_Power_Amplifier_IC_%2815872760073%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "SL414 Power Amplifier IC (15872760073).jpg",
+       "author": "Dilshan Jayakody from Maharagama, Sri Lanka",
+       "license": "CC BY-SA 2.0",
+       "page": "https://commons.wikimedia.org/wiki/File:SL414_Power_Amplifier_IC_(15872760073).jpg"
+      }
+     }
+    },
+    {
+     "say": "On January 26, 1954, Morris Tanenbaum developed the first working silicon transistor at Bell Labs.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "On January 26"
+     }
+    },
+    {
+     "say": "The first production commercial silicon transistor was announced by Texas Instruments in May 1954, built by Gordon Teal, an expert in growing crystals of high purity.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "MAY 1954",
+      "sub": "Texas Instruments Commercial Silicon Transistor"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Shockley Semiconductor",
+   "beats": [
+    {
+     "say": "In 1955, William Shockley left and founded Shockley Semiconductor Laboratory, funded by Beckman Instruments in Mountain View.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "In 1955, William Shockley left and founded Shockley Semiconductor"
+     }
+    },
+    {
+     "say": "Shockley Semiconductor was the first high technology company in what came to be known as Silicon Valley to work on silicon-based semiconductor devices.",
+     "visual": {
+      "type": "blender",
+      "template": "server_racks",
+      "params": {
+       "accent": "magenta",
+       "variant": 0,
+       "seed": 77
+      },
+      "asset": "server_racks_1"
+     }
+    },
+    {
+     "say": "Shockley became convinced that a four-layer device, now called the Shockley diode, would be just as important as the transistor.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "The Four-Layer Shockley Diode"
+     }
+    },
+    {
+     "say": "Building and replicating the four-layer diode proved to be a complicated task, and his colleagues argued that the project was too risky for a beginner company.",
+     "visual": {
+      "type": "photo",
+      "query": "Semiconductor laboratory equipment",
+      "asset": "photo_21",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Ion_bombardment_units.JPG/1280px-Ion_bombardment_units.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "Ion bombardment units.JPG",
+       "author": "Tourbillon",
+       "license": "CC BY-SA 3.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Ion_bombardment_units.JPG"
+      }
+     }
+    },
+    {
+     "say": "Internal disagreements about project priorities and commercial viability plagued the young company, frustrating the talented researchers working under Shockley's supervision.",
+     "visual": {
+      "type": "blender",
+      "template": "server_racks",
+      "params": {
+       "accent": "amber",
+       "variant": 1,
+       "seed": 55
+      },
+      "asset": "server_racks_2"
+     }
+    },
+    {
+     "say": "His abrasive management style and increasingly paranoid behavior caused severe internal friction among the staff.",
+     "visual": {
+      "type": "mg",
+      "kind": "people_grid",
+      "from": 100,
+      "to": 8
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Traitorous Eight",
+   "beats": [
+    {
+     "say": "Eventually, eight leading scientists went over Shockley's head to Arnold Beckman demanding that Shockley be replaced.",
+     "visual": {
+      "type": "photo",
+      "query": "Robert Noyce Gordon Moore",
+      "asset": "photo_24",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Robert_Noyce_and_Gordon_Moore_at_SC1_1970.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "credit": {
+       "title": "Robert Noyce and Gordon Moore at SC1 1970.png",
+       "author": "Intel Free Press",
+       "license": "CC BY-SA 2.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Robert_Noyce_and_Gordon_Moore_at_SC1_1970.png"
+      }
+     }
+    },
+    {
+     "say": "When Beckman supported Shockley, the group broke ranks and sought support from Fairchild Camera and Instrument.",
+     "visual": {
+      "type": "blender",
+      "template": "wireframe",
+      "params": {
+       "accent": "white",
+       "variant": 2,
+       "seed": 33
+      },
+      "asset": "wireframe_2"
+     }
+    },
+    {
+     "say": "Seeking a fresh start away from the escalating tensions, the engineers established a new enterprise dedicated entirely to the advancement of silicon processing techniques.",
+     "visual": {
+      "type": "photo",
+      "query": "Fairchild Semiconductor building",
+      "asset": "photo_26",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Shockley_Semiconductor_Laboratory.jpg/1280px-Shockley_Semiconductor_Laboratory.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "Shockley Semiconductor Laboratory.jpg",
+       "author": "Baltakatei",
+       "license": "CC BY-SA 4.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Shockley_Semiconductor_Laboratory.jpg"
+      }
+     }
+    },
+    {
+     "say": "In 1957, Fairchild Semiconductor was started with plans for making silicon transistors, and Shockley called the young scientists the traitorous eight.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "1957",
+      "sub": "Fairchild Semiconductor Founded"
+     }
+    },
+    {
+     "say": "In 2014, Tech Crunch revisited an article claiming over ninety public companies of the descendant listed firms were then worth over two point one trillion dollars.",
+     "visual": {
+      "type": "mg",
+      "kind": "big_number",
+      "value": "$2,100,000,000,000",
+      "label": "Silicon Valley descendants value"
+     }
+    },
+    {
+     "say": "Shockley Semiconductor never recovered from this departure, was purchased by Clevite in 1960, sold to ITT in 1968, and officially closed shortly after.",
+     "visual": {
+      "type": "mg",
+      "kind": "strike_list",
+      "items": [
+       "Clevite 1960",
+       "ITT 1968",
+       "Closed"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "The MOSFET Revolution",
+   "beats": [
+    {
+     "say": "Meanwhile, back at Bell Labs between 1955 and 1960, Mohamed Atalla and Dawon Kahng developed the metal-oxide-semiconductor field-effect transistor.",
+     "visual": {
+      "type": "blender",
+      "template": "chip_moat",
+      "params": {
+       "accent": "lime",
+       "variant": 0,
+       "seed": 90
+      },
+      "asset": "chip_moat_1"
+     }
+    },
+    {
+     "say": "The MOSFET is by far the most widely used transistor, enabling high-density integrated circuits and the digital age.",
+     "visual": {
+      "type": "photo",
+      "query": "Integrated circuit chip",
+      "asset": "photo_31",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Silicon_chip_from_a_computer_laser_mouse_under_a_microscope_50%D1%85.jpg/1280px-Silicon_chip_from_a_computer_laser_mouse_under_a_microscope_50%D1%85.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "Silicon chip from a computer laser mouse under a microscope 50х.jpg",
+       "author": "Original: Alexander Klepnev \n Derivative work: IamMM",
+       "license": "CC BY-SA 4.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Silicon_chip_from_a_computer_laser_mouse_under_a_microscope_50%D1%85.jpg"
+      }
+     }
+    },
+    {
+     "say": "Because of its exceptional scalability and minimal energy requirements, the metal-oxide-semiconductor field-effect transistor rapidly became the foundational element of modern computing.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "Because of its exceptional scalability and minimal energy requirements"
+     }
+    },
+    {
+     "say": "Unlike bipolar transistors which required additional steps for junction isolation, MOSFETs could be easily isolated from one another without such measures.",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "Unlike bipolar transistors which required additional steps for junction"
+     }
+    },
+    {
+     "say": "By 2018, more than 13 sextillion MOSFETs had been manufactured as the most numerously produced artificial objects in history.",
+     "visual": {
+      "type": "mg",
+      "kind": "big_number",
+      "value": "13,000,000,000,000,000,000,000",
+      "label": "MOSFETs manufactured by 2018"
+     }
+    },
+    {
+     "say": "The US Patent and Trademark Office calls it a groundbreaking invention that transformed life and culture around the world.",
+     "visual": {
+      "type": "mg",
+      "kind": "quote",
+      "text": "A groundbreaking invention that transformed life and culture around the world.",
+      "by": "US Patent Office"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Ubiquitous Technology",
+   "beats": [
+    {
+     "say": "Transistors are the key active components in practically all modern electronics, considered one of the 20th century's greatest inventions.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "Transistors are the key active components in practically all"
+     }
+    },
+    {
+     "say": "Advanced microprocessors as of 2023 contain as many as 92 billion transistors on a die, and double that 184 billion when dual die.",
+     "visual": {
+      "type": "mg",
+      "kind": "counter",
+      "to": 92000000000,
+      "unit": "transistors",
+      "items": [],
+      "survivors": [],
+      "data": [],
+      "points": [],
+      "label": "Advanced microprocessors as of 2023 contain"
+     }
+    },
+    {
+     "say": "The astonishing ability to mass-produce these microscopic switches reliably and inexpensively enabled the creation of the digital age as we know it today.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "The astonishing ability to mass-produce these microscopic switches reliably"
+     }
+    },
+    {
+     "say": "The transistor's low cost, flexibility and reliability have made it ubiquitous, replacing electromechanical devices in controlling appliances and modern machinery.",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "The transistor's low cost"
+     }
+    },
+    {
+     "say": "Over a period of 20 years, 65 different companies were started by first or second generation teams tracing their origins in Silicon Valley to Shockley Semiconductor.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "Over a period of 20 years"
+     }
+    },
+    {
+     "say": "From a humble germanium point-contact at Bell Labs to trillions of integrated circuits powering society, the transistor transformed the world.",
+     "visual": {
+      "type": "mg",
+      "kind": "recap",
+      "items": [
+       "1947  The Point-Contact Transistor",
+       "1956  Nobel Prize in Physics",
+       "1957  The Traitorous Eight",
+       "1960  The MOSFET Invented"
+      ],
+      "survivors": [],
+      "data": [],
+      "points": []
+     }
+    },
+    {
+     "say": "Bell Labs invented the technology that powers the digital world.",
+     "visual": {
+      "type": "mg",
+      "kind": "end_card"
+     }
+    }
+   ]
+  }
+ ],
+ "topic": "How Bell Labs invented the technology that powers the digital world and then gave it away",
+ "wiki_title": "Transistor",
+ "sources": [
+  {
+   "title": "Transistor",
+   "url": "https://en.wikipedia.org/wiki/Transistor"
+  },
+  {
+   "title": "Bell Labs",
+   "url": "https://en.wikipedia.org/wiki/Bell_Labs"
+  },
+  {
+   "title": "Shockley Semiconductor Laboratory",
+   "url": "https://en.wikipedia.org/wiki/Shockley_Semiconductor_Laboratory"
+  },
+  {
+   "title": "Integrated circuit",
+   "url": "https://en.wikipedia.org/wiki/Integrated_circuit"
+  }
+ ],
+ "photo_log": [
+  "beat 38: no usable photo for 'Modern microchip silicon wafer'; used headline"
+ ],
+ "date": "2026-12-29",
+ "warnings": [
+  "855 words is outside the usual 950-1300",
+  "855 words is outside the usual 950-1300",
+  "photos are 19% of beats (aim for about a third)"
+ ],
+ "factcheck_log": [
+  "validation (attempt 0): 532 words in the narration: need 715-1400 (aim for 1000-1250)",
+  "validation (attempt 1): 704 words in the narration: need 715-1400 (aim for 1000-1250)"
+ ],
+ "gemini": {
+  "calls": [
+   [
+    "topic",
+    3
+   ],
+   [
+    "write",
+    1
+   ],
+   [
+    "repair",
+    2
+   ],
+   [
+    "repair",
+    1
+   ],
+   [
+    "factcheck",
+    1
+   ],
+   [
+    "vision",
+    1
+   ]
+  ],
+  "ledger_entries": 9
+ }
+}
