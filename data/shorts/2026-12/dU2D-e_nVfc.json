@@ -1,0 +1,48 @@
+{
+  "product": "Cyberpunk 2077 SSD",
+  "title": "Seagate Replaces Rare Cyberpunk SSD After Backlash",
+  "date": "2026-12-28",
+  "duration_seconds": 48.1,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/0/short.mp4",
+  "video_id": "dU2D-e_nVfc",
+  "sources": [
+    {
+      "name": "Tom's Hardware",
+      "title": "Seagate replaces rare $1,000 Cyberpunk 2077 SSD after YouTube backlash \u2014 company throws in bonus 1TB FireCuda 530R, though original data is gone for good",
+      "url": "https://www.tomshardware.com/pc-components/ssds/seagate-replaces-customers-limited-edition-cyberpunk-2077-ssd-after-online-backlash-but-the-original-usd1-000-drive-was-destroyed-along-with-all-data"
+    }
+  ],
+  "narration": "Seagate just replaced a rare one thousand dollar Cyberpunk 2077 SSD after a massive YouTube backlash. YouTuber Avrona sent in his limited edition drive for warranty repair. Tom's Hardware reports that Seagate accidentally disposed of the rare collectible and closed the ticket. Once the story blew up online, Seagate sent a brand-new replacement drive. They even threw in an extra one terabyte FireCuda 530R as a bonus. Unfortunately, all the original user data is gone for good. Tom's Hardware notes the rare drive is one of only two thousand seventy-seven launched worldwide in twenty twenty-one, featuring a custom yellow heatsink. Would your warranty claim get fixed without a YouTube channel?",
+  "claims": [
+    {
+      "text": "Seagate replaced a rare one thousand dollar Cyberpunk 2077 SSD after a massive YouTube backlash",
+      "status": "confirmed",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/ssds/seagate-replaces-customers-limited-edition-cyberpunk-2077-ssd-after-online-backlash-but-the-original-usd1-000-drive-was-destroyed-along-with-all-data"
+    },
+    {
+      "text": "YouTuber Avrona sent in his limited edition drive for warranty repair",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/ssds/seagate-replaces-customers-limited-edition-cyberpunk-2077-ssd-after-online-backlash-but-the-original-usd1-000-drive-was-destroyed-along-with-all-data"
+    },
+    {
+      "text": "Seagate accidentally disposed of the rare collectible and closed the ticket",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/ssds/seagate-replaces-customers-limited-edition-cyberpunk-2077-ssd-after-online-backlash-but-the-original-usd1-000-drive-was-destroyed-along-with-all-data"
+    },
+    {
+      "text": "Seagate sent a brand-new replacement drive and threw in an extra one terabyte FireCuda 530R",
+      "status": "confirmed",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/ssds/seagate-replaces-customers-limited-edition-cyberpunk-2077-ssd-after-online-backlash-but-the-original-usd1-000-drive-was-destroyed-along-with-all-data"
+    },
+    {
+      "text": "All the original user data is gone for good",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/ssds/seagate-replaces-customers-limited-edition-cyberpunk-2077-ssd-after-online-backlash-but-the-original-usd1-000-drive-was-destroyed-along-with-all-data"
+    }
+  ]
+}

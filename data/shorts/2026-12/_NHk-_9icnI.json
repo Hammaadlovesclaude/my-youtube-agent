@@ -1,0 +1,42 @@
+{
+  "product": "Claude Desktop",
+  "title": "Anthropic Disabled Hidden Claude Desktop Spyware Tool",
+  "date": "2026-12-28",
+  "duration_seconds": 36.4,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/1/short.mp4",
+  "video_id": "_NHk-_9icnI",
+  "sources": [
+    {
+      "name": "Tom's Hardware",
+      "title": "Anthropic disables hidden Claude Desktop device-inspection test following ",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropic-disables-hidden-claude-desktop-device-inspection-test-following-spyware-accusations-umber-finch-component-could-tally-keypresses-check-open-ports-and-scan-hardware-to-detect-misuse"
+    }
+  ],
+  "narration": "Anthropic just disabled a hidden device inspection tool in Claude Desktop after users cried spyware. Tom's Hardware reports that the component, called Umber Finch, ran one hundred fifty three system queries and generated a one hundred thirty six field report. Leaker LiteLoaderCC found it could tally keypresses and check open ports. Anthropic staffer Addy Osmani clarified on X that it did not read your chats and was meant to catch account farms. Tom's Hardware reports that the component was tucked into Claude installations as an encrypted file.",
+  "claims": [
+    {
+      "text": "Anthropic has disabled a previously undisclosed device-inspection tool in Claude Desktop following outcry on social media",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropic-disables-hidden-claude-desktop-device-inspection-test-following-spyware-accusations-umber-finch-component-could-tally-keypresses-check-open-ports-and-scan-hardware-to-detect-misuse"
+    },
+    {
+      "text": "The tool, called Umber Finch, ran 153 system queries and generated a 136-field report in an offline test conducted in Windows by LiteLoaderCC",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropic-disables-hidden-claude-desktop-device-inspection-test-following-spyware-accusations-umber-finch-component-could-tally-keypresses-check-open-ports-and-scan-hardware-to-detect-misuse"
+    },
+    {
+      "text": "LiteLoaderCC confirms that the app can log user hardware identifiers, network details, and session activity, including a tally of keyboard and mouse actions",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropic-disables-hidden-claude-desktop-device-inspection-test-following-spyware-accusations-umber-finch-component-could-tally-keypresses-check-open-ports-and-scan-hardware-to-detect-misuse"
+    },
+    {
+      "text": "Addy Osmani, a Member of Technical Staff at Anthropic, clarified on X that Umber Finch didn't read your chats and that its purpose was to catch account farms and people who resell access to Claude",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropic-disables-hidden-claude-desktop-device-inspection-test-following-spyware-accusations-umber-finch-component-could-tally-keypresses-check-open-ports-and-scan-hardware-to-detect-misuse"
+    }
+  ]
+}
