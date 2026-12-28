@@ -1,0 +1,96 @@
+{
+  "rendered_at": "2026-12-28T11:58:12+00:00",
+  "product": "RTX 5070 Gaming Laptop",
+  "title": "MSI RTX 5070 Laptop Drops $900 in Massive Best Buy Deal",
+  "duration_seconds": 264.5,
+  "voice": {
+    "engine": "kokoro",
+    "voice": "am_michael"
+  },
+  "sources": [
+    {
+      "name": "Tom's Hardware",
+      "title": "MSI",
+      "url": "https://www.tomshardware.com/pc-components/msis-rtx-5070-gaming-laptop-gets-massive-usd900-price-cut-at-best-buy-grab-the-thin-and-light-cyborg-a15-ai-for-just-usd1-199"
+    },
+    {
+      "name": "Tom's Hardware",
+      "title": "Save up to $1,000 on RTX 50-series gaming laptops over the holidays \u2014 Intel and AMD deals start at $899.99",
+      "url": "https://www.tomshardware.com/laptops/gaming-laptops/save-up-to-usd1-000-on-rtx-50-series-gaming-laptops-over-the-holidays-intel-and-amd-deals-start-at-usd899-99"
+    }
+  ],
+  "credits": [
+    "Image: tomshardware.com",
+    "Image: wccftech.com"
+  ],
+  "chapters": [
+    {
+      "title": "Massive Price Cut",
+      "narration": "The MSI Cyborg A15 AI just received a massive nine hundred dollar price cut. Finding a reasonably priced gaming laptop has become increasingly difficult due to the ongoing global memory crisis. Thankfully, Best Buy has a pretty compelling deal on the MSI Cyborg A15 AI, slashing nine hundred dollars off its original two thousand ninety-nine dollar price and bringing it down to one thousand one hundred ninety-nine dollars. This makes it one of the cheapest laptops on the market featuring an RTX 5070 graphics card, according to Tom's Hardware. Getting next-generation mobile graphics without breaking the bank is finally a reality, even if the market has been tough lately. Tom's Hardware notes that the listed previous prices can vary based on retailer because many use different metrics like ninety-day rolling averages or estimated value due to ongoing shortages and price hikes.",
+      "claims": [
+        {
+          "text": "Best Buy slashed $900 off the MSI Cyborg A15 AI, bringing it from $2,099 down to $1,199",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/msis-rtx-5070-gaming-laptop-gets-massive-usd900-price-cut-at-best-buy-grab-the-thin-and-light-cyborg-a15-ai-for-just-usd1-199"
+        }
+      ]
+    },
+    {
+      "title": "Hardware Breakdown",
+      "narration": "The MSI Cyborg A15 AI is categorized as a thin-and-light gaming laptop featuring a fifteen-point-six-inch full HD IPS display with a 144 Hz refresh rate, as reported by Tom's Hardware. It features AMD's Ryzen 200-series processor, specifically the Ryzen 7 260, which is a rebadged Hawk Point Zen 4 chip closely matching the Ryzen 7 8845HS. Graphics are handled by Nvidia's RTX 5070 mobile GPU with 8GB of VRAM. You are getting serious silicon packed into a portable chassis designed for gamers on the go. Tom's Hardware highlights that this machine acts as a value-focused gaming laptop powered by that exact combination of an AMD Ryzen 7 260 processor and an RTX 5070 GPU.",
+      "claims": [
+        {
+          "text": "The MSI Cyborg A15 AI has a 15.6-inch 1080p 144 Hz display, an AMD Ryzen 7 260 processor, and an Nvidia RTX 5070 mobile GPU with 8GB VRAM",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/msis-rtx-5070-gaming-laptop-gets-massive-usd900-price-cut-at-best-buy-grab-the-thin-and-light-cyborg-a15-ai-for-just-usd1-199"
+        }
+      ]
+    },
+    {
+      "title": "Power Limits and Compromises",
+      "narration": "Tom's Hardware notes that the power draw on the RTX 5070 has been limited to 60W instead of the full 115W. The rest of the specifications include 16GB of DDR5-5600 memory, a 1TB PCIe Gen 4 SSD for storage, and a 55.2 Wh battery unit. As for I/O, you get a USB Type-C port with DisplayPort and Power Delivery support, two USB Type-A ports, HDMI 2.1, a headphone jack, and gigabit Ethernet. These trade-offs are exactly how they hit such an aggressive price point. Tom's Hardware points out that the USB Type-C port specifically features support for Power Delivery 3.0 alongside USB 3.2 Gen 1.",
+      "claims": [
+        {
+          "text": "The RTX 5070 power draw is limited to 60W instead of 115W, and the laptop includes 16GB DDR5-5600 memory and a 1TB PCIe Gen 4 SSD",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/msis-rtx-5070-gaming-laptop-gets-massive-usd900-price-cut-at-best-buy-grab-the-thin-and-light-cyborg-a15-ai-for-just-usd1-199"
+        }
+      ]
+    },
+    {
+      "title": "Design and Portability",
+      "narration": "Wireless connectivity includes Bluetooth 5.3 and Wi-Fi 6E, and you get a four-zone RGB-backlit keyboard, dual 2W speakers, and a basic HD webcam. According to Tom's Hardware, the laptop weighs just over 4.5 lbs and is relatively thin, making it easier to carry around than traditional gaming laptops. Slinging this into a backpack for a day of work or gaming sessions away from home is remarkably easy compared to heavier desktop replacements. Tom's Hardware also details that the integrated audio setup relies on a headphone and microphone combo jack alongside those dual 2W speakers.",
+      "claims": [
+        {
+          "text": "The laptop weighs just over 4.5 lbs, features Wi-Fi 6E, Bluetooth 5.3, a four-zone RGB keyboard, dual 2W speakers, and an HD webcam",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/msis-rtx-5070-gaming-laptop-gets-massive-usd900-price-cut-at-best-buy-grab-the-thin-and-light-cyborg-a15-ai-for-just-usd1-199"
+        }
+      ]
+    },
+    {
+      "title": "Verdict and Value",
+      "narration": "At its discounted price of one thousand one hundred ninety-nine dollars, the MSI Cyborg A15 AI offers an affordable way to get an RTX 5070 GPU without spending a fortune, though Tom's Hardware warns to keep expectations in check regarding build quality and the 60W GPU limit. Will you grab this deal at Best Buy, or are you waiting for a laptop with higher wattage graphics? Let me know in the comments. Tom's Hardware explicitly adds that the 60W GPU power limit means you simply will not get the same gaming performance as other RTX 5070-equipped laptops on the market.",
+      "claims": [
+        {
+          "text": "At $1,199, the MSI Cyborg A15 AI offers an affordable way to get an RTX 5070 GPU with compromises on build quality and a 60W power limit",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/msis-rtx-5070-gaming-laptop-gets-massive-usd900-price-cut-at-best-buy-grab-the-thin-and-light-cyborg-a15-ai-for-just-usd1-199"
+        }
+      ]
+    }
+  ],
+  "shorts": [
+    {
+      "video_id": "d71PealaJvw",
+      "chapter": 0,
+      "title": "MSI RTX 5070 Laptop Massive Price Cut #shorts"
+    }
+  ],
+  "video_id": "vGvWiuE0YKA"
+}

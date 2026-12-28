@@ -1,0 +1,30 @@
+{
+  "product": "MiniMax M4",
+  "title": "MiniMax M4 Built An AI Chip Using Chinese EDA Tools",
+  "date": "2026-12-28",
+  "duration_seconds": 46.0,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/0/short.mp4",
+  "video_id": "4BWV0rqYXrk",
+  "sources": [
+    {
+      "name": "Tom's Hardware",
+      "title": "Chinese MiniMax AI model designed a 55nm AI accelerator with China-made chip software \u2014 claims up to 7.86 times the energy efficiency of Nvidia\u2019s RTX PRO 6000, though it has only run on FPGAs",
+      "url": "https://www.tomshardware.com/tech-industry/semiconductors/chinese-minimax-ai-model-designed-a-55nm-ai-accelerator-with-china-made-chip-software-claims-up-to-7-86-times-the-energy-efficiency-of-nvidias-rtx-pro-6000-though-it-has-only-run-on-fpgas"
+    }
+  ],
+  "narration": "An artificial intelligence model just designed an entire chip layout without Western tools. Chinese AI lab MiniMax used its M4 model and domestic EDA software to lay out a fifty-five nanometer AI accelerator. Tom's Hardware reports the model wrote the code and ran design tools with help from Empyrean. The chip runs on Fpgas and handles attention math. Tom's Hardware reports MiniMax claims up to seven point eight six times the energy efficiency of Nvidia's RTX Pro six thousand in one workload. Tom's Hardware reports the design has already helped generate a five-second video with sound. Can domestic software fully replace Western tech?",
+  "claims": [
+    {
+      "text": "MiniMax used its M4 model and domestic EDA software to lay out a fifty-five nanometer AI accelerator",
+      "status": "confirmed",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/semiconductors/chinese-minimax-ai-model-designed-a-55nm-ai-accelerator-with-china-made-chip-software-claims-up-to-7-86-times-the-energy-efficiency-of-nvidias-rtx-pro-6000-though-it-has-only-run-on-fpgas"
+    },
+    {
+      "text": "MiniMax claims up to seven point eight six times the energy efficiency of Nvidia's RTX Pro six thousand in one workload",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/semiconductors/chinese-minimax-ai-model-designed-a-55nm-ai-accelerator-with-china-made-chip-software-claims-up-to-7-86-times-the-energy-efficiency-of-nvidias-rtx-pro-6000-though-it-has-only-run-on-fpgas"
+    }
+  ]
+}
