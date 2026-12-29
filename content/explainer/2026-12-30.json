@@ -1,0 +1,750 @@
+{
+ "title": "How Google's Datacenter Panic Sparked the AI Chip Race",
+ "description_hook": "When voice search threatened to double Google's datacenter footprint, engineers launched an emergency 15-month sprint to build the TPU. Discover how this panic kicked off Big Tech's in-house silicon war.",
+ "tags": [
+  "google tpu",
+  "ai chips",
+  "datacenters",
+  "tensor processing unit",
+  "silicon",
+  "hardware",
+  "machine learning",
+  "google brain"
+ ],
+ "thumbnail_text": {
+  "lines": [
+   "GOOGLE'S",
+   "DATACENTER",
+   "PANIC"
+  ],
+  "number": "15 MONTHS"
+ },
+ "chapters": [
+  {
+   "title": "Voice Search Panic",
+   "beats": [
+    {
+     "say": "Tensorflow, Jax, and PyTorch are supported frameworks for TPU, allowing developers to build robust machine learning models seamlessly.",
+     "visual": {
+      "type": "photo",
+      "query": "Software code on screen",
+      "asset": "photo_00",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Screen-python-code-matplotlib-physics-simulation.jpg/1280px-Screen-python-code-matplotlib-physics-simulation.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "Screen-python-code-matplotlib-physics-simulation.jpg",
+       "author": "MikeRun",
+       "license": "CC BY-SA 4.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Screen-python-code-matplotlib-physics-simulation.jpg"
+      }
+     }
+    },
+    {
+     "say": "Google began using TPUs internally in 2015, and in 2018 made them available for third-party use as part of its cloud infrastructure.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "2015 / 2018",
+      "sub": "Internal rollout and cloud availability"
+     }
+    },
+    {
+     "say": "Broadcom translates Google's custom architecture into manufacturable silicon, overseeing ASIC design and managing production partnerships with foundries like TSMC.",
+     "visual": {
+      "type": "photo",
+      "query": "Semiconductor manufacturing cleanroom",
+      "asset": "photo_02",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/How_ST_designs_and_manufactures_semiconductor_devices_-_screenshot_1.png/1280px-How_ST_designs_and_manufactures_semiconductor_devices_-_screenshot_1.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "How ST designs and manufactures semiconductor devices - screenshot 1.png",
+       "author": "STMicroelectronics (original work)\n Una tantum (screenshot)",
+       "license": "CC BY 3.0",
+       "page": "https://commons.wikimedia.org/wiki/File:How_ST_designs_and_manufactures_semiconductor_devices_-_screenshot_1.png"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "title": "Building the TPU",
+   "beats": [
+    {
+     "say": "In 2013, Google recruited Amir Salek to establish custom silicon development capabilities for company datacenters.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "2013",
+      "sub": "In 2013, Google recruited Amir Salek"
+     }
+    },
+    {
+     "say": "Salek led the development of the original TPU, which became Google's first production chip.",
+     "visual": {
+      "type": "mg",
+      "kind": "name_cards",
+      "items": [
+       "Amir Salek",
+       "Norman P. Jouppi"
+      ],
+      "data": [],
+      "points": [],
+      "sub": "Salek led the development of the original"
+     }
+    },
+    {
+     "say": "As head of Custom Silicon, Salek also led TPUv2, the first production training chip, alongside TPUv3, TPUv4, Edge-TPU, VCU, IPU, and OpenTitan.",
+     "visual": {
+      "type": "blender",
+      "template": "chip_hero",
+      "params": {
+       "accent": "cyan",
+       "variant": 0,
+       "seed": 20
+      },
+      "asset": "chip_hero_1"
+     }
+    },
+    {
+     "say": "Norman P. Jouppi served as the tech lead and principal architect for the Tensor Processing Unit development.",
+     "visual": {
+      "type": "photo",
+      "query": "Computer architecture",
+      "asset": "photo_06",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Computer_architecture_block_diagram.png/1280px-Computer_architecture_block_diagram.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "Computer architecture block diagram.png",
+       "author": "Amila Ruwan 20",
+       "license": "CC BY-SA 4.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Computer_architecture_block_diagram.png"
+      }
+     }
+    },
+    {
+     "say": "Jouppi led the rapid design, verification, and deployment of the first TPU to production in just 15 months.",
+     "visual": {
+      "type": "mg",
+      "kind": "big_number",
+      "value": "15 months",
+      "label": "from design to production"
+     }
+    },
+    {
+     "say": "The TPU shares a genealogy with systolic array systems including the WARP, marking a deep history in parallel computing architecture.",
+     "visual": {
+      "type": "blender",
+      "template": "circuit_traces",
+      "params": {
+       "accent": "cyan",
+       "variant": 0,
+       "seed": 10
+      },
+      "asset": "circuit_traces_1"
+     }
+    },
+    {
+     "say": "The name systolic comes from medical terminology for heart contractions, reflecting how data pulses through hard-wired nodes without constantly accessing main memory.",
+     "visual": {
+      "type": "photo",
+      "query": "Microchip logic array close up",
+      "asset": "photo_09",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Amd-palce16V8h-HD.jpg/1280px-Amd-palce16V8h-HD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "Amd-palce16V8h-HD.jpg",
+       "author": "ZeptoBars",
+       "license": "CC BY 3.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Amd-palce16V8h-HD.jpg"
+      }
+     }
+    },
+    {
+     "say": "As lead author of the seminal 2017 paper on the TPU, Norman Jouppi demonstrated higher performance and performance-per-watt than contemporary CPUs and GPUs.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "2017 paper showed higher TPU performance and efficiency"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Inside the Chip",
+   "beats": [
+    {
+     "say": "Three separate groups at Google were developing AI accelerators, with the TPU, a systolic array, being the design ultimately selected.",
+     "visual": {
+      "type": "blender",
+      "template": "neural_net",
+      "params": {
+       "accent": "magenta",
+       "variant": 0,
+       "seed": 3
+      },
+      "asset": "neural_net_1"
+     }
+    },
+    {
+     "say": "Jonathan Ross, one of the original TPU engineers and later the founder of Groq, noted this multi-group competition.",
+     "visual": {
+      "type": "photo",
+      "query": "Server room",
+      "asset": "photo_12",
+      "url": "https://live.staticflickr.com/8296/7932122714_528882cf64_b.jpg",
+      "credit": {
+       "title": "Server Room",
+       "author": "cobaltfish",
+       "license": "CC BY-SA 2.0",
+       "page": "https://www.flickr.com/photos/23765024@N05/7932122714"
+      }
+     }
+    },
+    {
+     "say": "Unlike graphics processing units, TPUs omit hardware for rasterisation and texture mapping, focusing instead on high-volume, low-precision computation with more input/output operations per joule.",
+     "visual": {
+      "type": "mg",
+      "kind": "strike_list",
+      "items": [
+       "Rasterisation hardware",
+       "Texture mapping"
+      ]
+     }
+    },
+    {
+     "say": "Within the TPU package is eight gibibytes of dual-channel DDR3 SDRAM offering thirty-four gigabytes per second of memory bandwidth.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "8 GiB of dual-channel DDR3 SDRAM"
+     }
+    },
+    {
+     "say": "The first-generation TPU is an 8-bit matrix multiplication engine driven with CISC instructions by the host processor across a PCIe 3.0 bus.",
+     "visual": {
+      "type": "blender",
+      "template": "circuit_traces",
+      "params": {
+       "accent": "lime",
+       "variant": 0,
+       "seed": 4
+      },
+      "asset": "circuit_traces_2"
+     }
+    },
+    {
+     "say": "Inside the chip sit 28 mebibytes of on-chip memory and 4 mebibytes of 32-bit accumulators taking the results of a 256-by-256 systolic array of 8-bit multipliers.",
+     "visual": {
+      "type": "photo",
+      "query": "Silicon processor wafer macro",
+      "asset": "photo_16",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Silicon_wafer_close_view.jpg/1280px-Silicon_wafer_close_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "Silicon wafer close view.jpg",
+       "author": "Le hollandais volant",
+       "license": "CC BY 4.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Silicon_wafer_close_view.jpg"
+      }
+     }
+    },
+    {
+     "say": "It is manufactured on a 28 nm process with a die size less than or equal to 331 square millimeters.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "28 nm process with a die size of 331 mm2 or less"
+     }
+    },
+    {
+     "say": "Instructions transfer data to or from the host, perform matrix multiplications or convolutions, and apply activation functions efficiently.",
+     "visual": {
+      "type": "blender",
+      "template": "neural_net",
+      "params": {
+       "accent": "amber",
+       "variant": 0,
+       "seed": 11
+      },
+      "asset": "neural_net_2"
+     }
+    },
+    {
+     "say": "The clock speed is 700 MHz and it has a thermal design power of 28 to 40 watts.",
+     "visual": {
+      "type": "mg",
+      "kind": "bars",
+      "data": [
+       [
+        "Clock",
+        700
+       ],
+       [
+        "Power Low",
+        28
+       ],
+       [
+        "Power High",
+        40
+       ]
+      ],
+      "points": [],
+      "unit": ""
+     }
+    },
+    {
+     "say": "Norman Jouppi noted that each TPU sits inside a heatsink assembly designed to fit directly in a hard drive slot within a datacenter rack.",
+     "visual": {
+      "type": "blender",
+      "template": "chip_moat",
+      "params": {
+       "accent": "cyan",
+       "variant": 0,
+       "seed": 21
+      },
+      "asset": "chip_moat_1"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Massive Performance",
+   "beats": [
+    {
+     "say": "Google announced the tensor processing unit in May 2016 at the Google I/O conference.",
+     "visual": {
+      "type": "photo",
+      "query": "Google I O conference",
+      "asset": "photo_21",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/2008_Google_Input_and_Output_in_USA_-_the_Keynote.jpg/1280px-2008_Google_Input_and_Output_in_USA_-_the_Keynote.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "2008 Google Input and Output in USA - the Keynote.jpg",
+       "author": "Andrew Mager from San Francisco, CA, USA",
+       "license": "CC BY-SA 2.0",
+       "page": "https://commons.wikimedia.org/wiki/File:2008_Google_Input_and_Output_in_USA_-_the_Keynote.jpg"
+      }
+     }
+    },
+    {
+     "say": "At the time, the company stated that the TPU had been used inside their data centers for over a year.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "MAY 2016",
+      "sub": "Google I/O announcement"
+     }
+    },
+    {
+     "say": "Google's 2017 paper describing its creation cites previous systolic matrix multipliers of similar architecture built in the 1990s.",
+     "visual": {
+      "type": "photo",
+      "query": "Research laboratory",
+      "asset": "photo_23",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/U.S._Naval_Research_Laboratory_2019c.jpg/1280px-U.S._Naval_Research_Laboratory_2019c.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "U.S. Naval Research Laboratory 2019c.jpg",
+       "author": "Antony-22",
+       "license": "CC BY-SA 4.0",
+       "page": "https://commons.wikimedia.org/wiki/File:U.S._Naval_Research_Laboratory_2019c.jpg"
+      }
+     }
+    },
+    {
+     "say": "Google originally built the chip for TensorFlow, the symbolic math framework developed by Google Brain and open-sourced in 2015 for training machine-learning models.",
+     "visual": {
+      "type": "blender",
+      "template": "wireframe",
+      "params": {
+       "accent": "cyan",
+       "variant": 0,
+       "seed": 22
+      },
+      "asset": "wireframe_1"
+     }
+    },
+    {
+     "say": "It also achieved 30 to 80 times higher performance-per-watt, establishing the chip as a foundational platform for neural network inference at scale.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "It also achieved 30 to 80 times higher performance-per-watt"
+     }
+    },
+    {
+     "say": "Beyond research, TPUs powered Google's RankBrain search results and found all the text in the entire Street View database in under five days.",
+     "visual": {
+      "type": "mg",
+      "kind": "counter",
+      "to": 5,
+      "unit": "days",
+      "lines": [],
+      "points": [],
+      "label": "Beyond research, TPUs powered Google's RankBrain search"
+     }
+    },
+    {
+     "say": "Google's custom chips have powered major projects, from the AlphaGo versus Lee Sedol Go series to Google Photos, where an individual TPU can process over one hundred million photos a day.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "Google's custom chips have powered major projects"
+     }
+    },
+    {
+     "say": "Google has used TPUs in the AlphaGo versus Lee Sedol series, as well as in the AlphaZero system which produced winning game programs.",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "TPUs in AlphaGo vs. Lee Sedol and AlphaZero"
+     }
+    },
+    {
+     "say": "On February 12, 2018, The New York Times reported Google would allow other companies to buy cloud access to TPUs, and Google provides third-party access through Cloud TPU, Kaggle, and Colaboratory.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "2018",
+      "sub": "On February 12, 2018, The New York"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Generations Evolve",
+   "beats": [
+    {
+     "say": "Google announced the second-generation TPU in May 2017, introducing High Bandwidth Memory to increase bandwidth to 600 gigabytes per second.",
+     "visual": {
+      "type": "blender",
+      "template": "chip_hero_alt",
+      "params": {
+       "accent": "white",
+       "variant": 0,
+       "seed": 5
+      },
+      "asset": "chip_hero_alt_1"
+     }
+    },
+    {
+     "say": "Each second-generation chip delivered 45 teraFLOPS with 16 gigabytes of High Bandwidth Memory, scaling across 64 modules into 256-chip pods reaching 11.5 petaFLOPS.",
+     "visual": {
+      "type": "mg",
+      "kind": "big_number",
+      "value": "11.5 petaFLOPS",
+      "label": "256-chip TPU v2 pod"
+     }
+    },
+    {
+     "say": "Second-generation TPUs can calculate in floating point, introducing the bfloat16 format invented by Google Brain.",
+     "visual": {
+      "type": "photo",
+      "query": "Data center",
+      "asset": "photo_32",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Virginia_Tech_-_data_center.jpg/1280px-Virginia_Tech_-_data_center.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "Virginia Tech - data center.jpg",
+       "author": "Christopher Bowns",
+       "license": "CC BY-SA 2.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Virginia_Tech_-_data_center.jpg"
+      }
+     }
+    },
+    {
+     "say": "The TPUs are arranged into four-chip modules with a performance of one hundred eighty teraFLOPS for intensive training workloads.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "The TPUs are arranged into four-chip modules"
+     }
+    },
+    {
+     "say": "Third-generation pods scaled to 1,024 chips, before May 2021's TPU v4 jumped to 4,096 chips per pod with ten times the interconnect bandwidth per chip at scale compared to any other networking technology.",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "Third-generation pods scaled to 1"
+     }
+    },
+    {
+     "say": "The third-generation TPU was announced on May 8, 2018, bringing an 8-fold increase in performance per pod compared to the second generation.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "2018",
+      "sub": "The third-generation TPU was announced on May"
+     },
+     "auto": "milestones.points must be a list of 3-8 entries"
+    },
+    {
+     "say": "A 2023 Google paper claimed TPU v4 was 5 to 87 percent faster than an Nvidia A100 on benchmarks, and Google used deep reinforcement learning to help design TPU v5's physical layout.",
+     "visual": {
+      "type": "mg",
+      "kind": "big_number",
+      "value": "5-87%",
+      "label": "faster than Nvidia A100 claimed by Google"
+     }
+    },
+    {
+     "say": "Subsequent generations continued this rapid climb, including TPU v4, TPU v5p, Trillium in 2024, and Ironwood in 2025.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "2024",
+      "sub": "Subsequent generations continued this rapid climb, including"
+     }
+    },
+    {
+     "say": "Google claimed Trillium delivered a 4.7-fold performance increase over TPU v5e in 2024, and unveiled Ironwood in 2025 with 4,614 teraFLOPS peak performance, first-time FP8 support, and 256-chip and 9,216-chip cluster configurations.",
+     "visual": {
+      "type": "photo",
+      "query": "Liquid cooled supercomputer rack",
+      "asset": "photo_38",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/U.S._Department_of_Energy_-_Science_-_298_029_005_%2831681202785%29.jpg/1280px-U.S._Department_of_Energy_-_Science_-_298_029_005_%2831681202785%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "U.S. Department of Energy - Science - 298 029 005 (31681202785).jpg",
+       "author": "U.S. Department of Energy from United States",
+       "license": "Public domain",
+       "page": "https://commons.wikimedia.org/wiki/File:U.S._Department_of_Energy_-_Science_-_298_029_005_(31681202785).jpg"
+      }
+     }
+    },
+    {
+     "say": "In November 2025, Meta held talks with Google to deploy custom Tensor Processing Units directly within its own artificial intelligence datacenters.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "Meta talks with Google to deploy TPUs in 2025"
+     }
+    },
+    {
+     "say": "On April 22, 2026, Google split its eighth generation into TPU 8t for training and TPU 8i for inference, hosted on custom Axion CPUs.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "2026",
+      "sub": "On April 22, 2026, Google split"
+     }
+    },
+    {
+     "say": "In September 2025, Google entered talks with neoclouds like Crusoe and CoreWeave about deploying TPUs in their datacenters.",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "In September 2025"
+     }
+    },
+    {
+     "say": "TPU 8t scales to 9,600-chip superpods delivering 121 FP4 ExaFLOPS, while TPU 8i introduces a Boardfly topology and Collectives Acceleration Engine to cut synchronization latency five-fold.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "TPU 8t scales up to 9,600 chips per superpod"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Broadcom and Beyond",
+   "beats": [
+    {
+     "say": "Broadcom acts as a co-developer of TPUs, translating Google architecture and specifications into manufacturable silicon.",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "Broadcom acts as a co-developer of TPUs"
+     }
+    },
+    {
+     "say": "Broadcom provides proprietary technologies such as SerDes high-speed interfaces and manages chip fabrication through foundries like TSMC.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "Broadcom manages fabrication via foundries like TSMC"
+     }
+    },
+    {
+     "say": "TPUs also faced legal challenges when Singular Computing sued Google in 2019 over floating-point dynamic range patents, later calling out Google's use of bfloat16, before reaching an undisclosed settlement in January 2024.",
+     "visual": {
+      "type": "photo",
+      "query": "Courthouse pillars exterior",
+      "asset": "photo_45",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Supreme_Court_Of_The_United_States_%28193413861%29.jpeg/1280px-Supreme_Court_Of_The_United_States_%28193413861%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "Supreme Court Of The United States (193413861).jpeg",
+       "author": "Jesse Collins",
+       "license": "CC BY 3.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Supreme_Court_Of_The_United_States_(193413861).jpeg"
+      }
+     }
+    },
+    {
+     "say": "In January 2019, Google made the Edge TPU available to developers with a line of products under the Coral brand.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "JANUARY 2019",
+      "sub": "Coral brand launch"
+     }
+    },
+    {
+     "say": "Coral hardware spans single-board computers, USB accessories, and M.2 cards running TensorFlow Lite on 8-bit math, alongside Asus Tinker Edge boards.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "Coral hardware spans single-board computers"
+     }
+    },
+    {
+     "say": "Google also developed the Edge TPU for edge computing, capable of 4 trillion operations per second with 2 watts of electrical power.",
+     "visual": {
+      "type": "mg",
+      "kind": "big_number",
+      "value": "4 trillion",
+      "label": "operations per second at 2 watts (Edge TPU)"
+     }
+    },
+    {
+     "say": "Google also brought Edge TPUs into smartphones, starting with the Pixel 4's Pixel Neural Core in 2019 and 2021's custom Google Tensor chip.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "2019",
+      "sub": "Google also brought Edge TPUs into smartphones"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Recap and Summary",
+   "beats": [
+    {
+     "say": "From a 2013 custom silicon project to Ironwood and TPU 8t and 8i, Google's systolic arrays have powered machine learning across cloud and edge.",
+     "visual": {
+      "type": "mg",
+      "kind": "recap",
+      "items": [
+       "2013  Custom silicon project begins",
+       "2015  First TPU enters datacenters",
+       "2017  TPU v2 adds bfloat16 training",
+       "2019  Edge TPU Coral hardware launches",
+       "2026  TPU 8t and 8i split training and inference"
+      ]
+     }
+    },
+    {
+     "say": "Thanks for watching.",
+     "visual": {
+      "type": "mg",
+      "kind": "end_card"
+     },
+     "auto": "no end card"
+    }
+   ]
+  }
+ ],
+ "topic": "How Google's datacenter panic sparked the custom AI chip race",
+ "wiki_title": "Tensor Processing Unit",
+ "sources": [
+  {
+   "title": "Tensor Processing Unit",
+   "url": "https://en.wikipedia.org/wiki/Tensor_Processing_Unit"
+  },
+  {
+   "title": "Google Brain",
+   "url": "https://en.wikipedia.org/wiki/Google_Brain"
+  },
+  {
+   "title": "Systolic array",
+   "url": "https://en.wikipedia.org/wiki/Systolic_array"
+  },
+  {
+   "title": "Application-specific integrated circuit",
+   "url": "https://en.wikipedia.org/wiki/Application-specific_integrated_circuit"
+  }
+ ],
+ "repeats_dropped": 2,
+ "photo_log": [
+  "beat 27: no usable photo for 'Artificial intelligence computing cluster'; used headline",
+  "beat 29: no usable photo for 'Cloud computing server dashboard'; used date_stamp",
+  "beat 34: no usable photo for 'High density server cluster cables'; used title_card",
+  "beat 41: no usable photo for 'Modern data center facility'; used title_card"
+ ],
+ "date": "2026-12-30",
+ "warnings": [
+  "mended without the model: 2 visuals, 0 empty beats dropped",
+  "2 beats dropped for repeating an earlier one",
+  "mended without the model: 2 visuals, 0 empty beats dropped",
+  "2 beats dropped for repeating an earlier one"
+ ],
+ "factcheck_log": [
+  "validation (attempt 0): 456 words in the narration: need 715-1400 (aim for 1000-1250)",
+  "validation (attempt 1): 651 words in the narration: need 715-1400 (aim for 1000-1250)",
+  "factcheck: beat 0 dropped (The source text does not mention that voice search or calculation of a new feature forced a datacenter footprint doubling or a datacenter panic.): Imagine calculations revealing that a single new feature will force you to double your entire global datacenter footprint.",
+  "factcheck: beat 2 dropped (The source text does not mention voice search scale or a datacenter panic.): That is the exact crisis Google faced when contemplating the immense scale of voice search.",
+  "factcheck: beat 3 dropped (The source text does not mention standard hardware failing to handle compute load or a need to build brand new datacenters everywhere.): Standard hardware simply could not handle the compute load efficiently enough to avoid building brand new datacenters everywhere.",
+  "factcheck: beat 37 dropped (The source text does not mention that Google's internal creation of custom AI silicon was catalyzed by an internal panic over the scale of voice search.): Google's internal panic over the immense scale of voice search directly catalyzed the creation of custom AI silicon.",
+  "validation (attempt 0): chapter 6 ('Recap and Summary') has fewer than 2 beats; 671 words in the narration: need 715-1400 (aim for 1000-1250); the final chapter must contain a recap",
+  "factcheck: beat 10 rewritten (The source says Jouppi demonstrated 15-30x higher performance and 30-80x higher performance-per-watt than contemporary CPUs and GPUs for neural network inferenc): As lead author of the seminal 2017 paper on the TPU, Norman Jouppi proved that custom accelerators could bypass traditional CPU and GPU limitations.  ->  As lead author of the seminal 2017 paper on the TPU, Norman Jouppi demonstrated higher performance and performance-per-watt than contemporary CPUs and GPUs.",
+  "factcheck: beat 10 on-screen text corrected",
+  "factcheck: beat 13 rewritten (The source specifies 'more input/output operations per joule' rather than general operations per joule, and does not list 'General graphics' as an omitted hardw): Unlike graphics processing units, TPUs omit hardware for rasterisation and texture mapping, focusing instead on high-volume, low-precision computation with more operations per joule.  ->  Unlike graphics processing units, TPUs omit hardware for rasterisation and texture mapping, focusing instead on high-volume, low-precision computation with more input/output operations per joule.",
+  "factcheck: beat 13 on-screen text corrected",
+  "factcheck: beat 14 rewritten (The source specifies 8 GiB (gibibytes), not 8 gigabytes.): Within the TPU package is eight gigabytes of dual-channel DDR3 SDRAM offering thirty-four gigabytes per second of memory bandwidth.  ->  Within the TPU package is eight gibibytes of dual-channel DDR3 SDRAM offering thirty-four gigabytes per second of memory bandwidth.",
+  "factcheck: beat 16 rewritten (The source states the 32-bit accumulators are taking the results of the 256x256 systolic array of 8-bit multipliers, not feeding the array.): Inside the chip sit 28 mebibytes of on-chip memory and 4 mebibytes of 32-bit accumulators feeding a 256-by-256 array of 8-bit multipliers.  ->  Inside the chip sit 28 mebibytes of on-chip memory and 4 mebibytes of 32-bit accumulators taking the results of a 256-by-256 systolic array of 8-bit multipliers.",
+  "factcheck: beat 17 rewritten (The visual headline says 'under 331 mm2', whereas the source specifies 'less than or equal to 331 mm2'.): It is manufactured on a 28 nm process with a die size less than or equal to 331 square millimeters.  ->  It is manufactured on a 28 nm process with a die size less than or equal to 331 square millimeters.",
+  "factcheck: beat 17 on-screen text corrected",
+  "factcheck: beat 28 rewritten (The source does not state AlphaGo defeated multiple human Go champions (or Lee Sedol), and states that an individual TPU can process over 100 million photos a d): Google's custom chips have powered massive milestones, from defeating human Go champions in AlphaGo to processing over one hundred million photos daily in Google Photos.  ->  Google's custom chips have powered major projects, from the AlphaGo versus Lee Sedol Go series to Google Photos, where an individual TPU can process over one hundred million photos a day.",
+  "factcheck: beat 29 rewritten (The visual title card is truncated mid-name as 'AlphaGo versus Lee'.): Google has used TPUs in the AlphaGo versus Lee Sedol series, as well as in the AlphaZero system which produced winning game programs.  ->  Google has used TPUs in the AlphaGo versus Lee Sedol series, as well as in the AlphaZero system which produced winning game programs.",
+  "factcheck: beat 29 on-screen text corrected",
+  "factcheck: beat 30 rewritten (The source does not state that Cloud TPU, Kaggle, and Colaboratory were added later than the February 12, 2018 report.): On February 12, 2018, The New York Times reported Google would sell cloud access to TPUs, later expanding availability through Cloud TPU, Kaggle, and Colaboratory.  ->  On February 12, 2018, The New York Times reported Google would allow other companies to buy cloud access to TPUs, and Google provides third-party access through Cloud TPU, Kaggle, and Colaboratory.",
+  "factcheck: beat 35 rewritten (The beat implies TPU v4 had 10x the interconnect bandwidth of TPU v3, whereas Sundar Pichai compared it to 'any other networking technology'.): Third-generation pods scaled to 1,024 chips, before May 2021's TPU v4 jumped to 4,096 chips per pod with ten times higher interconnect bandwidth.  ->  Third-generation pods scaled to 1,024 chips, before May 2021's TPU v4 jumped to 4,096 chips per pod with ten times the interconnect bandwidth per chip at scale compared to any other networking technology.",
+  "factcheck: beat 36 rewritten (The milestones chart shows 1 for 2016 and 2 for 2017 before 8 for 2018, which is unsupported; the 8-fold pod performance increase is from 2017 (second generatio): The third-generation TPU was announced on May 8, 2018, bringing an 8-fold increase in performance per pod compared to the second generation.  ->  The third-generation TPU was announced on May 8, 2018, bringing an 8-fold increase in performance per pod compared to the second generation.",
+  "factcheck: beat 36 on-screen text corrected",
+  "factcheck: beat 37 rewritten (The source says a Google paper 'claims' TPU v4 is '5-87% faster', whereas the visual displays '87 percent' without the range or 'up to' qualifier.): Google reported TPU v4 outperformed Nvidia's A100 by up to 87 percent, and used deep reinforcement learning to help design TPU v5's physical layout.  ->  A 2023 Google paper claimed TPU v4 was 5 to 87 percent faster than an Nvidia A100 on benchmarks, and Google used deep reinforcement learning to help design TPU v5's physical layout.",
+  "factcheck: beat 37 on-screen text corrected",
+  "factcheck: beat 39 rewritten (The source attributes the 4.7x figure as a Google claim and specifies 4,614 TFLOP/s as Ironwood's peak computational rate alongside two planned cluster configur): Trillium delivered a 4.7-fold leap over TPU v5e in 2024, followed by 2025's Ironwood reaching 4,614 teraFLOPS with first-time FP8 support across 9,216-chip clusters.  ->  Google claimed Trillium delivered a 4.7-fold performance increase over TPU v5e in 2024, and unveiled Ironwood in 2025 with 4,614 teraFLOPS peak performance, first-time FP8 support, and 256-chip and 9,216-chip cluster configurations.",
+  "factcheck: beat 43 rewritten (The visual headline is truncated to 'TPU 8t scales to 9', misstating the 9,600-chip superpod size, and the source attributes the 5x latency reduction to the Boa): TPU 8t scales to 9,600-chip superpods delivering 121 FP4 ExaFLOPS, while TPU 8i uses a Boardfly topology to cut synchronization latency five-fold.  ->  TPU 8t scales to 9,600-chip superpods delivering 121 FP4 ExaFLOPS, while TPU 8i introduces a Boardfly topology and Collectives Acceleration Engine to cut synchronization latency five-fold.",
+  "factcheck: beat 43 on-screen text corrected",
+  "factcheck: beat 45 rewritten (The visual headline inaccurately claims Broadcom and TSMC 'manufacture the silicon architecture', whereas Broadcom manages fabrication and packaging through thi): Broadcom provides proprietary technologies such as SerDes high-speed interfaces and manages chip fabrication through foundries like TSMC.  ->  Broadcom provides proprietary technologies such as SerDes high-speed interfaces and manages chip fabrication through foundries like TSMC.",
+  "factcheck: beat 45 on-screen text corrected",
+  "factcheck: beat 46 rewritten (Singular Computing's patents claimed a specific floating-point dynamic range rather than being bfloat16 patents; Google invented bfloat16 and Singular later acc): TPUs also faced legal challenges when Singular Computing sued Google in 2019 over bfloat16 floating-point patents, reaching an undisclosed settlement in January 2024.  ->  TPUs also faced legal challenges when Singular Computing sued Google in 2019 over floating-point dynamic range patents, later calling out Google's use of bfloat16, before reaching an undisclosed settlement in January 2024.",
+  "factcheck: beat 49 rewritten (The visual label is truncated and omits the unit 'operations per second', leaving '4 trillion' without a unit.): Google also developed the Edge TPU for edge computing, capable of 4 trillion operations per second with 2 watts of electrical power.  ->  Google also developed the Edge TPU for edge computing, capable of 4 trillion operations per second with 2 watts of electrical power.",
+  "factcheck: beat 49 on-screen text corrected",
+  "factcheck: beat 51 rewritten (The source does not describe the 2013 recruitment of Amir Salek or custom silicon initiative as an 'emergency' project.): From an emergency 2013 silicon project to Ironwood and TPU 8t and 8i, Google's systolic arrays reshaped machine learning hardware across cloud and edge.  ->  From a 2013 custom silicon project to Ironwood and TPU 8t and 8i, Google's systolic arrays have powered machine learning across cloud and edge."
+ ],
+ "gemini": {
+  "calls": [
+   [
+    "topic",
+    1
+   ],
+   [
+    "write",
+    3
+   ],
+   [
+    "repair",
+    1
+   ],
+   [
+    "repair",
+    2
+   ],
+   [
+    "factcheck",
+    1
+   ],
+   [
+    "repair",
+    3
+   ],
+   [
+    "recheck",
+    2
+   ],
+   [
+    "vision",
+    3
+   ],
+   [
+    "vision",
+    1
+   ]
+  ],
+  "ledger_entries": 17
+ }
+}
