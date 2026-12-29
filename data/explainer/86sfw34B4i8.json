@@ -1,0 +1,46 @@
+{
+  "format": "explainer",
+  "video_id": "86sfw34B4i8",
+  "date": "2026-12-29",
+  "topic": "How Bell Labs invented the technology that powers the digital world and then gave it away",
+  "wiki_title": "Transistor",
+  "title": "How Bell Labs Invented the Transistor and Gave It Away",
+  "duration_seconds": 413.0,
+  "uploaded_at": "2026-12-29T13:13:46+00:00",
+  "photos": 8,
+  "blender_beats": 7,
+  "sources": [
+    {
+      "title": "Transistor",
+      "url": "https://en.wikipedia.org/wiki/Transistor"
+    },
+    {
+      "title": "Bell Labs",
+      "url": "https://en.wikipedia.org/wiki/Bell_Labs"
+    },
+    {
+      "title": "Shockley Semiconductor Laboratory",
+      "url": "https://en.wikipedia.org/wiki/Shockley_Semiconductor_Laboratory"
+    },
+    {
+      "title": "Integrated circuit",
+      "url": "https://en.wikipedia.org/wiki/Integrated_circuit"
+    }
+  ],
+  "timings": {
+    "git-pull": 4.0,
+    "script-wait": 0.0,
+    "info_voice_on_runner": 165.4,
+    "assets": 11.0,
+    "blender_circuit_traces_1": 424.1,
+    "blender_neural_net_1": 232.0,
+    "blender_wireframe_1": 260.2,
+    "blender_chip_hero_1": 512.0,
+    "blender_server_racks_1": 684.9,
+    "blender_server_racks_2": 643.8,
+    "blender_chip_moat_1": 415.7,
+    "voice": 0.0,
+    "render": 607.4
+  },
+  "voice": "kokoro"
+}
