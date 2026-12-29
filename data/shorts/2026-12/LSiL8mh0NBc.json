@@ -1,0 +1,42 @@
+{
+  "product": "GeForce RTX 5090",
+  "title": "The $12,000 RTX 5090 Smuggling Crisis",
+  "date": "2026-12-29",
+  "duration_seconds": 55.4,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/0/short.mp4",
+  "video_id": "LSiL8mh0NBc",
+  "sources": [
+    {
+      "name": "Tom's Hardware",
+      "title": "South Korea emerges as a new route for RTX 5090 smuggling into China, triples prices to $12,000 \u2014 GPUs reportedly surface with Korean-market warranty stickers",
+      "url": "https://www.tomshardware.com/pc-components/gpus/south-korea-emerges-as-a-new-route-for-rtx-5090-smuggling-into-china-gpus-reportedly-surface-with-korean-market-warranty-stickers"
+    }
+  ],
+  "narration": "Smuggled RTX 5090 graphics cards are hitting twelve-thousand-dollar street prices. According to ETNews, Nvidia flagship cards are being rerouted through South Korea directly into China to dodge strict US trade restrictions. These cards are showing up in Shenzhen electronics markets with original Korean warranty stickers still on them. Smugglers are tearing off the bulky coolers, shipping the bare circuit boards as generic electronics, and rebuilding them into blower-style AI server GPUs. Tom's Hardware reports this massive surge in demand drove Korean prices from four thousand dollars up to sixteen million won, or roughly twelve thousand dollars per card. Industry officials warn this could force the US to slash South Korea's future GPU shipments. Would you ever pay twelve grand for a graphics card?",
+  "claims": [
+    {
+      "text": "RTX 5090 cards are being smuggled into China through South Korea and surfacing in Shenzhen with Korean warranty stickers",
+      "status": "reported",
+      "source": "ETNews",
+      "url": "https://www.tomshardware.com/pc-components/gpus/south-korea-emerges-as-a-new-route-for-rtx-5090-smuggling-into-china-gpus-reportedly-surface-with-korean-market-warranty-stickers"
+    },
+    {
+      "text": "Smugglers disassemble coolers to ship PCBs as generic components and rebuild them into blower-style GPUs for AI servers",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/gpus/south-korea-emerges-as-a-new-route-for-rtx-5090-smuggling-into-china-gpus-reportedly-surface-with-korean-market-warranty-stickers"
+    },
+    {
+      "text": "RTX 5090 pricing in South Korea surged from about $4,000 up to 16 million won, or roughly $12,000",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/gpus/south-korea-emerges-as-a-new-route-for-rtx-5090-smuggling-into-china-gpus-reportedly-surface-with-korean-market-warranty-stickers"
+    },
+    {
+      "text": "A semiconductor industry official warned that continued smuggling could cause the US to classify Korea as high-risk and reduce Nvidia GPU allocations",
+      "status": "reported",
+      "source": "ETNews",
+      "url": "https://www.tomshardware.com/pc-components/gpus/south-korea-emerges-as-a-new-route-for-rtx-5090-smuggling-into-china-gpus-reportedly-surface-with-korean-market-warranty-stickers"
+    }
+  ]
+}
