@@ -1,0 +1,54 @@
+{
+  "product": "RTX 40-series GPUs",
+  "title": "Free Tool Unlocks Hidden RTX 40-Series GPU Cores",
+  "date": "2026-12-29",
+  "duration_seconds": 61.4,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/0/short.mp4",
+  "video_id": "rE1JLC5mYc4",
+  "sources": [
+    {
+      "name": "Tom's Hardware",
+      "title": "Free tool unlocks disabled CUDA cores on RTX 40-series GPUs without a VBIOS flash \u2014 RTX 4080 hits RTX 4080 Super core count while RTX 4050 laptop gains 20% more cores",
+      "url": "https://www.tomshardware.com/pc-components/gpus/free-tool-unlocks-disabled-cuda-cores-on-rtx-40-series-gpus-without-a-vbios-flash-rtx-4080-hits-rtx-4080-super-core-count-while-rtx-4050-laptop-gains-20-percent-more-cores"
+    }
+  ],
+  "narration": "A free tool unlocks disabled Nvidia cores without flashing your GPU. Tom's Hardware reports modders are using an open-source tool called nv-uefi-unlocker to turn disabled CUDA cores back on. On an RTX 4080, GitHub user backaround measured a two point six percent compute speed boost with zero errors. Owners on GitHub and Reddit also saw extra cores on the RTX 4090, RTX 4070, and RTX 4070 Ti Super. Another Reddit user reported unlocking all ten thousand two hundred forty cores on an RTX 4080. The biggest jump hit an RTX 4050 laptop, gaining twenty percent more cores and thirteen percent higher benchmark scores. You boot from a USB stick and restart the driver, though powering off resets everything and weak cores can crash. Would you try this on your GPU?",
+  "claims": [
+    {
+      "text": "Modders are using the free, open-source nv-uefi-unlocker tool to switch disabled CUDA cores on RTX 40-series cards back on without needing a VBIOS flash.",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/gpus/free-tool-unlocks-disabled-cuda-cores-on-rtx-40-series-gpus-without-a-vbios-flash-rtx-4080-hits-rtx-4080-super-core-count-while-rtx-4050-laptop-gains-20-percent-more-cores"
+    },
+    {
+      "text": "GitHub user backaround measured a 2.6% compute speed increase on an unlocked RTX 4080 with zero errors.",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/gpus/free-tool-unlocks-disabled-cuda-cores-on-rtx-40-series-gpus-without-a-vbios-flash-rtx-4080-hits-rtx-4080-super-core-count-while-rtx-4050-laptop-gains-20-percent-more-cores"
+    },
+    {
+      "text": "Owners on GitHub and Reddit reported extra cores on the RTX 4050 laptop GPU, RTX 4070, RTX 4070 Ti Super, RTX 4080, and RTX 4090.",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/gpus/free-tool-unlocks-disabled-cuda-cores-on-rtx-40-series-gpus-without-a-vbios-flash-rtx-4080-hits-rtx-4080-super-core-count-while-rtx-4050-laptop-gains-20-percent-more-cores"
+    },
+    {
+      "text": "Reddit user grayexoc reported unlocking all 10,240 cores on an RTX 4080 by readout.",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/gpus/free-tool-unlocks-disabled-cuda-cores-on-rtx-40-series-gpus-without-a-vbios-flash-rtx-4080-hits-rtx-4080-super-core-count-while-rtx-4050-laptop-gains-20-percent-more-cores"
+    },
+    {
+      "text": "An RTX 4050 laptop GPU gained 20% more cores (from 2,560 to 3,072) and scored 13% higher in a graphics benchmark.",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/gpus/free-tool-unlocks-disabled-cuda-cores-on-rtx-40-series-gpus-without-a-vbios-flash-rtx-4080-hits-rtx-4080-super-core-count-while-rtx-4050-laptop-gains-20-percent-more-cores"
+    },
+    {
+      "text": "The unlock boots from a prepared USB stick and restarts the graphics driver, reverts on a full power-off, and weak cores can still crash under load.",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/gpus/free-tool-unlocks-disabled-cuda-cores-on-rtx-40-series-gpus-without-a-vbios-flash-rtx-4080-hits-rtx-4080-super-core-count-while-rtx-4050-laptop-gains-20-percent-more-cores"
+    }
+  ]
+}
