@@ -1,0 +1,42 @@
+{
+  "product": "RTX 3090",
+  "title": "This RTX 3090 Crushed a Server CPU by 49x",
+  "date": "2026-12-29",
+  "duration_seconds": 58.4,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/0/short.mp4",
+  "video_id": "4Vax9UFmkaA",
+  "sources": [
+    {
+      "name": "Tom's Hardware",
+      "title": "RTX 3090 compiles 1.46 million lines of Linux kernel code 49x faster than an AMD EPYC CPU \u2014 experimental gpucc hits 61x in SQLite, with major performance catches",
+      "url": "https://www.tomshardware.com/software/programming/gpu-accelerated-c-compiler-produces-a-linux-kernel-49x-faster-than-an-epyc-cpu-with-only-an-rtx-3090-experimental-effort-yields-impressive-results-but-currently-produces-in-slower-binaries"
+    }
+  ],
+  "narration": "An RTX 3090 compiled Linux forty-nine times faster than EPYC. According to Tom's Hardware, developer Kristian Klemon built an experimental CUDA compiler called gpucc that runs right on your graphics card. He tested an Nvidia RTX 3090 against an AMD Epyc 7H12 processor using thirty-two cores. Tom's Hardware reports the GPU tore through one point four six million lines of Linux code in zero point five six seconds, compared to twenty-seven point six seconds on the CPU. On the RTX 3090, it even hit up to sixty-one times speedups in SQLite. There is a huge catch, though. Tom's Hardware notes gpucc skips optimizations and linking for now, leaving finished programs up to seven point two times slower. Would you compile your next project on a gaming GPU?",
+  "claims": [
+    {
+      "text": "Developer Kristian Klemon built an experimental CUDA-based C compiler called gpucc that runs on the GPU.",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/software/programming/gpu-accelerated-c-compiler-produces-a-linux-kernel-49x-faster-than-an-epyc-cpu-with-only-an-rtx-3090-experimental-effort-yields-impressive-results-but-currently-produces-in-slower-binaries"
+    },
+    {
+      "text": "An Nvidia RTX 3090 compiled 1.46 million lines of Linux 6.12.6 kernel code in 0.56 seconds, 49x faster than an AMD Epyc 7H12 CPU using 32 cores at 27.6 seconds.",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/software/programming/gpu-accelerated-c-compiler-produces-a-linux-kernel-49x-faster-than-an-epyc-cpu-with-only-an-rtx-3090-experimental-effort-yields-impressive-results-but-currently-produces-in-slower-binaries"
+    },
+    {
+      "text": "In SQLite compilation tests, gpucc achieved speedups of up to 61x on the RTX 3090.",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/software/programming/gpu-accelerated-c-compiler-produces-a-linux-kernel-49x-faster-than-an-epyc-cpu-with-only-an-rtx-3090-experimental-effort-yields-impressive-results-but-currently-produces-in-slower-binaries"
+    },
+    {
+      "text": "gpucc currently compiles C code with no optimizations and does not include linking in the benchmark, producing binaries that run 2.5x to 7.2x slower than expected.",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/software/programming/gpu-accelerated-c-compiler-produces-a-linux-kernel-49x-faster-than-an-epyc-cpu-with-only-an-rtx-3090-experimental-effort-yields-impressive-results-but-currently-produces-in-slower-binaries"
+    }
+  ]
+}
