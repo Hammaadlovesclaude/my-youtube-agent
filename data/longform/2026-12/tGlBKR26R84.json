@@ -1,0 +1,105 @@
+{
+  "rendered_at": "2026-12-29T00:30:12+00:00",
+  "product": "Nvidia AI Cloud & Frontier Models",
+  "title": "Nvidia Plans to Become a Frontier AI Model Company and Rent Out Hardware",
+  "duration_seconds": 271.7,
+  "voice": {
+    "engine": "kokoro",
+    "voice": "am_michael"
+  },
+  "sources": [
+    {
+      "name": "Tom's Hardware",
+      "title": "Nvidia plans to become a frontier model company, will rent out AI hardware and monitor chips for decades \u2014 Jensen Huang eyes massive recurring revenue while rivaling top customers",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers"
+    }
+  ],
+  "credits": [
+    "Pexels: MrColo",
+    "Pexels: LayG Traveller",
+    "Pexels: Usman AbdulrasheedGambo",
+    "Pexels: Anya  Ju\u00e1rez Tenorio"
+  ],
+  "chapters": [
+    {
+      "title": "Nvidia's Massive Pivot",
+      "narration": "Nvidia plans to become a frontier AI model company and rent out hardware. Jensen Huang revealed this massive strategic shift on the No Priors podcast. The company will retain ownership of its technology through the entire supply chain. This puts Nvidia in direct competition with its own biggest customers while unlocking massive recurring revenue. Instead of just selling chips, Nvidia wants to control the full stack from models to infrastructure. According to Tom's Hardware, this new approach changes everything we thought we knew about the hardware giant. Both initiatives could reshape the company's entire market position, as Huang explained during his interview. Nvidia is stepping far beyond its traditional boundaries into a completely different operational tier, as reported by Tom's Hardware.",
+      "claims": [
+        {
+          "text": "Nvidia plans to become a developer of frontier AI models as well as retain ownership of its AI hardware and rent it out to customers",
+          "status": "reported",
+          "source": "Jensen Huang",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers"
+        }
+      ]
+    },
+    {
+      "title": "Frontier AI Models",
+      "narration": "Nvidia already leads the industry with its Cosmos models for physical AI. It also offers GR00T for humanoid robotics and Alpamayo for autonomous vehicles. BioNeMo handles biology while Nemotron-4 targets language models. Huang states Nvidia defines the frontier on every sector except general language. Rather than beating OpenAI at general chatbots, Nvidia plans to offer open foundation models so partners can fine-tune them. Companies like Cognition, Mistral, and Perplexity are already on board to use these specialized tools. According to Tom's Hardware, Nvidia does not expect to surpass general-purpose large language models from Anthropic, Google, OpenAI, and xAI anytime soon. Instead, partners will use reinforcement learning to beat general-purpose counterparts in specialized applications, as Tom's Hardware points out.",
+      "claims": [
+        {
+          "text": "Huang asserts that Nvidia already leads the industry with its Cosmos models for physical AI, GR00T for humanoid robotics, Alpamayo for autonomous vehicles, and BioNeMo for biology",
+          "status": "reported",
+          "source": "Jensen Huang",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers"
+        }
+      ]
+    },
+    {
+      "title": "Mistral and Hugging Face",
+      "narration": "Mistral 5 is based on Nemotron-4 according to the report. The four hundred twenty-two billion parameter Mistral 5 Flash offers performance on par with leading models. Meanwhile Nvidia has proposed a twelve point nine three billion dollar acquisition of Hugging Face. Should this deal go through in the first half of 2026, Nvidia will own both competitive open AI models and the world's largest distribution platform. Antitrust authorities in the United States and Europe are already paying very close attention. Tom's Hardware notes that the Hugging Face platform hosted over three million AI models, five hundred thousand datasets, and one million applications when the transaction was announced in September. Nvidia has pledged to maintain the platform's neutrality, yet regulatory scrutiny remains exceptionally high on both sides of the Atlantic, according to Tom's Hardware.",
+      "claims": [
+        {
+          "text": "Mistral 5 is based on Nemotron-4, whereas the 422-billion-parameter Mistral 5 Flash reportedly offers performance on par with the latest models from DeepSeek, GLM, and Qwen",
+          "status": "reported",
+          "source": "Jensen Huang",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers"
+        },
+        {
+          "text": "Nvidia's ambitions to become a frontier AI model developer also put its proposed $12.93 billion acquisition of Hugging Face into a somewhat different perspective",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers"
+        }
+      ]
+    },
+    {
+      "title": "Renting and Monitoring Chips",
+      "narration": "Jensen Huang says Nvidia will monitor its AI chips for decades. Instead of selling the product in certain cases, Nvidia will retain ownership and rent it out to manage security concerns. This addresses national security questions while building a massive recurring revenue stream. To pull this off, Nvidia has hired veterans of the United States intelligence community for the first time. A new chief compliance officer will even report directly to the board of directors as hardware monitoring stretches all the way through final disposal. Tom's Hardware reports that wherever there are questions about where its AI accelerators ultimately end up, Nvidia will retain ownership through the entire supply chain. This operational shift lets the company navigate heightened scrutiny while building what Huang describes as one of the largest recurring revenue businesses in the world, according to Tom's Hardware.",
+      "claims": [
+        {
+          "text": "Nvidia will also have to monitor some of its assets for decades, all the way through their disposal, according to Huang",
+          "status": "reported",
+          "source": "Jensen Huang",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers"
+        },
+        {
+          "text": "Nvidia has hired veterans of the U.S. intelligence community for the first time and plans to appoint a chief compliance officer",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers"
+        }
+      ]
+    },
+    {
+      "title": "Verdict and Competition",
+      "narration": "Will Nvidia's hardware rental plan succeed against AWS and OpenAI? The hardware strategy creates unprecedented recurring revenue while solving regulatory hurdles. But competing directly with hyperscalers and top customers is a massive gamble that could shake up the entire tech landscape. Drop a comment below and tell me if Nvidia can pull off this unprecedented transition. According to Tom's Hardware, this pivot forces the hardware giant into uncharted waters where suppliers and buyers become direct rivals. Only time will tell if this bold gamble pays off across the global technology ecosystem.",
+      "claims": [
+        {
+          "text": "Both initiatives could put Nvidia in direct competition with some of its largest customers",
+          "status": "reported",
+          "source": "Jensen Huang",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers"
+        }
+      ]
+    }
+  ],
+  "shorts": [
+    {
+      "video_id": "URsZjSVhQ7Q",
+      "chapter": 0,
+      "title": "Nvidia Is Becoming A Frontier AI Model Company #shorts"
+    }
+  ],
+  "video_id": "tGlBKR26R84"
+}

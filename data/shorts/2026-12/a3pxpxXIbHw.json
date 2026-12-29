@@ -1,0 +1,59 @@
+{
+  "product": "Samsung 1,100Hz QD-OLED",
+  "title": "Samsung's 1,100Hz QD-OLED Has One Big Catch",
+  "date": "2026-12-29",
+  "duration_seconds": 60.1,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/0/short.mp4",
+  "video_id": "a3pxpxXIbHw",
+  "sources": [
+    {
+      "name": "Engadget",
+      "title": "Samsung is bringing an OLED display to CES with an astounding 1,100Hz refresh rate - Engadget",
+      "url": "https://www.engadget.com/2357835/samsung-is-bringing-an-oled-display-to-ces-with-an-astounding-1100hz-refresh-rate/"
+    },
+    {
+      "name": "Tom's Hardware",
+      "title": "Samsung preps first 1,100 Hz QD-OLED panel for CES 2027 \u2014 new lineup also includes 5K and ultrawide displays",
+      "url": "https://www.tomshardware.com/monitors/samsung-preps-first-1-100-hz-qd-oled-panel-for-ces-2027-new-lineup-also-includes-5k-and-ultrawide-displays"
+    }
+  ],
+  "narration": "Samsung is unveiling the world's first 1,100-hertz OLED display. This 27-inch QD-OLED debuts at CES 2027 next month. Tom's Hardware reports it smashes the previous OLED cap of 720 hertz. There is a catch, though. It runs in Dual Mode. You get 600 hertz at high resolution, or 1,100 hertz in high-refresh mode. Engadget notes you trade away resolution for that speed, and need top-tier PC hardware to push those frames. Samsung previously hit 1,100 hertz on its Odyssey G60H LCD monitor at 1280 by 720. The new QD-OLED also packs True Black 600 HDR, while Samsung showcases 5K and ultrawide panels too. Pricing and release dates remain unannounced. Would you trade resolution for 1,100 hertz?",
+  "claims": [
+    {
+      "text": "Samsung is unveiling a 27-inch QD-OLED display with a 1,100Hz refresh rate at CES 2027.",
+      "status": "confirmed",
+      "source": "Samsung",
+      "url": "https://www.engadget.com/2357835/samsung-is-bringing-an-oled-display-to-ces-with-an-astounding-1100hz-refresh-rate/"
+    },
+    {
+      "text": "The 1,100Hz QD-OLED surpasses the previous OLED refresh rate cap of 720Hz.",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/monitors/samsung-preps-first-1-100-hz-qd-oled-panel-for-ces-2027-new-lineup-also-includes-5k-and-ultrawide-displays"
+    },
+    {
+      "text": "Dual Mode lets users switch between a high-resolution mode at 600Hz and a high-refresh-rate mode at 1,100Hz.",
+      "status": "confirmed",
+      "source": "Samsung",
+      "url": "https://www.tomshardware.com/monitors/samsung-preps-first-1-100-hz-qd-oled-panel-for-ces-2027-new-lineup-also-includes-5k-and-ultrawide-displays"
+    },
+    {
+      "text": "The 1,100Hz mode trades away resolution and requires top-tier PC hardware to push 1,100 frames per second.",
+      "status": "reported",
+      "source": "Engadget",
+      "url": "https://www.engadget.com/2357835/samsung-is-bringing-an-oled-display-to-ces-with-an-astounding-1100hz-refresh-rate/"
+    },
+    {
+      "text": "Samsung's Odyssey G60H LCD monitor reaches 1,100Hz at 1280 x 720 resolution.",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/monitors/samsung-preps-first-1-100-hz-qd-oled-panel-for-ces-2027-new-lineup-also-includes-5k-and-ultrawide-displays"
+    },
+    {
+      "text": "The new QD-OLED supports DisplayHDR True Black 600 and joins 5K and ultrawide panels, with pricing and release dates unannounced.",
+      "status": "confirmed",
+      "source": "Samsung",
+      "url": "https://www.engadget.com/2357835/samsung-is-bringing-an-oled-display-to-ces-with-an-astounding-1100hz-refresh-rate/"
+    }
+  ]
+}
