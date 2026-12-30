@@ -77,5 +77,13 @@
     "wiki_title": "Transistor",
     "title": "How Bell Labs Invented the Transistor and Gave It Away",
     "format": "explainer"
+  },
+  {
+    "date": "2026-12-30",
+    "video_id": "8foPvyeXj9c",
+    "topic": "How Google's datacenter panic sparked the custom AI chip race",
+    "wiki_title": "Tensor Processing Unit",
+    "title": "How Google's Datacenter Panic Sparked the AI Chip Race",
+    "format": "explainer"
   }
 ]

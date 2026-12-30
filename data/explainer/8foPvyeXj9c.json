@@ -1,0 +1,47 @@
+{
+  "format": "explainer",
+  "video_id": "8foPvyeXj9c",
+  "date": "2026-12-30",
+  "topic": "How Google's datacenter panic sparked the custom AI chip race",
+  "wiki_title": "Tensor Processing Unit",
+  "title": "How Google's Datacenter Panic Sparked the AI Chip Race",
+  "duration_seconds": 573.9,
+  "uploaded_at": "2026-12-30T00:24:31+00:00",
+  "photos": 11,
+  "blender_beats": 8,
+  "sources": [
+    {
+      "title": "Tensor Processing Unit",
+      "url": "https://en.wikipedia.org/wiki/Tensor_Processing_Unit"
+    },
+    {
+      "title": "Google Brain",
+      "url": "https://en.wikipedia.org/wiki/Google_Brain"
+    },
+    {
+      "title": "Systolic array",
+      "url": "https://en.wikipedia.org/wiki/Systolic_array"
+    },
+    {
+      "title": "Application-specific integrated circuit",
+      "url": "https://en.wikipedia.org/wiki/Application-specific_integrated_circuit"
+    }
+  ],
+  "timings": {
+    "git-pull": 2.0,
+    "script-wait": 0.0,
+    "info_voice_on_runner": 272.4,
+    "assets": 19.0,
+    "blender_chip_hero_1": 503.1,
+    "blender_circuit_traces_1": 429.7,
+    "blender_neural_net_1": 289.4,
+    "blender_circuit_traces_2": 435.5,
+    "blender_neural_net_2": 291.8,
+    "blender_chip_moat_1": 412.3,
+    "blender_wireframe_1": 297.2,
+    "blender_chip_hero_alt_1": 486.3,
+    "voice": 0.0,
+    "render": 1621.4
+  },
+  "voice": "kokoro"
+}
