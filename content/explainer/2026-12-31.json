@@ -1,0 +1,819 @@
+{
+ "title": "How AMD Beat Intel to 64-Bit Computing",
+ "description_hook": "In the late 1990s, Intel partnered with HP to replace the x86 architecture entirely with a radical 64-bit chip called Itanium. Instead of giving up, underdog AMD built a backward-compatible 64-bit extension that forced Intel to adopt AMD's own design.",
+ "tags": [
+  "amd",
+  "intel",
+  "x86-64",
+  "itanium",
+  "opteron",
+  "athlon 64",
+  "semiconductors",
+  "cpu history",
+  "ia-64",
+  "computer hardware"
+ ],
+ "thumbnail_text": {
+  "lines": [
+   "INTEL LOST",
+   "THE 64-BIT",
+   "WAR"
+  ],
+  "number": "AMD64"
+ },
+ "chapters": [
+  {
+   "title": "The Clean Break",
+   "beats": [
+    {
+     "say": "Every modern PC running a 64-bit operating system today runs on an architecture invented not by Intel, but by AMD.",
+     "visual": {
+      "type": "blender",
+      "template": "chip_hero",
+      "params": {
+       "accent": "cyan",
+       "variant": 0,
+       "seed": 12
+      },
+      "asset": "chip_hero_1"
+     }
+    },
+    {
+     "say": "For decades, AMD had merely cloned Intel designs, but in 1999, AMD made an audacious architectural gamble.",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "How AMD Beat Intel to 64-Bit"
+     }
+    },
+    {
+     "say": "Intel wanted to abandon 32-bit x86 entirely, betting billions on a brand-new 64-bit architecture developed alongside Hewlett-Packard.",
+     "visual": {
+      "type": "photo",
+      "query": "Intel Itanium microprocessor",
+      "asset": "photo_02",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/KL_Intel_Itanium2.jpg/1280px-KL_Intel_Itanium2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "KL Intel Itanium2.jpg",
+       "author": "Konstantin Lanzet (with permission)",
+       "license": "CC BY-SA 3.0",
+       "page": "https://commons.wikimedia.org/wiki/File:KL_Intel_Itanium2.jpg"
+      }
+     }
+    },
+    {
+     "say": "Intel called it IA-64. Inside the company, engineers were so confident they openly proclaimed they could kill the x86.",
+     "visual": {
+      "type": "mg",
+      "kind": "quote",
+      "text": "we could run circles around PowerPC...we could kill the x86",
+      "by": "Intel Engineers"
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Itanium Bet",
+   "beats": [
+    {
+     "say": "The idea started at HP back in 1989, seeking to overcome the complexity limits of reduced instruction set computers.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "1989",
+      "sub": "HP Labs Research"
+     }
+    },
+    {
+     "say": "HP hired Bob Rau and Josh Fisher, who had pioneered very long instruction word computing at Cydrome and Multiflow.",
+     "visual": {
+      "type": "blender",
+      "template": "neural_net",
+      "params": {
+       "accent": "cyan",
+       "variant": 0,
+       "seed": 10
+      },
+      "asset": "neural_net_1"
+     }
+    },
+    {
+     "say": "HP hired pioneers of very long instruction word computing to build an architecture called Explicitly Parallel Instruction Computing, or EPIC.",
+     "visual": {
+      "type": "mg",
+      "kind": "name_cards",
+      "items": [
+       "Bob Rau",
+       "Josh Fisher"
+      ],
+      "lines": [
+       "VLIW Pioneers"
+      ],
+      "sub": "HP hired pioneers of very long instruction"
+     }
+    },
+    {
+     "say": "In 1993, an internal HP simulation showed EPIC delivering over double the performance of a conventional RISC design.",
+     "visual": {
+      "type": "mg",
+      "kind": "bars",
+      "data": [
+       [
+        "RISC",
+        1
+       ],
+       [
+        "EPIC",
+        2
+       ]
+      ],
+      "points": [
+       [
+        "RISC",
+        1
+       ],
+       [
+        "EPIC",
+        2
+       ]
+      ],
+      "unit": ""
+     }
+    },
+    {
+     "say": "In November 1993, HP approached Intel. Intel had been struggling to extend x86 to 64 bits under a project codenamed P7.",
+     "visual": {
+      "type": "photo",
+      "query": "Intel 80486DX2 microprocessor",
+      "asset": "photo_08",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Intel_80486DX2_top.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "credit": {
+       "title": "Intel 80486DX2 top.jpg",
+       "author": "Unknown",
+       "license": "CC BY-SA 2.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Intel_80486DX2_top.jpg"
+      }
+     }
+    },
+    {
+     "say": "Intel claimed four separate design teams had explored extending x86, but each concluded it was not economically feasible.",
+     "visual": {
+      "type": "mg",
+      "kind": "counter",
+      "to": 4,
+      "total": 4,
+      "unit": "teams",
+      "label": "Intel claimed four separate design teams had"
+     }
+    },
+    {
+     "say": "HP showed Intel their PA-WideWord work, and Intel microprocessor general manager Albert Yu was completely sold.",
+     "visual": {
+      "type": "mg",
+      "kind": "quote",
+      "text": "If I were competitors, I'd be really worried. If you think you have a future, you don't.",
+      "by": "Albert Yu, Intel GM"
+     }
+    },
+    {
+     "say": "Intel canceled their internal P7 x86 extension in 1994, shifting the codename to their joint project with HP, soon named Merced.",
+     "visual": {
+      "type": "blender",
+      "template": "circuit_traces",
+      "params": {
+       "accent": "amber",
+       "variant": 1,
+       "seed": 44
+      },
+      "asset": "circuit_traces_1"
+     }
+    },
+    {
+     "say": "Intel believed that IA-64 would entirely replace older RISC and CISC architectures for all general-purpose desktop and server applications.",
+     "visual": {
+      "type": "photo",
+      "query": "Hewlett Packard workstation computer",
+      "asset": "photo_12",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Hewlett-Packard_9845B_%281%29.jpg/1280px-Hewlett-Packard_9845B_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "Hewlett-Packard 9845B (1).jpg",
+       "author": "Tekniska museet",
+       "license": "CC BY 4.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Hewlett-Packard_9845B_(1).jpg"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "title": "Shut Out of IA-64",
+   "beats": [
+    {
+     "say": "Intel expected IA-64 to supplant Xeon in servers, sweep into personal computers, and eventually replace all RISC and CISC architectures.",
+     "visual": {
+      "type": "blender",
+      "template": "server_racks",
+      "params": {
+       "accent": "white",
+       "variant": 0,
+       "seed": 18
+      },
+      "asset": "server_racks_1"
+     }
+    },
+    {
+     "say": "Crucially, AMD was never invited to contribute to IA-64, and any chance of licensing Intel's new flagship seemed completely impossible.",
+     "visual": {
+      "type": "photo",
+      "query": "AMD Sunnyvale headquarters",
+      "asset": "photo_14",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/1amdplace.jpg/1280px-1amdplace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "1amdplace.jpg",
+       "author": "Coolcaesar",
+       "license": "CC BY-SA 4.0",
+       "page": "https://commons.wikimedia.org/wiki/File:1amdplace.jpg"
+      }
+     }
+    },
+    {
+     "say": "If Intel successfully transitioned the industry to an incompatible new instruction set, AMD would be permanently locked out.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "The Threat of Total Lockout"
+     }
+    },
+    {
+     "say": "AMD decided not to follow Intel's clean slate. In 1999, AMD announced AMD64, releasing the full specification in August 2000.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "AUGUST 2000",
+      "sub": "AMD64 Specification"
+     }
+    },
+    {
+     "say": "Instead of throwing away x86, AMD designed an evolutionary extension that added 64-bit capability while running legacy 32-bit software natively.",
+     "visual": {
+      "type": "blender",
+      "template": "quads_vs_tris",
+      "params": {
+       "left": "IA-64",
+       "right": "AMD64",
+       "values": [
+        1,
+        2
+       ]
+      },
+      "asset": "quads_vs_tris_1"
+     }
+    },
+    {
+     "say": "The 64-bit architecture also expanded physical addressing, with original implementations supporting 40-bit physical addresses up to one terabyte.",
+     "visual": {
+      "type": "blender",
+      "template": "server_racks",
+      "params": {
+       "accent": "amber",
+       "variant": 1,
+       "seed": 22
+      },
+      "asset": "server_racks_2"
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Clever Architecture",
+   "beats": [
+    {
+     "say": "The AMD64 specification introduced two key operating modes: long mode for 64-bit workloads, and legacy mode for older systems.",
+     "visual": {
+      "type": "photo",
+      "query": "AMD Athlon 64 processor",
+      "asset": "photo_19",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/AMD-Athlon-64-ADA3800DAA4BW.webp/1280px-AMD-Athlon-64-ADA3800DAA4BW.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "AMD-Athlon-64-ADA3800DAA4BW.webp",
+       "author": "ZyMOS",
+       "license": "CC BY-SA 4.0",
+       "page": "https://commons.wikimedia.org/wiki/File:AMD-Athlon-64-ADA3800DAA4BW.webp"
+      }
+     }
+    },
+    {
+     "say": "Long mode combined native 64-bit execution with a compatibility mode that ran 16-bit and 32-bit protected-mode applications without modification.",
+     "visual": {
+      "type": "mg",
+      "kind": "code_typing",
+      "lines": [
+       "mode: long_mode",
+       "submode: compatibility",
+       "penalty: none"
+      ]
+     }
+    },
+    {
+     "say": "Because 32-bit instructions remained in hardware without software emulation, legacy applications ran with little or no speed penalty.",
+     "visual": {
+      "type": "mg",
+      "kind": "big_number",
+      "value": "0%",
+      "label": "emulation speed penalty"
+     }
+    },
+    {
+     "say": "General-purpose registers were expanded from 32 bits to 64 bits, and their count doubled from eight named registers to 16.",
+     "visual": {
+      "type": "mg",
+      "kind": "counter",
+      "from": 8,
+      "to": 16,
+      "total": 16,
+      "unit": "registers",
+      "label": "General-purpose registers were expanded from 32 bits"
+     }
+    },
+    {
+     "say": "AMD added eight new general-purpose registers: r8 through r15, alongside expanded classics like rax, rbx, and rsp.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "AMD added eight new general-purpose registers: r8 through r15"
+     }
+    },
+    {
+     "say": "They also doubled the 128-bit XMM vector registers from eight to 16 and made Intel's SSE2 instructions mandatory for floating-point.",
+     "visual": {
+      "type": "mg",
+      "kind": "bars",
+      "data": [
+       [
+        "x86 XMM",
+        8
+       ],
+       [
+        "AMD64 XMM",
+        16
+       ]
+      ],
+      "points": [
+       [
+        "x86 XMM",
+        8
+       ],
+       [
+        "AMD64 XMM",
+        16
+       ]
+      ],
+      "unit": ""
+     }
+    },
+    {
+     "say": "For memory, 32-bit x86 was limited to 4 GiB without PAE, but AMD64 used a four-level page table supporting 256 TiB.",
+     "visual": {
+      "type": "blender",
+      "template": "chip_hero_alt",
+      "params": {
+       "accent": "lime",
+       "variant": 2,
+       "seed": 51
+      },
+      "asset": "chip_hero_alt_1"
+     }
+    },
+    {
+     "say": "Operating systems could use the No-Execute bit to specify which virtual memory pages could contain executable code and which could not.",
+     "visual": {
+      "type": "photo",
+      "query": "Computer memory RAM sticks",
+      "asset": "photo_26",
+      "url": "https://live.staticflickr.com/4073/4785088364_938a7d0777_b.jpg",
+      "credit": {
+       "title": "Memory Stick",
+       "author": "qwikrex",
+       "license": "CC BY-SA 2.0",
+       "page": "https://www.flickr.com/photos/30398978@N04/4785088364"
+      }
+     }
+    },
+    {
+     "say": "AMD was also the first x86 vendor to add the No-Execute bit in linear addressing, helping block buffer overrun attacks.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "NX Bit: Hardware Buffer Protection"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Itanium Stumbles",
+   "beats": [
+    {
+     "say": "Intel officially launched the first Itanium processor in June 2001, after more than a full decade of intensive engineering work.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "JUNE 2001",
+      "sub": "Intel Itanium Launch"
+     }
+    },
+    {
+     "say": "The launch was a major disappointment; Itanium struggled to compete with established RISC chips, and its 32-bit x86 emulation was sluggish.",
+     "visual": {
+      "type": "photo",
+      "query": "HP Integrity Server rack",
+      "asset": "photo_29",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/HP-Integrity-RX2600_22.jpg/1280px-HP-Integrity-RX2600_22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "HP-Integrity-RX2600 22.jpg",
+       "author": "Thomas Schanz",
+       "license": "CC BY-SA 4.0",
+       "page": "https://commons.wikimedia.org/wiki/File:HP-Integrity-RX2600_22.jpg"
+      }
+     }
+    },
+    {
+     "say": "Unlike AMD64, Itanium required emulation or a separate coprocessor to run older 32-bit code because the instruction sets were completely incompatible.",
+     "visual": {
+      "type": "mg",
+      "kind": "strike_list",
+      "items": [
+       "Native 32-Bit Execution",
+       "Shared Instruction Set"
+      ]
+     }
+    },
+    {
+     "say": "Compilers struggled to find independent instructions to schedule into EPIC bundles, leaving execution units underutilized just like the earlier i860.",
+     "visual": {
+      "type": "blender",
+      "template": "circuit_traces",
+      "params": {
+       "accent": "magenta",
+       "variant": 0,
+       "seed": 92
+      },
+      "asset": "circuit_traces_2"
+     }
+    },
+    {
+     "say": "Enterprise customers who spent millions on existing x86 applications found themselves facing massive rewrite costs if they chose Itanium.",
+     "visual": {
+      "type": "photo",
+      "query": "Server room data center rows",
+      "asset": "photo_32",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/CERN_Server_03.jpg/1280px-CERN_Server_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "CERN Server 03.jpg",
+       "author": "Florian Hirzinger - www.fh-ap.com",
+       "license": "CC BY-SA 3.0",
+       "page": "https://commons.wikimedia.org/wiki/File:CERN_Server_03.jpg"
+      }
+     }
+    },
+    {
+     "say": "The Opteron processor possessed an integrated memory controller that reduced latency penalties and eliminated the need for a separate northbridge.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "The Opteron processor possessed an integrated memory controller"
+     }
+    }
+   ]
+  },
+  {
+   "title": "The SledgeHammer Strikes",
+   "beats": [
+    {
+     "say": "In April 2003, AMD launched the first AMD64 processor: the server-grade Opteron, based on the K8 microarchitecture codenamed SledgeHammer.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "2003",
+      "sub": "In April 2003, AMD launched the first"
+     }
+    },
+    {
+     "say": "Opteron delivered an on-die memory controller supporting DDR memory, eliminating the northbridge chip and dramatically lowering memory latency.",
+     "visual": {
+      "type": "mg",
+      "kind": "title_card",
+      "text": "Opteron delivered an on-die memory controller supporting DDR memory"
+     }
+    },
+    {
+     "say": "Multi-processor Opterons used Direct Connect Architecture over high-speed HyperTransport links, scaling far better than Xeon's shared bus.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "Direct Connect HyperTransport"
+     }
+    },
+    {
+     "say": "On September 23, 2003, AMD released the Athlon 64, bringing 64-bit computing directly to desktop consumers.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "2003",
+      "sub": "On September 23, 2003, AMD released"
+     }
+    },
+    {
+     "say": "Intel scrambled that exact week, launching the Pentium 4 Extreme Edition, which critics promptly dubbed the Emergency Edition.",
+     "visual": {
+      "type": "mg",
+      "kind": "swap",
+      "out": "Extreme Edition",
+      "in": "Emergency Edition",
+      "lines": [
+       "Pentium 4 Reaction"
+      ],
+      "data": [
+       [
+        "Pentium 4 Reaction",
+        1
+       ]
+      ],
+      "label": "Intel scrambled that exact week, launching"
+     }
+    },
+    {
+     "say": "Maximum PC found the Athlon FX-51 beating the Pentium 4 3.2C in Quake III Arena and Unreal Tournament 2003.",
+     "visual": {
+      "type": "photo",
+      "query": "Intel Pentium 4 Extreme Edition",
+      "asset": "photo_39",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/XtremeEdition.jpg/1280px-XtremeEdition.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "XtremeEdition.jpg",
+       "author": "Evangel76",
+       "license": "CC BY-SA 4.0",
+       "page": "https://commons.wikimedia.org/wiki/File:XtremeEdition.jpg"
+      }
+     }
+    },
+    {
+     "say": "Despite initial manufacturing limits of 100,000 chips per month, PC World named the Athlon 64 the fastest processor yet.",
+     "visual": {
+      "type": "mg",
+      "kind": "big_number",
+      "value": "100,000",
+      "label": "Athlon chips produced monthly"
+     }
+    },
+    {
+     "say": "In April 2005, AMD introduced multi-core Opteron processors, effectively doubling available computing performance per motherboard socket.",
+     "visual": {
+      "type": "photo",
+      "query": "Multi-core processor die",
+      "asset": "photo_41",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Analog_Devices_%28ADI%29_ADP3186_Synchronous_Buck_Controller_%28Colour_Corrected%29.png/1280px-Analog_Devices_%28ADI%29_ADP3186_Synchronous_Buck_Controller_%28Colour_Corrected%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "Analog Devices (ADI) ADP3186 Synchronous Buck Controller (Colour Corrected).png",
+       "author": "cole8888",
+       "license": "CC BY-SA 2.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Analog_Devices_(ADI)_ADP3186_Synchronous_Buck_Controller_(Colour_Corrected).png"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "title": "Intel Surrenders",
+   "beats": [
+    {
+     "say": "For years, Intel secretly developed a fallback x86 64-bit extension codenamed Yamhill, after an Oregon river.",
+     "visual": {
+      "type": "mg",
+      "kind": "word_morph",
+      "from": "Yamhill",
+      "to": "Intel 64",
+      "lines": [
+       "Intel Project Codename"
+      ],
+      "data": [
+       [
+        "Yamhill",
+        1
+       ],
+       [
+        "Intel 64",
+        2
+       ]
+      ],
+      "sub": "For years, Intel secretly developed a fallback"
+     }
+    },
+    {
+     "say": "Intel denied Yamhill existed until February 2004, when chairman Craig Barrett admitted it was one of their worst-kept secrets.",
+     "visual": {
+      "type": "photo",
+      "query": "Craig Barrett Intel CEO",
+      "asset": "photo_43",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Craig_Barrett.jpg/1280px-Craig_Barrett.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "Craig Barrett.jpg",
+       "author": "Robert Scoble",
+       "license": "CC BY 2.0",
+       "page": "https://commons.wikimedia.org/wiki/File:Craig_Barrett.jpg"
+      }
+     }
+    },
+    {
+     "say": "Intel was forced to clone AMD's specification, introducing software compatibility across modified NetBurst Prescott processors in 2004.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "2004",
+      "sub": "Intel was forced to clone AMD's specification"
+     }
+    },
+    {
+     "say": "Intel cycled through names like CT and EM64T before finally settling on Intel 64 in late 2006.",
+     "visual": {
+      "type": "mg",
+      "kind": "strike_list",
+      "items": [
+       "Yamhill",
+       "CT",
+       "EM64T"
+      ]
+     }
+    },
+    {
+     "say": "By 2008, Itanium ranked fourth in enterprise systems, trailing far behind x86-64, Power ISA, and SPARC.",
+     "visual": {
+      "type": "mg",
+      "kind": "bars",
+      "data": [
+       [
+        "x86-64",
+        1
+       ],
+       [
+        "Power ISA",
+        2
+       ],
+       [
+        "SPARC",
+        3
+       ],
+       [
+        "Itanium",
+        4
+       ]
+      ],
+      "points": [
+       [
+        "x86-64",
+        1
+       ],
+       [
+        "Power ISA",
+        2
+       ],
+       [
+        "SPARC",
+        3
+       ],
+       [
+        "Itanium",
+        4
+       ]
+      ],
+      "unit": ""
+     }
+    },
+    {
+     "say": "VIA Technologies also implemented the instruction set in their Isaiah architecture, launching as the VIA Nano in 2008.",
+     "visual": {
+      "type": "photo",
+      "query": "VIA Nano processor",
+      "asset": "photo_47",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/VIA_Nano_X2_Processor_-_Architecture.jpg/1280px-VIA_Nano_X2_Processor_-_Architecture.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": {
+       "title": "VIA Nano X2 Processor - Architecture.jpg",
+       "author": "VIA Gallery from Hsintien, Taiwan",
+       "license": "CC BY 2.0",
+       "page": "https://commons.wikimedia.org/wiki/File:VIA_Nano_X2_Processor_-_Architecture.jpg"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Final Legacy",
+   "beats": [
+    {
+     "say": "By 2009, most servers shipped with x86-64 processors, completely dominating desktop and laptop personal computers.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "By 2009, most servers shipped with x86-64 processors, completely"
+     }
+    },
+    {
+     "say": "Intel ceased shipments of Itanium on July 29, 2021, ending a multi-decade project that cost billions.",
+     "visual": {
+      "type": "mg",
+      "kind": "date_stamp",
+      "date": "JULY 29, 2021",
+      "sub": "Final Itanium Shipments Cease"
+     }
+    },
+    {
+     "say": "In October 2024, Intel and AMD jointly formed the x86 Ecosystem Advisory Group to standardize features and maintain software consistency.",
+     "visual": {
+      "type": "mg",
+      "kind": "headline",
+      "text": "In October 2024"
+     }
+    },
+    {
+     "say": "A design AMD devised out of pure self-preservation ended up becoming the standard foundation of modern global computing.",
+     "visual": {
+      "type": "mg",
+      "kind": "recap",
+      "items": [
+       "1994  Intel cancels x86 extensions for IA-64",
+       "2000  AMD publishes the AMD64 specification",
+       "2003  Opteron launches native 64-bit computing",
+       "2004  Intel adopts AMD's architecture",
+       "2021  Intel ceases Itanium shipments"
+      ]
+     }
+    },
+    {
+     "say": "That is how an underdog chipmaker turned the tables on a semiconductor titan and rewrote the future of processors.",
+     "visual": {
+      "type": "mg",
+      "kind": "end_card"
+     }
+    }
+   ]
+  }
+ ],
+ "topic": "How an underdog chipmaker beat Intel to 64-bit and forced the giant to surrender",
+ "wiki_title": "X86-64",
+ "sources": [
+  {
+   "title": "X86-64",
+   "url": "https://en.wikipedia.org/wiki/X86-64"
+  },
+  {
+   "title": "Itanium",
+   "url": "https://en.wikipedia.org/wiki/Itanium"
+  },
+  {
+   "title": "Athlon 64",
+   "url": "https://en.wikipedia.org/wiki/Athlon_64"
+  },
+  {
+   "title": "Opteron",
+   "url": "https://en.wikipedia.org/wiki/Opteron"
+  }
+ ],
+ "photo_log": [
+  "beat 23: no usable photo for 'Microprocessor die layout'; used headline",
+  "beat 37: no usable photo for 'AMD Athlon 64 FX-51'; used date_stamp",
+  "beat 50: no usable photo for 'Intel and AMD silicon wafer'; used headline"
+ ],
+ "date": "2026-12-31",
+ "warnings": [],
+ "factcheck_log": [
+  "validation (attempt 0): 876 words in the narration: add about 134 words (6 new beats) of further detail from the source text"
+ ],
+ "gemini": {
+  "calls": [
+   [
+    "topic",
+    1
+   ],
+   [
+    "write",
+    1
+   ],
+   [
+    "repair",
+    3
+   ],
+   [
+    "factcheck",
+    1
+   ],
+   [
+    "vision",
+    1
+   ],
+   [
+    "vision",
+    1
+   ]
+  ],
+  "ledger_entries": 8
+ }
+}
