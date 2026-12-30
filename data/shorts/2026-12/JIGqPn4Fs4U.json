@@ -1,0 +1,30 @@
+{
+  "product": "GeForce RTX 2070",
+  "title": "Unlock Free Resizable BAR On Old Nvidia GPUs",
+  "date": "2026-12-30",
+  "duration_seconds": 39.7,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/0/short.mp4",
+  "video_id": "JIGqPn4Fs4U",
+  "sources": [
+    {
+      "name": "Tom's Hardware",
+      "title": "Free tool gives Nvidia RTX 20-series and 16-series cards the Resizable BAR support Nvidia never did \u2014 RTX 2070 owner reports 17% higher FPS in Dead Space remake after driver tweaks",
+      "url": "https://www.tomshardware.com/pc-components/gpus/free-tool-gives-nvidia-rtx-20-series-and-16-series-cards-the-resizable-bar-support-nvidia-never-did-rtx-2070-owner-reports-17-percent-higher-fps-in-dead-space-remake-after-driver-tweaks"
+    }
+  ],
+  "narration": "Get a seventeen percent fps boost on your old graphics card with one free tool. Developer Wallsy released Scorpion Rebar on GitHub. Tom's Hardware reports it enables Resizable BAR on Nvidia GeForce RTX 20-series and GTX 16-series cards. You do not need to flash your motherboard firmware. According to Tom's Hardware, the tool runs off a bootable USB drive and avoids the risks of previous modding methods that could brick your hardware. One GeForce RTX 2070 owner hit one hundred one fps in Dead Space. Will you try this on your rig?",
+  "claims": [
+    {
+      "text": "A developer who goes by the name Wallsy has released Scorpion\u2019s Rebar, a free tool on GitHub that enables the feature on these legacy models",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/gpus/free-tool-gives-nvidia-rtx-20-series-and-16-series-cards-the-resizable-bar-support-nvidia-never-did-rtx-2070-owner-reports-17-percent-higher-fps-in-dead-space-remake-after-driver-tweaks"
+    },
+    {
+      "text": "One GeForce RTX 2070 owner reported a 17% gain in frame rates in the Dead Space remake after also changing Nvidia\u2019s GeForce driver settings",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/gpus/free-tool-gives-nvidia-rtx-20-series-and-16-series-cards-the-resizable-bar-support-nvidia-never-did-rtx-2070-owner-reports-17-percent-higher-fps-in-dead-space-remake-after-driver-tweaks"
+    }
+  ]
+}
