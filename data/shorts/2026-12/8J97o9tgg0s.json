@@ -1,0 +1,54 @@
+{
+  "product": "Moore Threads S180",
+  "title": "96GB VRAM Gaming GPU? Meet the Moore Threads S180",
+  "date": "2026-12-30",
+  "duration_seconds": 58.3,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/0/short.mp4",
+  "video_id": "8J97o9tgg0s",
+  "sources": [
+    {
+      "name": "Tom's Hardware",
+      "title": "Moore Threads S180 graphics card touts RTX 5080-class performance with 96GB of VRAM \u2014 new high-end Chinese GPU promises to do it all for gaming and local AI",
+      "url": "https://www.tomshardware.com/pc-components/gpus/moore-threads-s180-graphics-card-touts-rtx-5080-class-performance-with-96gb-of-vram-new-high-end-chinese-gpu-promises-to-do-it-all-for-gaming-and-local-ai"
+    }
+  ],
+  "narration": "Moore Threads just unveiled a GPU with ninety-six gigabytes of VRAM. Tom's Hardware reports the new Moore Threads S180 targets both modern gaming and local AI. At its MUSA Developer Conference, Moore Threads claimed the card rivals Nvidia's RTX 5080 in theoretical performance, packing fifty-seven point six teraflops of FP32 compute and nine hundred twenty gigabytes per second of memory bandwidth. For local AI, Moore Threads says that massive memory lets it run DeepSeek V4 Flash up to two point nine times faster in decode throughput than a sixteen-gigabyte RTX 5080. They also showed Cyberpunk 2077 and Black Myth Wukong running on it, though Tom's Hardware warns independent benchmarks are still needed. Would you put this ninety-six-gigabyte card in your rig?",
+  "claims": [
+    {
+      "text": "Moore Threads unveiled the S180 GPU with 96GB of VRAM at its MUSA Developer Conference.",
+      "status": "confirmed",
+      "source": "Moore Threads",
+      "url": "https://www.tomshardware.com/pc-components/gpus/moore-threads-s180-graphics-card-touts-rtx-5080-class-performance-with-96gb-of-vram-new-high-end-chinese-gpu-promises-to-do-it-all-for-gaming-and-local-ai"
+    },
+    {
+      "text": "The S180 targets both modern games and large local AI models.",
+      "status": "confirmed",
+      "source": "Moore Threads",
+      "url": "https://www.tomshardware.com/pc-components/gpus/moore-threads-s180-graphics-card-touts-rtx-5080-class-performance-with-96gb-of-vram-new-high-end-chinese-gpu-promises-to-do-it-all-for-gaming-and-local-ai"
+    },
+    {
+      "text": "The S180 offers 57.6 TFLOPS of theoretical FP32 performance and 920 GB/s of memory bandwidth, targeting Nvidia's RTX 5080.",
+      "status": "confirmed",
+      "source": "Moore Threads",
+      "url": "https://www.tomshardware.com/pc-components/gpus/moore-threads-s180-graphics-card-touts-rtx-5080-class-performance-with-96gb-of-vram-new-high-end-chinese-gpu-promises-to-do-it-all-for-gaming-and-local-ai"
+    },
+    {
+      "text": "Moore Threads claims up to 2.9x higher decode throughput than a 16GB RTX 5080 when running DeepSeek V4 Flash.",
+      "status": "confirmed",
+      "source": "Moore Threads",
+      "url": "https://www.tomshardware.com/pc-components/gpus/moore-threads-s180-graphics-card-touts-rtx-5080-class-performance-with-96gb-of-vram-new-high-end-chinese-gpu-promises-to-do-it-all-for-gaming-and-local-ai"
+    },
+    {
+      "text": "Moore Threads demonstrated Cyberpunk 2077 and Black Myth Wukong running on the S180.",
+      "status": "confirmed",
+      "source": "Moore Threads",
+      "url": "https://www.tomshardware.com/pc-components/gpus/moore-threads-s180-graphics-card-touts-rtx-5080-class-performance-with-96gb-of-vram-new-high-end-chinese-gpu-promises-to-do-it-all-for-gaming-and-local-ai"
+    },
+    {
+      "text": "Independent benchmarks are needed to judge the S180's true standing versus theoretical specs.",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/gpus/moore-threads-s180-graphics-card-touts-rtx-5080-class-performance-with-96gb-of-vram-new-high-end-chinese-gpu-promises-to-do-it-all-for-gaming-and-local-ai"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "product": "AirPods Pro 3",
+  "title": "This AirPods Pro 3 Bug Eats 137GB of Storage",
+  "date": "2026-12-30",
+  "duration_seconds": 50.7,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/1/short.mp4",
+  "video_id": "E5bzaQPyvaI",
+  "sources": [
+    {
+      "name": "Android Authority",
+      "title": "",
+      "url": "https://www.androidauthority.com/airpods-update-bug-3750787/"
+    },
+    {
+      "name": "AppleInsider",
+      "title": "AirPods Pro 3 firmware issue is filling up your iPhone",
+      "url": "https://appleinsider.com/articles/26/12/29/airpods-pro-3-firmware-issue-is-filling-up-your-iphones-storage?utm_source=rss"
+    },
+    {
+      "name": "AppleInsider",
+      "title": "AirPods fall to just $84, AirPods Pro 3 dip to $199 while supplies last",
+      "url": "https://appleinsider.com/articles/26/12/29/airpods-fall-to-just-84-airpods-pro-3-dip-to-199-while-supplies-last?utm_source=rss"
+    },
+    {
+      "name": "MacRumors",
+      "title": "Your AirPods Pro 3 Might Be Eating Your iPhone's Storage",
+      "url": "https://www.macrumors.com/2026/12/28/airpods-pro-3-storage-bug/"
+    }
+  ],
+  "narration": "Your AirPods Pro 3 might be secretly eating your iPhone storage. MacRumors reports a bizarre bug in Apple's firmware catalog is tricking iPhones into thinking an update is waiting. Every time your AirPods Pro 3 connect, your iPhone downloads an eighteen megabyte firmware copy, unpacks it, and realizes it is already installed. The earbuds reject it, and the loop repeats. AppleInsider says those failed copies pile up faster than iOS can delete them. According to AppleInsider, one user saw System Data hit one hundred thirty-seven gigabytes in four weeks. Until Apple patches it, MacRumors says you can stop the loop by forgetting your AirPods Pro 3 in Bluetooth settings. How many gigabytes is System Data eating on your iPhone right now?",
+  "claims": [
+    {
+      "text": "A malformed entry in Apple's firmware catalog makes iPhones repeatedly think an AirPods Pro 3 firmware update is available.",
+      "status": "reported",
+      "source": "MacRumors",
+      "url": "https://www.macrumors.com/2026/12/28/airpods-pro-3-storage-bug/"
+    },
+    {
+      "text": "When connected, affected iPhones repeatedly download and unpack an 18MB copy of already-installed 9B47 firmware, which the AirPods Pro 3 reject.",
+      "status": "reported",
+      "source": "MacRumors",
+      "url": "https://www.macrumors.com/2026/12/28/airpods-pro-3-storage-bug/"
+    },
+    {
+      "text": "The rejected firmware copies are deleted very slowly and accumulate faster than iOS removes them.",
+      "status": "reported",
+      "source": "AppleInsider",
+      "url": "https://appleinsider.com/articles/26/12/29/airpods-pro-3-firmware-issue-is-filling-up-your-iphones-storage?utm_source=rss"
+    },
+    {
+      "text": "One affected user saw System Data grow to 137GB over four weeks due to the bug.",
+      "status": "reported",
+      "source": "AppleInsider",
+      "url": "https://appleinsider.com/articles/26/12/29/airpods-pro-3-firmware-issue-is-filling-up-your-iphones-storage?utm_source=rss"
+    },
+    {
+      "text": "AirPods Pro 3 owners can stop the storage consumption temporarily by forgetting the earbuds in Bluetooth settings.",
+      "status": "reported",
+      "source": "MacRumors",
+      "url": "https://www.macrumors.com/2026/12/28/airpods-pro-3-storage-bug/"
+    }
+  ]
+}

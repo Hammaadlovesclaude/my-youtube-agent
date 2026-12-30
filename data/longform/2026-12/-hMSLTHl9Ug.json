@@ -1,0 +1,159 @@
+{
+  "rendered_at": "2026-12-30T11:57:08+00:00",
+  "product": "Gemini 4 Hydrogen and Carbon",
+  "title": "Google Confirms Major Hack - Gemini 4 Hydrogen and Carbon Code Stolen",
+  "duration_seconds": 269.2,
+  "voice": {
+    "engine": "kokoro",
+    "voice": "am_michael"
+  },
+  "sources": [
+    {
+      "name": "Tom's Hardware",
+      "title": "Hackers steal ",
+      "url": "https://www.tomshardware.com/tech-industry/cyber-security/google-reports-that-hackers-got-their-hands-on-copies-of-code-related-to-its-latest-gemini-4-models-company-stops-short-of-saying-that-crucial-model-weights-were-stolen"
+    },
+    {
+      "name": "Android Authority",
+      "title": "",
+      "url": "https://www.androidauthority.com/google-gemini-4-hydrogen-carbon-code-stolen-3750838/"
+    },
+    {
+      "name": "MacRumors",
+      "title": "Hacker Stole Google Gemini AI Code",
+      "url": "https://www.macrumors.com/2026/12/29/hacker-stole-google-gemini-ai-code/"
+    },
+    {
+      "name": "AppleInsider",
+      "title": "Google Gemini models stolen in major AI code breach",
+      "url": "https://appleinsider.com/articles/26/12/29/google-gemini-models-stolen-in-major-ai-code-breach?utm_source=rss"
+    },
+    {
+      "name": "Engadget",
+      "title": "Google says a hacker stole code from two of its Gemini AI models - Engadget",
+      "url": "https://www.engadget.com/2358887/google-says-a-hacker-stole-code-from-two-of-its-gemini-ai-models/"
+    }
+  ],
+  "credits": [
+    "Pexels: Dima Krivoy",
+    "Pexels: Kampus Production"
+  ],
+  "chapters": [
+    {
+      "title": "Christmas Cyber Intrusion",
+      "narration": "Hackers stole source code for unreleased Gemini 4 Hydrogen and Carbon AI models during a stunning holiday breach. Google officially filed an SEC Form 8K warning of a material cybersecurity incident that hit over the Christmas holiday. According to Tom's Hardware, the company confirmed that cybercriminals managed to get their hands on copies of code from the testing environment. This marks one of the most high-profile security breaches involving artificial intelligence technology at a major Silicon Valley company to date. MacRumors reports that Google experienced this cyber intrusion specifically on December twenty-fourth and twenty-fifth.",
+      "claims": [
+        {
+          "text": "Hackers got their hands on copies of code related to its latest Gemini 4 models",
+          "status": "confirmed",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/cyber-security/google-reports-that-hackers-got-their-hands-on-copies-of-code-related-to-its-latest-gemini-4-models-company-stops-short-of-saying-that-crucial-model-weights-were-stolen"
+        },
+        {
+          "text": "Google today said that it experienced a cyber intrusion on December 24 and 25",
+          "status": "confirmed",
+          "source": "MacRumors",
+          "url": "https://www.macrumors.com/2026/12/29/hacker-stole-google-gemini-ai-code/"
+        }
+      ]
+    },
+    {
+      "title": "Employee Credentials Exploited",
+      "narration": "An employee credential let hackers access a cloud testing environment on December twenty-fourth and twenty-fifth. MacRumors reports that the attacker exploited a vulnerability involving this employee credential to infiltrate the standalone cloud testing area. Engadget notes that Google's security teams eventually blocked the attacker's access to the testing environment, but not before the damage was done. The intruders managed to outsmart automated detectors and anti-distillation measures to pull off the holiday raid. AppleInsider notes that attackers managed to use an employee credential to gain access to a standalone cloud testing environment that hosted Gemini models.",
+      "claims": [
+        {
+          "text": "An attacker exploited a vulnerability involving an employee credential to access a cloud testing environment",
+          "status": "confirmed",
+          "source": "MacRumors",
+          "url": "https://www.macrumors.com/2026/12/29/hacker-stole-google-gemini-ai-code/"
+        },
+        {
+          "text": "Over the Christmas holiday, the search giant says an attacker exploited a vulnerability involving an employee credential",
+          "status": "confirmed",
+          "source": "Engadget",
+          "url": "https://www.engadget.com/2358887/google-says-a-hacker-stole-code-from-two-of-its-gemini-ai-models/"
+        }
+      ]
+    },
+    {
+      "title": "What Was Actually Taken",
+      "narration": "Copies of code were stolen while public model weights remained untouched by the cybercriminals. Tom's Hardware reports that Google stops short of saying that crucial model weights were stolen during the breach. Because model weights are the crown jewels required to run inference or fine-tune models outside Google data centers, their absence limits what the thieves can do. MacRumors highlights that Google confirmed there are no signs of model tampering, insider involvement, or unauthorized access to customer data. Engadget points out that Google did not specify if the hacker obtained the underlying architecture during the holiday incident.",
+      "claims": [
+        {
+          "text": "Company stops short of saying that crucial model weights were stolen",
+          "status": "confirmed",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/cyber-security/google-reports-that-hackers-got-their-hands-on-copies-of-code-related-to-its-latest-gemini-4-models-company-stops-short-of-saying-that-crucial-model-weights-were-stolen"
+        },
+        {
+          "text": "There are no signs of model tampering, insider involvement, or unauthorized access to customer, user, or training data",
+          "status": "confirmed",
+          "source": "MacRumors",
+          "url": "https://www.macrumors.com/2026/12/29/hacker-stole-google-gemini-ai-code/"
+        }
+      ]
+    },
+    {
+      "title": "Inside Hydrogen and Carbon",
+      "narration": "Gemini 4 Carbon is Google's advanced model built for complex problem solving and cybersecurity capabilities. AppleInsider notes that Gemini 4 Hydrogen and Carbon were both broadly released in November, making them very fresh targets. Hydrogen is designed for speed and efficiency in agentic workflows, while Carbon handles heavy scientific and mathematical reasoning. An unnamed cybersecurity expert told Reuters that the stolen information might be the inferencing stack or surrounding systems, revealing how Google serves its models. MacRumors notes that experts told Reuters this Gemini hack is the first disclosed theft of AI technology from a major Silicon Valley company.",
+      "claims": [
+        {
+          "text": "Carbon is Google's most advanced AI model with strong cybersecurity capabilities",
+          "status": "confirmed",
+          "source": "MacRumors",
+          "url": "https://www.macrumors.com/2026/12/29/hacker-stole-google-gemini-ai-code/"
+        },
+        {
+          "text": "Gemini 4 Hydrogen and Gemini 4 Carbon were both broadly released in November",
+          "status": "confirmed",
+          "source": "AppleInsider",
+          "url": "https://appleinsider.com/articles/26/12/29/google-gemini-models-stolen-in-major-ai-code-breach?utm_source=rss"
+        }
+      ]
+    },
+    {
+      "title": "The SEC Form 8K Filing",
+      "narration": "Google filed an SEC Form 8K describing a material cybersecurity incident that could affect share prices. Tom's Hardware explains that this Section 1.05 report is mandatory when information system confidentiality is compromised. Google says it is actively working with law enforcement to investigate the attack and identify those responsible. The company also notes that this is just one of many recent attempts by threat actors to access, copy, or steal AI code across the tech industry. Tom's Hardware notes that the company made this SEC filing to describe the attack as a material cybersecurity incident because it could affect the company share price and potentially harm investors.",
+      "claims": [
+        {
+          "text": "Company files SEC Form 8K warning of a material cybersecurity incident",
+          "status": "confirmed",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/cyber-security/google-reports-that-hackers-got-their-hands-on-copies-of-code-related-to-its-latest-gemini-4-models-company-stops-short-of-saying-that-crucial-model-weights-were-stolen"
+        },
+        {
+          "text": "Google is working with law enforcement to investigate the attack and identify the person responsible",
+          "status": "confirmed",
+          "source": "MacRumors",
+          "url": "https://www.macrumors.com/2026/12/29/hacker-stole-google-gemini-ai-code/"
+        }
+      ]
+    },
+    {
+      "title": "Verdict and Security Future",
+      "narration": "Google is working with law enforcement as AI code theft attempts rise across the entire sector. Engadget points out that countering these fast-moving adversaries requires collective defense and shared threat intelligence between major labs. Should major tech companies do more to protect unreleased AI code in testing environments, or is code theft just the new normal for the artificial intelligence boom? Let us know your thoughts in the comments below. AppleInsider adds that Google shares its threat intelligence with others to improve the collective defense due to continuing threats against other major AI companies.",
+      "claims": [
+        {
+          "text": "Google said it has seen several attempts to access, copy, or steal code related to Gemini and other AI models",
+          "status": "confirmed",
+          "source": "MacRumors",
+          "url": "https://www.macrumors.com/2026/12/29/hacker-stole-google-gemini-ai-code/"
+        },
+        {
+          "text": "Countering fast-moving adversaries targeting leading AI companies requires collective defense",
+          "status": "confirmed",
+          "source": "Engadget",
+          "url": "https://www.engadget.com/2358887/google-says-a-hacker-stole-code-from-two-of-its-gemini-ai-models/"
+        }
+      ]
+    }
+  ],
+  "shorts": [
+    {
+      "video_id": "MXBuY7bplNQ",
+      "chapter": 0,
+      "title": "Google Gemini 4 Stolen Source Code Breach #shorts"
+    }
+  ],
+  "video_id": "-hMSLTHl9Ug"
+}
