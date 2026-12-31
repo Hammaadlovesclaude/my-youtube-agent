@@ -85,5 +85,13 @@
     "wiki_title": "Tensor Processing Unit",
     "title": "How Google's Datacenter Panic Sparked the AI Chip Race",
     "format": "explainer"
+  },
+  {
+    "date": "2026-12-31",
+    "video_id": "hAXaGzyat1U",
+    "topic": "How an underdog chipmaker beat Intel to 64-bit and forced the giant to surrender",
+    "wiki_title": "X86-64",
+    "title": "How AMD Beat Intel to 64-Bit Computing",
+    "format": "explainer"
   }
 ]

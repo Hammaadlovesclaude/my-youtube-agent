@@ -1,0 +1,47 @@
+{
+  "format": "explainer",
+  "video_id": "hAXaGzyat1U",
+  "date": "2026-12-31",
+  "topic": "How an underdog chipmaker beat Intel to 64-bit and forced the giant to surrender",
+  "wiki_title": "X86-64",
+  "title": "How AMD Beat Intel to 64-Bit Computing",
+  "duration_seconds": 536.9,
+  "uploaded_at": "2026-12-31T00:31:55+00:00",
+  "photos": 12,
+  "blender_beats": 8,
+  "sources": [
+    {
+      "title": "X86-64",
+      "url": "https://en.wikipedia.org/wiki/X86-64"
+    },
+    {
+      "title": "Itanium",
+      "url": "https://en.wikipedia.org/wiki/Itanium"
+    },
+    {
+      "title": "Athlon 64",
+      "url": "https://en.wikipedia.org/wiki/Athlon_64"
+    },
+    {
+      "title": "Opteron",
+      "url": "https://en.wikipedia.org/wiki/Opteron"
+    }
+  ],
+  "timings": {
+    "git-pull": 2.0,
+    "script-wait": 0.0,
+    "info_voice_on_runner": 106.1,
+    "assets": 18.0,
+    "blender_chip_hero_1": 503.6,
+    "blender_neural_net_1": 226.0,
+    "blender_circuit_traces_1": 433.3,
+    "blender_server_racks_1": 676.6,
+    "blender_quads_vs_tris_1": 287.4,
+    "blender_server_racks_2": 636.0,
+    "blender_chip_hero_alt_1": 491.4,
+    "blender_circuit_traces_2": 477.2,
+    "voice": 0.0,
+    "render": 1519.2
+  },
+  "voice": "kokoro"
+}
