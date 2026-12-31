@@ -1,0 +1,48 @@
+{
+  "product": "Nikon Axx",
+  "title": "Nikon's Secret Compact Camera Is Coming",
+  "date": "2026-12-31",
+  "duration_seconds": 33.6,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/1/short.mp4",
+  "video_id": "Yf_Pf46OLBc",
+  "sources": [
+    {
+      "name": "Nikon Rumors",
+      "title": "Nikon rumored announcement in two weeks: Nikon Axx compact mirrorless Z-mount camera expected - Nikon Rumors",
+      "url": "https://nikonrumors.com/2026/12/31/nikon-rumored-announcement-in-two-weeks-nikon-axx-compact-mirrorless-z-mount-camera-expected.aspx/"
+    }
+  ],
+  "narration": "Nikon is reportedly launching a brand-new compact mirrorless Z-mount camera around mid-January. Nikon Rumors reports it is called the Nikon Axx. It features no built-in electronic viewfinder. It uses the same sensor and processor as the Nikon Z6III. It weighs under four hundred grams with the battery and memory card. Nikon Rumors notes that the body resembles the Ricoh GR series and will use the Nikon EN-EL15C battery. Will you buy this tiny full-frame beast?",
+  "claims": [
+    {
+      "text": "Nikon is rumored to announce a new compact mirrorless Z-mount camera around January thirteenth",
+      "status": "rumor",
+      "source": "Nikon Rumors",
+      "url": "https://nikonrumors.com/2026/12/31/nikon-rumored-announcement-in-two-weeks-nikon-axx-compact-mirrorless-z-mount-camera-expected.aspx/"
+    },
+    {
+      "text": "The camera is expected to use a new model name without numbers like the Nikon Axx",
+      "status": "rumor",
+      "source": "Nikon Rumors",
+      "url": "https://nikonrumors.com/2026/12/31/nikon-rumored-announcement-in-two-weeks-nikon-axx-compact-mirrorless-z-mount-camera-expected.aspx/"
+    },
+    {
+      "text": "It features no built-in electronic viewfinder",
+      "status": "rumor",
+      "source": "Nikon Rumors",
+      "url": "https://nikonrumors.com/2026/12/31/nikon-rumored-announcement-in-two-weeks-nikon-axx-compact-mirrorless-z-mount-camera-expected.aspx/"
+    },
+    {
+      "text": "It uses the same sensor and processor as the Nikon Z6III",
+      "status": "rumor",
+      "source": "Nikon Rumors",
+      "url": "https://nikonrumors.com/2026/12/31/nikon-rumored-announcement-in-two-weeks-nikon-axx-compact-mirrorless-z-mount-camera-expected.aspx/"
+    },
+    {
+      "text": "It weighs under four hundred grams with the battery and memory card",
+      "status": "rumor",
+      "source": "Nikon Rumors",
+      "url": "https://nikonrumors.com/2026/12/31/nikon-rumored-announcement-in-two-weeks-nikon-axx-compact-mirrorless-z-mount-camera-expected.aspx/"
+    }
+  ]
+}

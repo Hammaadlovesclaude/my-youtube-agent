@@ -1,0 +1,30 @@
+{
+  "product": "GeForce GTX 1650",
+  "title": "Unlock RTX 2070 Power On A GTX 1650",
+  "date": "2026-12-31",
+  "duration_seconds": 36.9,
+  "path": "/home/runner/work/my-youtube-agent/my-youtube-agent/agent/../workdir/shorts/0/short.mp4",
+  "video_id": "jU74hxSECns",
+  "sources": [
+    {
+      "name": "Tom's Hardware",
+      "title": "Budget GTX 1650 unlocked to full RTX 2070 core count via USB tool \u2014 salvaged TU106 silicon jumps from 896 to 2,304 CUDA cores and delivers a 57X Tensor Core boost",
+      "url": "https://www.tomshardware.com/pc-components/gpus/gtx-1650-owner-unlocks-full-rtx-2070-core-count-from-salvaged-tu106-silicon-on-budget-card-software-tool-takes-card-from-896-to-2-304-cuda-cores-and-wakes-up-dormant-tensor-cores"
+    }
+  ],
+  "narration": "Modders just turned a budget GeForce GTX 1650 into an RTX 2070. Tom's Hardware reports that GitHub user ZuzeTt used a free USB tool to wake up dormant silicon. The CUDA core count jumped from eight hundred ninety-six to two thousand three hundred four. Cyberpunk performance spiked up to three point five times with DLSS, according to the report. Tom's Hardware notes that the tool exploits a firmware flaw before boot without writing to the vBIOS. Would you risk your card for free performance?",
+  "claims": [
+    {
+      "text": "GitHub user ZuzeTt used a free USB tool to unlock dormant cores on TU106 silicon",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/gpus/gtx-1650-owner-unlocks-full-rtx-2070-core-count-from-salvaged-tu106-silicon-on-budget-card-software-tool-takes-card-from-896-to-2-304-cuda-cores-and-wakes-up-dormant-tensor-cores"
+    },
+    {
+      "text": "The CUDA core count jumped from 896 to 2,304",
+      "status": "reported",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/gpus/gtx-1650-owner-unlocks-full-rtx-2070-core-count-from-salvaged-tu106-silicon-on-budget-card-software-tool-takes-card-from-896-to-2-304-cuda-cores-and-wakes-up-dormant-tensor-cores"
+    }
+  ]
+}
