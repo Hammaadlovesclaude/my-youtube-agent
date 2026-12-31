@@ -110,9 +110,9 @@
   },
   "2026-12-31": {
     "explainer_gemini": 16,
-    "gemini_text": 37,
+    "gemini_text": 52,
     "media_library": 132,
-    "openverse": 14,
+    "openverse": 26,
     "pexels": 2
   }
 }
