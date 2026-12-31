@@ -1,0 +1,115 @@
+{
+  "rendered_at": "2026-12-31T11:56:44+00:00",
+  "product": "Nvidia GeForce RTX 5090",
+  "title": "RTX 5090 Smuggling Triples Prices to $12,000 Through South Korea",
+  "duration_seconds": 366.6,
+  "voice": {
+    "engine": "kokoro",
+    "voice": "am_michael"
+  },
+  "sources": [
+    {
+      "name": "Tom's Hardware",
+      "title": "South Korea emerges as a new route for RTX 5090 smuggling into China, triples prices to $12,000 \u2014 GPUs reportedly surface with Korean-market warranty stickers",
+      "url": "https://www.tomshardware.com/pc-components/gpus/south-korea-emerges-as-a-new-route-for-rtx-5090-smuggling-into-china-gpus-reportedly-surface-with-korean-market-warranty-stickers"
+    }
+  ],
+  "credits": [
+    "Image: tomshardware.com",
+    "Image: wccftech.com"
+  ],
+  "chapters": [
+    {
+      "title": "The Twelve Thousand Dollar GPU",
+      "narration": "Twelve thousand dollars for an Nvidia RTX fifty ninety is happening right now. Reports reveal South Korea has emerged as a brand new smuggling route for these flagship cards heading into China. ETNews reports that cards surfaced at Shenzhen markets carrying Korean warranty stickers. Official distribution channels were cut off by strict United States export rules. Chinese buyers are now paying massive premiums to get their hands on Nvidia silicon. According to Tom's Hardware, Nvidia's flagship RTX fifty ninety cards are yet again reportedly being smuggled into China through South Korea. ETNews reports that some of these cards have surfaced at Shenzhen's Huaqiangbei electronics market carrying Korean-market authenticity stickers and warranty labels, suggesting they were originally intended for South Korean customers, as noted by Tom's Hardware.",
+      "claims": [
+        {
+          "text": "RTX 5090 prices climbed to as much as 16 million won around $12,000",
+          "status": "reported",
+          "source": "ETNews via Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpus/south-korea-emerges-as-a-new-route-for-rtx-5090-smuggling-into-china-gpus-reportedly-surface-with-korean-market-warranty-stickers"
+        }
+      ]
+    },
+    {
+      "title": "The Blackwell Architecture",
+      "narration": "Thirty two gigabytes of GDDR7 memory powers the flagship card. The RTX fifty ninety runs on Nvidia\u2019s GB202 Blackwell graphics processor. While it lacks the high bandwidth memory and NVLink interconnect found on dedicated enterprise accelerators like the B200, its raw compute performance makes it a primary target for Chinese businesses needing hardware for heavy artificial intelligence workloads. Official alternatives like the RTX 5090D and 5090D V2 feature reduced video memory, driving desperate buyers toward the unrestricted flagship model. As Tom's Hardware details, since the standard RTX fifty ninety was restricted from export to China due to United States trade rules, Nvidia offered China-specific alternatives, including the RTX 5090D and RTX 5090D V2 with reduced video memory, though official distribution channels were eventually cut off.",
+      "claims": [
+        {
+          "text": "The RTX 5090 uses Nvidia\u2019s GB202 Blackwell GPU with 32GB of GDDR7 memory",
+          "status": "confirmed",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpus/south-korea-emerges-as-a-new-route-for-rtx-5090-smuggling-into-china-gpus-reportedly-surface-with-korean-market-warranty-stickers"
+        }
+      ]
+    },
+    {
+      "title": "Smuggling Tactics",
+      "narration": "Disassembling bulky cooling assemblies bypasses strict international border controls. Smugglers strip off the fans and heatsinks to ship only the printed circuit board, disguising it as a generic electronic component. Once inside Shenzhen, the hardware is reassembled or modified into blower style graphics cards built specifically for artificial intelligence servers. Other operators split consignments among couriers or move entire pallets at once to keep the pipeline flowing. Tom's Hardware notes that as previously reported, one of the easiest ways to move high-end graphics cards across borders is to completely disassemble the bulky cooling assembly and ship only the printed circuit board, with methods also including splitting shipments among couriers carrying one or two cards each, while larger operators move stock in pallet-sized consignments.",
+      "claims": [
+        {
+          "text": "One of the easiest ways to move high-end graphics cards across borders is to completely disassemble the bulky cooling assembly and ship only the PCB",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpus/south-korea-emerges-as-a-new-route-for-rtx-5090-smuggling-into-china-gpus-reportedly-surface-with-korean-market-warranty-stickers"
+        }
+      ]
+    },
+    {
+      "title": "Exploding Korean Prices",
+      "narration": "Sixteen million won is the current street price for the flagship card in South Korea. The RTX fifty ninety averaged around four thousand dollars in the first half of the year before surging to twelve thousand dollars due to heavy export diversions. Pre-owned units are changing hands for between sixty eight hundred and nine thousand eight hundred dollars. Continued smuggling threatens to completely dry up local allocations for domestic buyers. Tom's Hardware reports that the increased demand from China has led to massive price inflation across South Korea, where the RTX fifty ninety averaged around five point four million won in the first half of twenty twenty six before climbing to as much as sixteen million won, while pre-owned units are reportedly selling for between nine million and thirteen million won.",
+      "claims": [
+        {
+          "text": "The RTX 5090 averaged around 5.4 million won about $4,000 in the first half of 2026, which has climbed to as much as 16 million won around $12,000",
+          "status": "reported",
+          "source": "ETNews via Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpus/south-korea-emerges-as-a-new-route-for-rtx-5090-smuggling-into-china-gpus-reportedly-surface-with-korean-market-warranty-stickers"
+        }
+      ]
+    },
+    {
+      "title": "Market Price Breakdown",
+      "narration": "Twelve thousand dollars defines the current grey market pricing for brand new units in South Korea. Pre-owned cards still fetch nearly ten thousand dollars compared to earlier pricing tiers. Early two thousand twenty six saw much more reasonable pricing around four thousand dollars before explosive demand completely upended the market. Tom's Hardware outlines that the RTX fifty ninety averaged around five point four million won, about four thousand dollars, in the first half of twenty twenty six, which has climbed to as much as sixteen million won, around twelve thousand dollars.",
+      "claims": [
+        {
+          "text": "The RTX 5090 averaged around 5.4 million won about $4,000 in the first half of 2026, which has climbed to as much as 16 million won around $12,000",
+          "status": "reported",
+          "source": "ETNews via Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpus/south-korea-emerges-as-a-new-route-for-rtx-5090-smuggling-into-china-gpus-reportedly-surface-with-korean-market-warranty-stickers"
+        }
+      ]
+    },
+    {
+      "title": "Regulatory Fallout",
+      "narration": "Strict customs checks and serial number tracking threaten illegal exports originating from South Korea. Semiconductor industry officials warn that if diversion evidence keeps piling up, the United States government might classify South Korea as a high risk circumvention route. That designation could slash future graphics card allocations or force strict end user verification across domestic distributors. According to Tom's Hardware citing a semiconductor industry official quoted by ETNews, if evidence of smuggling originating from Korea continues to accumulate, the United States government could classify Korea as a high-risk circumvention route, potentially reducing the volume of Nvidia GPUs allocated to the country or requiring stringent end-user verification, alongside recommendations for tighter customs checks on disassembled components and small-quantity express shipments, plus serial number tracking at the domestic distributor level.",
+      "claims": [
+        {
+          "text": "The U.S. government could classify Korea as a high-risk circumvention route, potentially reducing the volume of Nvidia GPUs allocated to the country",
+          "status": "reported",
+          "source": "Semiconductor industry official via ETNews",
+          "url": "https://www.tomshardware.com/pc-components/gpus/south-korea-emerges-as-a-new-route-for-rtx-5090-smuggling-into-china-gpus-reportedly-surface-with-korean-market-warranty-stickers"
+        }
+      ]
+    },
+    {
+      "title": "Should You Wait Or Buy",
+      "narration": "Would you pay twelve thousand dollars for a smuggled graphics card just to run local artificial intelligence workloads. Waiting for official supply stabilization is the only smart move if you want to avoid paying triple digit markups. Drop your thoughts in the comments below. As Tom's Hardware comments mention, commenters point out that a buyer paying twelve thousand dollars is someone desperate enough to pay that price for a low end artificial intelligence graphics processing unit.",
+      "claims": [
+        {
+          "text": "South Korea emerges as a new route for RTX 5090 smuggling into China, triples prices to $12,000",
+          "status": "reported",
+          "source": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpus/south-korea-emerges-as-a-new-route-for-rtx-5090-smuggling-into-china-gpus-reportedly-surface-with-korean-market-warranty-stickers"
+        }
+      ]
+    }
+  ],
+  "shorts": [
+    {
+      "video_id": "Kj11QJVKkAY",
+      "chapter": 0,
+      "title": "Twelve Thousand Dollars For An RTX Fifty Ninety #shorts"
+    }
+  ],
+  "video_id": "P4M6iDCrmKw"
+}
