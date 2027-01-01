@@ -50,40 +50,76 @@ def norm(s):
     return " ".join(s.split()).casefold()
 
 def existing_upload(read, channel, meta):
+    """Require two independent, complete, identical upload inventories.
+    A pagination overlap never establishes absence. Retry a full scan with a
+    different documented page size, and only succeed if two strict scans agree.
+    Neither a partial scan nor deduplicating an overlapping page is sufficient.
+    """
     playlist = channel["contentDetails"]["relatedPlaylists"]["uploads"]
-    token = None
-    seen_tokens = set()
-    seen_ids = set()
-    found = []
-    conflicts = []
-    while True:
-        if token in seen_tokens:
-            raise InventoryError("pagination_cycle")
-        seen_tokens.add(token)
-        res = read.playlistItems().list(part="contentDetails", playlistId=playlist, maxResults=50,
-                                        **({"pageToken": token} if token else {})).execute()
-        ids = [x["contentDetails"]["videoId"] for x in res.get("items", [])]
-        if len(set(ids))!=len(ids) or set(ids)&seen_ids:
-            raise InventoryError("duplicate_ids")
-        seen_ids.update(ids)
-        if ids:
-            videos = read.videos().list(part="id,snippet,status", id=",".join(ids)).execute().get("items", [])
-            returned=[v.get("id") for v in videos]
-            if len(returned)!=len(ids) or set(returned)!=set(ids):
-                raise InventoryError("incomplete_inventory")
-            for v in videos:
-                if v["snippet"]["channelId"] != CHANNEL:
-                    raise InventoryError("wrong_channel")
-                if meta["marker"] in v["snippet"].get("tags", []):
-                    found.append(v)
-                elif norm(v["snippet"]["title"]) == norm(meta["title"]):
-                    conflicts.append(v)
-        token = res.get("nextPageToken")
-        if not token:
-            break
-    if len(found) > 1 or conflicts:
-        raise InventoryError("title_or_marker_conflict")
-    return found[0] if found else None
+    def scan(batch):
+        token = None
+        seen_tokens = set()
+        seen_ids = set()
+        found = []
+        conflicts = []
+        counts = set()
+        while True:
+            if token in seen_tokens:
+                raise InventoryError("pagination_cycle")
+            seen_tokens.add(token)
+            res = read.playlistItems().list(part="contentDetails", playlistId=playlist, maxResults=batch,
+                                            **({"pageToken": token} if token else {})).execute()
+            total = res.get("pageInfo",{}).get("totalResults")
+            if isinstance(total,int):
+                counts.add(total)
+            ids = [x["contentDetails"]["videoId"] for x in res.get("items", [])]
+            if len(set(ids))!=len(ids) or set(ids)&seen_ids:
+                raise InventoryError("duplicate_ids")
+            seen_ids.update(ids)
+            if ids:
+                videos = read.videos().list(part="id,snippet,status", id=",".join(ids)).execute().get("items", [])
+                returned=[v.get("id") for v in videos]
+                if len(returned)!=len(ids) or set(returned)!=set(ids):
+                    raise InventoryError("incomplete_inventory")
+                for v in videos:
+                    if v["snippet"]["channelId"] != CHANNEL:
+                        raise InventoryError("wrong_channel")
+                    if meta["marker"] in v["snippet"].get("tags", []):
+                        found.append(v)
+                    elif norm(v["snippet"]["title"]) == norm(meta["title"]):
+                        conflicts.append(v)
+            token = res.get("nextPageToken")
+            if not token:
+                break
+        if counts and (len(counts)!=1 or next(iter(counts))!=len(seen_ids)):
+            raise InventoryError("inventory_count_mismatch")
+        if len(found) > 1 or conflicts:
+            raise InventoryError("title_or_marker_conflict")
+        return seen_ids, found[0] if found else None
+    clean = []
+    reason = "unstable_inventory"
+    for batch in (50,25,37,19):
+        try:
+            current = scan(batch)
+        except InventoryError as exc:
+            reason = str(exc)
+            if reason in ("title_or_marker_conflict","wrong_channel"):
+                raise
+            # Never use the partial result of a failed scan.
+            continue
+        if clean:
+            prior = clean[0]
+            if prior[0]!=current[0]:
+                raise InventoryError("inventory_changed")
+            id0 = prior[1].get("id") if prior[1] else None
+            id1 = current[1].get("id") if current[1] else None
+            if id0!=id1:
+                raise InventoryError("marker_changed")
+            if prior[1] and prior[1]["status"]["privacyStatus"]!=current[1]["status"]["privacyStatus"]:
+                raise InventoryError("privacy_changed")
+            return current[1]
+        clean.append(current)
+    raise InventoryError(reason if not clean else "only_one_complete_inventory")
 
 def result_for(v, marker, action):
     if v.get("snippet", {}).get("channelId") != CHANNEL:
