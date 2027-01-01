@@ -93,5 +93,13 @@
     "wiki_title": "X86-64",
     "title": "How AMD Beat Intel to 64-Bit Computing",
     "format": "explainer"
+  },
+  {
+    "date": "2027-01-01",
+    "video_id": "n7n39VrUCLY",
+    "topic": "How a failed pager company accidentally built the foundation of modern AI",
+    "wiki_title": "Attention Is All You Need",
+    "title": "How eight Google researchers quietly rewrote modern AI",
+    "format": "explainer"
   }
 ]

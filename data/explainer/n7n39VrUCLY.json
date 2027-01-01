@@ -1,0 +1,46 @@
+{
+  "format": "explainer",
+  "video_id": "n7n39VrUCLY",
+  "date": "2027-01-01",
+  "topic": "How a failed pager company accidentally built the foundation of modern AI",
+  "wiki_title": "Attention Is All You Need",
+  "title": "How eight Google researchers quietly rewrote modern AI",
+  "duration_seconds": 356.0,
+  "uploaded_at": "2027-01-01T00:06:32+00:00",
+  "photos": 7,
+  "blender_beats": 7,
+  "sources": [
+    {
+      "title": "Attention Is All You Need",
+      "url": "https://en.wikipedia.org/wiki/Attention_Is_All_You_Need"
+    },
+    {
+      "title": "Transformer (deep learning)",
+      "url": "https://en.wikipedia.org/wiki/Transformer_(deep_learning)"
+    },
+    {
+      "title": "Google Brain",
+      "url": "https://en.wikipedia.org/wiki/Google_Brain"
+    },
+    {
+      "title": "Large language model",
+      "url": "https://en.wikipedia.org/wiki/Large_language_model"
+    }
+  ],
+  "timings": {
+    "git-pull": 2.0,
+    "script-wait": 0.0,
+    "info_voice_on_runner": 171.1,
+    "assets": 8.0,
+    "blender_neural_net_1": 217.8,
+    "blender_wireframe_1": 221.5,
+    "blender_server_racks_1": 628.9,
+    "blender_chip_hero_1": 512.9,
+    "blender_circuit_traces_1": 437.8,
+    "blender_circuit_traces_2": 437.7,
+    "blender_globe_network_1": 349.5,
+    "voice": 0.0,
+    "render": 997.4
+  },
+  "voice": "kokoro"
+}
