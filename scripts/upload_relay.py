@@ -43,6 +43,9 @@ def validate_meta(m):
     if not isinstance(m.get("description"), str) or len(m["description"].encode("utf-8")) > 5000:
         raise ValueError("invalid description")
 
+class InventoryError(ValueError):
+    """Fixed, non-sensitive diagnostic code from the inventory guard."""
+
 def norm(s):
     return " ".join(s.split()).casefold()
 
@@ -55,22 +58,22 @@ def existing_upload(read, channel, meta):
     conflicts = []
     while True:
         if token in seen_tokens:
-            raise ValueError("uploads pagination cycle")
+            raise InventoryError("pagination_cycle")
         seen_tokens.add(token)
         res = read.playlistItems().list(part="contentDetails", playlistId=playlist, maxResults=50,
                                         **({"pageToken": token} if token else {})).execute()
         ids = [x["contentDetails"]["videoId"] for x in res.get("items", [])]
         if len(set(ids))!=len(ids) or set(ids)&seen_ids:
-            raise ValueError("duplicate or unstable uploads scan")
+            raise InventoryError("duplicate_ids")
         seen_ids.update(ids)
         if ids:
             videos = read.videos().list(part="id,snippet,status", id=",".join(ids)).execute().get("items", [])
             returned=[v.get("id") for v in videos]
             if len(returned)!=len(ids) or set(returned)!=set(ids):
-                raise ValueError("incomplete video inventory; possible duplicate, refuse upload")
+                raise InventoryError("incomplete_inventory")
             for v in videos:
                 if v["snippet"]["channelId"] != CHANNEL:
-                    raise ValueError("upload list contained another channel")
+                    raise InventoryError("wrong_channel")
                 if meta["marker"] in v["snippet"].get("tags", []):
                     found.append(v)
                 elif norm(v["snippet"]["title"]) == norm(meta["title"]):
@@ -79,7 +82,7 @@ def existing_upload(read, channel, meta):
         if not token:
             break
     if len(found) > 1 or conflicts:
-        raise ValueError("potential duplicate title or marker; manual reconciliation required")
+        raise InventoryError("title_or_marker_conflict")
     return found[0] if found else None
 
 def result_for(v, marker, action):
@@ -105,6 +108,14 @@ def main():
     if os.environ["TRANSFER_MODE"] == "verify":
         result = dict(channel=CHANNEL, title=channel["snippet"]["title"],
                       action="verified", marker=meta["marker"])
+    elif os.environ["TRANSFER_MODE"] == "reconcile":
+        # Read-only recovery for an ambiguous prior attempt; never insert.
+        try:
+            existing = existing_upload(reader, channel, meta)
+            result = (result_for(existing, meta["marker"], "reconciled") if existing
+                      else dict(channel=CHANNEL, marker=meta["marker"], action="absent"))
+        except InventoryError as exc:
+            result = dict(channel=CHANNEL, marker=meta["marker"], action="blocked", reason=str(exc))
     else:
         if os.environ["TRANSFER_MODE"] != "upload":
             raise ValueError("invalid mode")
@@ -143,6 +154,9 @@ def main():
 if __name__ == "__main__":
     try:
         main()
+    except InventoryError as exc:
+        print("Secure relay inventory guard:", str(exc), file=sys.stderr)
+        sys.exit(1)
     except Exception as exc:
         # Never print API responses (may contain title/private video ID) or the secret.
         print("Secure relay stopped:", type(exc).__name__, file=sys.stderr)

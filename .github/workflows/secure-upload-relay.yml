@@ -8,11 +8,12 @@ on:
         required: true
         type: string
       transfer_mode:
-        description: "Verify target or stage private video"
+        description: "Verify target, reconcile read-only, or stage private video"
         required: true
         type: choice
         options:
           - verify
+          - reconcile
           - upload
 permissions: {}
 concurrency:
