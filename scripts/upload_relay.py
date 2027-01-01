@@ -49,14 +49,25 @@ def norm(s):
 def existing_upload(read, channel, meta):
     playlist = channel["contentDetails"]["relatedPlaylists"]["uploads"]
     token = None
+    seen_tokens = set()
+    seen_ids = set()
     found = []
     conflicts = []
     while True:
+        if token in seen_tokens:
+            raise ValueError("uploads pagination cycle")
+        seen_tokens.add(token)
         res = read.playlistItems().list(part="contentDetails", playlistId=playlist, maxResults=50,
                                         **({"pageToken": token} if token else {})).execute()
         ids = [x["contentDetails"]["videoId"] for x in res.get("items", [])]
+        if len(set(ids))!=len(ids) or set(ids)&seen_ids:
+            raise ValueError("duplicate or unstable uploads scan")
+        seen_ids.update(ids)
         if ids:
             videos = read.videos().list(part="id,snippet,status", id=",".join(ids)).execute().get("items", [])
+            returned=[v.get("id") for v in videos]
+            if len(returned)!=len(ids) or set(returned)!=set(ids):
+                raise ValueError("incomplete video inventory; possible duplicate, refuse upload")
             for v in videos:
                 if v["snippet"]["channelId"] != CHANNEL:
                     raise ValueError("upload list contained another channel")
