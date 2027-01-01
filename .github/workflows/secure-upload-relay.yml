@@ -14,15 +14,43 @@ on:
         options:
           - verify
           - upload
-permissions:
-  contents: read
+permissions: {}
 concurrency:
   group: private-manual-upload
   cancel-in-progress: false
 jobs:
-  relay:
+  draft:
+    # Draft releases require repo push access. Restrict this token to the
+    # download-only job; the YouTube job gets a read-only repository token.
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TRANSFER_TAG: ${{ inputs.transfer_tag }}
+    steps:
+      - name: Read exact encrypted draft asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$TRANSFER_TAG" =~ ^transfer-[a-f0-9]{32}$ ]] || exit 1
+          mkdir -m 700 transfer
+          ASSET_ID="$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" | jq -s -r --arg tag "$TRANSFER_TAG" '[.[][]|select(.tag_name==$tag and .draft==true)|.assets[]|select(.name=="payload.enc")|.id] | if length==1 then .[0] else error("expected one draft asset") end')"
+          [[ "$ASSET_ID" =~ ^[0-9]+$ ]] || exit 1
+          gh api "repos/$GITHUB_REPOSITORY/releases/assets/$ASSET_ID" -H 'Accept: application/octet-stream' > transfer/payload.enc
+          test "$(head -c 5 transfer/payload.enc)" = TFUP1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: encrypted-payload
+          path: transfer/payload.enc
+          if-no-files-found: error
+          retention-days: 1
+  relay:
+    needs: draft
+    permissions:
+      contents: read
     timeout-minutes: 30
+    runs-on: ubuntu-latest
     env:
       TRANSFER_TAG: ${{ inputs.transfer_tag }}
       TRANSFER_MODE: ${{ inputs.transfer_mode }}
@@ -35,13 +63,10 @@ jobs:
           python-version: '3.11'
       - name: Install upload dependencies
         run: pip install --disable-pip-version-check cryptography==51.0.1 google-api-python-client google-auth
-      - name: Download encrypted draft
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          [[ "$TRANSFER_TAG" =~ ^transfer-[a-f0-9]{32}$ ]] || exit 1
-          mkdir -m 700 transfer
-          gh release download "$TRANSFER_TAG" --repo "$GITHUB_REPOSITORY" --pattern payload.enc -D transfer
+      - uses: actions/download-artifact@v4
+        with:
+          name: encrypted-payload
+          path: transfer
       - name: Verify or stage private upload
         env:
           TRANSFER_KEY: ${{ secrets.SECURE_UPLOAD_TRANSFER_KEY }}
