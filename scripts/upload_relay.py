@@ -1,0 +1,138 @@
+"""Runs only inside the owner's existing YouTube upload Action.
+All metadata and media are decrypted in the temporary runner. No credentials printed.
+Uploads are PRIVATE by design until rights/ratings/processing are verified by the owner.
+Never uses an alternate account or credentials.
+"""
+import json
+import os
+import re
+import sys
+from pathlib import Path
+from google.oauth2.credentials import Credentials
+from googleapiclient.discovery import build
+from googleapiclient.http import MediaFileUpload
+from secure_transport import decrypt, encrypt, unpack
+
+CHANNEL = "UCy08BE9WoAWv-CYDxIYr6Yw"
+READ_SCOPE = "https://www.googleapis.com/auth/youtube.readonly"
+UPLOAD_SCOPE = "https://www.googleapis.com/auth/youtube.upload"
+MARKER_RE = re.compile(r"^tfref-[a-z0-9]{28}$")
+RELEASE_RE = re.compile(r"^transfer-[a-f0-9]{32}$")
+
+def api(scope):
+    cr = Credentials(None, refresh_token=os.environ["YT_REFRESH_TOKEN"],
+                     client_id=os.environ["YT_CLIENT_ID"],
+                     client_secret=os.environ["YT_CLIENT_SECRET"],
+                     token_uri="https://oauth2.googleapis.com/token", scopes=[scope])
+    return build("youtube", "v3", credentials=cr, cache_discovery=False)
+
+def own_channel(yt):
+    response = yt.channels().list(part="id,snippet,contentDetails", mine=True, maxResults=50).execute()
+    results = response.get("items", [])
+    if len(results) != 1 or results[0]["id"] != CHANNEL:
+        raise ValueError("YouTube account does not match the locked channel")
+    return results[0]
+
+def validate_meta(m):
+    if m.get("channel") != CHANNEL or m.get("privacy") != "private":
+        raise ValueError("unexpected target or privacy")
+    if not MARKER_RE.fullmatch(m.get("marker", "")):
+        raise ValueError("invalid idempotency marker")
+    if not isinstance(m.get("title"), str) or not 1 <= len(m["title"]) <= 100:
+        raise ValueError("invalid title")
+    if not isinstance(m.get("description"), str) or len(m["description"].encode("utf-8")) > 5000:
+        raise ValueError("invalid description")
+
+def norm(s):
+    return " ".join(s.split()).casefold()
+
+def existing_upload(read, channel, meta):
+    playlist = channel["contentDetails"]["relatedPlaylists"]["uploads"]
+    token = None
+    found = []
+    conflicts = []
+    while True:
+        res = read.playlistItems().list(part="contentDetails", playlistId=playlist, maxResults=50,
+                                        **({"pageToken": token} if token else {})).execute()
+        ids = [x["contentDetails"]["videoId"] for x in res.get("items", [])]
+        if ids:
+            videos = read.videos().list(part="id,snippet,status", id=",".join(ids)).execute().get("items", [])
+            for v in videos:
+                if v["snippet"]["channelId"] != CHANNEL:
+                    raise ValueError("upload list contained another channel")
+                if meta["marker"] in v["snippet"].get("tags", []):
+                    found.append(v)
+                elif norm(v["snippet"]["title"]) == norm(meta["title"]):
+                    conflicts.append(v)
+        token = res.get("nextPageToken")
+        if not token:
+            break
+    if len(found) > 1 or conflicts:
+        raise ValueError("potential duplicate title or marker; manual reconciliation required")
+    return found[0] if found else None
+
+def result_for(v, marker, action):
+    if v.get("snippet", {}).get("channelId") != CHANNEL:
+        raise ValueError("returned video belongs to unexpected channel")
+    if marker not in v.get("snippet", {}).get("tags", []):
+        raise ValueError("returned video has no matching marker")
+    return dict(video_id=v["id"], channel=CHANNEL,
+                privacy=v["status"]["privacyStatus"], marker=marker,
+                action=action, processing=v["status"].get("uploadStatus"))
+
+def main():
+    tag = os.environ.get("TRANSFER_TAG", "")
+    if not RELEASE_RE.fullmatch(tag):
+        raise ValueError("invalid transfer tag")
+    key = bytes.fromhex(os.environ["TRANSFER_KEY"])
+    raw = decrypt(Path("transfer/payload.enc").read_bytes(), key, tag)
+    meta, media = unpack(raw)
+    validate_meta(meta)
+    del raw
+    reader = api(READ_SCOPE)
+    channel = own_channel(reader)
+    if os.environ["TRANSFER_MODE"] == "verify":
+        result = dict(channel=CHANNEL, title=channel["snippet"]["title"],
+                      action="verified", marker=meta["marker"])
+    else:
+        if os.environ["TRANSFER_MODE"] != "upload":
+            raise ValueError("invalid mode")
+        existing = existing_upload(reader, channel, meta)
+        if existing:
+            result = result_for(existing, meta["marker"], "reconciled")
+        else:
+            path = Path("transfer/video.mp4")
+            path.write_bytes(media)
+            del media
+            uploader = api(UPLOAD_SCOPE)
+            request = uploader.videos().insert(
+                part="snippet,status",
+                body={"snippet": {"title": meta["title"], "description": meta["description"],
+                                  "categoryId": "1",  # Film & Animation
+                                  "tags": ["animation", "3d animation", "fantasy story", meta["marker"]]},
+                      "status": {"privacyStatus": "private"}},
+                media_body=MediaFileUpload(str(path), mimetype="video/mp4", resumable=True,
+                                           chunksize=8 * 1024 * 1024))
+            response = None
+            while response is None:
+                _, response = request.next_chunk(num_retries=2)
+            path.unlink(missing_ok=True)
+            if not response or not response.get("id"):
+                raise ValueError("ambiguous upload; do not auto-retry")
+            found = reader.videos().list(part="id,snippet,status", id=response["id"]).execute().get("items", [])
+            if len(found) != 1:
+                raise ValueError("upload not verified; do not auto-retry")
+            result = result_for(found[0], meta["marker"], "uploaded")
+            if result["privacy"] != "private":
+                raise ValueError("unexpected video visibility; investigate")
+    out = Path("result")
+    out.mkdir(exist_ok=True)
+    (out / "result.enc").write_bytes(encrypt(json.dumps(result).encode("utf-8"), key, tag + "-result"))
+    print("Secure relay completed; encrypted receipt available.")
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as exc:
+        # Never print API responses (may contain title/private video ID) or the secret.
+        print("Secure relay stopped:", type(exc).__name__, file=sys.stderr)
+        sys.exit(1)

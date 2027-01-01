@@ -1,0 +1,58 @@
+name: Secure manual upload relay
+run-name: Secure upload ${{ inputs.transfer_tag }}
+on:
+  workflow_dispatch:
+    inputs:
+      transfer_tag:
+        description: "Opaque tag for encrypted draft transfer"
+        required: true
+        type: string
+      transfer_mode:
+        description: "Verify target or stage private video"
+        required: true
+        type: choice
+        options:
+          - verify
+          - upload
+permissions:
+  contents: read
+concurrency:
+  group: private-manual-upload
+  cancel-in-progress: false
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TRANSFER_TAG: ${{ inputs.transfer_tag }}
+      TRANSFER_MODE: ${{ inputs.transfer_mode }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install upload dependencies
+        run: pip install --disable-pip-version-check cryptography==51.0.1 google-api-python-client google-auth
+      - name: Download encrypted draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$TRANSFER_TAG" =~ ^transfer-[a-f0-9]{32}$ ]] || exit 1
+          mkdir -m 700 transfer
+          gh release download "$TRANSFER_TAG" --repo "$GITHUB_REPOSITORY" --pattern payload.enc -D transfer
+      - name: Verify or stage private upload
+        env:
+          TRANSFER_KEY: ${{ secrets.SECURE_UPLOAD_TRANSFER_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python scripts/upload_relay.py
+      - name: Save encrypted receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: encrypted-receipt
+          path: result/result.enc
+          if-no-files-found: error
+          retention-days: 1
