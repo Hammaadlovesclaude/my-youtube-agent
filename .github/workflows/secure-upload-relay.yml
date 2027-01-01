@@ -1,5 +1,5 @@
 name: Secure manual upload relay
-run-name: Secure upload ${{ inputs.transfer_tag }}
+run-name: Secure ${{ inputs.transfer_mode }} ${{ inputs.transfer_tag }}
 on:
   workflow_dispatch:
     inputs:
